@@ -1,0 +1,34 @@
+
+class Strings {
+  static const String appname = "Grain n Grace";
+  static const String ok = "Ok";
+  static const String notifications = "Notifications";
+  static const String verify = "VERIFY";
+  static const String goToHome = "GO TO HOME";
+  static const String continues = "CONTINUE";
+  static const String resendCode = "Resend Code";
+  static const String  username = 'Employee Code/Username';
+  static const String continuetext = 'CONTINUE';
+  static const String or = 'OR';
+  static const String loginwithpswd = 'Login With Password';
+  static const String newcustomer = 'NEW DELIVERY PARTNER';
+  static const String createaccnt = "CREATE AN ACCOUNT";
+  static const String continuewithphone = 'Login with password';
+  static const String paswd = "Password";
+  static const String password = "Set Password";
+  static const String enterpswd = 'Please Enter Password';
+  static const String entervalidpswd = 'Enter valid password';
+  static const String forgotpswd = 'Forgot Password?';
+  static const String login = "Login";
+  static const String nodata = "No Data Found";
+  static const String nodatatoshow = "There is no data to show you right now.";
+  static const String gotohome = "GO TO HOME";
+  static const String nointernet = "No Internet connection";
+  static const String checknetwork = "Please check your internet connection \nand try again.";
+  static const String tryagain = "TRY AGAIN";
+  static const String privacypolicy = "Privacy Policy";
+  static const String continueWith = "Continue with your Employee Code or Username";
+
+
+
+}
