@@ -28,7 +28,19 @@ class Strings {
   static const String tryagain = "TRY AGAIN";
   static const String privacypolicy = "Privacy Policy";
   static const String continueWith = "Continue with your Employee Code or Username";
+  static const String feedback = "Feedback";
+  static const String notification = "Notifications";
 
-
-
+  static const String associatename = "Associate Name";
+  static const String sample_arranged_month = "Sample arranged month";
+  static const String sample_name = "Sample name";
+  static const String arranged_on = "Arranged on";
+  static const String sample_send_on = "Sample send on";
+  static const String test_feedback = "Test feedback";
+  static const String enter_reason = "If no, enter the reason";
+  static const String enter_possibility = "If yes, enter business possibility";
+  static const String expect_order = "Next expect order";
+  static const String remarks = "Remarks";
+  static const String review = "REVIEW";
+  static const String submit = "SUBMIT";
 }
