@@ -1,4 +1,5 @@
 
+import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sizer/sizer.dart';
@@ -67,76 +68,64 @@ class _LoginState extends State<Login> {
                     fontSize: 14,
                     fontFamily: 'Poppins-Regular',
                     fontWeight: FontWeight.w500),),
+
               Container(
                 width: double.infinity,
-                height: 60,
+                height: 65,
                 margin: EdgeInsets.only(top: 6.h,left: 15,right: 15),
                 padding:  EdgeInsets.only(
-                    left: 15, right: 15, top: 10, bottom: 10),
-                // margin: EdgeInsets.only(bottom: 10),
+                    left: 15, right: 15, ),
+                // margin: EdgeInsets.only(bottom:
+                // 10),
                 decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.all(
                         Radius.circular(80)),
-                  border: Border.all(color: Colors.grey.shade300)
+                    border: Border.all(color: Colors.grey.shade300)
                 ),
-                child:Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      Strings.companyName,
-                      style: TextStyle(
-                          color: colorPrimary,
-                          fontSize: 12,
-                          fontFamily: 'Poppins-Regular',
-                          fontWeight: FontWeight.bold),),
-                    Expanded(
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: DropdownButtonHideUnderline(
-                                child: DropdownButton<String>(
-                                  isExpanded: false,
-                                  icon: Image.asset(
-                                      'lib/Assets/Images/upanddownarrow.png',
-                                      height: 13.0,
-                                      // width: 13.0,
-                                      color: Colors.grey.shade600
-                                    // color: Colors.white
-                                  ),
-                                  iconSize: 24,
-                                  value: selectedCompany,
-                                  style: const TextStyle(
-                                      color: Colors.black,
-                                      fontSize: 14.0,
-                                      fontFamily: "Poppins-Regular"),
-                                  hint: Text("typeOfIssue",style: TextStyle(color: Colors.black),),
-                                  items: companyName.map((String value) {
-                                    return DropdownMenuItem<String>(
-                                      value: value,
-                                      child: Text(value),
-                                    );
-                                  }).toList(),
-                                  onChanged: (String? newValue) {
-                                    setState(() {
-                                      selectedCompany = newValue!;
-                                    });
-                                  },
-                                )),
-                          ),
-                        ],
-                      ),
+                child: DropdownSearch<String>(
+                  popupProps: PopupProps.menu(
+                    showSelectedItems: true,
+                    showSearchBox: true,
+                    textStyle: TextStyle(
+                        color: colorPrimary.withOpacity(0.5),
+                        fontSize: 12,
+                        fontFamily: 'Poppins-Regular',
+                        fontWeight: FontWeight.bold),
+
+                  ),
+                  items: ["Brazil", "Italia", "Tunisia", 'Canada'],
+                  dropdownDecoratorProps:DropDownDecoratorProps(
+                     dropdownSearchDecoration: InputDecoration(
+                       border: InputBorder.none,
+                       label: Text(
+                         Strings.companyName,
+                         style: TextStyle(
+                             color: colorPrimary.withOpacity(0.5),
+                             fontSize: 12,
+                             fontFamily: 'Poppins-Regular',
+                             fontWeight: FontWeight.bold),),
+
+
+                     ),
+                  ) ,
+                  dropdownButtonProps: DropdownButtonProps(
+                    icon: Image.asset('lib/Assets/Images/upanddownarrow.png',
+                      height: 14,
+                      width: 14,
+                      color: Colors.grey.shade900,
                     ),
-                  ],
+                  ),
+                  onChanged: print,
+                  selectedItem: "Brazil",
                 ),
               ),
-
               Container(
                 margin: EdgeInsets.only(top: 2.h,left: 15,right: 15),
-                height: 45,
-                padding: EdgeInsets.all(5),
-                alignment: Alignment.centerLeft,
+                height: 50,
+                alignment:Alignment.centerLeft,
+               /* padding:  EdgeInsets.only(
+                  left: 5, right: 5, ),*/
                 decoration: BoxDecoration(
                     border: Border.all(
                       color: Colors.grey.shade300,
@@ -158,7 +147,6 @@ class _LoginState extends State<Login> {
                             LengthLimitingTextInputFormatter(10),
                             FilteringTextInputFormatter.digitsOnly],
                           decoration: InputDecoration(
-                            contentPadding: const EdgeInsets.only(bottom: 12),
                             hintText: Strings.username,
                             fillColor: Colors.transparent,
                             filled: true,
@@ -171,7 +159,7 @@ class _LoginState extends State<Login> {
                             // enabledBorder: OutlineInputBorder(
                             //   borderRadius:
                             //   BorderRadius.all(Radius.circular(20.0)),
-                            //   borderSide: BorderSide(
+                            //   borderSide: BordezzrSide(
                             //       width: 1.0, color: Colors.grey.shade300),
                             // ),
                             // border: OutlineInputBorder.n,
@@ -195,7 +183,7 @@ class _LoginState extends State<Login> {
               ),
               Container(
                 margin: EdgeInsets.only(top: 2.h, left: 15, right: 15),
-                height: 45,
+                height: 50,
                 child: TextFormField(
                   keyboardType: TextInputType.text,
                   cursorColor: Colors.black,
