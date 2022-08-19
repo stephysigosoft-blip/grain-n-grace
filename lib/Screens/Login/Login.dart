@@ -28,8 +28,8 @@ class _LoginState extends State<Login> {
     });
   }
 
-  String? selectedIssue;
-  List<String> issueList = ['Type 1', 'Type 2'];
+  String? selectedCompany = 'Grain n grace' ;
+  List<String> companyName = ['Grain n grace', 'Grain n grace 2'];
 
   @override
   void initState() {
@@ -69,7 +69,8 @@ class _LoginState extends State<Login> {
                     fontWeight: FontWeight.w500),),
               Container(
                 width: double.infinity,
-                height: 50,
+                height: 60,
+                margin: EdgeInsets.only(top: 6.h,left: 15,right: 15),
                 padding:  EdgeInsets.only(
                     left: 15, right: 15, top: 10, bottom: 10),
                 // margin: EdgeInsets.only(bottom: 10),
@@ -77,37 +78,58 @@ class _LoginState extends State<Login> {
                     color: Colors.white,
                     borderRadius: BorderRadius.all(
                         Radius.circular(80)),
-                  border: Border.all(color: Colors.grey)
+                  border: Border.all(color: Colors.grey.shade300)
                 ),
-                child:DropdownButtonHideUnderline(
-                    child: DropdownButton<String>(
-                      isExpanded: false,
-                      icon: Image.asset(
-                          'lib/Assets/Images/upanddownarrow.png',
-                          height: 13.0,
-                          // width: 13.0,
-                          color: Colors.grey.shade600
-                        // color: Colors.white
+                child:Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      Strings.companyName,
+                      style: TextStyle(
+                          color: colorPrimary,
+                          fontSize: 12,
+                          fontFamily: 'Poppins-Regular',
+                          fontWeight: FontWeight.bold),),
+                    Expanded(
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: DropdownButtonHideUnderline(
+                                child: DropdownButton<String>(
+                                  isExpanded: false,
+                                  icon: Image.asset(
+                                      'lib/Assets/Images/upanddownarrow.png',
+                                      height: 13.0,
+                                      // width: 13.0,
+                                      color: Colors.grey.shade600
+                                    // color: Colors.white
+                                  ),
+                                  iconSize: 24,
+                                  value: selectedCompany,
+                                  style: const TextStyle(
+                                      color: Colors.black,
+                                      fontSize: 14.0,
+                                      fontFamily: "Poppins-Regular"),
+                                  hint: Text("typeOfIssue",style: TextStyle(color: Colors.black),),
+                                  items: companyName.map((String value) {
+                                    return DropdownMenuItem<String>(
+                                      value: value,
+                                      child: Text(value),
+                                    );
+                                  }).toList(),
+                                  onChanged: (String? newValue) {
+                                    setState(() {
+                                      selectedCompany = newValue!;
+                                    });
+                                  },
+                                )),
+                          ),
+                        ],
                       ),
-                      iconSize: 24,
-                      value: selectedIssue,
-                      style: const TextStyle(
-                          color: Colors.black,
-                          fontSize: 14.0,
-                          fontFamily: "Poppins-Regular"),
-                      hint: Text("typeOfIssue",style: TextStyle(color: Colors.black),),
-                      items: issueList.map((String value) {
-                        return DropdownMenuItem<String>(
-                          value: value,
-                          child: Text(value),
-                        );
-                      }).toList(),
-                      onChanged: (String? newValue) {
-                        setState(() {
-                          selectedIssue = newValue!;
-                        });
-                      },
-                    )),
+                    ),
+                  ],
+                ),
               ),
 
               Container(

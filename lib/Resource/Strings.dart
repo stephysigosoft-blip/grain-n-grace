@@ -8,7 +8,7 @@ class Strings {
   static const String continues = "CONTINUE";
   static const String resendCode = "Resend Code";
   static const String  username = 'Employee Code/Username';
-  static const String continuetext = 'CONTINUE';
+  static const String companyName = 'Company Name';
   static const String or = 'OR';
   static const String loginwithpswd = 'Login With Password';
   static const String newcustomer = 'NEW DELIVERY PARTNER';
