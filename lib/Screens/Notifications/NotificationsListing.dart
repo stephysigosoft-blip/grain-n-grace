@@ -2,8 +2,6 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:new_gradient_app_bar/new_gradient_app_bar.dart';
 
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
