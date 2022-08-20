@@ -93,3 +93,13 @@ showToast(String message) {
       textColor: Colors.white,
       fontSize: 16.0);
 }
+
+RichText getRequiredLabel(String fieldName) {
+  return RichText(
+      text: TextSpan(
+          style: TextStyle(color: Colors.black),
+          text: fieldName,
+          children: [
+            TextSpan(text: ' *', style: TextStyle(color: Colors.red))
+          ]));
+}

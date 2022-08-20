@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:grain_n_grace/Screens/Brochures/Brochures.dart';
 import 'package:grain_n_grace/Screens/Feedback/FeedbackScreen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'Resource/colors.dart';
 import 'Screens/Login/Login.dart';
+import 'Screens/PrimaryCustomer/NewPrimaryCustomer.dart';
 import 'Screens/Splash/Splash.dart';
 import 'Utils/Utils.dart';
 
@@ -40,10 +42,9 @@ class MyApp extends StatelessWidget {
       ),
       initialRoute: isInDebugMode ? Splash.routeName : Splash.routeName,
       routes: {
-        Splash.routeName: (context) => Login(),
+        Splash.routeName: (context) => Brochures(),
       },
       navigatorObservers: <NavigatorObserver>[MyRouteObserver()],
-
       builder: EasyLoading.init(),
     );
   }

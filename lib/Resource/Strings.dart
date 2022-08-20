@@ -43,4 +43,22 @@ class Strings {
   static const String remarks = "Remarks";
   static const String review = "REVIEW";
   static const String submit = "SUBMIT";
+
+  static const String newPrimaryCustomer = "New Primary Customer";
+  static const String fullName = "Full name";
+  static const String company = "Company";
+  static const String customerGroup = "Customer group";
+  static const String territory = "Territory*";
+  static const String taxID = "Tax ID";
+  static const String GSTcategory = "GST category";
+  static const String primaryAddressAndContactDetails = "Primary address and contact details";
+  static const String mobile = "Mobile number";
+  static const String emailID = "Email ID";
+  static const String route = "Route";
+  static const String uploadPhoto = "Upload Photo";
+  static const String cancel = "Cancel";
+  static const String brochures = "Brochures";
+
+
+
 }
