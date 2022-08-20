@@ -16,7 +16,7 @@ class GradientButton extends StatelessWidget {
     this.borderRadius,
     this.width,
     this.height = 40.0,
-    this.gradient = colorPrimary,
+    this.gradient = colorPrimaryDark,
   }) : super(key: key);
 
   @override

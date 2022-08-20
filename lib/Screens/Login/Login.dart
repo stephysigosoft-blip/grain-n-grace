@@ -71,7 +71,7 @@ class _LoginState extends State<Login> {
 
               Container(
                 width: double.infinity,
-                height: 65,
+                height: 58,
                 margin: EdgeInsets.only(top: 6.h,left: 15,right: 15),
                 padding:  EdgeInsets.only(
                     left: 15, right: 15, ),
@@ -88,13 +88,13 @@ class _LoginState extends State<Login> {
                     showSelectedItems: true,
                     showSearchBox: true,
                     textStyle: TextStyle(
-                        color: colorPrimary.withOpacity(0.5),
+                        color: colorPrimary.withOpacity(0.7),
                         fontSize: 12,
                         fontFamily: 'Poppins-Regular',
                         fontWeight: FontWeight.bold),
 
                   ),
-                  items: ["Brazil", "Italia", "Tunisia", 'Canada'],
+                  items: ["Grain N Grace", "Grain N Grace1","Grain N Grace 3"],
                   dropdownDecoratorProps:DropDownDecoratorProps(
                      dropdownSearchDecoration: InputDecoration(
                        border: InputBorder.none,
@@ -117,7 +117,7 @@ class _LoginState extends State<Login> {
                     ),
                   ),
                   onChanged: print,
-                  selectedItem: "Brazil",
+                  selectedItem: "Grain N Grace",
                 ),
               ),
               Container(
@@ -130,7 +130,7 @@ class _LoginState extends State<Login> {
                     border: Border.all(
                       color: Colors.grey.shade300,
                     ),
-                    borderRadius: BorderRadius.all(Radius.circular(20.0))),
+                    borderRadius: BorderRadius.all(Radius.circular(80.0))),
                 child: Row(
                   mainAxisSize: MainAxisSize.max,
                   mainAxisAlignment: MainAxisAlignment.start,
@@ -201,13 +201,13 @@ class _LoginState extends State<Login> {
                         fontSize: 14,
                         color: colorPrimary),
                     enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(80),
                       borderSide: BorderSide(
                         color: Colors.grey.shade300,
                       ),
                     ),
                     focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(80),
                         borderSide: BorderSide(
                           color: Colors.grey.shade300,
                         )),
@@ -243,12 +243,13 @@ class _LoginState extends State<Login> {
                 child:
 
                 GradientButton(
+                  height: 50,
                     width: double.infinity,
                     onPressed: () {
                      /* Navigator.push(
                           context, MaterialPageRoute(builder: (context) => Home()));*/
                     },
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(80),
                     child: Text(Strings.login.toUpperCase(),
                         style: TextStyle(
                             color: Colors.white,
