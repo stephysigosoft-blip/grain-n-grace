@@ -498,7 +498,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                                 Navigator.pop(context)
                               }
                           ),
-                        ),),
+                        ),
+                      ),
 
                       SizedBox(width: 15,),
 

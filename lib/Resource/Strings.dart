@@ -43,4 +43,46 @@ class Strings {
   static const String remarks = "Remarks";
   static const String review = "REVIEW";
   static const String submit = "SUBMIT";
+  static const String primarycustomers = "Primary Customers";
+  static const String distributor_name = "Distributor Name";
+  static const String territory = "Territory";
+
+  static const String series = "Series";
+  static const String fullname = "Full Name";
+  static const String type = "Type";
+  static const String customer_group = "Customer Group";
+  static const String taxid = "Tax ID";
+  static const String gst = "GST Category";
+  static const String address = "Primary address and contact details";
+  static const String mobile = "mobile Number";
+  static const String email = "Email ID";
+  static const String route = "Route";
+  static const String photo = "Photo";
+  static const String edit = "Edit";
+
+  static const String secondarycustomers = "Secondary Customers";
+  static const String shop_address = "Shop Address";
+  static const String location = "Location";
+  static const String customer_name = "Customer Name";
+
+  static const String view_primary_sale = "View Primary Sales Orders";
+  static const String delivery_status = "Delivery Status";
+  static const String complete = "Completed";
+  static const String item_code = "Item Code";
+  static const String item_name = "Item Name";
+  static const String quantity = "Quantity";
+  static const String rate = "Rate";
+  static const String basic_amount = "Basic Amount";
+  static const String tax = "Tax";
+  static const String final_amount = "Final Amount";
+  static const String scheme_discount = "Scheme or Discount";
+  static const String status = "Status";
+
+  static const String view_secondary_sale = "View Secondary Sales Orders";
+  static const String primary_customer_name = "Primary Customer Name";
+  static const String secondary_customer_name = "Secondary Customer Name";
+  static const String reason = "Reason";
+  static const String name_of_associate = "Name of Associate";
+  static const String cancel = "CANCEL";
+  static const String review_feeback = "Review Feedback";
 }
