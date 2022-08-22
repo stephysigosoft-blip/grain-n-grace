@@ -7,6 +7,11 @@ const colorPrimaryDark = Color(0xff554625);
 const gradient1 = Color(0xFF545C68);
 const bgGray = Color(0xFFF2F2F2);
 const textfieldGrey = Color(0xFFD9D9D9);
+const lineColor = Color(0xFFCDCDCD);
+const lightprimaryColor = Color(0xFFEDE7D1);
+const lightgreen = Color(0xFFBCFFCB);
+
+
 
 
 
