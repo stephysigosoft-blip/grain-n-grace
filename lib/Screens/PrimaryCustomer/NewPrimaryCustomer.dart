@@ -74,7 +74,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                     const CustomTextField(label: Strings.company,fillColor: textfieldGrey,),
                     Container(
                       width: double.infinity,
-                      height: 50,
+                      height: 45,
                       margin: EdgeInsets.only(top: 15,left: 15,right: 15),
                       padding:  EdgeInsets.only(
                         left: 15, right: 15, ),
@@ -118,6 +118,54 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                         ),
                         onChanged: print,
                         selectedItem: Strings.customerGroup,
+                      ),
+                    ),
+                    Container(
+                      width: double.infinity,
+                      height: 45,
+                      margin: EdgeInsets.only(top: 15,left: 15,right: 15),
+                      padding:  EdgeInsets.only(
+                        left: 15, right: 15, ),
+                      // margin: EdgeInsets.only(bottom:
+                      // 10),
+                      decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.all(
+                              Radius.circular(80)),
+                          border: Border.all(color: Colors.grey.shade300)
+                      ),
+                      child: DropdownSearch<String>(
+                        popupProps: PopupProps.menu(
+                          showSelectedItems: true,
+                          showSearchBox: true,
+                          textStyle: TextStyle(
+                              color: colorPrimary.withOpacity(0.7),
+                              fontSize: 12,
+                              fontFamily: 'Poppins-Regular',
+                              fontWeight: FontWeight.bold),
+
+                        ),
+                        items: ["Grain N Grace", "Grain N Grace1","Grain N Grace 3"],
+                        dropdownDecoratorProps:DropDownDecoratorProps(
+                          dropdownSearchDecoration: InputDecoration(
+                            border: InputBorder.none,
+                            hintText: Strings.territory,
+                            floatingLabelBehavior: FloatingLabelBehavior.never,
+                            hintStyle: const TextStyle(
+                                color: Colors.black,
+                                fontSize: 14.0,
+                                fontFamily: "Poppins-Regular"),
+                          ),
+                        ) ,
+                        dropdownButtonProps: DropdownButtonProps(
+                          icon: Image.asset('lib/Assets/Images/upanddownarrow.png',
+                            height: 14,
+                            width: 14,
+                            color: Colors.grey.shade900,
+                          ),
+                        ),
+                        onChanged: print,
+                        selectedItem: Strings.territory,
                       ),
                     ),
                     const CustomTextField(label: Strings.taxID,),
@@ -219,6 +267,54 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                       ),
                     ),
                     const CustomTextField(label: Strings.emailID,),
+                    Container(
+                      width: double.infinity,
+                      height: 45,
+                      margin: EdgeInsets.only(top: 15,left: 15,right: 15),
+                      padding:  EdgeInsets.only(
+                        left: 15, right: 15, ),
+                      // margin: EdgeInsets.only(bottom:
+                      // 10),
+                      decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.all(
+                              Radius.circular(80)),
+                          border: Border.all(color: Colors.grey.shade300)
+                      ),
+                      child: DropdownSearch<String>(
+                        popupProps: PopupProps.menu(
+                          showSelectedItems: true,
+                          showSearchBox: true,
+                          textStyle: TextStyle(
+                              color: colorPrimary.withOpacity(0.7),
+                              fontSize: 12,
+                              fontFamily: 'Poppins-Regular',
+                              fontWeight: FontWeight.bold),
+
+                        ),
+                        items: ["Grain N Grace", "Grain N Grace1","Grain N Grace 3"],
+                        dropdownDecoratorProps:DropDownDecoratorProps(
+                          dropdownSearchDecoration: InputDecoration(
+                            border: InputBorder.none,
+                            hintText: Strings.customerGroup,
+                            floatingLabelBehavior: FloatingLabelBehavior.never,
+                            hintStyle: const TextStyle(
+                                color: Colors.black,
+                                fontSize: 14.0,
+                                fontFamily: "Poppins-Regular"),
+                          ),
+                        ) ,
+                        dropdownButtonProps: DropdownButtonProps(
+                          icon: Image.asset('lib/Assets/Images/upanddownarrow.png',
+                            height: 14,
+                            width: 14,
+                            color: Colors.grey.shade900,
+                          ),
+                        ),
+                        onChanged: print,
+                        selectedItem: Strings.route,
+                      ),
+                    ),
 
                     Container(
                       width: double.infinity,

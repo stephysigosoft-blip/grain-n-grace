@@ -58,6 +58,24 @@ class Strings {
   static const String uploadPhoto = "Upload Photo";
   static const String cancel = "Cancel";
   static const String brochures = "Brochures";
+  static const String newSecondaryCustomer = "New Secondary Customer";
+  static const String customerName = "Customer Name";
+  static const String shopAddress = "Shop Address";
+  static const String distributorName = "Distributor name*";
+  static const String newPrimarySalesOrder = "New Primary Sales Order";
+  static const String date = "Date";
+  static const String itemCode = "Item Code";
+  static const String itemName = "Item name";
+  static const String quantity = "Quantity";
+  static const String rate = "Rate";
+  static const String basicAmount = "Basic Amount";
+  static const String addNewItem = "Add New Item";
+  static const String tax = "Tax";
+  static const String finalAmount = "Final Amount";
+  static const String scheme = "Scheme";
+  static const String primaryCustomerName = "Primary Customer Name";
+  static const String secondaryCustomerName = "Secondary Customer Name";
+
 
 
 

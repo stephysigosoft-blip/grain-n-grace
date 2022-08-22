@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'Resource/colors.dart';
 import 'Screens/Login/Login.dart';
 import 'Screens/PrimaryCustomer/NewPrimaryCustomer.dart';
+import 'Screens/SecondaryCustomer/NewSecondaryCustomer.dart';
 import 'Screens/Splash/Splash.dart';
 import 'Utils/Utils.dart';
 
@@ -42,7 +43,7 @@ class MyApp extends StatelessWidget {
       ),
       initialRoute: isInDebugMode ? Splash.routeName : Splash.routeName,
       routes: {
-        Splash.routeName: (context) => Brochures(),
+        Splash.routeName: (context) => NewSecondaryCustomer(),
       },
       navigatorObservers: <NavigatorObserver>[MyRouteObserver()],
       builder: EasyLoading.init(),
