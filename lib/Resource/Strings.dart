@@ -106,11 +106,8 @@ class Strings {
   static const String date = "Date";
   static const String itemCode = "Item Code";
   static const String itemName = "Item name";
-  static const String quantity = "Quantity";
-  static const String rate = "Rate";
   static const String basicAmount = "Basic Amount";
   static const String addNewItem = "Add New Item";
-  static const String tax = "Tax";
   static const String finalAmount = "Final Amount";
   static const String scheme = "Scheme";
   static const String primaryCustomerName = "Primary Customer Name";
