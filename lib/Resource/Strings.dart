@@ -113,7 +113,15 @@ class Strings {
   static const String primaryCustomerName = "Primary Customer Name";
   static const String secondaryCustomerName = "Secondary Customer Name";
 
+  static const String newStockReturn = "New Stock Return";
+  static const String salesPersonName = "Sales Person Name";
+  static const String customerId = "Customer ID";
+  static const String itemQuantity = "Item Quantity";
+  static const String sku = "SKU";
+  static const String batchNo = "Batch no.";
+  static const String manufacturingDate = "Manufacturing Date";
+  static const String qualityIssue = "Quality Issue";
 
-
+  static const String viewStockReturn = "View stock return";
 
 }

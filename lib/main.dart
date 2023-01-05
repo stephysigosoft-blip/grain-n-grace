@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:grain_n_grace/Screens/Stock/ViewStockReturn.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -8,8 +9,11 @@ import 'Screens/Feedback/ReviewFeedback.dart';
 
 import 'Screens/Login/Login.dart';
 import 'Screens/PrimaryCustomer/NewPrimaryCustomer.dart';
+import 'Screens/PrimaryCustomer/ViewPrimarySales.dart';
+
 import 'Screens/SecondaryCustomer/NewSecondaryCustomer.dart';
 import 'Screens/Splash/Splash.dart';
+import 'Screens/Stock/NewStockReturn.dart';
 import 'Utils/Utils.dart';
 
 void main() {
@@ -44,7 +48,7 @@ class MyApp extends StatelessWidget {
       ),
       initialRoute: isInDebugMode ? Splash.routeName : Splash.routeName,
       routes: {
-        Splash.routeName: (context) => ReviewFeedback(),
+        Splash.routeName: (context) => ViewStockReturn(),
 
       },
       navigatorObservers: <NavigatorObserver>[MyRouteObserver()],
