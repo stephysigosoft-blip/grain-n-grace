@@ -123,5 +123,7 @@ class Strings {
   static const String qualityIssue = "Quality Issue";
 
   static const String viewStockReturn = "View stock return";
-
+  static const String liveStock = "Live Stock";
+  static const String itemname_code = "item Name/Code";
+  static const String balance_stock = "Balance Stock ";
 }

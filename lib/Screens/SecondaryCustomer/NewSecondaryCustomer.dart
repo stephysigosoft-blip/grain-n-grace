@@ -39,7 +39,7 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                 color: Colors.white,
               ),
             ),
-            title:  const Text(Strings.newPrimaryCustomer,
+            title:  const Text(Strings.newSecondaryCustomer,
               style: TextStyle(
                   color: Colors.white,
                   fontSize: 18,
