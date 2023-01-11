@@ -140,7 +140,7 @@ class _LiveStockState extends State<LiveStock> {
                 Container(
                   margin: EdgeInsets.all(15),
                   child: Card(
-                    elevation: 10,
+                    elevation: 2,
                     shadowColor: Colors.black,
                     color: Colors.white,
                     child: SizedBox(
