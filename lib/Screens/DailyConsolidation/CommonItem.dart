@@ -1,0 +1,180 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/src/foundation/key.dart';
+import 'package:flutter/src/widgets/container.dart';
+import 'package:flutter/src/widgets/framework.dart';
+
+class CustomContainer extends StatelessWidget {
+  const CustomContainer({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+        margin: EdgeInsets.symmetric(horizontal: 15),
+        width: MediaQuery.of(context).size.width,
+        height: 135,
+        decoration: BoxDecoration(
+            color: Colors.white, borderRadius: BorderRadius.circular(10)),
+        child: Container(
+          margin: EdgeInsets.symmetric(horizontal: 20),
+          child: Column(
+            children: [
+              SizedBox(
+                height: 10,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Container(
+                      child: RichText(
+                          text: TextSpan(
+                              text: "Distributor name",
+                              style: TextStyle(
+                                  fontSize: 12,
+                                  fontFamily: "Poppins-Regular",
+                                  color: Colors.grey[600]),
+                              children: [
+                        TextSpan(
+                            text: "                :",
+                            style: TextStyle(
+                                color: Colors.black,
+                                fontWeight: FontWeight.bold))
+                      ]))),
+                  SizedBox(
+                    width: 20,
+                  ),
+                  Text(
+                    'Distributor A',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontFamily: 'Poppins-Regular',
+                    ),
+                  )
+                ],
+              ),
+              SizedBox(
+                height: 5,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Container(
+                      child: RichText(
+                          text: TextSpan(
+                              text: "Customer name",
+                              style: TextStyle(
+                                  fontSize: 12,
+                                  fontFamily: "Poppins-Regular",
+                                  color: Colors.grey[600]),
+                              children: [
+                        TextSpan(
+                            text: "                 :",
+                            style: TextStyle(
+                                color: Colors.black,
+                                fontWeight: FontWeight.bold))
+                      ]))),
+                  SizedBox(
+                    width: 20,
+                  ),
+                  Text(
+                    'Customer b',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontFamily: 'Poppins-Regular',
+                    ),
+                  )
+                ],
+              ),
+              SizedBox(
+                height: 5,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Container(
+                      child: RichText(
+                          text: TextSpan(
+                              text: "Item Name",
+                              style: TextStyle(
+                                  fontSize: 12,
+                                  fontFamily: "Poppins-Regular",
+                                  color: Colors.grey[600]),
+                              children: [
+                        TextSpan(
+                            text: "                           :",
+                            style: TextStyle(
+                                color: Colors.black,
+                                fontWeight: FontWeight.bold))
+                      ]))),
+                  SizedBox(
+                    width: 20,
+                  ),
+                  Text(
+                    'Item A',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontFamily: 'Poppins-Regular',
+                    ),
+                  )
+                ],
+              ),
+              SizedBox(
+                height: 5,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Container(
+                      child: RichText(
+                          text: TextSpan(
+                              text: "Item Quantity",
+                              style: TextStyle(
+                                  fontSize: 12,
+                                  fontFamily: "Poppins-Regular",
+                                  color: Colors.grey[600]),
+                              children: [
+                        TextSpan(
+                            text: "                      :",
+                            style: TextStyle(
+                                color: Colors.black,
+                                fontWeight: FontWeight.bold))
+                      ]))),
+                  SizedBox(
+                    width: 20,
+                  ),
+                  Text(
+                    '10',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontFamily: 'Poppins-Regular',
+                    ),
+                  )
+                ],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Container(
+                    height: 25,
+                    width: 50,
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: Colors.grey.shade400),
+                        color: Color(0xffEDE7D1)),
+                    child: Center(
+                      child: Text(
+                        'Edit',
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontFamily: 'Poppins-Regular',
+                            fontSize: 13),
+                      ),
+                    ),
+                  ),
+                ],
+              )
+            ],
+          ),
+        ));
+  }
+}
