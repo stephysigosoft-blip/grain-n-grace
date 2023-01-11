@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'Resource/colors.dart';
 import 'Screens/Customer/CustomerDetails.dart';
+import 'Screens/ExpenseReimbursement/ViewExpenseReimbursement.dart';
 import 'Screens/Feedback/ReviewFeedback.dart';
 
 import 'Screens/Login/Login.dart';
@@ -51,7 +52,7 @@ class MyApp extends StatelessWidget {
       ),
       initialRoute: isInDebugMode ? Splash.routeName : Splash.routeName,
       routes: {
-        Splash.routeName: (context) => CustomerDetails(),
+        Splash.routeName: (context) => ViewExpenseReimbursement(),
 
       },
       navigatorObservers: <NavigatorObserver>[MyRouteObserver()],
