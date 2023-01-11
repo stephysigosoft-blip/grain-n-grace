@@ -150,4 +150,11 @@ class Strings {
   static const String colllectionOfPayment = "COLLECTION OF PAYMENT";
   static const String logs = "Logs";
   static const String paymentamount = "Payment Amount";
+
+  static const String month = "Month";
+  static const String totalamount = "Total Amount";
+  static const approved = "Approved";
+  static const view_expense = "View Expense Reimbursement";
+  static const view = "View";
 }
+
