@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:grain_n_grace/Screens/CollectionOfPayment/CollectionOfPayment.dart';
+import 'package:grain_n_grace/Screens/CollectionOfPayment/CollectionOfPaymentCash.dart';
 import 'package:grain_n_grace/Screens/Daily%20Attendance/DailyAttendance.dart';
 import 'package:grain_n_grace/Screens/DailyConsolidation/DailyConsolidation.dart';
 import 'package:grain_n_grace/Screens/LeaveApplication/LeaveApplication.dart';
-import 'package:grain_n_grace/Screens/Order/SecondaryOrderLists.dart';
+
 import 'package:grain_n_grace/Screens/PrimaryCustomer/PrimaryCustomersListing.dart';
 
 import 'package:grain_n_grace/Screens/Stock/LiveStock.dart';
@@ -17,6 +17,7 @@ import 'package:grain_n_grace/Screens/ViewRoutePlan/ViewRoutePlan.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'Resource/colors.dart';
+import 'Screens/CollectionOfPayment/CollectionOfPaymentCheque.dart';
 import 'Screens/Customer/CustomerDetails.dart';
 import 'Screens/DailySales/DailySales.dart';
 import 'Screens/ExpenseReimbursement/ViewExpenseReimbursement.dart';
@@ -30,7 +31,7 @@ import 'Screens/PrimaryCustomer/ViewPrimarySales.dart';
 
 import 'Screens/SecondaryCustomer/NewSecondaryCustomer.dart';
 import 'Screens/Splash/Splash.dart';
-import 'Screens/Stock/NewStockReturn.dart';
+
 import 'Utils/Utils.dart';
 
 void main() {
@@ -64,7 +65,9 @@ class MyApp extends StatelessWidget {
       ),
       initialRoute: isInDebugMode ? Splash.routeName : Splash.routeName,
       routes: {
+
         Splash.routeName: (context) => DailySales(),
+
       },
       navigatorObservers: <NavigatorObserver>[MyRouteObserver()],
       builder: EasyLoading.init(),
