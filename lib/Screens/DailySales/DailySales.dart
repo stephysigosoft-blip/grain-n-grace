@@ -45,7 +45,7 @@ class _DailySalesState extends State<DailySales> {
       setState(() {
         month = DateFormat('yyyy-MM-dd').format(d);
         // _dateOfRegistration = new DateFormat.yMMMMd("en_US").format(d);
-        month_Controller = DateFormat('MMM yyyy dd').format(d);
+        month_Controller = DateFormat('dd MMM yyyy').format(d);
         print(month);
       });
   }
