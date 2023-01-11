@@ -28,7 +28,7 @@ class ViewExpenseReimbursement extends StatefulWidget {
 class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
 
   bool visible = true;
-  var month_Controller = TextEditingController();
+  String month_Controller = "Jan 2023";
   bool loading = true;
 
   String month = '';
@@ -42,9 +42,9 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
     );
     if (d != null)
       setState(() {
-        month = DateFormat('yyyy-MM-dd').format(d);
+        month = DateFormat('yyyy-MM').format(d);
         // _dateOfRegistration = new DateFormat.yMMMMd("en_US").format(d);
-        month_Controller.text = DateFormat('dd MMM yyyy').format(d);
+        month_Controller = DateFormat('MMM yyyy').format(d);
         print(month);
       });
   }
@@ -96,7 +96,7 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
 
             ],
           ),
-          body: Container(
+          body: SingleChildScrollView(child:Container(
             margin: EdgeInsets.all(15),
             color: bgGray,
             child:Column(
@@ -123,19 +123,23 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            Padding(
+                              padding: const EdgeInsets.only(left: 15),
+                              child:
                             Text(
                               Strings.month,
                               style: TextStyle(
                                   color: Colors.grey.shade600,
                                   fontFamily: 'Poppins-Regular',
                                   fontSize: 12),
-                            ),
+                            ),),
                             Padding(
                               padding: const EdgeInsets.only(left: 15),
                               child: Text(
-                                "01 Jul 2022",
+                                month_Controller,
                                 style: TextStyle(
                                     fontFamily: 'Poppins-Regular',
                                     fontSize: 13,
@@ -181,13 +185,13 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
                 ListView.builder(
                   itemCount: 4,
                   shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
+                  physics: BouncingScrollPhysics(),
                   itemBuilder: (context, index) {
                     return ItemExpense();
                   },
                 ),
               ],
-            ),));
+            ),)));
     });
   }
 }

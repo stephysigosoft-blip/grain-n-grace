@@ -158,4 +158,11 @@ class Strings {
   static const approved = "Approved";
   static const view_expense = "View Expense Reimbursement";
   static const view = "View";
+  static const download = "DOWNLOAD";
+  static const deliverydate = "Delivery Date";
+  static const primaryoredrlist = "Primary Order List";
+  static const secondaryorderlist = "Secondary Order List";
+  static const dailySales = "Daily Sales ";
+  static const fromdate = "From Date ";
+  static const todate = "To Date ";
 }
