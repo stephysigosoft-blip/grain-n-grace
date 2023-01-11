@@ -64,8 +64,9 @@ class Strings {
   static const String address = "Primary address and contact details";
   static const String mobile = "Mobile number";
   static const String email = "Email ID";
+  static const String emailadress = "Email Adress";
   static const String route = "Route";
-  static const String paymentAmount = "Payment amount";
+  static const String paymentAmount = "Payment Amount";
   static const String photo = "Photo";
   static const String edit = "Edit";
 
@@ -94,13 +95,19 @@ class Strings {
   static const String reason = "Reason";
   static const String name_of_associate = "Name of Associate";
   static const String cancel = "CANCEL";
+  static const String amounttxt = "Amount";
   static const String review_feeback = "Review Feedback";
 
   static const String newPrimaryCustomer = "New Primary Customer";
   static const String fullName = "Full name";
+
+  static const String paymentView = "payment view";
+
   static const String company = "Company";
   static const String customerGroup = "Customer group";
+  static const String takeSnapshotCheque = "Take a snapshot of cheque";
   static const String taxID = "Tax ID";
+  static const String distributerName1 = "Distributor Name";
   static const String GSTcategory = "GST category";
   static const String primaryAddressAndContactDetails =
       "Primary address and contact details";

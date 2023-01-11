@@ -75,7 +75,7 @@ class CollectionOfPayment extends StatelessWidget {
                         fontFamily: "Poppins-Regular",
                         fontWeight: FontWeight.w600,
                         color: Colors.grey.shade800,
-                        fontSize: 15,
+                        fontSize: 14,
                       ),
                     ),
                     InkWell(
