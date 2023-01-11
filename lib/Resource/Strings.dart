@@ -67,7 +67,9 @@ class Strings {
   static const String emailadress = "Email Adress";
   static const String route = "Route";
   static const String paymentAmount = "Payment Amount";
+  static const String paymentOtStanding = "Payment Outstanding";
   static const String photo = "Photo";
+  static const String outStandingAmount = "Outstanding Amount";
   static const String edit = "Edit";
 
   static const String secondarycustomers = "Secondary Customers";
@@ -157,4 +159,3 @@ class Strings {
   static const view_expense = "View Expense Reimbursement";
   static const view = "View";
 }
-

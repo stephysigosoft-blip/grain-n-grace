@@ -4,6 +4,7 @@ import 'package:grain_n_grace/Screens/CollectionOfPayment/CollectionOfPaymentCas
 import 'package:grain_n_grace/Screens/Daily%20Attendance/DailyAttendance.dart';
 import 'package:grain_n_grace/Screens/DailyConsolidation/DailyConsolidation.dart';
 import 'package:grain_n_grace/Screens/LeaveApplication/LeaveApplication.dart';
+import 'package:grain_n_grace/Screens/PaymentOutStanding/PaymentOutStanding.dart';
 import 'package:grain_n_grace/Screens/PaymentView/PaymentView.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/PrimaryCustomersListing.dart';
 
@@ -63,10 +64,9 @@ class MyApp extends StatelessWidget {
       ),
       initialRoute: isInDebugMode ? Splash.routeName : Splash.routeName,
       routes: {
-        Splash.routeName: (context) => PaymentView(),
-        // Splash.routeName: (context) => CustomerDetails(),
+        Splash.routeName: (context) => PaymentOutStanding(),
 
-        Splash.routeName: (context) => ViewExpenseReimbursement(),
+        // Splash.routeName: (context) => ViewExpenseReimbursement(),
       },
       navigatorObservers: <NavigatorObserver>[MyRouteObserver()],
       builder: EasyLoading.init(),
