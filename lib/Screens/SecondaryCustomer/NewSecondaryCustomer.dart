@@ -40,7 +40,7 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
               ),
             ),
             title: const Text(
-              Strings.newPrimaryCustomer,
+              Strings.newSecondaryCustomer,
               style: TextStyle(
                   color: Colors.white,
                   fontSize: 18,

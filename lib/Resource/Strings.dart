@@ -134,5 +134,13 @@ class Strings {
   static const String qualityIssue = "Quality Issue";
 
   static const String viewStockReturn = "View stock return";
+
   static const String dailyConsolidation = "Daily Consolidation";
+  static const String liveStock = "Live Stock";
+  static const String itemname_code = "Item Name/Code";
+  static const String balance_stock = "Balance Stock ";
+  static const String customerDetails = "Customer Details";
+  static const String colllectionOfPayment = "COLLECTION OF PAYMENT";
+  static const String logs = "Logs";
+  static const String paymentamount = "Payment Amount";
 }

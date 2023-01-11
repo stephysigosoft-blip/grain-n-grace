@@ -5,6 +5,9 @@ import 'package:grain_n_grace/Screens/Daily%20Attendance/DailyAttendance.dart';
 import 'package:grain_n_grace/Screens/DailyConsolidation/DailyConsolidation.dart';
 import 'package:grain_n_grace/Screens/LeaveApplication/LeaveApplication.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/PrimaryCustomersListing.dart';
+
+import 'package:grain_n_grace/Screens/Stock/LiveStock.dart';
+
 import 'package:grain_n_grace/Screens/Stock/ViewStockReturn.dart';
 import 'package:grain_n_grace/Screens/TodaysVisit/TodaysVisit.dart';
 import 'package:grain_n_grace/Screens/ViewLeaveApplication.dart/ViewLeaveApp.dart';
@@ -13,10 +16,12 @@ import 'package:grain_n_grace/Screens/ViewRoutePlan/ViewRoutePlan.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'Resource/colors.dart';
+import 'Screens/Customer/CustomerDetails.dart';
 import 'Screens/Feedback/ReviewFeedback.dart';
 
 import 'Screens/Login/Login.dart';
 import 'Screens/PrimaryCustomer/NewPrimaryCustomer.dart';
+import 'Screens/PrimaryCustomer/PrimaryCustomersListing.dart';
 import 'Screens/PrimaryCustomer/ViewPrimarySales.dart';
 
 import 'Screens/SecondaryCustomer/NewSecondaryCustomer.dart';
@@ -56,6 +61,7 @@ class MyApp extends StatelessWidget {
       initialRoute: isInDebugMode ? Splash.routeName : Splash.routeName,
       routes: {
         Splash.routeName: (context) => CollectionOfPayment(),
+        Splash.routeName: (context) => CustomerDetails(),
       },
       navigatorObservers: <NavigatorObserver>[MyRouteObserver()],
       builder: EasyLoading.init(),
