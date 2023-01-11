@@ -1,4 +1,3 @@
-
 class Strings {
   static const String appname = "Grain n Grace";
   static const String ok = "Ok";
@@ -6,28 +5,36 @@ class Strings {
   static const String verify = "VERIFY";
   static const String goToHome = "GO TO HOME";
   static const String continues = "CONTINUE";
+  static const String paymentby = "Payment By";
   static const String resendCode = "Resend Code";
-  static const String  username = 'Employee Code/Username';
+  static const String username = 'Employee Code/Username';
   static const String companyName = 'Company Name';
   static const String or = 'OR';
   static const String loginwithpswd = 'Login With Password';
   static const String newcustomer = 'NEW DELIVERY PARTNER';
-  static const String createaccnt = "CREATE AN ACCOUNT";
+  static const String cash = "CASH";
   static const String continuewithphone = 'Login with password';
   static const String paswd = "Password";
   static const String password = "Set Password";
   static const String enterpswd = 'Please Enter Password';
   static const String entervalidpswd = 'Enter valid password';
+  static const String cheque = "CHEQUE";
   static const String forgotpswd = 'Forgot Password?';
+  static const String reciversemail = "Receiver’s email address";
+  static const String clientName = "Client Name";
+  static const String viewRoutPlan = "View Route Plan";
   static const String login = "Login";
   static const String nodata = "No Data Found";
   static const String nodatatoshow = "There is no data to show you right now.";
   static const String gotohome = "GO TO HOME";
+  static const String liveApplication = "Leave Application";
   static const String nointernet = "No Internet connection";
-  static const String checknetwork = "Please check your internet connection \nand try again.";
+  static const String checknetwork =
+      "Please check your internet connection \nand try again.";
   static const String tryagain = "TRY AGAIN";
   static const String privacypolicy = "Privacy Policy";
-  static const String continueWith = "Continue with your Employee Code or Username";
+  static const String continueWith =
+      "Continue with your Employee Code or Username";
   static const String feedback = "Feedback";
   static const String notification = "Notifications";
 
@@ -58,12 +65,14 @@ class Strings {
   static const String mobile = "Mobile number";
   static const String email = "Email ID";
   static const String route = "Route";
+  static const String paymentAmount = "Payment amount";
   static const String photo = "Photo";
   static const String edit = "Edit";
 
   static const String secondarycustomers = "Secondary Customers";
   static const String shop_address = "Shop Address";
   static const String location = "Location";
+  static const String dailyAttendance = "Daily Attendance";
   static const String customer_name = "Customer Name";
 
   static const String view_primary_sale = "View Primary Sales Orders";
@@ -87,14 +96,14 @@ class Strings {
   static const String cancel = "CANCEL";
   static const String review_feeback = "Review Feedback";
 
-
   static const String newPrimaryCustomer = "New Primary Customer";
   static const String fullName = "Full name";
   static const String company = "Company";
   static const String customerGroup = "Customer group";
   static const String taxID = "Tax ID";
   static const String GSTcategory = "GST category";
-  static const String primaryAddressAndContactDetails = "Primary address and contact details";
+  static const String primaryAddressAndContactDetails =
+      "Primary address and contact details";
   static const String emailID = "Email ID";
   static const String uploadPhoto = "Upload Photo";
   static const String brochures = "Brochures";
@@ -114,15 +123,19 @@ class Strings {
   static const String secondaryCustomerName = "Secondary Customer Name";
 
   static const String newStockReturn = "New Stock Return";
+  static const String collectionOfPayment = "Collection of payment";
   static const String salesPersonName = "Sales Person Name";
   static const String customerId = "Customer ID";
   static const String itemQuantity = "Item Quantity";
+  static const String todaysVisit = 'Today’s Visit';
   static const String sku = "SKU";
   static const String batchNo = "Batch no.";
   static const String manufacturingDate = "Manufacturing Date";
   static const String qualityIssue = "Quality Issue";
 
   static const String viewStockReturn = "View stock return";
+
+  static const String dailyConsolidation = "Daily Consolidation";
   static const String liveStock = "Live Stock";
   static const String itemname_code = "Item Name/Code";
   static const String balance_stock = "Balance Stock ";
@@ -130,9 +143,11 @@ class Strings {
   static const String colllectionOfPayment = "COLLECTION OF PAYMENT";
   static const String logs = "Logs";
   static const String paymentamount = "Payment Amount";
+
   static const String month = "Month";
   static const String totalamount = "Total Amount";
   static const approved = "Approved";
   static const view_expense = "View Expense Reimbursement";
   static const view = "View";
 }
+

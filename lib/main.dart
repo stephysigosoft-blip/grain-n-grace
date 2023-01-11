@@ -1,7 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:grain_n_grace/Screens/CollectionOfPayment/CollectionOfPayment.dart';
+import 'package:grain_n_grace/Screens/Daily%20Attendance/DailyAttendance.dart';
+import 'package:grain_n_grace/Screens/DailyConsolidation/DailyConsolidation.dart';
+import 'package:grain_n_grace/Screens/LeaveApplication/LeaveApplication.dart';
+import 'package:grain_n_grace/Screens/PrimaryCustomer/PrimaryCustomersListing.dart';
+
 import 'package:grain_n_grace/Screens/Stock/LiveStock.dart';
+
 import 'package:grain_n_grace/Screens/Stock/ViewStockReturn.dart';
+import 'package:grain_n_grace/Screens/TodaysVisit/TodaysVisit.dart';
+import 'package:grain_n_grace/Screens/ViewLeaveApplication.dart/ViewLeaveApp.dart';
+import 'package:grain_n_grace/Screens/ViewRoutePlan/ViewRoutePlan.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -48,12 +58,10 @@ class MyApp extends StatelessWidget {
           ),
         ),
         primarySwatch: Colors.brown,
-
       ),
       initialRoute: isInDebugMode ? Splash.routeName : Splash.routeName,
       routes: {
         Splash.routeName: (context) => ViewExpenseReimbursement(),
-
       },
       navigatorObservers: <NavigatorObserver>[MyRouteObserver()],
       builder: EasyLoading.init(),
@@ -62,7 +70,6 @@ class MyApp extends StatelessWidget {
 }
 
 class MyRouteObserver extends RouteObserver {
-
   void saveLastRoute(String lastRoute) async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setString('last_route', lastRoute);

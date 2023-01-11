@@ -113,38 +113,49 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
                   },
                   child:
                   Container(
-                      margin: EdgeInsets.all(10),
-                      height: 45,
-                      child: TextFormField(
-                        style: TextStyle(color: Colors.black),
-                        controller: month_Controller,
-                        autocorrect: true,
-                        textAlign: TextAlign.justify,
-                        readOnly: true,
-                        decoration: InputDecoration(
-                          hintText: Strings.sample_arranged_month,
-                          hintStyle: TextStyle(
-                              fontSize: 14,
-                              color: colorPrimary,
-                              fontFamily: 'Poppins-Regular'),
-                          suffixIcon:  InkWell(
-                            onTap: (){
+                    width: double.infinity,
+                    height: 45,
+                    decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(100),
+                        border: Border.all(color: Colors.grey.shade400)),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              Strings.month,
+                              style: TextStyle(
+                                  color: Colors.grey.shade600,
+                                  fontFamily: 'Poppins-Regular',
+                                  fontSize: 12),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(left: 15),
+                              child: Text(
+                                "01 Jul 2022",
+                                style: TextStyle(
+                                    fontFamily: 'Poppins-Regular',
+                                    fontSize: 13,
+                                    color: Colors.grey.shade800,
+                                    fontWeight: FontWeight.bold),
+                              ),
+                            ),
+                          ],
+                        ),
+                        IconButton(
+                            onPressed: () {
                               _selectMonth(context);
                             },
-                            child:Icon(Icons.calendar_today_outlined,color: colorPrimary,),),
-                          filled: true,
-                          fillColor: Colors.white70,
-
-                          contentPadding: EdgeInsets.all(10.0),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.all(Radius.circular(20.0)),
-                            borderSide: BorderSide(color: Colors.grey.shade300, width: 1),
-                          ),
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.all(Radius.circular(20.0)),
-                            borderSide: BorderSide(color: Colors.grey.shade300, width: 1),
-                          ),
-                        ),)),),
+                            icon: Icon(
+                              Icons.calendar_today_outlined,
+                              color: Colors.grey.shade700,
+                            ))
+                      ],
+                    ),
+                  ),),
                 SizedBox(
                   height: 10,
                 ),
@@ -166,7 +177,7 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
                             fontFamily: 'Poppins-Regular',
                             fontWeight: FontWeight.w600))
                 ),),
-                SizedBox(height: 20,),
+                SizedBox(height: 10,),
                 ListView.builder(
                   itemCount: 4,
                   shrinkWrap: true,
