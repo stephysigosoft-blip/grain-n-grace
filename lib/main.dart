@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:grain_n_grace/Screens/CollectionOfPayment/CollectionOfPaymentCash.dart';
-import 'package:grain_n_grace/Screens/Daily%20Attendance/DailyAttendance.dart';
+
 import 'package:grain_n_grace/Screens/DailyConsolidation/DailyConsolidation.dart';
 import 'package:grain_n_grace/Screens/LeaveApplication/LeaveApplication.dart';
 
