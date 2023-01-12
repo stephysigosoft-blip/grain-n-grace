@@ -1,8 +1,8 @@
+// ignore_for_file: prefer_const_constructors
+
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/foundation/key.dart';
-import 'package:flutter/src/widgets/container.dart';
-import 'package:flutter/src/widgets/framework.dart';
+
 import 'package:grain_n_grace/Screens/PaymentOutStanding/AmountsTile.dart';
 import 'package:sizer/sizer.dart';
 
@@ -91,7 +91,7 @@ class PaymentOutStanding extends StatelessWidget {
                           fontFamily: 'Poppins-Regular',
                           fontWeight: FontWeight.bold),
                     ),
-                    items: [
+                    items: const [
                       "Customer A",
                       "Customer B",
                       "Customer C",
@@ -165,7 +165,7 @@ class PaymentOutStanding extends StatelessWidget {
                       itemCount: 18,
                       itemBuilder: (context, index) {
                         return Column(
-                          children: [
+                          children: const [
                             SizedBox(
                               height: 10,
                             ),

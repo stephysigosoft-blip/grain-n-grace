@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_const_constructors
+
 import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
@@ -184,7 +186,7 @@ class CollectionOfPayment extends StatelessWidget {
                                 fontWeight: FontWeight.w500,
                                 fontFamily: "Poppins-Regular",
                                 fontSize: 14),
-                            children: [
+                            children: const [
                           TextSpan(
                               text: "*", style: TextStyle(color: Colors.red))
                         ])),
@@ -218,7 +220,7 @@ class CollectionOfPayment extends StatelessWidget {
                                 fontWeight: FontWeight.w500,
                                 fontFamily: "Poppins-Regular",
                                 fontSize: 14),
-                            children: [
+                            children: const [
                           TextSpan(
                               text: "*", style: TextStyle(color: Colors.red))
                         ])),
@@ -252,7 +254,7 @@ class CollectionOfPayment extends StatelessWidget {
                                 fontWeight: FontWeight.w500,
                                 fontFamily: "Poppins-Regular",
                                 fontSize: 14),
-                            children: [
+                            children: const [
                           // TextSpan(
                           //     text: "*", style: TextStyle(color: Colors.red))
                         ])),
@@ -286,7 +288,7 @@ class CollectionOfPayment extends StatelessWidget {
                                 fontWeight: FontWeight.w500,
                                 fontFamily: "Poppins-Regular",
                                 fontSize: 14),
-                            children: [
+                            children: const [
                           // TextSpan(
                           //     text: "*", style: TextStyle(color: Colors.red))
                         ])),

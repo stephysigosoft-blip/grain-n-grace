@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_const_constructors
+
 import 'package:dotted_line/dotted_line.dart';
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
@@ -157,7 +159,7 @@ class PaymentView extends StatelessWidget {
                           fontFamily: 'Poppins-Regular',
                           fontWeight: FontWeight.bold),
                     ),
-                    items: [
+                    items: const [
                       "Grain N Grace",
                       "Grain N Grace1",
                       "Grain N Grace 3"
@@ -396,7 +398,7 @@ class PaymentView extends StatelessWidget {
                                     width: 30,
                                     height: 200,
                                     child: Column(
-                                      children: [
+                                      children: const [
                                         ImageIcon(AssetImage(
                                             "lib/Assets/Images/upcircle.png"))
                                       ],

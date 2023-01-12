@@ -1,9 +1,6 @@
+// ignore: file_names
 import 'package:dotted_line/dotted_line.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/foundation/key.dart';
-import 'package:flutter/src/widgets/container.dart';
-import 'package:flutter/src/widgets/framework.dart';
 
 import '../../Resource/Strings.dart';
 
@@ -13,7 +10,7 @@ class CustomList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 15),
+      margin: const EdgeInsets.symmetric(horizontal: 15),
       width: MediaQuery.of(context).size.width,
       height: 100,
       decoration: BoxDecoration(
@@ -22,13 +19,13 @@ class CustomList extends StatelessWidget {
           border: Border.all(color: Colors.grey.shade200)),
       child: Column(
         children: [
-          SizedBox(
+          const SizedBox(
             height: 5,
           ),
           Column(
             children: [
               Container(
-                margin: EdgeInsets.symmetric(horizontal: 10),
+                margin: const EdgeInsets.symmetric(horizontal: 10),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -54,7 +51,7 @@ class CustomList extends StatelessWidget {
                                             color: Colors.grey.shade900,
                                             fontWeight: FontWeight.bold))
                                   ])),
-                              Text("   "),
+                              const Text("   "),
                               Text(
                                 "Customer A",
                                 style: TextStyle(
@@ -65,7 +62,7 @@ class CustomList extends StatelessWidget {
                               )
                             ],
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: 5,
                           ),
                           Row(
@@ -85,7 +82,7 @@ class CustomList extends StatelessWidget {
                                             color: Colors.grey.shade900,
                                             fontWeight: FontWeight.bold))
                                   ])),
-                              Text("    "),
+                              const Text("    "),
                               Text(
                                 "₹1000",
                                 style: TextStyle(
@@ -102,11 +99,11 @@ class CustomList extends StatelessWidget {
                     InkWell(
                       onTap: (() {}),
                       child: Container(
-                        margin: EdgeInsets.only(bottom: 10),
+                        margin: const EdgeInsets.only(bottom: 10),
                         width: 30,
                         height: 40,
                         child: Column(
-                          children: [
+                          children: const [
                             ImageIcon(
                                 AssetImage("lib/Assets/Images/downcircle.png"))
                           ],
@@ -121,19 +118,19 @@ class CustomList extends StatelessWidget {
                 lineLength: double.infinity,
                 lineThickness: 1.1,
                 dashLength: 4.0,
-                dashColor: Color(0xffAD8D14).withOpacity(.5),
+                dashColor: const Color(0xffAD8D14).withOpacity(.5),
                 dashRadius: 0.0,
                 dashGapLength: 4.0,
                 dashGapRadius: 0.0,
               ),
-              SizedBox(
+              const SizedBox(
                 height: 10,
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   Container(
-                    margin: EdgeInsets.symmetric(horizontal: 15),
+                    margin: const EdgeInsets.symmetric(horizontal: 15),
                     width: 45,
                     height: 25,
                     decoration: BoxDecoration(
@@ -141,7 +138,7 @@ class CustomList extends StatelessWidget {
                           100,
                         ),
                         border: Border.all(color: Colors.grey.shade400),
-                        color: Color(0xffEDE7D1)),
+                        color: const Color(0xffEDE7D1)),
                     child: Center(
                       child: Text(
                         Strings.edit,

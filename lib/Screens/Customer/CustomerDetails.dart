@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_const_constructors
 
 import 'package:dotted_line/dotted_line.dart';
 import 'package:dropdown_search/dropdown_search.dart';
@@ -16,7 +17,6 @@ import '../Widgets/GradientButton.dart';
 import '../Widgets/MySeperator.dart';
 import 'ItemLogs.dart';
 
-
 class CustomerDetails extends StatefulWidget {
   const CustomerDetails({Key? key}) : super(key: key);
 
@@ -25,13 +25,13 @@ class CustomerDetails extends StatefulWidget {
 }
 
 class _CustomerDetailsState extends State<CustomerDetails> {
-
   bool visible = true;
 
   @override
   void initState() {
     super.initState();
   }
+
   @override
   Widget build(BuildContext context) {
     return Sizer(builder: (context, orientation, deviceType) {
@@ -51,14 +51,14 @@ class _CustomerDetailsState extends State<CustomerDetails> {
                 color: Colors.white,
               ),
             ),
-            title:  Text(Strings.customerDetails,
+            title: Text(
+              Strings.customerDetails,
               style: TextStyle(
                   color: Colors.white,
                   fontSize: 18,
                   fontFamily: 'Poppins-Regular',
-                  fontWeight: FontWeight.bold
-              ),),
-
+                  fontWeight: FontWeight.bold),
+            ),
             actions: [
               InkWell(
                 onTap: () {
@@ -66,20 +66,22 @@ class _CustomerDetailsState extends State<CustomerDetails> {
                     builder: (context) => NotificationsListing(),
                   ));
                 },
-                child:
-                Container(
+                child: Container(
                   margin: EdgeInsets.only(right: 15),
-                  child: Image.asset('lib/Assets/Images/bell.png',width: 25,height: 25,),
-                ),)
-
-
+                  child: Image.asset(
+                    'lib/Assets/Images/bell.png',
+                    width: 25,
+                    height: 25,
+                  ),
+                ),
+              )
             ],
           ),
           body: SingleChildScrollView(
-            child:Container(
-              margin: EdgeInsets.all(15),
+              child: Container(
+            margin: EdgeInsets.all(15),
             color: bgGray,
-            child:Column(
+            child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
@@ -87,10 +89,15 @@ class _CustomerDetailsState extends State<CustomerDetails> {
                 SizedBox(
                   height: 10,
                 ),
-               Container(child: Align(
-                   alignment: Alignment.center,
-                   child:Image.asset('lib/Assets/Images/photo.png',width: 130,height: 130,)),),
-
+                Container(
+                  child: Align(
+                      alignment: Alignment.center,
+                      child: Image.asset(
+                        'lib/Assets/Images/photo.png',
+                        width: 130,
+                        height: 130,
+                      )),
+                ),
                 SizedBox(
                   height: 10,
                 ),
@@ -100,7 +107,8 @@ class _CustomerDetailsState extends State<CustomerDetails> {
                       color: colorPrimary,
                       fontSize: 16,
                       fontFamily: 'Poppins-Regular',
-                      fontWeight: FontWeight.bold),),
+                      fontWeight: FontWeight.bold),
+                ),
                 SizedBox(
                   height: 10,
                 ),
@@ -110,9 +118,10 @@ class _CustomerDetailsState extends State<CustomerDetails> {
                     shadowColor: Colors.black,
                     color: Colors.white,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(10))),
+                        borderRadius: BorderRadius.all(Radius.circular(10))),
                     child: Padding(
-                      padding: const EdgeInsets.only(top:10.0,bottom:10, left:5,right:5),
+                      padding: const EdgeInsets.only(
+                          top: 10.0, bottom: 10, left: 5, right: 5),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -143,8 +152,7 @@ class _CustomerDetailsState extends State<CustomerDetails> {
                                 ),
                                 Expanded(
                                   flex: 1,
-                                  child: Text(
-                                      "Primary Customer",
+                                  child: Text("Primary Customer",
                                       textAlign: TextAlign.start,
                                       style: TextStyle(
                                           color: Colors.black,
@@ -159,7 +167,8 @@ class _CustomerDetailsState extends State<CustomerDetails> {
                             height: 15,
                           ),
                           Container(
-                            padding: EdgeInsets.only(left: 10, right: 10, bottom: 0),
+                            padding:
+                                EdgeInsets.only(left: 10, right: 10, bottom: 0),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -184,8 +193,7 @@ class _CustomerDetailsState extends State<CustomerDetails> {
                                 ),
                                 Expanded(
                                   flex: 1,
-                                  child: Text(
-                                      "Group A",
+                                  child: Text("Group A",
                                       textAlign: TextAlign.start,
                                       style: TextStyle(
                                           color: Colors.black,
@@ -200,7 +208,8 @@ class _CustomerDetailsState extends State<CustomerDetails> {
                             height: 15,
                           ),
                           Container(
-                            padding: EdgeInsets.only(left: 10, right: 10, bottom: 0),
+                            padding:
+                                EdgeInsets.only(left: 10, right: 10, bottom: 0),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -225,8 +234,7 @@ class _CustomerDetailsState extends State<CustomerDetails> {
                                 ),
                                 Expanded(
                                   flex: 1,
-                                  child: Text(
-                                      "Territory",
+                                  child: Text("Territory",
                                       textAlign: TextAlign.start,
                                       style: TextStyle(
                                           color: Colors.black,
@@ -237,17 +245,17 @@ class _CustomerDetailsState extends State<CustomerDetails> {
                               ],
                             ),
                           ),
-
                         ],
                       ),
 
-                     //Column
+                      //Column
                     ), //SizedBox
                   ),
                   //Card
-
                 ),
-                SizedBox(height: 20,),
+                SizedBox(
+                  height: 20,
+                ),
                 GradientButton(
                     height: 50,
                     width: double.infinity,
@@ -261,34 +269,37 @@ class _CustomerDetailsState extends State<CustomerDetails> {
                             color: Colors.white,
                             fontSize: 13,
                             fontFamily: 'Poppins-Regular',
-                            fontWeight: FontWeight.w600))
+                            fontWeight: FontWeight.w600))),
+                SizedBox(
+                  height: 20,
                 ),
-            SizedBox(height: 20,),
-            DottedLine(
-            direction: Axis.horizontal,
-              lineLength: double.infinity,
-              lineThickness: 1.0,
-              dashLength: 4.0,
-              dashColor: Colors.grey,
-              // dashGradient: [Colors.red, Colors.blue],
-              dashRadius: 1.0,
-              dashGapLength: 4.0,
-              dashGapColor: Colors.transparent,
-              // dashGapGradient: [Colors.red, Colors.blue],
-              dashGapRadius: 0.0,
-            ),
-                SizedBox(height: 20,),
-              Align(
-                alignment: Alignment.topLeft,
-                child:
-                Text(
-                  Strings.logs,
-                  style: TextStyle(
-                      color: colorPrimary,
-                      fontSize: 18,
-                      fontFamily: 'Poppins-Regular',
-                      fontWeight: FontWeight.bold),),),
-
+                DottedLine(
+                  direction: Axis.horizontal,
+                  lineLength: double.infinity,
+                  lineThickness: 1.0,
+                  dashLength: 4.0,
+                  dashColor: Colors.grey,
+                  // dashGradient: [Colors.red, Colors.blue],
+                  dashRadius: 1.0,
+                  dashGapLength: 4.0,
+                  dashGapColor: Colors.transparent,
+                  // dashGapGradient: [Colors.red, Colors.blue],
+                  dashGapRadius: 0.0,
+                ),
+                SizedBox(
+                  height: 20,
+                ),
+                Align(
+                  alignment: Alignment.topLeft,
+                  child: Text(
+                    Strings.logs,
+                    style: TextStyle(
+                        color: colorPrimary,
+                        fontSize: 18,
+                        fontFamily: 'Poppins-Regular',
+                        fontWeight: FontWeight.bold),
+                  ),
+                ),
                 ListView.builder(
                   itemCount: 4,
                   shrinkWrap: true,
@@ -298,8 +309,8 @@ class _CustomerDetailsState extends State<CustomerDetails> {
                   },
                 ),
               ],
-            ),)
-          ));
+            ),
+          )));
     });
   }
 }

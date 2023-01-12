@@ -4,19 +4,43 @@ class Strings {
   static const String notifications = "Notifications";
   static const String verify = "VERIFY";
   static const String goToHome = "GO TO HOME";
+  static const String viewcollectionofpayment = "View Collection of Payment";
   static const String continues = "CONTINUE";
+  static const String budgetvsactual = "Budget V/S Actual";
   static const String paymentby = "Payment By";
+  static const String itemwiseforcast = "Itemwise Forecast";
+  static const String viewproductdemo = "ViewProduct Demo";
+  static const String customerlist = "Customer List";
+  static const String leaves = "Leaves";
+  static const String addnewproductdemo = "Add NewProduct Demo";
+  static const String add = "Add";
+  static const String expense = "Expense";
+  static const String logout = "LogOut";
+  static const String addnewtxt = "Add New";
+  static const String chefperfomence = "Chef Performance";
+  static const String view1 = "View";
+  static const String entry = "Entry";
   static const String resendCode = "Resend Code";
   static const String username = 'Employee Code/Username';
+  static const String competitoranalysiss = 'Competitor Analysis';
   static const String companyName = 'Company Name';
+  static const String viewleaveapplication = 'View Leave Application';
+  static const String addnewleaveapplication = 'Add New Leave Application';
+  static const String settings = 'Settings';
+  static const String newsecondarysalesorder = 'New Secondary Sales Order';
+  static const String reports = 'Reports';
   static const String or = 'OR';
   static const String loginwithpswd = 'Login With Password';
+  static const String viewprimarysalesorder = 'View Primary Sales Orders';
   static const String newcustomer = 'NEW DELIVERY PARTNER';
   static const String cash = "CASH";
   static const String continuewithphone = 'Login with password';
   static const String paswd = "Password";
   static const String password = "Set Password";
+  static const String chef = "Chef";
+  static const String dashboard = "Dashboard";
   static const String enterpswd = 'Please Enter Password';
+  static const String welcomronald = "Welcome Ronald!";
   static const String entervalidpswd = 'Enter valid password';
   static const String cheque = "CHEQUE";
   static const String forgotpswd = 'Forgot Password?';
@@ -25,6 +49,7 @@ class Strings {
   static const String viewRoutPlan = "View Route Plan";
   static const String login = "Login";
   static const String nodata = "No Data Found";
+  static const String nodata1 = "No data found";
   static const String nodatatoshow = "There is no data to show you right now.";
   static const String gotohome = "GO TO HOME";
   static const String liveApplication = "Leave Application";
@@ -77,6 +102,7 @@ class Strings {
   static const String location = "Location";
   static const String dailyAttendance = "Daily Attendance";
   static const String customer_name = "Customer Name";
+  static const String customertxt = "Customer";
 
   static const String view_primary_sale = "View Primary Sales Orders";
   static const String delivery_status = "Delivery Status";
@@ -86,6 +112,7 @@ class Strings {
   static const String quantity = "Quantity";
   static const String rate = "Rate";
   static const String basic_amount = "Basic Amount";
+  static const String viewPrimaryCustomers = "View Primary Customers";
   static const String tax = "Tax";
   static const String final_amount = "Final Amount";
   static const String scheme_discount = "Scheme or Discount";
@@ -99,8 +126,10 @@ class Strings {
   static const String cancel = "CANCEL";
   static const String amounttxt = "Amount";
   static const String review_feeback = "Review Feedback";
+  static const String addnewstockreturn = "Add New Stock Return";
 
   static const String newPrimaryCustomer = "New Primary Customer";
+  static const String newSecondaryCustomers = "New Secondary Customers";
   static const String fullName = "Full name";
 
   static const String paymentView = "payment view";
@@ -118,6 +147,10 @@ class Strings {
   static const String brochures = "Brochures";
   static const String newSecondaryCustomer = "New Secondary Customer";
   static const String customerName = "Customer Name";
+  static const String paymenttxt = "Payment";
+  static const String monthlyattendance = "Monthly Attendance";
+  static const String salesorder = "Sales Order";
+  static const String employee = "Employee";
   static const String shopAddress = "Shop Address";
   static const String distributorName = "Distributor name*";
   static const String newPrimarySalesOrder = "New Primary Sales Order";
@@ -130,12 +163,14 @@ class Strings {
   static const String scheme = "Scheme";
   static const String primaryCustomerName = "Primary Customer Name";
   static const String secondaryCustomerName = "Secondary Customer Name";
+  static const String viewSecondaryCustomers = "View Secondary Customers";
 
   static const String newStockReturn = "New Stock Return";
   static const String collectionOfPayment = "Collection of payment";
   static const String salesPersonName = "Sales Person Name";
   static const String customerId = "Customer ID";
   static const String itemQuantity = "Item Quantity";
+  static const String expenserefurbishment = "Expense Reimbursement";
   static const String todaysVisit = 'Today’s Visit';
   static const String sku = "SKU";
   static const String batchNo = "Batch no.";

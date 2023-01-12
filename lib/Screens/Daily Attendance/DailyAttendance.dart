@@ -128,6 +128,7 @@ class _DailyAttendanceState extends State<DailyAttendance> {
                         margin: EdgeInsets.symmetric(horizontal: 20),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          // ignore: prefer_const_literals_to_create_immutables
                           children: [
                             Text(
                               "Mark Attendance",

@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_const_constructors
+
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -37,6 +39,7 @@ class _DeatailsPageState extends State<DeatailsPage> {
                                   fontSize: 12,
                                   fontFamily: "Poppins-Regular",
                                   color: Colors.grey[600]),
+                              // ignore: prefer_const_literals_to_create_immutables
                               children: [
                         TextSpan(
                             text: "                :",
@@ -70,6 +73,7 @@ class _DeatailsPageState extends State<DeatailsPage> {
                                   fontSize: 12,
                                   fontFamily: "Poppins-Regular",
                                   color: Colors.grey[600]),
+                              // ignore: prefer_const_literals_to_create_immutables
                               children: [
                         TextSpan(
                             text: "      :",
