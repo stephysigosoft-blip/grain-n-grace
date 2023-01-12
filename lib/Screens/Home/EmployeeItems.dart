@@ -1,0 +1,111 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/src/foundation/key.dart';
+import 'package:flutter/src/widgets/container.dart';
+import 'package:flutter/src/widgets/framework.dart';
+
+import '../../Resource/Strings.dart';
+
+class EmployeeItems extends StatelessWidget {
+  const EmployeeItems({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        InkWell(
+          onTap: (() {}),
+          child: Row(
+            children: [
+              Container(
+                  margin: EdgeInsets.only(left: 55),
+                  child: Text(
+                    Strings.dailyAttendance,
+                    style: TextStyle(
+                        fontFamily: "Poppins-Regular",
+                        color: Color(0xff554625),
+                        fontSize: 12),
+                  )),
+            ],
+          ),
+        ),
+        SizedBox(
+          height: 15,
+        ),
+        InkWell(
+          onTap: (() {}),
+          child: Row(
+            children: [
+              Container(
+                  margin: EdgeInsets.only(left: 55),
+                  child: Text(
+                    Strings.addnewleaveapplication,
+                    style: TextStyle(
+                        fontFamily: "Poppins-Regular",
+                        color: Color(0xff554625),
+                        fontSize: 12),
+                  )),
+            ],
+          ),
+        ),
+        SizedBox(
+          height: 15,
+        ),
+        InkWell(
+          onTap: (() {}),
+          child: Row(
+            children: [
+              Container(
+                  margin: EdgeInsets.only(left: 55),
+                  child: Text(
+                    Strings.viewleaveapplication,
+                    style: TextStyle(
+                        fontFamily: "Poppins-Regular",
+                        color: Color(0xff554625),
+                        fontSize: 12),
+                  )),
+            ],
+          ),
+        ),
+        SizedBox(
+          height: 15,
+        ),
+        InkWell(
+          onTap: (() {}),
+          child: Row(
+            children: [
+              Container(
+                  margin: EdgeInsets.only(left: 55),
+                  child: Text(
+                    Strings.viewRoutPlan,
+                    style: TextStyle(
+                        fontFamily: "Poppins-Regular",
+                        color: Color(0xff554625),
+                        fontSize: 12),
+                  )),
+            ],
+          ),
+        ),
+        SizedBox(
+          height: 15,
+        ),
+        InkWell(
+          onTap: (() {}),
+          child: Row(
+            children: [
+              Container(
+                  margin: EdgeInsets.only(left: 55),
+                  child: Text(
+                    Strings.todaysVisit,
+                    style: TextStyle(
+                        fontFamily: "Poppins-Regular",
+                        color: Color(0xff554625),
+                        fontSize: 12),
+                  )),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}

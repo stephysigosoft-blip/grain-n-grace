@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_const_constructors
 
 import 'package:dotted_line/dotted_line.dart';
 import 'package:dropdown_search/dropdown_search.dart';
@@ -16,17 +17,15 @@ import '../Widgets/GradientButton.dart';
 import '../Widgets/MySeperator.dart';
 import 'ItemExpense.dart';
 
-
-
 class ViewExpenseReimbursement extends StatefulWidget {
   const ViewExpenseReimbursement({Key? key}) : super(key: key);
 
   @override
-  State<ViewExpenseReimbursement> createState() => _ViewExpenseReimbursementState();
+  State<ViewExpenseReimbursement> createState() =>
+      _ViewExpenseReimbursementState();
 }
 
 class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
-
   bool visible = true;
   String month_Controller = "Jan 2023";
   bool loading = true;
@@ -53,6 +52,7 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
   void initState() {
     super.initState();
   }
+
   @override
   Widget build(BuildContext context) {
     return Sizer(builder: (context, orientation, deviceType) {
@@ -72,14 +72,14 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
                 color: Colors.white,
               ),
             ),
-            title:  Text(Strings.view_expense,
+            title: Text(
+              Strings.view_expense,
               style: TextStyle(
                   color: Colors.white,
                   fontSize: 18,
                   fontFamily: 'Poppins-Regular',
-                  fontWeight: FontWeight.bold
-              ),),
-
+                  fontWeight: FontWeight.bold),
+            ),
             actions: [
               InkWell(
                 onTap: () {
@@ -87,19 +87,22 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
                     builder: (context) => NotificationsListing(),
                   ));
                 },
-                child:
-                Container(
+                child: Container(
                   margin: EdgeInsets.only(right: 15),
-                  child: Image.asset('lib/Assets/Images/bell.png',width: 25,height: 25,),
-                ),)
-
-
+                  child: Image.asset(
+                    'lib/Assets/Images/bell.png',
+                    width: 25,
+                    height: 25,
+                  ),
+                ),
+              )
             ],
           ),
-          body: SingleChildScrollView(child:Container(
+          body: SingleChildScrollView(
+              child: Container(
             margin: EdgeInsets.all(15),
             color: bgGray,
-            child:Column(
+            child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
@@ -108,11 +111,10 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
                   height: 10,
                 ),
                 InkWell(
-                  onTap: (){
+                  onTap: () {
                     _selectMonth(context);
                   },
-                  child:
-                  Container(
+                  child: Container(
                     width: double.infinity,
                     height: 45,
                     decoration: BoxDecoration(
@@ -128,14 +130,14 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
                           children: [
                             Padding(
                               padding: const EdgeInsets.only(left: 15),
-                              child:
-                            Text(
-                              Strings.month,
-                              style: TextStyle(
-                                  color: Colors.grey.shade600,
-                                  fontFamily: 'Poppins-Regular',
-                                  fontSize: 12),
-                            ),),
+                              child: Text(
+                                Strings.month,
+                                style: TextStyle(
+                                    color: Colors.grey.shade600,
+                                    fontFamily: 'Poppins-Regular',
+                                    fontSize: 12),
+                              ),
+                            ),
                             Padding(
                               padding: const EdgeInsets.only(left: 15),
                               child: Text(
@@ -159,29 +161,31 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
                             ))
                       ],
                     ),
-                  ),),
+                  ),
+                ),
                 SizedBox(
                   height: 10,
                 ),
                 Align(
                   alignment: Alignment.topRight,
-                  child:
-                GradientButton(
-                    height: 45,
-                    width: 130,
-                    onPressed: () {
-                      /* Navigator.push(
+                  child: GradientButton(
+                      height: 45,
+                      width: 130,
+                      onPressed: () {
+                        /* Navigator.push(
                       context, MaterialPageRoute(builder: (context) => Home()));*/
-                    },
-                    borderRadius: BorderRadius.circular(80),
-                    child: Text(Strings.view.toUpperCase(),
-                        style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 13,
-                            fontFamily: 'Poppins-Regular',
-                            fontWeight: FontWeight.w600))
-                ),),
-                SizedBox(height: 10,),
+                      },
+                      borderRadius: BorderRadius.circular(80),
+                      child: Text(Strings.view.toUpperCase(),
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 13,
+                              fontFamily: 'Poppins-Regular',
+                              fontWeight: FontWeight.w600))),
+                ),
+                SizedBox(
+                  height: 10,
+                ),
                 ListView.builder(
                   itemCount: 4,
                   shrinkWrap: true,
@@ -191,7 +195,8 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
                   },
                 ),
               ],
-            ),)));
+            ),
+          )));
     });
   }
 }

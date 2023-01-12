@@ -1,21 +1,21 @@
+// ignore_for_file: prefer_const_constructors
+
 import 'package:flutter/material.dart';
 
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../../Utils/GeneralDateFormat.dart';
+
 class ItemDailySale extends StatelessWidget {
   ItemDailySale({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-
     return InkWell(
-        onTap: (){
-
-        },
-        child:Container(
-            margin: EdgeInsets.only(top:5),
-            child:Card(
+        onTap: () {},
+        child: Container(
+            margin: EdgeInsets.only(top: 5),
+            child: Card(
               elevation: 2,
               shadowColor: Colors.black,
               color: Colors.white,
@@ -26,7 +26,8 @@ class ItemDailySale extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    padding: EdgeInsets.only(left: 10, right: 10, bottom: 10,top:15),
+                    padding: EdgeInsets.only(
+                        left: 10, right: 10, bottom: 10, top: 15),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -51,8 +52,7 @@ class ItemDailySale extends StatelessWidget {
                         ),
                         Expanded(
                           flex: 1,
-                          child: Text(
-                              "1234",
+                          child: Text("1234",
                               textAlign: TextAlign.start,
                               style: TextStyle(
                                   color: Colors.black,
@@ -92,8 +92,7 @@ class ItemDailySale extends StatelessWidget {
                         ),
                         Expanded(
                           flex: 1,
-                          child: Text(
-                              "Item A",
+                          child: Text("Item A",
                               textAlign: TextAlign.start,
                               style: TextStyle(
                                   color: Colors.black,
@@ -130,8 +129,7 @@ class ItemDailySale extends StatelessWidget {
                         ),
                         Expanded(
                           flex: 1,
-                          child: Text(
-                              "3",
+                          child: Text("3",
                               textAlign: TextAlign.start,
                               style: TextStyle(
                                   color: Colors.black,
@@ -142,8 +140,8 @@ class ItemDailySale extends StatelessWidget {
                       ],
                     ),
                   ),
-
-                ],),
+                ],
+              ),
             )));
   }
 }

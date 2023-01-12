@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_const_constructors
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
@@ -132,6 +134,7 @@ class CustomContainer extends StatelessWidget {
                                   fontSize: 12,
                                   fontFamily: "Poppins-Regular",
                                   color: Colors.grey[600]),
+                              // ignore: prefer_const_literals_to_create_immutables
                               children: [
                         TextSpan(
                             text: "                      :",

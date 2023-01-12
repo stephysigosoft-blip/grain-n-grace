@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:grain_n_grace/Screens/404Error/404Error.dart';
 import 'package:grain_n_grace/Screens/CollectionOfPayment/CollectionOfPaymentCash.dart';
 
 import 'package:grain_n_grace/Screens/DailyConsolidation/DailyConsolidation.dart';
+import 'package:grain_n_grace/Screens/Home/Home.dart';
 import 'package:grain_n_grace/Screens/LeaveApplication/LeaveApplication.dart';
-
+import 'package:grain_n_grace/Screens/NoDataFound/NoDataFound.dart';
+import 'package:grain_n_grace/Screens/NoInternetConnection/NoInternetConnection.dart';
+import 'package:grain_n_grace/Screens/PaymentView/PaymentView.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/PrimaryCustomersListing.dart';
 
 import 'package:grain_n_grace/Screens/Stock/LiveStock.dart';
@@ -65,9 +69,10 @@ class MyApp extends StatelessWidget {
       ),
       initialRoute: isInDebugMode ? Splash.routeName : Splash.routeName,
       routes: {
+        Splash.routeName: (context) => Home(),
+        // Splash.routeName: (context) => CustomerDetails(),
 
-        Splash.routeName: (context) => DailySales(),
-
+        // Splash.routeName: (context) => ViewExpenseReimbursement(),
       },
       navigatorObservers: <NavigatorObserver>[MyRouteObserver()],
       builder: EasyLoading.init(),

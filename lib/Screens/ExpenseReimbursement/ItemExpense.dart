@@ -1,21 +1,21 @@
+// ignore_for_file: prefer_const_constructors
+
 import 'package:flutter/material.dart';
 
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../../Utils/GeneralDateFormat.dart';
+
 class ItemExpense extends StatelessWidget {
   ItemExpense({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-
     return InkWell(
-        onTap: (){
-
-        },
-        child:Container(
-            margin: EdgeInsets.only(top:5),
-            child:Card(
+        onTap: () {},
+        child: Container(
+            margin: EdgeInsets.only(top: 5),
+            child: Card(
               elevation: 2,
               shadowColor: Colors.black,
               color: Colors.white,
@@ -26,7 +26,8 @@ class ItemExpense extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    padding: EdgeInsets.only(left: 10, right: 10, bottom: 10,top:15),
+                    padding: EdgeInsets.only(
+                        left: 10, right: 10, bottom: 10, top: 15),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -51,8 +52,7 @@ class ItemExpense extends StatelessWidget {
                         ),
                         Expanded(
                           flex: 1,
-                          child: Text(
-                              "July 2022",
+                          child: Text("July 2022",
                               textAlign: TextAlign.start,
                               style: TextStyle(
                                   color: Colors.black,
@@ -92,8 +92,7 @@ class ItemExpense extends StatelessWidget {
                         ),
                         Expanded(
                           flex: 1,
-                          child: Text(
-                              "₹1000",
+                          child: Text("₹1000",
                               textAlign: TextAlign.start,
                               style: TextStyle(
                                   color: Colors.black,
@@ -132,28 +131,26 @@ class ItemExpense extends StatelessWidget {
                             flex: 1,
                             child: Container(
                               margin: EdgeInsets.only(right: 35),
-                              padding: EdgeInsets.only(top: 5,bottom: 5),
+                              padding: EdgeInsets.only(top: 5, bottom: 5),
                               decoration: BoxDecoration(
-                                // border: Border.all(
+                                  // border: Border.all(
                                   color: lightgreen,
                                   // ),
-                                  borderRadius: BorderRadius.all(Radius.circular(20))
-                              ),
-                              child: Text(
-                                  Strings.approved.toUpperCase(),
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(20))),
+                              child: Text(Strings.approved.toUpperCase(),
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                       color: Colors.black,
                                       fontSize: 13,
                                       fontWeight: FontWeight.bold,
                                       fontFamily: "Poppins-Regular")),
-                            )
-                        ),
+                            )),
                       ],
                     ),
                   ),
-
-                ],),
+                ],
+              ),
             )));
   }
 }

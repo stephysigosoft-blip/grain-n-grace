@@ -1,7 +1,6 @@
+// ignore_for_file: prefer_const_literals_to_create_immutables, prefer_const_constructors
+
 import 'package:flutter/material.dart';
-import 'package:flutter/src/foundation/key.dart';
-import 'package:flutter/src/widgets/container.dart';
-import 'package:flutter/src/widgets/framework.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Resource/Strings.dart';
@@ -190,8 +189,10 @@ class CollectionOfPaymentCheque extends StatelessWidget {
                                         fontFamily: "Poppins-Regular",
                                         fontSize: 14),
                                     children: [
+                                  // ignore: prefer_const_constructors
                                   TextSpan(
                                       text: "*",
+                                      // ignore: prefer_const_constructors
                                       style: TextStyle(color: Colors.red))
                                 ])),
                           ),
