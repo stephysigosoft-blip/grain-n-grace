@@ -1,7 +1,21 @@
 class Strings {
   static const String appname = "Grain n Grace";
   static const String ok = "Ok";
+  static const String name = "Name";
+  static const String hotalbill = "Hotel Bill";
+  static const String employeeid = "Employee ID";
+  static const String series = "Series";
+  static const String leavetype = "leave Type";
+
+  static const String Internetxerox = "Internet/xerox";
+
+  static const String couriersothers = "Couriers/Others";
+  static const String da = "Da";
+  static const String designation = "Designation";
   static const String notifications = "Notifications";
+  static const String kilometer = "Kilometer";
+  static const String attachbillifany = "Attach bill if any ";
+  static const String fare = "Fare";
   static const String verify = "VERIFY";
   static const String goToHome = "GO TO HOME";
   static const String viewcollectionofpayment = "View Collection of Payment";
@@ -10,12 +24,18 @@ class Strings {
   static const String paymentby = "Payment By";
   static const String itemwiseforcast = "Item Wise Forecast";
   static const String viewproductdemo = "ViewProduct Demo";
+  static const String outlesschart = "Outlets Chart";
   static const String customerlist = "Customer List";
+  static const String lastoneyear = "Last 1 Year";
   static const String leaves = "Leaves";
   static const String addnewproductdemo = "Add NewProduct Demo";
   static const String add = "Add";
   static const String expense = "Expense";
+  static const String lastonemonth = "Last 1 Month";
+  static const String lastthreemonth = "Last 3 Month";
+  static const String saleschart = "Sales Chart";
   static const String logout = "LogOut";
+  static const String collectionchart = "Collection Chart";
   static const String addnewtxt = "Add New";
   static const String chefperfomence = "Chef Performance";
   static const String view1 = "View";
@@ -80,7 +100,6 @@ class Strings {
   static const String distributor_name = "Distributor Name";
   static const String territory = "Territory";
 
-  static const String series = "Series";
   static const String fullname = "Full Name";
   static const String type = "Type";
   static const String customer_group = "Customer Group";
@@ -135,7 +154,7 @@ class Strings {
   static const String paymentView = "payment view";
 
   static const String company = "Company";
-  static const String customerGroup = "Customer group";
+  static const String customerGroup = "Customer Group";
   static const String takeSnapshotCheque = "Take a snapshot of cheque";
   static const String taxID = "Tax ID";
   static const String distributerName1 = "Distributor Name";
@@ -146,11 +165,13 @@ class Strings {
   static const String uploadPhoto = "Upload Photo";
   static const String brochures = "Brochures";
   static const String newSecondaryCustomer = "New Secondary Customer";
+  static const String newexpensereimbursement = "New Expense Reimbursement";
   static const String customerName = "Customer Name";
   static const String paymenttxt = "Payment";
   static const String monthlyattendance = "Monthly Attendance";
   static const String salesorder = "Sales Order";
   static const String employee = "Employee";
+  static const String employeename = "Employee Name";
   static const String shopAddress = "Shop Address";
   static const String distributorName = "Distributor name*";
   static const String newPrimarySalesOrder = "New Primary Sales Order";

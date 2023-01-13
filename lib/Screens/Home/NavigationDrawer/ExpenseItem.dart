@@ -1,12 +1,13 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
 
-import '../../Resource/Strings.dart';
+import '../../../Resource/Strings.dart';
 
-class SettingsItem extends StatelessWidget {
-  const SettingsItem({Key? key}) : super(key: key);
+class ExpenseItem extends StatelessWidget {
+  const ExpenseItem({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +20,7 @@ class SettingsItem extends StatelessWidget {
               Container(
                   margin: EdgeInsets.only(left: 55),
                   child: Text(
-                    Strings.logout,
+                    Strings.add,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
                         color: Color(0xff554625),
@@ -29,8 +30,24 @@ class SettingsItem extends StatelessWidget {
           ),
         ),
         SizedBox(
-          height: 10,
-        )
+          height: 20,
+        ),
+        InkWell(
+          onTap: (() {}),
+          child: Row(
+            children: [
+              Container(
+                  margin: EdgeInsets.only(left: 55),
+                  child: Text(
+                    Strings.view1,
+                    style: TextStyle(
+                        fontFamily: "Poppins-Regular",
+                        color: Color(0xff554625),
+                        fontSize: 12),
+                  )),
+            ],
+          ),
+        ),
       ],
     );
   }

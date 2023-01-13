@@ -4,10 +4,10 @@ import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
 
-import '../../Resource/Strings.dart';
+import '../../../Resource/Strings.dart';
 
-class ReportsItems extends StatelessWidget {
-  const ReportsItems({Key? key}) : super(key: key);
+class SalesOderItems extends StatelessWidget {
+  const SalesOderItems({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +20,7 @@ class ReportsItems extends StatelessWidget {
               Container(
                   margin: EdgeInsets.only(left: 55),
                   child: Text(
-                    Strings.primaryoredrlist,
+                    Strings.newPrimarySalesOrder,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
                         color: Color(0xff554625),
@@ -39,7 +39,7 @@ class ReportsItems extends StatelessWidget {
               Container(
                   margin: EdgeInsets.only(left: 55),
                   child: Text(
-                    Strings.secondaryorderlist,
+                    Strings.newsecondarysalesorder,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
                         color: Color(0xff554625),
@@ -58,7 +58,7 @@ class ReportsItems extends StatelessWidget {
               Container(
                   margin: EdgeInsets.only(left: 55),
                   child: Text(
-                    Strings.dailySales,
+                    Strings.viewprimarysalesorder,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
                         color: Color(0xff554625),
@@ -77,7 +77,7 @@ class ReportsItems extends StatelessWidget {
               Container(
                   margin: EdgeInsets.only(left: 55),
                   child: Text(
-                    Strings.monthlyattendance,
+                    Strings.view_secondary_sale,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
                         color: Color(0xff554625),
@@ -96,7 +96,7 @@ class ReportsItems extends StatelessWidget {
               Container(
                   margin: EdgeInsets.only(left: 55),
                   child: Text(
-                    Strings.leaves,
+                    Strings.dailyConsolidation,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
                         color: Color(0xff554625),
@@ -115,7 +115,7 @@ class ReportsItems extends StatelessWidget {
               Container(
                   margin: EdgeInsets.only(left: 55),
                   child: Text(
-                    Strings.customerlist,
+                    Strings.addnewstockreturn,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
                         color: Color(0xff554625),
@@ -134,7 +134,7 @@ class ReportsItems extends StatelessWidget {
               Container(
                   margin: EdgeInsets.only(left: 55),
                   child: Text(
-                    Strings.budgetvsactual,
+                    Strings.viewStockReturn,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
                         color: Color(0xff554625),
@@ -153,64 +153,7 @@ class ReportsItems extends StatelessWidget {
               Container(
                   margin: EdgeInsets.only(left: 55),
                   child: Text(
-                    Strings.itemwiseforcast,
-                    style: TextStyle(
-                        fontFamily: "Poppins-Regular",
-                        color: Color(0xff554625),
-                        fontSize: 12),
-                  )),
-            ],
-          ),
-        ),
-        SizedBox(
-          height: 20,
-        ),
-        InkWell(
-          onTap: (() {}),
-          child: Row(
-            children: [
-              Container(
-                  margin: EdgeInsets.only(left: 55),
-                  child: Text(
-                    Strings.expense,
-                    style: TextStyle(
-                        fontFamily: "Poppins-Regular",
-                        color: Color(0xff554625),
-                        fontSize: 12),
-                  )),
-            ],
-          ),
-        ),
-        SizedBox(
-          height: 20,
-        ),
-        InkWell(
-          onTap: (() {}),
-          child: Row(
-            children: [
-              Container(
-                  margin: EdgeInsets.only(left: 55),
-                  child: Text(
-                    Strings.chefperfomence,
-                    style: TextStyle(
-                        fontFamily: "Poppins-Regular",
-                        color: Color(0xff554625),
-                        fontSize: 12),
-                  )),
-            ],
-          ),
-        ),
-        SizedBox(
-          height: 20,
-        ),
-        InkWell(
-          onTap: (() {}),
-          child: Row(
-            children: [
-              Container(
-                  margin: EdgeInsets.only(left: 55),
-                  child: Text(
-                    Strings.todaysVisit,
+                    Strings.liveStock,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
                         color: Color(0xff554625),

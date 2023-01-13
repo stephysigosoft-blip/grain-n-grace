@@ -1,13 +1,12 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
 
-import '../../Resource/Strings.dart';
+import '../../../Resource/Strings.dart';
 
-class ExpenseItem extends StatelessWidget {
-  const ExpenseItem({Key? key}) : super(key: key);
+class CompetitorItems extends StatelessWidget {
+  const CompetitorItems({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +19,7 @@ class ExpenseItem extends StatelessWidget {
               Container(
                   margin: EdgeInsets.only(left: 55),
                   child: Text(
-                    Strings.add,
+                    Strings.addnewtxt,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
                         color: Color(0xff554625),

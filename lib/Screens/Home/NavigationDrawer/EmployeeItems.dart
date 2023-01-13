@@ -4,10 +4,10 @@ import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
 
-import '../../Resource/Strings.dart';
+import '../../../Resource/Strings.dart';
 
-class CustomerItems extends StatelessWidget {
-  const CustomerItems({Key? key}) : super(key: key);
+class EmployeeItems extends StatelessWidget {
+  const EmployeeItems({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +20,7 @@ class CustomerItems extends StatelessWidget {
               Container(
                   margin: EdgeInsets.only(left: 55),
                   child: Text(
-                    Strings.newPrimaryCustomer,
+                    Strings.dailyAttendance,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
                         color: Color(0xff554625),
@@ -39,7 +39,7 @@ class CustomerItems extends StatelessWidget {
               Container(
                   margin: EdgeInsets.only(left: 55),
                   child: Text(
-                    Strings.newSecondaryCustomers,
+                    Strings.addnewleaveapplication,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
                         color: Color(0xff554625),
@@ -58,7 +58,7 @@ class CustomerItems extends StatelessWidget {
               Container(
                   margin: EdgeInsets.only(left: 55),
                   child: Text(
-                    Strings.viewPrimaryCustomers,
+                    Strings.viewleaveapplication,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
                         color: Color(0xff554625),
@@ -77,7 +77,7 @@ class CustomerItems extends StatelessWidget {
               Container(
                   margin: EdgeInsets.only(left: 55),
                   child: Text(
-                    Strings.viewSecondaryCustomers,
+                    Strings.viewRoutPlan,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
                         color: Color(0xff554625),
@@ -96,7 +96,7 @@ class CustomerItems extends StatelessWidget {
               Container(
                   margin: EdgeInsets.only(left: 55),
                   child: Text(
-                    Strings.feedback,
+                    Strings.todaysVisit,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
                         color: Color(0xff554625),
