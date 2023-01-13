@@ -203,4 +203,6 @@ class Strings {
   static const dailySales = "Daily Sales ";
   static const fromdate = "From Date ";
   static const todate = "To Date ";
+  static const monthlyAttendance = "Monthly Attendance";
+  static const attendance = "Attendance";
 }
