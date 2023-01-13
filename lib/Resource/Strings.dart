@@ -1,6 +1,7 @@
 class Strings {
   static const String appname = "Grain n Grace";
   static const String ok = "Ok";
+  static const String hq = "HQ";
   static const String name = "Name";
   static const String hotalbill = "Hotel Bill";
   static const String employeeid = "Employee ID";
