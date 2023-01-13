@@ -7,6 +7,7 @@ import 'package:grain_n_grace/Screens/DailyConsolidation/DailyConsolidation.dart
 import 'package:grain_n_grace/Screens/Entry/Entry.dart';
 import 'package:grain_n_grace/Screens/Home/Home.dart';
 import 'package:grain_n_grace/Screens/LeaveApplication/LeaveApplication.dart';
+import 'package:grain_n_grace/Screens/NewExpenseReimbursment/NewExpenseReimbursment.dart';
 import 'package:grain_n_grace/Screens/NoDataFound/NoDataFound.dart';
 import 'package:grain_n_grace/Screens/NoInternetConnection/NoInternetConnection.dart';
 import 'package:grain_n_grace/Screens/PaymentView/PaymentView.dart';
@@ -70,7 +71,7 @@ class MyApp extends StatelessWidget {
       ),
       initialRoute: isInDebugMode ? Splash.routeName : Splash.routeName,
       routes: {
-        Splash.routeName: (context) => EntryPage(),
+        Splash.routeName: (context) => NewExpenseReimburment(),
         // Splash.routeName: (context) => CustomerDetails(),
 
         // Splash.routeName: (context) => ViewExpenseReimbursement(),

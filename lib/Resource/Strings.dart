@@ -1,7 +1,16 @@
 class Strings {
   static const String appname = "Grain n Grace";
   static const String ok = "Ok";
+  static const String name = "Name";
+  static const String hotalbill = "Hotel Bill";
+  static const String Internetxerox = "Internet/xerox";
+  static const String couriersothers = "Couriers/Others";
+  static const String da = "Da";
+  static const String designation = "Designation";
   static const String notifications = "Notifications";
+  static const String kilometer = "Kilometer";
+  static const String attachbillifany = "Attach bill if any ";
+  static const String fare = "Fare";
   static const String verify = "VERIFY";
   static const String goToHome = "GO TO HOME";
   static const String viewcollectionofpayment = "View Collection of Payment";
@@ -152,6 +161,7 @@ class Strings {
   static const String uploadPhoto = "Upload Photo";
   static const String brochures = "Brochures";
   static const String newSecondaryCustomer = "New Secondary Customer";
+  static const String newexpensereimbursement = "New Expense Reimbursement";
   static const String customerName = "Customer Name";
   static const String paymenttxt = "Payment";
   static const String monthlyattendance = "Monthly Attendance";
