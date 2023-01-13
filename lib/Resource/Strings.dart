@@ -3,7 +3,12 @@ class Strings {
   static const String ok = "Ok";
   static const String name = "Name";
   static const String hotalbill = "Hotel Bill";
+  static const String employeeid = "Employee ID";
+  static const String series = "Series";
+  static const String leavetype = "leave Type";
+
   static const String Internetxerox = "Internet/xerox";
+
   static const String couriersothers = "Couriers/Others";
   static const String da = "Da";
   static const String designation = "Designation";
@@ -95,7 +100,6 @@ class Strings {
   static const String distributor_name = "Distributor Name";
   static const String territory = "Territory";
 
-  static const String series = "Series";
   static const String fullname = "Full Name";
   static const String type = "Type";
   static const String customer_group = "Customer Group";
@@ -167,6 +171,7 @@ class Strings {
   static const String monthlyattendance = "Monthly Attendance";
   static const String salesorder = "Sales Order";
   static const String employee = "Employee";
+  static const String employeename = "Employee Name";
   static const String shopAddress = "Shop Address";
   static const String distributorName = "Distributor name*";
   static const String newPrimarySalesOrder = "New Primary Sales Order";
