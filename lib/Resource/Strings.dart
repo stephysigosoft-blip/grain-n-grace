@@ -23,7 +23,7 @@ class Strings {
   static const String continues = "CONTINUE";
   static const String budgetvsactual = "Budget V/S Actual";
   static const String paymentby = "Payment By";
-  static const String itemwiseforcast = "Itemwise Forecast";
+  static const String itemwiseforcast = "Item Wise Forecast";
   static const String viewproductdemo = "ViewProduct Demo";
   static const String outlesschart = "Outlets Chart";
   static const String customerlist = "Customer List";
@@ -224,4 +224,16 @@ class Strings {
   static const todate = "To Date ";
   static const monthlyAttendance = "Monthly Attendance";
   static const attendance = "Attendance";
+  static const primaryAddress = "Primary Address";
+  static const primaryphonenumber ="Primary Phone Number";
+  static const phonenumber = "Phone Number";
+  static const salesperson = "Sales Person";
+  static const reportto = "Report To";
+  static const state = "State";
+  static const target = "Target";
+  static const achieved = "Achieved";
+  static const variance ="Variance";
+  static const forecastquantity = 'Forecast Quantity';
+  static const achievedquantity = 'Achieved Quantity';
+
 }

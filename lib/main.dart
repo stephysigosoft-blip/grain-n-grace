@@ -25,12 +25,15 @@ import 'package:grain_n_grace/Screens/ViewRoutePlan/ViewRoutePlan.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'Resource/colors.dart';
+import 'Screens/Budget/BudgetVersusActual.dart';
 import 'Screens/CollectionOfPayment/CollectionOfPaymentCheque.dart';
 import 'Screens/Customer/CustomerDetails.dart';
+import 'Screens/Customer/CustomerLists.dart';
 import 'Screens/DailySales/DailySales.dart';
 import 'Screens/ExpenseReimbursement/ViewExpenseReimbursement.dart';
 import 'Screens/Feedback/ReviewFeedback.dart';
 
+import 'Screens/Forecast/ItemWiseForecast.dart';
 import 'Screens/Login/Login.dart';
 import 'Screens/Order/PrimaryOrderLists.dart';
 import 'Screens/PrimaryCustomer/NewPrimaryCustomer.dart';
@@ -74,6 +77,9 @@ class MyApp extends StatelessWidget {
       initialRoute: isInDebugMode ? Splash.routeName : Splash.routeName,
       routes: {
         Splash.routeName: (context) => ExpensePage(),
+
+        Splash.routeName: (context) => ItemWiseForecast(),
+
         // Splash.routeName: (context) => CustomerDetails(),
 
         // Splash.routeName: (context) => ViewExpenseReimbursement(),
