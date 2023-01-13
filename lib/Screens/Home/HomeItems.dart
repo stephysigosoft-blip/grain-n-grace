@@ -1,0 +1,600 @@
+import 'package:dotted_line/dotted_line.dart';
+import 'package:fl_chart/fl_chart.dart';
+import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/animation.dart';
+import 'package:flutter/cupertino.dart';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/src/foundation/key.dart';
+import 'package:flutter/src/widgets/container.dart';
+import 'package:flutter/src/widgets/framework.dart';
+import 'package:grain_n_grace/Screens/Home/Barchart.dart';
+import 'package:grain_n_grace/Screens/Home/LineChart.dart';
+import 'package:grain_n_grace/Screens/Home/PieChart.dart';
+
+import '../../Resource/Strings.dart';
+import '../../Resource/colors.dart';
+
+class HomeItems extends StatefulWidget {
+  const HomeItems({Key? key}) : super(key: key);
+
+  @override
+  State<HomeItems> createState() => _HomeItemsState();
+}
+
+class _HomeItemsState extends State<HomeItems> {
+  LineChartBarData? lineChartBarData;
+
+  List<String> list = <String>[
+    'One',
+    'Two',
+    'Three',
+    'Four',
+    'All Distributors'
+  ];
+  List<String> list2 = <String>['One', 'Two', 'Three', 'Four', 'July'];
+  List<String> list3 = <String>[
+    'One',
+    'Two',
+    'Three',
+    'Four',
+    'All Distributors'
+  ];
+  List<String> list4 = <String>[
+    'One',
+    'Two',
+    'Three',
+    'Four',
+    'July',
+    'December'
+  ];
+  List<String> list5 = <String>['One', 'Two', 'Three', 'Four', 'July'];
+  List<String> list6 = <String>[
+    'One',
+    'Two',
+    'Three',
+    'Four',
+    'All Distributors'
+  ];
+
+  String dropdownValue = "All Distributors";
+  String dropdownValue2 = "July";
+  String dropdownValue3 = "All Distributors";
+  String dropdownValue4 = "December";
+  String dropdownValue5 = "July";
+  String dropdownValue6 = "All Distributors";
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: MediaQuery.of(context).size.width,
+      height: MediaQuery.of(context).size.height,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            SizedBox(
+              height: 15,
+            ),
+            Container(
+              margin: EdgeInsets.symmetric(horizontal: 15),
+              width: MediaQuery.of(context).size.width,
+              height: 200,
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10), color: Colors.white),
+              child: Column(
+                children: [
+                  SizedBox(
+                    height: 10,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 15),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        Text(
+                          Strings.saleschart,
+                          style: TextStyle(
+                              fontFamily: "Poppins-Regular",
+                              fontWeight: FontWeight.bold,
+                              color: Colors.grey.shade800,
+                              fontSize: 14),
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  DottedLine(
+                    direction: Axis.horizontal,
+                    lineLength: double.infinity,
+                    lineThickness: 1.1,
+                    dashLength: 4.0,
+                    dashColor: const Color(0xffAD8D14).withOpacity(.5),
+                    dashRadius: 0.0,
+                    dashGapLength: 4.0,
+                    dashGapRadius: 0.0,
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Container(
+                        height: 25,
+                        width: 130,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(3),
+                            border:
+                                Border.all(color: colorPrimary.withOpacity(.4)),
+                            color: Color(0xffEDE7D1)),
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 10),
+                          child: DropdownButton(
+                            // Initial Value
+                            value: dropdownValue,
+                            style: TextStyle(
+                                fontFamily: "Poppins-Regular",
+                                fontSize: 12,
+                                color: Colors.grey.shade800),
+
+                            // Down Arrow Icon
+                            icon: Container(
+                                margin: EdgeInsets.only(left: 10),
+                                child: const Icon(
+                                  Icons.keyboard_arrow_down,
+                                  size: 20,
+                                )),
+                            items: list
+                                .map<DropdownMenuItem<String>>((String value) {
+                              return DropdownMenuItem<String>(
+                                value: value,
+                                child: Text(value),
+                              );
+                            }).toList(),
+
+                            // Array list of items
+                            onChanged: (String? value) {
+                              // This is called when the user selects an item.
+                              setState(() {
+                                dropdownValue = value!;
+                              });
+                            },
+                            // After selecting the desired option,it will
+                            // change button value to selected value
+                          ),
+                        ),
+                      ),
+                      Container(
+                        margin: EdgeInsets.symmetric(horizontal: 10),
+                        height: 25,
+                        width: 80,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(3),
+                            border:
+                                Border.all(color: colorPrimary.withOpacity(.4)),
+                            color: Color(0xffEDE7D1)),
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 10),
+                          child: DropdownButton(
+                            // Initial Value
+                            value: dropdownValue2,
+                            style: TextStyle(
+                                fontFamily: "Poppins-Regular",
+                                fontSize: 12,
+                                color: Colors.grey.shade800),
+
+                            // Down Arrow Icon
+                            icon: Container(
+                                margin: EdgeInsets.only(left: 10),
+                                child: const Icon(
+                                  Icons.keyboard_arrow_down,
+                                  size: 20,
+                                )),
+                            items: list2
+                                .map<DropdownMenuItem<String>>((String val) {
+                              return DropdownMenuItem<String>(
+                                value: val,
+                                child: Text(val),
+                              );
+                            }).toList(),
+
+                            // Array list of items
+                            onChanged: (String? val) {
+                              // This is called when the user selects an item.
+                              setState(() {
+                                dropdownValue2 = val!;
+                              });
+                            },
+                            // After selecting the desired option,it will
+                            // change button value to selected value
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+                  SizedBox(
+                    height: 20,
+                  ),
+                  LineGraph()
+                ],
+              ),
+            ),
+            SizedBox(
+              height: 20,
+            ),
+            Container(
+              margin: EdgeInsets.symmetric(horizontal: 15),
+              width: MediaQuery.of(context).size.width,
+              height: 290,
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10), color: Colors.white),
+              child: Column(
+                children: [
+                  SizedBox(
+                    height: 10,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 15),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        Text(
+                          Strings.collectionchart,
+                          style: TextStyle(
+                              fontFamily: "Poppins-Regular",
+                              fontWeight: FontWeight.bold,
+                              color: Colors.grey.shade800,
+                              fontSize: 14),
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  DottedLine(
+                    direction: Axis.horizontal,
+                    lineLength: double.infinity,
+                    lineThickness: 1.1,
+                    dashLength: 4.0,
+                    dashColor: const Color(0xffAD8D14).withOpacity(.5),
+                    dashRadius: 0.0,
+                    dashGapLength: 4.0,
+                    dashGapRadius: 0.0,
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Container(
+                        height: 25,
+                        width: 130,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(3),
+                            border:
+                                Border.all(color: colorPrimary.withOpacity(.4)),
+                            color: Color(0xffEDE7D1)),
+                        child: Padding(
+                          padding: EdgeInsets.only(left: 10),
+                          child: DropdownButtonHideUnderline(
+                            child: DropdownButton(
+                              // Initial Value
+                              value: dropdownValue3,
+                              style: TextStyle(
+                                  fontFamily: "Poppins-Regular",
+                                  fontSize: 12,
+                                  color: Colors.grey.shade800),
+
+                              // Down Arrow Icon
+                              icon: Container(
+                                  margin: EdgeInsets.only(left: 10),
+                                  child: const Icon(
+                                    Icons.keyboard_arrow_down,
+                                    size: 20,
+                                  )),
+                              items: list3.map<DropdownMenuItem<String>>(
+                                  (String value3) {
+                                return DropdownMenuItem<String>(
+                                  value: value3,
+                                  child: Text(value3),
+                                );
+                              }).toList(),
+
+                              // Array list of items
+                              onChanged: (String? value3) {
+                                // This is called when the user selects an item.
+                                setState(() {
+                                  dropdownValue3 = value3!;
+                                });
+                              },
+                              // After selecting the desired option,it will
+                              // change button value to selected value
+                            ),
+                          ),
+                        ),
+                      ),
+                      Container(
+                        margin: EdgeInsets.symmetric(horizontal: 10),
+                        height: 25,
+                        width: 110,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(3),
+                            border:
+                                Border.all(color: colorPrimary.withOpacity(.4)),
+                            color: Color(0xffEDE7D1)),
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 10),
+                          child: DropdownButtonHideUnderline(
+                            child: DropdownButton(
+                              // Initial Value
+                              value: dropdownValue4,
+                              style: TextStyle(
+                                  fontFamily: "Poppins-Regular",
+                                  fontSize: 12,
+                                  color: Colors.grey.shade800),
+
+                              // Down Arrow Icon
+                              icon: Container(
+                                  margin: EdgeInsets.only(right: 5),
+                                  child: const Icon(
+                                    Icons.keyboard_arrow_down,
+                                    size: 20,
+                                  )),
+                              items: list4
+                                  .map<DropdownMenuItem<String>>((String val4) {
+                                return DropdownMenuItem<String>(
+                                  value: val4,
+                                  child: Text(val4),
+                                );
+                              }).toList(),
+
+                              // Array list of items
+                              onChanged: (String? val4) {
+                                // This is called when the user selects an item.
+                                setState(() {
+                                  dropdownValue4 = val4!;
+                                });
+                              },
+                              // After selecting the desired option,it will
+                              // change button value to selected value
+                            ),
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+                  SizedBox(
+                    height: 20,
+                  ),
+                  Container(
+                    margin: EdgeInsets.symmetric(horizontal: 15),
+                    width: MediaQuery.of(context).size.width,
+                    height: 35,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(5),
+                      color: Color(0xffEDE7D1).withOpacity(.7),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(3),
+                            color: colorPrimary,
+                          ),
+                          width: 60,
+                          height: 25,
+                          child: Center(
+                              child: Text(
+                            "Cash",
+                            style: TextStyle(
+                                color: Colors.white,
+                                fontFamily: "Poppins-Regular"),
+                          )),
+                        ),
+                        SizedBox(
+                          width: 10,
+                        ),
+                        InkWell(
+                          onTap: () {},
+                          child: Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(3),
+                            ),
+                            width: 60,
+                            height: 25,
+                            child: Center(
+                                child: Text(
+                              "Cheque",
+                              style: TextStyle(
+                                  color: colorPrimary,
+                                  fontFamily: "Poppins-Regular"),
+                            )),
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
+                  SizedBox(
+                    height: 20,
+                  ),
+                  Container(
+                      margin: EdgeInsets.symmetric(horizontal: 15),
+                      height: 120,
+                      width: MediaQuery.of(context).size.width,
+                      child: BarChartItems())
+                ],
+              ),
+            ),
+            SizedBox(
+              height: 20,
+            ),
+            Container(
+              margin: EdgeInsets.symmetric(horizontal: 15),
+              width: MediaQuery.of(context).size.width,
+              height: 235,
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10), color: Colors.white),
+              child: Column(
+                children: [
+                  SizedBox(
+                    height: 10,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 15),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        Text(
+                          Strings.outlesschart,
+                          style: TextStyle(
+                              fontFamily: "Poppins-Regular",
+                              fontWeight: FontWeight.bold,
+                              color: Colors.grey.shade800,
+                              fontSize: 14),
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  DottedLine(
+                    direction: Axis.horizontal,
+                    lineLength: double.infinity,
+                    lineThickness: 1.1,
+                    dashLength: 4.0,
+                    dashColor: const Color(0xffAD8D14).withOpacity(.5),
+                    dashRadius: 0.0,
+                    dashGapLength: 4.0,
+                    dashGapRadius: 0.0,
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Container(
+                        height: 25,
+                        width: 130,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(3),
+                            border:
+                                Border.all(color: colorPrimary.withOpacity(.4)),
+                            color: Color(0xffEDE7D1)),
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 10),
+                          child: DropdownButtonHideUnderline(
+                            child: DropdownButton(
+                              // Initial Value
+                              value: dropdownValue6,
+                              style: TextStyle(
+                                  fontFamily: "Poppins-Regular",
+                                  fontSize: 12,
+                                  color: Colors.grey.shade800),
+
+                              // Down Arrow Icon
+                              icon: Container(
+                                  margin: EdgeInsets.only(left: 10),
+                                  child: const Icon(
+                                    Icons.keyboard_arrow_down,
+                                    size: 20,
+                                  )),
+                              items: list6.map<DropdownMenuItem<String>>(
+                                  (String value6) {
+                                return DropdownMenuItem<String>(
+                                  value: value6,
+                                  child: Text(value6),
+                                );
+                              }).toList(),
+
+                              // Array list of items
+                              onChanged: (String? value6) {
+                                // This is called when the user selects an item.
+                                setState(() {
+                                  dropdownValue6 = value6!;
+                                });
+                              },
+                              // After selecting the desired option,it will
+                              // change button value to selected value
+                            ),
+                          ),
+                        ),
+                      ),
+                      Container(
+                        margin: EdgeInsets.symmetric(horizontal: 10),
+                        height: 25,
+                        width: 80,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(3),
+                            border:
+                                Border.all(color: colorPrimary.withOpacity(.4)),
+                            color: Color(0xffEDE7D1)),
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 10),
+                          child: DropdownButtonHideUnderline(
+                            child: DropdownButton(
+                              // Initial Value
+                              value: dropdownValue5,
+                              style: TextStyle(
+                                  fontFamily: "Poppins-Regular",
+                                  fontSize: 12,
+                                  color: Colors.grey.shade800),
+
+                              // Down Arrow Icon
+                              icon: Container(
+                                  margin: EdgeInsets.only(left: 10),
+                                  child: const Icon(
+                                    Icons.keyboard_arrow_down,
+                                    size: 20,
+                                  )),
+                              items: list5
+                                  .map<DropdownMenuItem<String>>((String val5) {
+                                return DropdownMenuItem<String>(
+                                  value: val5,
+                                  child: Text(val5),
+                                );
+                              }).toList(),
+
+                              // Array list of items
+                              onChanged: (String? val5) {
+                                // This is called when the user selects an item.
+                                setState(() {
+                                  dropdownValue5 = val5!;
+                                });
+                              },
+                              // After selecting the desired option,it will
+                              // change button value to selected value
+                            ),
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+                  SizedBox(
+                    height: 20,
+                  ),
+                  Container(
+                    margin: EdgeInsets.symmetric(horizontal: 10),
+                    width: MediaQuery.of(context).size.width,
+                    height: 130,
+                    child: PieCharts(),
+                  )
+                ],
+              ),
+            ),
+            SizedBox(
+              height: 20,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

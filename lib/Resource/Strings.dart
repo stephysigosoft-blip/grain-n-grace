@@ -10,12 +10,15 @@ class Strings {
   static const String paymentby = "Payment By";
   static const String itemwiseforcast = "Itemwise Forecast";
   static const String viewproductdemo = "ViewProduct Demo";
+  static const String outlesschart = "Outlets Chart";
   static const String customerlist = "Customer List";
   static const String leaves = "Leaves";
   static const String addnewproductdemo = "Add NewProduct Demo";
   static const String add = "Add";
   static const String expense = "Expense";
+  static const String saleschart = "Sales Chart";
   static const String logout = "LogOut";
+  static const String collectionchart = "Collection Chart";
   static const String addnewtxt = "Add New";
   static const String chefperfomence = "Chef Performance";
   static const String view1 = "View";

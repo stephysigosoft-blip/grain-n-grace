@@ -1,13 +1,12 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
 
-import '../../Resource/Strings.dart';
+import '../../../Resource/Strings.dart';
 
-class EmployeeItems extends StatelessWidget {
-  const EmployeeItems({Key? key}) : super(key: key);
+class ChefItems extends StatelessWidget {
+  const ChefItems({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +19,7 @@ class EmployeeItems extends StatelessWidget {
               Container(
                   margin: EdgeInsets.only(left: 55),
                   child: Text(
-                    Strings.dailyAttendance,
+                    Strings.addnewproductdemo,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
                         color: Color(0xff554625),
@@ -30,7 +29,7 @@ class EmployeeItems extends StatelessWidget {
           ),
         ),
         SizedBox(
-          height: 15,
+          height: 20,
         ),
         InkWell(
           onTap: (() {}),
@@ -39,7 +38,7 @@ class EmployeeItems extends StatelessWidget {
               Container(
                   margin: EdgeInsets.only(left: 55),
                   child: Text(
-                    Strings.addnewleaveapplication,
+                    Strings.viewproductdemo,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
                         color: Color(0xff554625),
@@ -49,7 +48,7 @@ class EmployeeItems extends StatelessWidget {
           ),
         ),
         SizedBox(
-          height: 15,
+          height: 20,
         ),
         InkWell(
           onTap: (() {}),
@@ -58,45 +57,7 @@ class EmployeeItems extends StatelessWidget {
               Container(
                   margin: EdgeInsets.only(left: 55),
                   child: Text(
-                    Strings.viewleaveapplication,
-                    style: TextStyle(
-                        fontFamily: "Poppins-Regular",
-                        color: Color(0xff554625),
-                        fontSize: 12),
-                  )),
-            ],
-          ),
-        ),
-        SizedBox(
-          height: 15,
-        ),
-        InkWell(
-          onTap: (() {}),
-          child: Row(
-            children: [
-              Container(
-                  margin: EdgeInsets.only(left: 55),
-                  child: Text(
-                    Strings.viewRoutPlan,
-                    style: TextStyle(
-                        fontFamily: "Poppins-Regular",
-                        color: Color(0xff554625),
-                        fontSize: 12),
-                  )),
-            ],
-          ),
-        ),
-        SizedBox(
-          height: 15,
-        ),
-        InkWell(
-          onTap: (() {}),
-          child: Row(
-            children: [
-              Container(
-                  margin: EdgeInsets.only(left: 55),
-                  child: Text(
-                    Strings.todaysVisit,
+                    Strings.feedback,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
                         color: Color(0xff554625),
