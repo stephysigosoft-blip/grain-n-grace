@@ -12,10 +12,13 @@ class Strings {
   static const String viewproductdemo = "ViewProduct Demo";
   static const String outlesschart = "Outlets Chart";
   static const String customerlist = "Customer List";
+  static const String lastoneyear = "Last 1 Year";
   static const String leaves = "Leaves";
   static const String addnewproductdemo = "Add NewProduct Demo";
   static const String add = "Add";
   static const String expense = "Expense";
+  static const String lastonemonth = "Last 1 Month";
+  static const String lastthreemonth = "Last 3 Month";
   static const String saleschart = "Sales Chart";
   static const String logout = "LogOut";
   static const String collectionchart = "Collection Chart";
@@ -138,7 +141,7 @@ class Strings {
   static const String paymentView = "payment view";
 
   static const String company = "Company";
-  static const String customerGroup = "Customer group";
+  static const String customerGroup = "Customer Group";
   static const String takeSnapshotCheque = "Take a snapshot of cheque";
   static const String taxID = "Tax ID";
   static const String distributerName1 = "Distributor Name";

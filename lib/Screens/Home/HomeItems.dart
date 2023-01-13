@@ -408,6 +408,7 @@ class _HomeItemsState extends State<HomeItems> {
                             ),
                             width: 60,
                             height: 25,
+                            // ignore: prefer_const_constructors
                             child: Center(
                                 child: Text(
                               "Cheque",
