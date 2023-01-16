@@ -7,6 +7,7 @@ class Strings {
   static const String name = "Name";
   static const String hotalbill = "Hotel Bill";
   static const String employeeid = "Employee ID";
+  static const String newcompetitoranalysis = "New Competitor Analysis";
   static const String series = "Series";
   static const String leavetype = "leave Type";
   static const String viewProductDemofeedback = "View Product Demo Feedback";
