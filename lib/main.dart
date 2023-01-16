@@ -23,6 +23,7 @@ import 'package:grain_n_grace/Screens/Stock/ViewStockReturn.dart';
 import 'package:grain_n_grace/Screens/TodaysVisit/TodaysVisit.dart';
 import 'package:grain_n_grace/Screens/TodaysVisit/TodaysVisitAdd.dart';
 import 'package:grain_n_grace/Screens/ViewLeaveApplication.dart/ViewLeaveApp.dart';
+import 'package:grain_n_grace/Screens/ViewProductDemo/ProductDemoFeedback.dart';
 import 'package:grain_n_grace/Screens/ViewRoutePlan/ViewRoutePlan.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
@@ -80,7 +81,7 @@ class MyApp extends StatelessWidget {
       ),
       initialRoute: isInDebugMode ? Splash.routeName : Splash.routeName,
       routes: {
-        Splash.routeName: (context) => ViewProductDemo(),
+        Splash.routeName: (context) => ProductDemoFeedBack(),
 
         // Splash.routeName: (context) => CustomerDetails(),
 

@@ -62,6 +62,7 @@ class Strings {
   static const String paswd = "Password";
   static const String password = "Set Password";
   static const String NewProductDemo = "New Product Demo";
+  static const String productdemofeedback = "Product Demo feedback";
   static const String chef = "Chef";
   static const String chefname = "Chef Name";
   static const String dashboard = "Dashboard";
