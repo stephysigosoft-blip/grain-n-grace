@@ -59,6 +59,7 @@ class Strings {
   static const String paswd = "Password";
   static const String password = "Set Password";
   static const String chef = "Chef";
+  static const String chefname = "Chef Name";
   static const String dashboard = "Dashboard";
   static const String enterpswd = 'Please Enter Password';
   static const String welcomronald = "Welcome Ronald!";
@@ -225,15 +226,14 @@ class Strings {
   static const monthlyAttendance = "Monthly Attendance";
   static const attendance = "Attendance";
   static const primaryAddress = "Primary Address";
-  static const primaryphonenumber ="Primary Phone Number";
+  static const primaryphonenumber = "Primary Phone Number";
   static const phonenumber = "Phone Number";
   static const salesperson = "Sales Person";
   static const reportto = "Report To";
   static const state = "State";
   static const target = "Target";
   static const achieved = "Achieved";
-  static const variance ="Variance";
+  static const variance = "Variance";
   static const forecastquantity = 'Forecast Quantity';
   static const achievedquantity = 'Achieved Quantity';
-
 }

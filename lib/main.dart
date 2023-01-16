@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:grain_n_grace/Screens/404Error/404Error.dart';
+import 'package:grain_n_grace/Screens/ChefPerfomance/ChefPerfomence.dart';
 import 'package:grain_n_grace/Screens/CollectionOfPayment/CollectionOfPaymentCash.dart';
 
 import 'package:grain_n_grace/Screens/DailyConsolidation/DailyConsolidation.dart';
@@ -76,9 +77,7 @@ class MyApp extends StatelessWidget {
       ),
       initialRoute: isInDebugMode ? Splash.routeName : Splash.routeName,
       routes: {
-        Splash.routeName: (context) => ExpensePage(),
-
-        Splash.routeName: (context) => ItemWiseForecast(),
+        Splash.routeName: (context) => ChefPerfomence(),
 
         // Splash.routeName: (context) => CustomerDetails(),
 
