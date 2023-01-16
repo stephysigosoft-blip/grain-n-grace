@@ -1,3 +1,5 @@
+import 'package:grain_n_grace/Screens/NewProductDemo/NewProductDemo.dart';
+
 class Strings {
   static const String appname = "Grain n Grace";
   static const String ok = "Ok";
@@ -8,6 +10,7 @@ class Strings {
   static const String series = "Series";
   static const String leavetype = "leave Type";
 
+  static const String demonstratedate = "Demonstrated Date";
   static const String Internetxerox = "Internet/xerox";
 
   static const String couriersothers = "Couriers/Others";
@@ -58,6 +61,7 @@ class Strings {
   static const String continuewithphone = 'Login with password';
   static const String paswd = "Password";
   static const String password = "Set Password";
+  static const String NewProductDemo = "New Product Demo";
   static const String chef = "Chef";
   static const String chefname = "Chef Name";
   static const String dashboard = "Dashboard";
@@ -169,6 +173,8 @@ class Strings {
   static const String newSecondaryCustomer = "New Secondary Customer";
   static const String newexpensereimbursement = "New Expense Reimbursement";
   static const String customerName = "Customer Name";
+  static const String customerNamep = "Customer Name (Primary Customer)";
+  static const String customerNamesec = "Customer Name (Secondary Customer)";
   static const String paymenttxt = "Payment";
   static const String monthlyattendance = "Monthly Attendance";
   static const String salesorder = "Sales Order";
