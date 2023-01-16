@@ -46,6 +46,7 @@ import 'Screens/PrimaryCustomer/ViewPrimarySales.dart';
 import 'Screens/SecondaryCustomer/NewSecondaryCustomer.dart';
 import 'Screens/Splash/Splash.dart';
 
+import 'Screens/ViewProductDemo/ViewProductDemo.dart';
 import 'Utils/Utils.dart';
 
 void main() {
@@ -79,7 +80,7 @@ class MyApp extends StatelessWidget {
       ),
       initialRoute: isInDebugMode ? Splash.routeName : Splash.routeName,
       routes: {
-        Splash.routeName: (context) => NewProductDemo(),
+        Splash.routeName: (context) => ViewProductDemo(),
 
         // Splash.routeName: (context) => CustomerDetails(),
 
