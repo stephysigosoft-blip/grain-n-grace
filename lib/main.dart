@@ -23,6 +23,7 @@ import 'package:grain_n_grace/Screens/Stock/LiveStock.dart';
 import 'package:grain_n_grace/Screens/Stock/ViewStockReturn.dart';
 import 'package:grain_n_grace/Screens/TodaysVisit/TodaysVisit.dart';
 import 'package:grain_n_grace/Screens/TodaysVisit/TodaysVisitAdd.dart';
+import 'package:grain_n_grace/Screens/ViewCompetitorAnalysis/ViewCompetitorAnalysis.dart';
 import 'package:grain_n_grace/Screens/ViewLeaveApplication.dart/ViewLeaveApp.dart';
 import 'package:grain_n_grace/Screens/ViewProductDemo/ProductDemoFeedback.dart';
 import 'package:grain_n_grace/Screens/ViewProductDemoFeedBack/ViewProductDemoFeedback.dart';
@@ -83,7 +84,7 @@ class MyApp extends StatelessWidget {
       ),
       initialRoute: isInDebugMode ? Splash.routeName : Splash.routeName,
       routes: {
-        Splash.routeName: (context) => NewCompetitorAnalysis()
+        Splash.routeName: (context) => ViewCompetitorAnalysis()
 
         // Splash.routeName: (context) => CustomerDetails(),
 
