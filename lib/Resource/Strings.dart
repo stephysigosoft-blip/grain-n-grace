@@ -9,6 +9,7 @@ class Strings {
   static const String employeeid = "Employee ID";
   static const String series = "Series";
   static const String leavetype = "leave Type";
+  static const String viewProductDemofeedback = "View Product Demo Feedback";
 
   static const String demonstratedate = "Demonstrated Date";
   static const String Internetxerox = "Internet/xerox";
