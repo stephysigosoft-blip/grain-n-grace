@@ -4,6 +4,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/get_navigation.dart';
 
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
@@ -395,7 +397,7 @@ class _ReviewFeedbackState extends State<ReviewFeedback> {
                                 borderRadius: BorderRadius.circular(50.0),
                                 // side: BorderSide(color: colorPrimary),
                               ))),
-                          onPressed: () => {Navigator.pop(context)}),
+                          onPressed: () => {Get.back()}),
                     ),
                   ),
                   SizedBox(
@@ -404,8 +406,7 @@ class _ReviewFeedbackState extends State<ReviewFeedback> {
                   Expanded(
                       child: GradientButton(
                           onPressed: () {
-                            // Navigator.push(
-                            //     context, MaterialPageRoute(builder: (context) => TrackDelivery()));
+
                           },
                           height: 40,
                           borderRadius: BorderRadius.circular(20),

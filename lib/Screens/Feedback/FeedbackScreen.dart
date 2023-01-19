@@ -2,6 +2,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/get_navigation.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
@@ -10,6 +12,7 @@ import '../../Resource/colors.dart';
 
 import '../Notifications/NotificationsListing.dart';
 import '../Widgets/GradientButton.dart';
+import 'ReviewFeedback.dart';
 
 class FeedbackScreen extends StatefulWidget {
   const FeedbackScreen({Key? key}) : super(key: key);
@@ -535,7 +538,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                                     borderRadius: BorderRadius.circular(50.0),
                                     // side: BorderSide(color: colorPrimary),
                                   ))),
-                              onPressed: () => {Navigator.pop(context)}),
+                              onPressed: () => {Get.to(ReviewFeedback())}),
                         ),
                       ),
                       SizedBox(
@@ -544,8 +547,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                       Expanded(
                           child: GradientButton(
                               onPressed: () {
-                                // Navigator.push(
-                                //     context, MaterialPageRoute(builder: (context) => TrackDelivery()));
+
                               },
                               height: 40,
                               borderRadius: BorderRadius.circular(20),

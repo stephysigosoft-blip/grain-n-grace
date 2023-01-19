@@ -3,8 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/get_navigation.dart';
 
 import '../../../Resource/Strings.dart';
+import '../../CollectionOfPayment/CollectionOfPaymentCash.dart';
+import '../../Entry/Entry.dart';
+import '../../PaymentOutStanding/PaymentOutStanding.dart';
+import '../../ViewLeaveApplication/ViewLeaveApplication.dart';
 
 class PaymentItems extends StatelessWidget {
   const PaymentItems({Key? key}) : super(key: key);
@@ -14,7 +20,9 @@ class PaymentItems extends StatelessWidget {
     return Column(
       children: [
         InkWell(
-          onTap: (() {}),
+          onTap: (() {
+            Get.to(Entry());
+          }),
           child: Row(
             children: [
               Container(
@@ -33,7 +41,9 @@ class PaymentItems extends StatelessWidget {
           height: 20,
         ),
         InkWell(
-          onTap: (() {}),
+          onTap: (() {
+            Get.to(CollectionOfPayment());
+          }),
           child: Row(
             children: [
               Container(
@@ -52,7 +62,9 @@ class PaymentItems extends StatelessWidget {
           height: 20,
         ),
         InkWell(
-          onTap: (() {}),
+          onTap: (() {
+            Get.to(PaymentOutStanding());
+          }),
           child: Row(
             children: [
               Container(

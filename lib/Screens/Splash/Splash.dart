@@ -6,10 +6,13 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/get_navigation.dart';
 
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../../Utils/Utils.dart';
+import '../Login/Login.dart';
 
 
 
@@ -45,10 +48,9 @@ class _SplashState extends State<Splash> {
       // );
     }
     else {
-     /* Timer(Duration(seconds: 3),
+     Timer(Duration(seconds: 3),
               () =>
-          Navigator.pushReplacement(
-              context, MaterialPageRoute(builder: (context) => SelectLanguage())));*/
+           Get.offAll(Login()));
 
     }
 

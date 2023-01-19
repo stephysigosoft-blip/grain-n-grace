@@ -7,8 +7,8 @@ import 'package:grain_n_grace/Resource/Strings.dart';
 import 'package:grain_n_grace/Resource/colors.dart';
 import 'package:sizer/sizer.dart';
 
-class EntryPage extends StatelessWidget {
-  const EntryPage({Key? key}) : super(key: key);
+class Entry extends StatelessWidget {
+  const Entry({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

@@ -8,8 +8,8 @@ import 'package:sizer/sizer.dart';
 
 import '../../Resource/colors.dart';
 
-class NewExpenseReimburment extends StatelessWidget {
-  const NewExpenseReimburment({Key? key}) : super(key: key);
+class NewExpenseReimbursment extends StatelessWidget {
+  const NewExpenseReimbursment({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

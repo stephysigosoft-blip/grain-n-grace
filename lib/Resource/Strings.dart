@@ -1,4 +1,4 @@
-import 'package:grain_n_grace/Screens/NewProductDemo/NewProductDemo.dart';
+import 'package:grain_n_grace/Screens/ProductDemo/NewProductDemo.dart';
 
 class Strings {
   static const String appname = "Grain n Grace";

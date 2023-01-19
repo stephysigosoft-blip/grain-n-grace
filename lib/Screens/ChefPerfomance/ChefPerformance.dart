@@ -13,12 +13,12 @@ import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../Widgets/GradientButton.dart';
 
-class ChefPerfomence extends StatefulWidget {
+class ChefPerformance extends StatefulWidget {
   @override
-  State<ChefPerfomence> createState() => _ChefPerfomenceState();
+  State<ChefPerformance> createState() => _ChefPerformanceState();
 }
 
-class _ChefPerfomenceState extends State<ChefPerfomence> {
+class _ChefPerformanceState extends State<ChefPerformance> {
   bool visible = true;
 
   String month_Controller = "01 Jan 2023";

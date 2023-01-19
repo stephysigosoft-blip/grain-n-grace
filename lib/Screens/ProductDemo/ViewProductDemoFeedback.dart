@@ -4,19 +4,50 @@ import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
-import 'package:grain_n_grace/Resource/Strings.dart';
-import 'package:grain_n_grace/Screens/ViewCompetitorAnalysis/CompetitorTileList.dart';
+import 'package:grain_n_grace/Resource/colors.dart';
+import 'package:grain_n_grace/Screens/ProductDemo/CustomFeedbackList.dart';
+import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
-import '../../Resource/colors.dart';
+import '../../Resource/Strings.dart';
+import '../Notifications/NotificationsListing.dart';
 
-class ViewCompetitorAnalysis extends StatelessWidget {
-  const ViewCompetitorAnalysis({Key? key}) : super(key: key);
+class ViewProductDemoFeedBack extends StatefulWidget {
+  const ViewProductDemoFeedBack({Key? key}) : super(key: key);
+
+  @override
+  State<ViewProductDemoFeedBack> createState() =>
+      _ViewProductDemoFeedBackState();
+}
+
+class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
+  bool visible = true;
+  String month_Controller = "01 Jan 2023";
+  bool loading = true;
+
+  String month = '';
+  Future<void> _selectMonth(BuildContext context) async {
+    final DateTime? d = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now().subtract(Duration(days: 1)),
+      firstDate: DateTime(1900),
+      lastDate: DateTime.now().add(Duration(days: 1000)),
+    );
+    if (d != null)
+      // ignore: curly_braces_in_flow_control_structures
+      setState(() {
+        month = DateFormat('yyyy-MM-dd').format(d);
+        // _dateOfRegistration = new DateFormat.yMMMMd("en_US").format(d);
+        month_Controller = DateFormat('dd MMM yyyy').format(d);
+        print(month);
+      });
+  }
 
   @override
   Widget build(BuildContext context) {
     return Sizer(
       builder: (context, orientation, deviceType) => Scaffold(
+        backgroundColor: bgGray,
         appBar: AppBar(
           backgroundColor: colorPrimary,
           titleSpacing: 0,
@@ -31,8 +62,8 @@ class ViewCompetitorAnalysis extends StatelessWidget {
               color: Colors.white,
             ),
           ),
-          title: Text(
-            Strings.viewCompetitorAnalysis,
+          title: const Text(
+            Strings.viewProductDemofeedback,
             style: TextStyle(
                 color: Colors.white,
                 fontSize: 18,
@@ -42,12 +73,12 @@ class ViewCompetitorAnalysis extends StatelessWidget {
           actions: [
             InkWell(
               onTap: () {
-                // Navigator.of(context).push(MaterialPageRoute(
-                //   builder: (context) => NotificationsListing(),
-                // ));
+                Navigator.of(context).push(MaterialPageRoute(
+                  builder: (context) => const NotificationsListing(),
+                ));
               },
               child: Container(
-                margin: EdgeInsets.only(right: 15),
+                margin: const EdgeInsets.only(right: 15),
                 child: Image.asset(
                   'lib/Assets/Images/bell.png',
                   width: 25,
@@ -57,7 +88,6 @@ class ViewCompetitorAnalysis extends StatelessWidget {
             )
           ],
         ),
-        backgroundColor: bgGray,
         body: Container(
           width: MediaQuery.of(context).size.width,
           height: MediaQuery.of(context).size.height,
@@ -65,6 +95,131 @@ class ViewCompetitorAnalysis extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
+                SizedBox(
+                  height: 20,
+                ),
+                Container(
+                  margin: EdgeInsets.symmetric(horizontal: 15),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: InkWell(
+                          onTap: () {
+                            _selectMonth(context);
+                          },
+                          child: Container(
+                            width: 100,
+                            height: 45,
+                            decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(100),
+                                border:
+                                    Border.all(color: Colors.grey.shade400)),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Column(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.only(left: 20),
+                                      child: Text(
+                                        Strings.fromdate,
+                                        style: TextStyle(
+                                            color: Colors.grey.shade600,
+                                            fontFamily: 'Poppins-Regular',
+                                            fontSize: 12),
+                                      ),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.only(left: 20),
+                                      child: Text(
+                                        month_Controller,
+                                        style: TextStyle(
+                                            fontFamily: 'Poppins-Regular',
+                                            fontSize: 13,
+                                            color: Colors.grey.shade800,
+                                            fontWeight: FontWeight.bold),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                IconButton(
+                                    onPressed: () {
+                                      _selectMonth(context);
+                                    },
+                                    icon: Icon(
+                                      Icons.calendar_today_outlined,
+                                      color: Colors.grey.shade700,
+                                    ))
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        width: 10,
+                      ),
+                      Expanded(
+                        child: InkWell(
+                          onTap: () {
+                            _selectMonth(context);
+                          },
+                          child: Container(
+                            width: 180,
+                            height: 45,
+                            decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(100),
+                                border:
+                                    Border.all(color: Colors.grey.shade400)),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Column(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.only(left: 20),
+                                      child: Text(
+                                        Strings.todate,
+                                        style: TextStyle(
+                                            color: Colors.grey.shade600,
+                                            fontFamily: 'Poppins-Regular',
+                                            fontSize: 12),
+                                      ),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.only(left: 20),
+                                      child: Text(
+                                        month_Controller,
+                                        style: TextStyle(
+                                            fontFamily: 'Poppins-Regular',
+                                            fontSize: 13,
+                                            color: Colors.grey.shade800,
+                                            fontWeight: FontWeight.bold),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                IconButton(
+                                    onPressed: () {
+                                      _selectMonth(context);
+                                    },
+                                    icon: Icon(
+                                      Icons.calendar_today_outlined,
+                                      color: Colors.grey.shade700,
+                                    ))
+                              ],
+                            ),
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+                ),
                 SizedBox(
                   height: 10,
                 ),
@@ -102,7 +257,7 @@ class ViewCompetitorAnalysis extends StatelessWidget {
                       dropdownSearchDecoration: InputDecoration(
                         border: InputBorder.none,
                         label: Text(
-                          "Competitor Name",
+                          Strings.distributor_name,
                           style: TextStyle(
                               color: colorPrimary.withOpacity(0.5),
                               fontSize: 12,
@@ -120,20 +275,20 @@ class ViewCompetitorAnalysis extends StatelessWidget {
                       ),
                     ),
                     onChanged: print,
-                    selectedItem: "Competitor A",
+                    selectedItem: "Distributor A",
                   ),
                 ),
                 SizedBox(
                   height: 10,
                 ),
-                CompetitorTile(),
+                CustomFeedbackList(),
                 SizedBox(
                   height: 10,
                 ),
                 Container(
                   margin: const EdgeInsets.symmetric(horizontal: 15),
                   width: MediaQuery.of(context).size.width,
-                  height: 335,
+                  height: 210,
                   decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(10),
@@ -141,7 +296,7 @@ class ViewCompetitorAnalysis extends StatelessWidget {
                   child: Column(
                     children: [
                       const SizedBox(
-                        height: 5,
+                        height: 10,
                       ),
                       Column(
                         children: [
@@ -152,7 +307,7 @@ class ViewCompetitorAnalysis extends StatelessWidget {
                               children: [
                                 Container(
                                   width: 310,
-                                  height: 280,
+                                  height: 170,
                                   child: Column(
                                     children: [
                                       Row(
@@ -161,7 +316,7 @@ class ViewCompetitorAnalysis extends StatelessWidget {
                                         children: [
                                           RichText(
                                               text: TextSpan(
-                                                  text: Strings.companyName,
+                                                  text: "Primary Customer",
                                                   style: TextStyle(
                                                       fontFamily:
                                                           "Poppins-Regular",
@@ -170,7 +325,7 @@ class ViewCompetitorAnalysis extends StatelessWidget {
                                                       fontSize: 11),
                                                   children: [
                                                 TextSpan(
-                                                    text: "           :",
+                                                    text: "             :",
                                                     style: TextStyle(
                                                         color: Colors
                                                             .grey.shade900,
@@ -179,43 +334,7 @@ class ViewCompetitorAnalysis extends StatelessWidget {
                                               ])),
                                           const Text("   "),
                                           Text(
-                                            "company A",
-                                            style: TextStyle(
-                                                fontFamily: "Poppins-Regular",
-                                                color: Colors.grey.shade800,
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 11),
-                                          )
-                                        ],
-                                      ),
-                                      SizedBox(
-                                        height: 5,
-                                      ),
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                        children: [
-                                          RichText(
-                                              text: TextSpan(
-                                                  text: 'Competitor Type',
-                                                  style: TextStyle(
-                                                      fontFamily:
-                                                          "Poppins-Regular",
-                                                      color:
-                                                          Colors.grey.shade600,
-                                                      fontSize: 11),
-                                                  children: [
-                                                TextSpan(
-                                                    text: "           :",
-                                                    style: TextStyle(
-                                                        color: Colors
-                                                            .grey.shade900,
-                                                        fontWeight:
-                                                            FontWeight.bold))
-                                              ])),
-                                          const Text("   "),
-                                          Text(
-                                            "Type A",
+                                            "Customer A",
                                             style: TextStyle(
                                                 fontFamily: "Poppins-Regular",
                                                 color: Colors.grey.shade800,
@@ -225,114 +344,6 @@ class ViewCompetitorAnalysis extends StatelessWidget {
                                         ],
                                       ),
                                       const SizedBox(
-                                        height: 5,
-                                      ),
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                        children: [
-                                          RichText(
-                                              text: TextSpan(
-                                                  text: 'competitor name',
-                                                  style: TextStyle(
-                                                      fontFamily:
-                                                          "Poppins-Regular",
-                                                      color:
-                                                          Colors.grey.shade600,
-                                                      fontSize: 11),
-                                                  children: [
-                                                TextSpan(
-                                                    text: "         :",
-                                                    style: TextStyle(
-                                                        color: Colors
-                                                            .grey.shade900,
-                                                        fontWeight:
-                                                            FontWeight.bold))
-                                              ])),
-                                          const Text("   "),
-                                          Text(
-                                            "competitor name",
-                                            style: TextStyle(
-                                                fontFamily: "Poppins-Regular",
-                                                color: Colors.grey.shade800,
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 11),
-                                          )
-                                        ],
-                                      ),
-                                      SizedBox(
-                                        height: 5,
-                                      ),
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                        children: [
-                                          RichText(
-                                              text: TextSpan(
-                                                  text: 'Target Market',
-                                                  style: TextStyle(
-                                                      fontFamily:
-                                                          "Poppins-Regular",
-                                                      color:
-                                                          Colors.grey.shade600,
-                                                      fontSize: 11),
-                                                  children: [
-                                                TextSpan(
-                                                    text: "                :",
-                                                    style: TextStyle(
-                                                        color: Colors
-                                                            .grey.shade900,
-                                                        fontWeight:
-                                                            FontWeight.bold))
-                                              ])),
-                                          const Text("   "),
-                                          Text(
-                                            "market",
-                                            style: TextStyle(
-                                                fontFamily: "Poppins-Regular",
-                                                color: Colors.grey.shade800,
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 11),
-                                          )
-                                        ],
-                                      ),
-                                      SizedBox(
-                                        height: 5,
-                                      ),
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                        children: [
-                                          RichText(
-                                              text: TextSpan(
-                                                  text: 'Marketing Strategies',
-                                                  style: TextStyle(
-                                                      fontFamily:
-                                                          "Poppins-Regular",
-                                                      color:
-                                                          Colors.grey.shade600,
-                                                      fontSize: 11),
-                                                  children: [
-                                                TextSpan(
-                                                    text: "    :",
-                                                    style: TextStyle(
-                                                        color: Colors
-                                                            .grey.shade900,
-                                                        fontWeight:
-                                                            FontWeight.bold))
-                                              ])),
-                                          const Text("   "),
-                                          Text(
-                                            "strategies",
-                                            style: TextStyle(
-                                                fontFamily: "Poppins-Regular",
-                                                color: Colors.grey.shade800,
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 11),
-                                          )
-                                        ],
-                                      ),
-                                      SizedBox(
                                         height: 10,
                                       ),
                                       Row(
@@ -341,7 +352,43 @@ class ViewCompetitorAnalysis extends StatelessWidget {
                                         children: [
                                           RichText(
                                               text: TextSpan(
-                                                  text: "product And",
+                                                  text: "secondary Customer",
+                                                  style: TextStyle(
+                                                      fontFamily:
+                                                          "Poppins-Regular",
+                                                      color:
+                                                          Colors.grey.shade600,
+                                                      fontSize: 11),
+                                                  children: [
+                                                TextSpan(
+                                                    text: "        :",
+                                                    style: TextStyle(
+                                                        color: Colors
+                                                            .grey.shade900,
+                                                        fontWeight:
+                                                            FontWeight.bold))
+                                              ])),
+                                          const Text("   "),
+                                          Text(
+                                            "Customer B",
+                                            style: TextStyle(
+                                                fontFamily: "Poppins-Regular",
+                                                color: Colors.grey.shade800,
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: 11),
+                                          )
+                                        ],
+                                      ),
+                                      const SizedBox(
+                                        height: 10,
+                                      ),
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.start,
+                                        children: [
+                                          RichText(
+                                              text: TextSpan(
+                                                  text: Strings.date,
                                                   style: TextStyle(
                                                       fontFamily:
                                                           "Poppins-Regular",
@@ -351,107 +398,37 @@ class ViewCompetitorAnalysis extends StatelessWidget {
                                                   children: [
                                                 TextSpan(
                                                     text:
-                                                        "                   :",
-                                                    style: TextStyle(
-                                                        color: Colors
-                                                            .grey.shade900,
-                                                        fontWeight:
-                                                            FontWeight.bold)),
-                                                TextSpan(text: '\nServices')
-                                              ])),
-                                          const Text("   "),
-                                          Container(
-                                            margin: EdgeInsets.only(bottom: 15),
-                                            child: Text(
-                                              "products",
-                                              style: TextStyle(
-                                                  fontFamily: "Poppins-Regular",
-                                                  color: Colors.grey.shade800,
-                                                  fontWeight: FontWeight.bold,
-                                                  fontSize: 11),
-                                            ),
-                                          )
-                                        ],
-                                      ),
-                                      SizedBox(
-                                        height: 5,
-                                      ),
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                        children: [
-                                          RichText(
-                                              text: TextSpan(
-                                                  text: 'Pricing And Costs',
-                                                  style: TextStyle(
-                                                      fontFamily:
-                                                          "Poppins-Regular",
-                                                      color:
-                                                          Colors.grey.shade600,
-                                                      fontSize: 11),
-                                                  children: [
-                                                TextSpan(
-                                                    text: "          :",
+                                                        "                                       :",
                                                     style: TextStyle(
                                                         color: Colors
                                                             .grey.shade900,
                                                         fontWeight:
                                                             FontWeight.bold))
                                               ])),
-                                          const Text("   "),
-                                          Text(
-                                            "price",
-                                            style: TextStyle(
-                                                fontFamily: "Poppins-Regular",
-                                                color: Colors.grey.shade800,
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 11),
-                                          )
-                                        ],
-                                      ),
-                                      SizedBox(
-                                        height: 5,
-                                      ),
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                        children: [
-                                          RichText(
-                                              text: TextSpan(
-                                                  text: "competitor product-",
-                                                  style: TextStyle(
-                                                      fontFamily:
-                                                          "Poppins-Regular",
-                                                      color:
-                                                          Colors.grey.shade600,
-                                                      fontSize: 11),
-                                                  children: [
-                                                TextSpan(
-                                                    text: "    :",
-                                                    style: TextStyle(
-                                                        color: Colors
-                                                            .grey.shade900,
-                                                        fontWeight:
-                                                            FontWeight.bold)),
-                                                TextSpan(
-                                                    text: '\nwise off-take'),
-                                                TextSpan(text: '\nquantity')
-                                              ])),
-                                          const Text("   "),
+                                          const Text("  "),
                                           Container(
-                                            margin: EdgeInsets.only(bottom: 30),
-                                            child: Text(
-                                              "quantity",
-                                              style: TextStyle(
-                                                  fontFamily: "Poppins-Regular",
-                                                  color: Colors.grey.shade800,
-                                                  fontWeight: FontWeight.bold,
-                                                  fontSize: 11),
+                                            width: 70,
+                                            height: 25,
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(100),
+                                              color: Color(0xffBCFFCB),
+                                            ),
+                                            child: Center(
+                                              child: Text(
+                                                'APPROVED',
+                                                style: TextStyle(
+                                                    fontFamily:
+                                                        "Poppins-Regular",
+                                                    color: Colors.grey.shade800,
+                                                    fontWeight: FontWeight.bold,
+                                                    fontSize: 11),
+                                              ),
                                             ),
                                           )
                                         ],
                                       ),
-                                      SizedBox(
+                                      const SizedBox(
                                         height: 10,
                                       ),
                                       Row(
@@ -460,7 +437,7 @@ class ViewCompetitorAnalysis extends StatelessWidget {
                                         children: [
                                           RichText(
                                               text: TextSpan(
-                                                  text: "Social Media ",
+                                                  text: Strings.itemName,
                                                   style: TextStyle(
                                                       fontFamily:
                                                           "Poppins-Regular",
@@ -469,25 +446,96 @@ class ViewCompetitorAnalysis extends StatelessWidget {
                                                       fontSize: 11),
                                                   children: [
                                                 TextSpan(
-                                                    text: "                  :",
+                                                    text:
+                                                        "                           :",
                                                     style: TextStyle(
                                                         color: Colors
                                                             .grey.shade900,
                                                         fontWeight:
-                                                            FontWeight.bold)),
-                                                TextSpan(text: '\nPresence')
+                                                            FontWeight.bold))
                                               ])),
-                                          const Text("   "),
-                                          Container(
-                                            margin: EdgeInsets.only(bottom: 15),
-                                            child: Text(
-                                              "presence",
-                                              style: TextStyle(
-                                                  fontFamily: "Poppins-Regular",
-                                                  color: Colors.grey.shade800,
-                                                  fontWeight: FontWeight.bold,
-                                                  fontSize: 11),
-                                            ),
+                                          const Text("    "),
+                                          Text(
+                                            "Item",
+                                            style: TextStyle(
+                                                fontFamily: "Poppins-Regular",
+                                                color: Colors.grey.shade800,
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: 11),
+                                          )
+                                        ],
+                                      ),
+                                      const SizedBox(
+                                        height: 10,
+                                      ),
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.start,
+                                        children: [
+                                          RichText(
+                                              text: TextSpan(
+                                                  text: Strings.status,
+                                                  style: TextStyle(
+                                                      fontFamily:
+                                                          "Poppins-Regular",
+                                                      color:
+                                                          Colors.grey.shade600,
+                                                      fontSize: 11),
+                                                  children: [
+                                                TextSpan(
+                                                    text:
+                                                        "                                    :",
+                                                    style: TextStyle(
+                                                        color: Colors
+                                                            .grey.shade900,
+                                                        fontWeight:
+                                                            FontWeight.bold))
+                                              ])),
+                                          const Text("    "),
+                                          Text(
+                                            "Status",
+                                            style: TextStyle(
+                                                fontFamily: "Poppins-Regular",
+                                                color: Colors.grey.shade800,
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: 11),
+                                          )
+                                        ],
+                                      ),
+                                      const SizedBox(
+                                        height: 10,
+                                      ),
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.start,
+                                        children: [
+                                          RichText(
+                                              text: TextSpan(
+                                                  text: Strings.feedback,
+                                                  style: TextStyle(
+                                                      fontFamily:
+                                                          "Poppins-Regular",
+                                                      color:
+                                                          Colors.grey.shade600,
+                                                      fontSize: 11),
+                                                  children: [
+                                                TextSpan(
+                                                    text:
+                                                        "                              :",
+                                                    style: TextStyle(
+                                                        color: Colors
+                                                            .grey.shade900,
+                                                        fontWeight:
+                                                            FontWeight.bold))
+                                              ])),
+                                          const Text("    "),
+                                          Text(
+                                            Strings.feedback,
+                                            style: TextStyle(
+                                                fontFamily: "Poppins-Regular",
+                                                color: Colors.grey.shade800,
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: 11),
                                           )
                                         ],
                                       ),
@@ -497,7 +545,7 @@ class ViewCompetitorAnalysis extends StatelessWidget {
                                 InkWell(
                                   onTap: (() {}),
                                   child: Container(
-                                    margin: const EdgeInsets.only(bottom: 245),
+                                    margin: const EdgeInsets.only(bottom: 140),
                                     width: 30,
                                     height: 40,
                                     child: Column(
@@ -507,7 +555,7 @@ class ViewCompetitorAnalysis extends StatelessWidget {
                                       ],
                                     ),
                                   ),
-                                ),
+                                )
                               ],
                             ),
                           ),
@@ -521,53 +569,29 @@ class ViewCompetitorAnalysis extends StatelessWidget {
                             dashGapLength: 4.0,
                             dashGapRadius: 0.0,
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: 10,
                           ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Container(
-                                margin:
-                                    const EdgeInsets.symmetric(horizontal: 15),
-                                width: 45,
-                                height: 25,
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(
-                                      100,
-                                    ),
-                                    border:
-                                        Border.all(color: Colors.grey.shade400),
-                                    color: const Color(0xffEDE7D1)),
-                                child: Center(
-                                  child: Text(
-                                    Strings.edit,
-                                    style: TextStyle(
-                                        fontFamily: "Poppins-Regular",
-                                        fontSize: 12,
-                                        color: Colors.grey.shade800),
-                                  ),
-                                ),
-                              )
-                            ],
-                          )
                         ],
                       ),
                     ],
                   ),
                 ),
+                SizedBox(
+                  height: 10,
+                ),
                 ListView.builder(
-                  shrinkWrap: true,
-                  itemCount: 18,
-                  physics: NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) => Column(
                     children: [
                       SizedBox(
                         height: 10,
                       ),
-                      CompetitorTile()
+                      CustomFeedbackList(),
                     ],
                   ),
+                  itemCount: 18,
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
                 )
               ],
             ),

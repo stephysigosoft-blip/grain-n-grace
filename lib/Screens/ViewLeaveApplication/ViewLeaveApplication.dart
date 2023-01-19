@@ -3,12 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
-import 'package:grain_n_grace/Screens/ViewLeaveApplication.dart/CustomDetails.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
+import 'CustomDetails.dart';
 
 class ViewLeaveApplication extends StatefulWidget {
   const ViewLeaveApplication({Key? key}) : super(key: key);

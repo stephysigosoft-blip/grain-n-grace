@@ -1,6 +1,8 @@
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Screens/Widgets/GradientButton.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:sizer/sizer.dart';
@@ -10,14 +12,14 @@ import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
 import '../Widgets/CustomTextField.dart';
 
-class NewPrimaryCustomer extends StatefulWidget {
-  const NewPrimaryCustomer({Key? key}) : super(key: key);
+class NewPrimarySalesOrder extends StatefulWidget {
+  const NewPrimarySalesOrder({Key? key}) : super(key: key);
 
   @override
-  State<NewPrimaryCustomer> createState() => _NewPrimaryCustomerState();
+  State<NewPrimarySalesOrder> createState() => _NewPrimarySalesOrderState();
 }
 
-class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
+class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
   String? selectedCountryCode;
 
   @override
@@ -32,14 +34,14 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
             centerTitle: false,
             leading: InkWell(
               onTap: () {
-                Navigator.of(context).pop(true);
+                Get.back();
               },
               child: const Icon(
                 Icons.arrow_back_ios,
                 color: Colors.white,
               ),
             ),
-            title:  const Text(Strings.newPrimaryCustomer,
+            title:  const Text(Strings.newPrimarySalesOrder,
               style: TextStyle(
                   color: Colors.white,
                   fontSize: 18,
@@ -70,8 +72,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const CustomTextField(label: Strings.fullName,isRequired: true,),
-                    const CustomTextField(label: Strings.company,fillColor: textfieldGrey,),
+                    const CustomTextField(label: Strings.date,fillColor: textfieldGrey,),
                     Container(
                       width: double.infinity,
                       height: 45,
@@ -101,7 +102,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                         dropdownDecoratorProps:DropDownDecoratorProps(
                           dropdownSearchDecoration: InputDecoration(
                             border: InputBorder.none,
-                            hintText: Strings.customerGroup,
+                            hintText: Strings.distributor_name,
                             floatingLabelBehavior: FloatingLabelBehavior.never,
                             hintStyle: const TextStyle(
                                 color: Colors.black,
@@ -117,7 +118,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                           ),
                         ),
                         onChanged: print,
-                        selectedItem: Strings.customerGroup,
+                        selectedItem: Strings.distributor_name,
                       ),
                     ),
                     Container(
@@ -149,7 +150,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                         dropdownDecoratorProps:DropDownDecoratorProps(
                           dropdownSearchDecoration: InputDecoration(
                             border: InputBorder.none,
-                            hintText: Strings.territory,
+                            hintText: Strings.item_code,
                             floatingLabelBehavior: FloatingLabelBehavior.never,
                             hintStyle: const TextStyle(
                                 color: Colors.black,
@@ -165,108 +166,35 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                           ),
                         ),
                         onChanged: print,
-                        selectedItem: Strings.territory,
+                        selectedItem: Strings.itemCode,
                       ),
                     ),
-                    const CustomTextField(label: Strings.taxID,),
-                    const CustomTextField(label: Strings.GSTcategory,),
-                    const CustomTextField(label: Strings.primaryAddressAndContactDetails,isRequired: true,),
+
+                    const CustomTextField(label: Strings.item_name,),
+                    const CustomTextField(label: Strings.quantity,),
+                    const CustomTextField(label: Strings.rate,),
+                    const CustomTextField(label: Strings.basic_amount,),
                     Container(
-                      margin: EdgeInsets.only(top: 15,left: 15,right: 15),
-                      height: 45,
-                      padding: EdgeInsets.all(5),
-                      alignment: Alignment.centerLeft,
-                      decoration: BoxDecoration(
-                          color: Colors.white,
+                      margin: EdgeInsets.only(right: 15,top: 15),
+                      child:
+                    Align(
+                      alignment: Alignment.topRight,
+                    child:GradientButton(
+                        onPressed: () {
+                          // Navigator.push(
+                          //     context, MaterialPageRoute(builder: (context) => TrackDelivery()));
+                        },
+                        height: 40,
+                        width: 140,
+                        borderRadius: BorderRadius.circular(20),
+                        child: const Text(Strings.addNewItem,
+                            style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 14,
+                                fontFamily: 'Poppins-Regular',
+                                fontWeight: FontWeight.normal))
+                    ),),),
 
-                          border: Border.all(
-                            color: colorPrimaryDark.withOpacity(0.2),
-                          ),
-                          borderRadius: BorderRadius.all(Radius.circular(20.0))),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.max,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          DropdownButtonHideUnderline(
-                              child: DropdownButton<String>(
-                                isExpanded: false,
-                                icon: Image.asset(
-                                    'lib/Assets/Images/upanddownarrow.png',
-                                    height: 13.0,
-                                    // width: 13.0,
-                                    color: Colors.grey.shade600
-                                  // color: Colors.white
-                                ),
-                                iconSize: 24,
-                                value: selectedCountryCode,
-                                style: const TextStyle(
-                                    color: Colors.black,
-                                    fontSize: 14.0,
-                                    fontFamily: "Poppins-Regular"),
-                                hint: Text('+252 ',style: TextStyle(color: Colors.black),),
-                                items: ['+91 ', '+971 '].map((String value) {
-                                  return DropdownMenuItem<String>(
-                                    value: value,
-                                    child: Text(value),
-                                  );
-                                }).toList(),
-                                onChanged: (String? newValue) {
-                                  setState(() {
-                                    selectedCountryCode = newValue!;
-                                  });
-                                },
-                              )),
-                          Container(height: double.infinity, child: VerticalDivider(color: Colors.grey.shade600)),
-                          Expanded(
-                            child: Padding(
-                              padding:  EdgeInsets.symmetric(horizontal: 0),
-                              child: TextField(
-                                style: TextStyle(color: Colors.black),
-                                cursorColor: Colors.black,
-                                // maxLength: 10,
-                                inputFormatters: <TextInputFormatter>[
-                                  LengthLimitingTextInputFormatter(10),
-                                  FilteringTextInputFormatter.digitsOnly],
-                                decoration: InputDecoration(
-                                  contentPadding: const EdgeInsets.only(bottom: 12),
-                                  // hintText: Strings.mobile,
-                                  fillColor: Colors.transparent,
-                                  floatingLabelBehavior: FloatingLabelBehavior.never,
-                                  label: getRequiredLabel(Strings.mobile),
-                                  // alignLabelWithHint: true,
-                                  filled: true,
-                                  labelStyle: TextStyle(
-                                      fontSize: 0,
-                                      color: Colors.grey.shade600,
-                                      fontFamily: 'Poppins-Regular'),
-                                  border: InputBorder.none,
-                                  // counterText: "",
-                                  // enabledBorder: OutlineInputBorder(
-                                  //   borderRadius:
-                                  //   BorderRadius.all(Radius.circular(20.0)),
-                                  //   borderSide: BorderSide(
-                                  //       width: 1.0, color: Colors.grey.shade300),
-                                  // ),
-                                  // border: OutlineInputBorder.n,
-                                  // focusedBorder: OutlineInputBorder(
-                                  //     borderRadius: BorderRadius.circular(20.0),
-                                  //     borderSide: BorderSide(
-                                  //         width: 1.0,
-                                  //         color: Colors.grey.shade300)),
-
-                                  //fillColor: Colors.green
-                                ),
-                                keyboardType: TextInputType.number,
-                                textInputAction: TextInputAction.next,
-                              ),
-                            ),
-                          ),
-
-                        ],
-                      ),
-                    ),
-                    const CustomTextField(label: Strings.emailID,),
                     Container(
                       width: double.infinity,
                       height: 45,
@@ -296,7 +224,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                         dropdownDecoratorProps:DropDownDecoratorProps(
                           dropdownSearchDecoration: InputDecoration(
                             border: InputBorder.none,
-                            hintText: Strings.customerGroup,
+                            hintText: Strings.tax,
                             floatingLabelBehavior: FloatingLabelBehavior.never,
                             hintStyle: const TextStyle(
                                 color: Colors.black,
@@ -312,62 +240,14 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                           ),
                         ),
                         onChanged: print,
-                        selectedItem: Strings.route,
+                        selectedItem: Strings.tax,
                       ),
                     ),
-
-                    Container(
-                      width: double.infinity,
-                      margin: EdgeInsets.only(
-                          top: 2.h, left: 15, right: 15),
-                      padding: const EdgeInsets.only(
-                          left: 10, right: 10, top: 10, bottom: 10),
-                      // margin: EdgeInsets.only(bottom: 10),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius:
-                        BorderRadius.all(Radius.circular(10)),
-                        border: Border.all(color: colorPrimaryDark.withOpacity(0.2))
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Image.asset(
-                            "lib/Assets/Images/addPhoto.png",
-                            height: 100,
-                            width: 100,
-                            fit: BoxFit.fill,
-                          ),
-                          SizedBox(
-                            width: 10,
-                          ),
-                          Expanded(
-                              child: Column(
-                                mainAxisAlignment:
-                                MainAxisAlignment.center,
-                                crossAxisAlignment:
-                                CrossAxisAlignment.start,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    Strings.uploadPhoto,
-                                    style: TextStyle(
-                                        color: colorPrimaryDark,
-                                        fontSize: 15,
-                                        fontFamily: 'Poppins-Regular',
-                                        fontWeight: FontWeight.normal),
-                                  ),
-
-                                ],
-                              ))
-                        ],
-                      ),
-                    ),
-
+                    const CustomTextField(label: Strings.final_amount,),
+                    const CustomTextField(label: Strings.scheme,),
 
                     const SizedBox(
-                      height: 50,
+                      height: 10,
                     ),
                     Container(
                       margin: const EdgeInsets.all(15),

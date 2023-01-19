@@ -3,8 +3,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/get_navigation.dart';
+import 'package:grain_n_grace/Screens/SecondaryCustomer/ViewSecondarySale.dart';
+import 'package:grain_n_grace/Screens/Stock/NewStockReturn.dart';
+import 'package:grain_n_grace/Screens/Stock/ViewStockReturn.dart';
 
 import '../../../Resource/Strings.dart';
+import '../../DailyConsolidation/DailyConsolidation.dart';
+import '../../Feedback/ReviewFeedback.dart';
+import '../../PrimaryCustomer/NewPrimarySalesOrder.dart';
+import '../../PrimaryCustomer/ViewPrimarySales.dart';
+import '../../SecondaryCustomer/NewSecondarySalesOrder.dart';
+import '../../Stock/LiveStock.dart';
 
 class SalesOderItems extends StatelessWidget {
   const SalesOderItems({Key? key}) : super(key: key);
@@ -14,7 +25,9 @@ class SalesOderItems extends StatelessWidget {
     return Column(
       children: [
         InkWell(
-          onTap: (() {}),
+          onTap: (() {
+            Get.to(NewPrimarySalesOrder());
+          }),
           child: Row(
             children: [
               Container(
@@ -33,7 +46,9 @@ class SalesOderItems extends StatelessWidget {
           height: 20,
         ),
         InkWell(
-          onTap: (() {}),
+          onTap: (() {
+            Get.to(NewSecondarySalesOrder());
+          }),
           child: Row(
             children: [
               Container(
@@ -52,7 +67,9 @@ class SalesOderItems extends StatelessWidget {
           height: 20,
         ),
         InkWell(
-          onTap: (() {}),
+          onTap: (() {
+            Get.to(ViewPrimarySales());
+          }),
           child: Row(
             children: [
               Container(
@@ -71,7 +88,9 @@ class SalesOderItems extends StatelessWidget {
           height: 20,
         ),
         InkWell(
-          onTap: (() {}),
+          onTap: (() {
+            Get.to(ViewSecondarySale());
+          }),
           child: Row(
             children: [
               Container(
@@ -90,7 +109,9 @@ class SalesOderItems extends StatelessWidget {
           height: 20,
         ),
         InkWell(
-          onTap: (() {}),
+          onTap: (() {
+            Get.to(DailyConsolidation());
+          }),
           child: Row(
             children: [
               Container(
@@ -109,7 +130,9 @@ class SalesOderItems extends StatelessWidget {
           height: 20,
         ),
         InkWell(
-          onTap: (() {}),
+          onTap: (() {
+            Get.to(NewStockReturn());
+          }),
           child: Row(
             children: [
               Container(
@@ -128,7 +151,9 @@ class SalesOderItems extends StatelessWidget {
           height: 20,
         ),
         InkWell(
-          onTap: (() {}),
+          onTap: (() {
+            Get.to(ViewStockReturn());
+          }),
           child: Row(
             children: [
               Container(
@@ -147,7 +172,9 @@ class SalesOderItems extends StatelessWidget {
           height: 20,
         ),
         InkWell(
-          onTap: (() {}),
+          onTap: (() {
+            Get.to(LiveStock());
+          }),
           child: Row(
             children: [
               Container(

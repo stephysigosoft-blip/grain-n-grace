@@ -3,8 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/get_navigation.dart';
 
 import '../../../Resource/Strings.dart';
+import '../../Expense/Expense.dart';
+import '../../ExpenseReimbursement/NewExpenseReimbursment.dart';
+import '../../ExpenseReimbursement/ViewExpenseReimbursement.dart';
 
 class ExpenseItem extends StatelessWidget {
   const ExpenseItem({Key? key}) : super(key: key);
@@ -14,7 +19,9 @@ class ExpenseItem extends StatelessWidget {
     return Column(
       children: [
         InkWell(
-          onTap: (() {}),
+          onTap: (() {
+            Get.to(NewExpenseReimbursment());
+          }),
           child: Row(
             children: [
               Container(
@@ -33,7 +40,9 @@ class ExpenseItem extends StatelessWidget {
           height: 20,
         ),
         InkWell(
-          onTap: (() {}),
+          onTap: (() {
+            Get.to(ViewExpenseReimbursement());
+          }),
           child: Row(
             children: [
               Container(

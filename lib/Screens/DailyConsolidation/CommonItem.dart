@@ -6,6 +6,8 @@ import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
 
+import '../../Resource/Strings.dart';
+
 class CustomContainer extends StatelessWidget {
   const CustomContainer({Key? key}) : super(key: key);
 
@@ -30,7 +32,7 @@ class CustomContainer extends StatelessWidget {
                   Container(
                       child: RichText(
                           text: TextSpan(
-                              text: "Distributor name",
+                              text: Strings.distributor_name,
                               style: TextStyle(
                                   fontSize: 12,
                                   fontFamily: "Poppins-Regular",
@@ -63,7 +65,7 @@ class CustomContainer extends StatelessWidget {
                   Container(
                       child: RichText(
                           text: TextSpan(
-                              text: "Customer name",
+                              text: Strings.customerName,
                               style: TextStyle(
                                   fontSize: 12,
                                   fontFamily: "Poppins-Regular",

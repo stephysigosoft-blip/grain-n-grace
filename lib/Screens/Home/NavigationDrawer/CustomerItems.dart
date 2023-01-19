@@ -3,8 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/get_navigation.dart';
+import 'package:grain_n_grace/Screens/Feedback/FeedbackScreen.dart';
+import 'package:grain_n_grace/Screens/PrimaryCustomer/NewPrimaryCustomer.dart';
+import 'package:grain_n_grace/Screens/PrimaryCustomer/PrimaryCustomersListing.dart';
 
 import '../../../Resource/Strings.dart';
+import '../../SecondaryCustomer/NewSecondaryCustomer.dart';
+import '../../SecondaryCustomer/SecondaryCustomersListing.dart';
 
 class CustomerItems extends StatelessWidget {
   const CustomerItems({Key? key}) : super(key: key);
@@ -14,7 +21,9 @@ class CustomerItems extends StatelessWidget {
     return Column(
       children: [
         InkWell(
-          onTap: (() {}),
+          onTap: (() {
+            Get.to(NewPrimaryCustomer());
+          }),
           child: Row(
             children: [
               Container(
@@ -33,7 +42,9 @@ class CustomerItems extends StatelessWidget {
           height: 15,
         ),
         InkWell(
-          onTap: (() {}),
+          onTap: (() {
+            Get.to(NewSecondaryCustomer());
+          }),
           child: Row(
             children: [
               Container(
@@ -52,7 +63,9 @@ class CustomerItems extends StatelessWidget {
           height: 15,
         ),
         InkWell(
-          onTap: (() {}),
+          onTap: (() {
+            Get.to(PrimaryCustomersListing());
+          }),
           child: Row(
             children: [
               Container(
@@ -71,7 +84,9 @@ class CustomerItems extends StatelessWidget {
           height: 15,
         ),
         InkWell(
-          onTap: (() {}),
+          onTap: (() {
+            Get.to(SecondaryCustomersListing());
+          }),
           child: Row(
             children: [
               Container(
@@ -90,7 +105,9 @@ class CustomerItems extends StatelessWidget {
           height: 15,
         ),
         InkWell(
-          onTap: (() {}),
+          onTap: (() {
+            Get.to(FeedbackScreen());
+          }),
           child: Row(
             children: [
               Container(

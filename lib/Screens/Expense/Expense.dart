@@ -12,14 +12,14 @@ import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../Widgets/GradientButton.dart';
 
-class ExpensePage extends StatefulWidget {
-  const ExpensePage({Key? key}) : super(key: key);
+class Expense extends StatefulWidget {
+  const Expense({Key? key}) : super(key: key);
 
   @override
-  State<ExpensePage> createState() => _ExpensePageState();
+  State<Expense> createState() => _ExpensePageState();
 }
 
-class _ExpensePageState extends State<ExpensePage> {
+class _ExpensePageState extends State<Expense> {
   bool visible = true;
   String month_Controller = "01 Jan 2023";
   bool loading = true;

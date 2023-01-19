@@ -7,6 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Screens/Home/NavigationDrawer/ChefItems.dart';
 import 'package:grain_n_grace/Screens/Home/NavigationDrawer/CompetitorItems.dart';
 import 'package:grain_n_grace/Screens/Home/NavigationDrawer/EmployeeItems.dart';
@@ -16,12 +18,14 @@ import 'package:grain_n_grace/Screens/Home/NavigationDrawer/PaymentItems.dart';
 import 'package:grain_n_grace/Screens/Home/NavigationDrawer/ReportsItem.dart';
 import 'package:grain_n_grace/Screens/Home/NavigationDrawer/SalesOrderItems.dart';
 import 'package:grain_n_grace/Screens/Home/NavigationDrawer/SettingsItems.dart';
+import 'package:grain_n_grace/Screens/Notifications/NotificationsListing.dart';
 import 'package:groovin_widgets/groovin_widgets.dart';
 
 import 'package:sizer/sizer.dart';
 
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
+import '../Brochures/Brochures.dart';
 import 'NavigationDrawer/CustomerItems.dart';
 
 class Home extends StatefulWidget {
@@ -55,9 +59,7 @@ class _HomeState extends State<Home> {
             actions: [
               InkWell(
                 onTap: () {
-                  // Navigator.of(context).push(MaterialPageRoute(
-                  //   builder: (context) => NotificationsListing(),
-                  // ));
+                 Get.to(NotificationsListing());
                 },
                 child: Container(
                   margin: EdgeInsets.only(right: 15),
@@ -100,11 +102,16 @@ class _HomeState extends State<Home> {
                                     fontWeight: FontWeight.bold,
                                     fontSize: 18),
                               ),
+                              InkWell(
+                                onTap: (){
+                                  Get.back();
+                                },
+                                  child:
                               Icon(
                                 Icons.close,
                                 color: Colors.white,
                                 size: 21,
-                              )
+                              )),
                             ],
                           ),
                         ),
@@ -112,6 +119,11 @@ class _HomeState extends State<Home> {
                       SizedBox(
                         height: 20,
                       ),
+                      InkWell(
+                        onTap: (){
+                          Get.back();
+                        },
+                        child:
                       Container(
                         margin: EdgeInsets.symmetric(horizontal: 15),
                         child: Row(
@@ -133,7 +145,7 @@ class _HomeState extends State<Home> {
                             )
                           ],
                         ),
-                      ),
+                      ),),
                       SizedBox(
                         height: 10,
                       ),
@@ -300,7 +312,9 @@ class _HomeState extends State<Home> {
                         height: 10,
                       ),
                       InkWell(
-                        onTap: (() {}),
+                        onTap: (() {
+                          Get.to(NotificationsListing());
+                        }),
                         child: Container(
                           margin: EdgeInsets.symmetric(horizontal: 15),
                           child: Row(
@@ -384,6 +398,11 @@ class _HomeState extends State<Home> {
                       SizedBox(
                         height: 10,
                       ),
+                      InkWell(
+                        onTap: (){
+                          Get.to(Brochures());
+                        },
+                        child:
                       Container(
                         margin: EdgeInsets.symmetric(horizontal: 15),
                         child: Row(
@@ -405,7 +424,7 @@ class _HomeState extends State<Home> {
                             )
                           ],
                         ),
-                      ),
+                      ),),
                       SizedBox(
                         height: 10,
                       ),

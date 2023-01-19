@@ -1,26 +1,26 @@
 import 'package:dotted_line/dotted_line.dart';
 import 'package:dropdown_search/dropdown_search.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
-import 'package:grain_n_grace/Resource/colors.dart';
-import 'package:grain_n_grace/Screens/ViewProductDemoFeedBack/CustomFeedbackList.dart';
+import 'package:grain_n_grace/Screens/ProductDemo/CustomProductTile.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Resource/Strings.dart';
+import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
 
-class ViewProductDemoFeedBack extends StatefulWidget {
-  const ViewProductDemoFeedBack({Key? key}) : super(key: key);
+class ViewProductDemo extends StatefulWidget {
+  const ViewProductDemo({Key? key}) : super(key: key);
 
   @override
-  State<ViewProductDemoFeedBack> createState() =>
-      _ViewProductDemoFeedBackState();
+  State<ViewProductDemo> createState() => _ViewProductDemoState();
 }
 
-class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
+class _ViewProductDemoState extends State<ViewProductDemo> {
   bool visible = true;
   String month_Controller = "01 Jan 2023";
   bool loading = true;
@@ -63,7 +63,7 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
             ),
           ),
           title: const Text(
-            Strings.viewProductDemofeedback,
+            Strings.viewproductdemo,
             style: TextStyle(
                 color: Colors.white,
                 fontSize: 18,
@@ -275,20 +275,78 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
                       ),
                     ),
                     onChanged: print,
-                    selectedItem: "Distributor A",
+                    selectedItem: Strings.distributor_name,
                   ),
                 ),
                 SizedBox(
                   height: 10,
                 ),
-                CustomFeedbackList(),
+                Container(
+                  width: double.infinity,
+                  height: 65,
+                  margin: EdgeInsets.only(left: 15, right: 15),
+                  padding: EdgeInsets.only(
+                    left: 15,
+                    right: 15,
+                  ),
+                  // margin: EdgeInsets.only(bottom:
+                  // 10),
+                  decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.all(Radius.circular(80)),
+                      border: Border.all(color: Colors.grey.shade300)),
+                  child: DropdownSearch<String>(
+                    popupProps: PopupProps.menu(
+                      showSelectedItems: true,
+                      showSearchBox: true,
+                      textStyle: TextStyle(
+                          color: colorPrimary.withOpacity(0.5),
+                          fontSize: 12,
+                          fontFamily: 'Poppins-Regular',
+                          fontWeight: FontWeight.bold),
+                    ),
+                    items: [
+                      "Territory A",
+                      "Territory B",
+                      "Territory C",
+                      'Territory D'
+                    ],
+                    dropdownDecoratorProps: DropDownDecoratorProps(
+                      dropdownSearchDecoration: InputDecoration(
+                        border: InputBorder.none,
+                        label: Text(
+                          Strings.itemName,
+                          style: TextStyle(
+                              color: colorPrimary.withOpacity(0.5),
+                              fontSize: 12,
+                              fontFamily: 'Poppins-Regular',
+                              fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                    ),
+                    dropdownButtonProps: DropdownButtonProps(
+                      icon: Image.asset(
+                        'lib/Assets/Images/upanddownarrow.png',
+                        height: 14,
+                        width: 14,
+                        color: Colors.grey.shade900,
+                      ),
+                    ),
+                    onChanged: print,
+                    selectedItem: Strings.itemName,
+                  ),
+                ),
+                SizedBox(
+                  height: 10,
+                ),
+                CustomProductTile(),
                 SizedBox(
                   height: 10,
                 ),
                 Container(
                   margin: const EdgeInsets.symmetric(horizontal: 15),
                   width: MediaQuery.of(context).size.width,
-                  height: 210,
+                  height: 285,
                   decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(10),
@@ -296,7 +354,7 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
                   child: Column(
                     children: [
                       const SizedBox(
-                        height: 10,
+                        height: 5,
                       ),
                       Column(
                         children: [
@@ -307,9 +365,46 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
                               children: [
                                 Container(
                                   width: 310,
-                                  height: 170,
+                                  height: 260,
                                   child: Column(
                                     children: [
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.start,
+                                        children: [
+                                          RichText(
+                                              text: TextSpan(
+                                                  text: Strings.chefname,
+                                                  style: TextStyle(
+                                                      fontFamily:
+                                                          "Poppins-Regular",
+                                                      color:
+                                                          Colors.grey.shade600,
+                                                      fontSize: 11),
+                                                  children: [
+                                                TextSpan(
+                                                    text:
+                                                        "                        :",
+                                                    style: TextStyle(
+                                                        color: Colors
+                                                            .grey.shade900,
+                                                        fontWeight:
+                                                            FontWeight.bold))
+                                              ])),
+                                          const Text("   "),
+                                          Text(
+                                            "Chef A",
+                                            style: TextStyle(
+                                                fontFamily: "Poppins-Regular",
+                                                color: Colors.grey.shade800,
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: 11),
+                                          )
+                                        ],
+                                      ),
+                                      const SizedBox(
+                                        height: 5,
+                                      ),
                                       Row(
                                         mainAxisAlignment:
                                             MainAxisAlignment.start,
@@ -325,26 +420,30 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
                                                       fontSize: 11),
                                                   children: [
                                                 TextSpan(
-                                                    text: "             :",
+                                                    text: "           :",
                                                     style: TextStyle(
                                                         color: Colors
                                                             .grey.shade900,
                                                         fontWeight:
-                                                            FontWeight.bold))
+                                                            FontWeight.bold)),
+                                                TextSpan(text: '\nName')
                                               ])),
-                                          const Text("   "),
-                                          Text(
-                                            "Customer A",
-                                            style: TextStyle(
-                                                fontFamily: "Poppins-Regular",
-                                                color: Colors.grey.shade800,
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 11),
+                                          const Text("    "),
+                                          Container(
+                                            margin: EdgeInsets.only(bottom: 15),
+                                            child: Text(
+                                              "Customer A",
+                                              style: TextStyle(
+                                                  fontFamily: "Poppins-Regular",
+                                                  color: Colors.grey.shade800,
+                                                  fontWeight: FontWeight.bold,
+                                                  fontSize: 11),
+                                            ),
                                           )
                                         ],
                                       ),
-                                      const SizedBox(
-                                        height: 10,
+                                      SizedBox(
+                                        height: 5,
                                       ),
                                       Row(
                                         mainAxisAlignment:
@@ -352,7 +451,47 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
                                         children: [
                                           RichText(
                                               text: TextSpan(
-                                                  text: "secondary Customer",
+                                                  text: "Secondary Customer",
+                                                  style: TextStyle(
+                                                      fontFamily:
+                                                          "Poppins-Regular",
+                                                      color:
+                                                          Colors.grey.shade600,
+                                                      fontSize: 11),
+                                                  children: [
+                                                TextSpan(
+                                                    text: "     :",
+                                                    style: TextStyle(
+                                                        color: Colors
+                                                            .grey.shade900,
+                                                        fontWeight:
+                                                            FontWeight.bold)),
+                                                TextSpan(text: '\nName')
+                                              ])),
+                                          const Text("    "),
+                                          Container(
+                                            margin: EdgeInsets.only(bottom: 15),
+                                            child: Text(
+                                              "Customer B",
+                                              style: TextStyle(
+                                                  fontFamily: "Poppins-Regular",
+                                                  color: Colors.grey.shade800,
+                                                  fontWeight: FontWeight.bold,
+                                                  fontSize: 11),
+                                            ),
+                                          )
+                                        ],
+                                      ),
+                                      SizedBox(
+                                        height: 5,
+                                      ),
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.start,
+                                        children: [
+                                          RichText(
+                                              text: TextSpan(
+                                                  text: Strings.demonstratedate,
                                                   style: TextStyle(
                                                       fontFamily:
                                                           "Poppins-Regular",
@@ -370,7 +509,7 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
                                               ])),
                                           const Text("   "),
                                           Text(
-                                            "Customer B",
+                                            "06 july 2022",
                                             style: TextStyle(
                                                 fontFamily: "Poppins-Regular",
                                                 color: Colors.grey.shade800,
@@ -379,8 +518,8 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
                                           )
                                         ],
                                       ),
-                                      const SizedBox(
-                                        height: 10,
+                                      SizedBox(
+                                        height: 5,
                                       ),
                                       Row(
                                         mainAxisAlignment:
@@ -388,7 +527,7 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
                                         children: [
                                           RichText(
                                               text: TextSpan(
-                                                  text: Strings.date,
+                                                  text: "Items",
                                                   style: TextStyle(
                                                       fontFamily:
                                                           "Poppins-Regular",
@@ -398,154 +537,46 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
                                                   children: [
                                                 TextSpan(
                                                     text:
-                                                        "                                       :",
+                                                        "                                   :",
                                                     style: TextStyle(
                                                         color: Colors
                                                             .grey.shade900,
                                                         fontWeight:
-                                                            FontWeight.bold))
+                                                            FontWeight.bold)),
+                                                TextSpan(text: '\nDemonstrated')
                                               ])),
-                                          const Text("  "),
+                                          const Text("    "),
                                           Container(
-                                            width: 70,
-                                            height: 25,
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(100),
-                                              color: Color(0xffBCFFCB),
-                                            ),
-                                            child: Center(
-                                              child: Text(
-                                                'APPROVED',
-                                                style: TextStyle(
-                                                    fontFamily:
-                                                        "Poppins-Regular",
-                                                    color: Colors.grey.shade800,
-                                                    fontWeight: FontWeight.bold,
-                                                    fontSize: 11),
-                                              ),
+                                            margin: EdgeInsets.only(bottom: 15),
+                                            child: Text(
+                                              "Item 1",
+                                              style: TextStyle(
+                                                  fontFamily: "Poppins-Regular",
+                                                  color: Colors.grey.shade800,
+                                                  fontWeight: FontWeight.bold,
+                                                  fontSize: 11),
                                             ),
                                           )
                                         ],
                                       ),
-                                      const SizedBox(
+                                      SizedBox(
                                         height: 10,
                                       ),
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                        children: [
-                                          RichText(
-                                              text: TextSpan(
-                                                  text: Strings.itemName,
-                                                  style: TextStyle(
-                                                      fontFamily:
-                                                          "Poppins-Regular",
-                                                      color:
-                                                          Colors.grey.shade600,
-                                                      fontSize: 11),
-                                                  children: [
-                                                TextSpan(
-                                                    text:
-                                                        "                           :",
-                                                    style: TextStyle(
-                                                        color: Colors
-                                                            .grey.shade900,
-                                                        fontWeight:
-                                                            FontWeight.bold))
-                                              ])),
-                                          const Text("    "),
-                                          Text(
-                                            "Item",
-                                            style: TextStyle(
-                                                fontFamily: "Poppins-Regular",
-                                                color: Colors.grey.shade800,
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 11),
-                                          )
-                                        ],
-                                      ),
-                                      const SizedBox(
-                                        height: 10,
-                                      ),
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                        children: [
-                                          RichText(
-                                              text: TextSpan(
-                                                  text: Strings.status,
-                                                  style: TextStyle(
-                                                      fontFamily:
-                                                          "Poppins-Regular",
-                                                      color:
-                                                          Colors.grey.shade600,
-                                                      fontSize: 11),
-                                                  children: [
-                                                TextSpan(
-                                                    text:
-                                                        "                                    :",
-                                                    style: TextStyle(
-                                                        color: Colors
-                                                            .grey.shade900,
-                                                        fontWeight:
-                                                            FontWeight.bold))
-                                              ])),
-                                          const Text("    "),
-                                          Text(
-                                            "Status",
-                                            style: TextStyle(
-                                                fontFamily: "Poppins-Regular",
-                                                color: Colors.grey.shade800,
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 11),
-                                          )
-                                        ],
-                                      ),
-                                      const SizedBox(
-                                        height: 10,
-                                      ),
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                        children: [
-                                          RichText(
-                                              text: TextSpan(
-                                                  text: Strings.feedback,
-                                                  style: TextStyle(
-                                                      fontFamily:
-                                                          "Poppins-Regular",
-                                                      color:
-                                                          Colors.grey.shade600,
-                                                      fontSize: 11),
-                                                  children: [
-                                                TextSpan(
-                                                    text:
-                                                        "                              :",
-                                                    style: TextStyle(
-                                                        color: Colors
-                                                            .grey.shade900,
-                                                        fontWeight:
-                                                            FontWeight.bold))
-                                              ])),
-                                          const Text("    "),
-                                          Text(
-                                            Strings.feedback,
-                                            style: TextStyle(
-                                                fontFamily: "Poppins-Regular",
-                                                color: Colors.grey.shade800,
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 11),
-                                          )
-                                        ],
-                                      ),
+                                      Container(
+                                        margin: EdgeInsets.only(left: 50),
+                                        height: 80,
+                                        width: 80,
+                                        child: Image(
+                                            image: AssetImage(
+                                                "lib/Assets/Images/photo.png")),
+                                      )
                                     ],
                                   ),
                                 ),
                                 InkWell(
                                   onTap: (() {}),
                                   child: Container(
-                                    margin: const EdgeInsets.only(bottom: 140),
+                                    margin: const EdgeInsets.only(bottom: 225),
                                     width: 30,
                                     height: 40,
                                     child: Column(
@@ -555,7 +586,7 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
                                       ],
                                     ),
                                   ),
-                                )
+                                ),
                               ],
                             ),
                           ),
@@ -569,29 +600,25 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
                             dashGapLength: 4.0,
                             dashGapRadius: 0.0,
                           ),
-                          const SizedBox(
-                            height: 10,
-                          ),
                         ],
                       ),
                     ],
                   ),
                 ),
-                SizedBox(
-                  height: 10,
-                ),
-                ListView.builder(
-                  itemBuilder: (context, index) => Column(
-                    children: [
-                      SizedBox(
-                        height: 10,
-                      ),
-                      CustomFeedbackList(),
-                    ],
+                SingleChildScrollView(
+                  child: ListView.builder(
+                    physics: NeverScrollableScrollPhysics(),
+                    itemBuilder: (context, index) => Column(
+                      children: [
+                        SizedBox(
+                          height: 10,
+                        ),
+                        CustomProductTile(),
+                      ],
+                    ),
+                    itemCount: 18,
+                    shrinkWrap: true,
                   ),
-                  itemCount: 18,
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
                 )
               ],
             ),

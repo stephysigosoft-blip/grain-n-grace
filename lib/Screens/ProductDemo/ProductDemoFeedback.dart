@@ -10,14 +10,14 @@ import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
 
-class ProductDemoFeedBack extends StatefulWidget {
-  const ProductDemoFeedBack({Key? key}) : super(key: key);
+class ProductDemoFeedback extends StatefulWidget {
+  const ProductDemoFeedback({Key? key}) : super(key: key);
 
   @override
-  State<ProductDemoFeedBack> createState() => _ProductDemoFeedBackState();
+  State<ProductDemoFeedback> createState() => _ProductDemoFeedbackState();
 }
 
-class _ProductDemoFeedBackState extends State<ProductDemoFeedBack> {
+class _ProductDemoFeedbackState extends State<ProductDemoFeedback> {
   bool visible = true;
   String month_Controller = "01 Jan 2023";
   bool loading = true;

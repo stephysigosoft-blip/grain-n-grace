@@ -1,11 +1,14 @@
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/get_navigation.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 
+import '../Home/Home.dart';
 import '../Widgets/GradientButton.dart';
 
 class Login extends StatefulWidget {
@@ -247,8 +250,7 @@ class _LoginState extends State<Login> {
                   height: 50,
                   width: double.infinity,
                   onPressed: () {
-                    /* Navigator.push(
-                          context, MaterialPageRoute(builder: (context) => Home()));*/
+                   Get.to(Home());
                   },
                   borderRadius: BorderRadius.circular(80),
                   child: Text(Strings.login.toUpperCase(),
