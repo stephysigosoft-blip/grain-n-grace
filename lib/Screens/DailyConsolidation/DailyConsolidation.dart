@@ -1,11 +1,14 @@
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Screens/DailyConsolidation/CommonItem.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
+import '../Notifications/NotificationsListing.dart';
 import '../Widgets/CustomTextField.dart';
 
 class DailyConsolidation extends StatefulWidget {
@@ -27,7 +30,7 @@ class _DailyConsolidationState extends State<DailyConsolidation> {
           centerTitle: false,
           leading: InkWell(
             onTap: () {
-              Navigator.of(context).pop(true);
+             Get.back();
             },
             child: const Icon(
               Icons.arrow_back_ios,
@@ -45,9 +48,7 @@ class _DailyConsolidationState extends State<DailyConsolidation> {
           actions: [
             InkWell(
               onTap: () {
-                // Navigator.of(context).push(MaterialPageRoute(
-                //   builder: (context) => NotificationsListing(),
-                // ));
+                Get.to(NotificationsListing());
               },
               child: Container(
                 margin: EdgeInsets.only(right: 15),

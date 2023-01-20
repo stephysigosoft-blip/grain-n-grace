@@ -6,11 +6,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Screens/PaymentView/CustomList.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
+import '../Notifications/NotificationsListing.dart';
 
 class PaymentView extends StatelessWidget {
   const PaymentView({Key? key}) : super(key: key);
@@ -26,7 +29,7 @@ class PaymentView extends StatelessWidget {
           centerTitle: false,
           leading: InkWell(
             onTap: () {
-              Navigator.of(context).pop(true);
+              Get.back();
             },
             child: const Icon(
               Icons.arrow_back_ios,
@@ -44,9 +47,7 @@ class PaymentView extends StatelessWidget {
           actions: [
             InkWell(
               onTap: () {
-                // Navigator.of(context).push(MaterialPageRoute(
-                //   builder: (context) => NotificationsListing(),
-                // ));
+                Get.to(NotificationsListing());
               },
               child: Container(
                 margin: EdgeInsets.only(right: 15),

@@ -51,7 +51,7 @@ class _ReviewFeedbackState extends State<ReviewFeedback> {
         centerTitle: false,
         leading: InkWell(
           onTap: () {
-            Navigator.of(context).pop(true);
+            Get.back();
           },
           child: const Icon(
             Icons.arrow_back_ios,
@@ -69,9 +69,7 @@ class _ReviewFeedbackState extends State<ReviewFeedback> {
         actions: [
           InkWell(
             onTap: () {
-              Navigator.of(context).push(MaterialPageRoute(
-                builder: (context) => NotificationsListing(),
-              ));
+              Get.to(NotificationsListing());
             },
             child: Container(
               margin: EdgeInsets.only(right: 15),

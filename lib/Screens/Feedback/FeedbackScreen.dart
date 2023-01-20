@@ -62,7 +62,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
             centerTitle: false,
             leading: InkWell(
               onTap: () {
-                Navigator.of(context).pop(true);
+               Get.back();
               },
               child: const Icon(
                 Icons.arrow_back_ios,
@@ -80,9 +80,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
             actions: [
               InkWell(
                 onTap: () {
-                  Navigator.of(context).push(MaterialPageRoute(
-                    builder: (context) => NotificationsListing(),
-                  ));
+                  Get.to(NotificationsListing());
                 },
                 child: Container(
                   margin: EdgeInsets.only(right: 15),

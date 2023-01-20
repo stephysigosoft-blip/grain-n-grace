@@ -1,6 +1,8 @@
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Screens/Widgets/GradientButton.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:intl/intl.dart';
@@ -51,7 +53,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
             centerTitle: false,
             leading: InkWell(
               onTap: () {
-                Navigator.of(context).pop(true);
+                Get.back();
               },
               child: const Icon(
                 Icons.arrow_back_ios,
@@ -69,9 +71,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
             actions: [
               InkWell(
                 onTap: () {
-                  Navigator.of(context).push(MaterialPageRoute(
-                    builder: (context) => const NotificationsListing(),
-                  ));
+                  Get.to(NotificationsListing());
                 },
                 child:
                 Container(
