@@ -51,8 +51,8 @@ class _LoginState extends State<Login> {
           children: [
             Container(
               width: double.infinity,
-              height: 300,
-              child: Image.asset('lib/Assets/Images/login.png'),
+              height: 275,
+              child: Image.asset('lib/Assets/Images/login.png',fit: BoxFit.fill,),
             ),
             const SizedBox(
               height: 40,

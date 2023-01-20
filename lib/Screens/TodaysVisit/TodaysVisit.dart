@@ -12,7 +12,6 @@ import 'package:sizer/sizer.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
-import 'TimePicker.dart';
 
 class TodaysVisit extends StatefulWidget {
   const TodaysVisit({Key? key}) : super(key: key);
