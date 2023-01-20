@@ -12,6 +12,7 @@ import 'package:sizer/sizer.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
+import 'TimePicker.dart';
 
 class TodaysVisit extends StatefulWidget {
   const TodaysVisit({Key? key}) : super(key: key);
@@ -306,6 +307,7 @@ class _TodaysVisitState extends State<TodaysVisit> {
                 SizedBox(
                   height: 10,
                 ),
+
                 Container(
                   width: MediaQuery.of(context).size.width,
                   height: 45,
@@ -323,7 +325,9 @@ class _TodaysVisitState extends State<TodaysVisit> {
                           hintText: "Start Time",
                           border: InputBorder.none,
                           suffixIcon: InkWell(
-                            onTap: () {},
+                            onTap: () {
+
+                            },
                             child: ImageIcon(
                               AssetImage(
                                 "lib/Assets/Images/clock.png",
