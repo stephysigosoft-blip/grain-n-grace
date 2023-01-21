@@ -22,12 +22,6 @@ import '../Widgets/MySeperator.dart';
 
 import '../Notifications/NotificationsListing.dart';
 
-void main(List<String> args) {
-  runApp(MaterialApp(
-    home: PaymentView(),
-  ));
-}
-
 class PaymentView extends StatefulWidget {
   const PaymentView({Key? key}) : super(key: key);
 
