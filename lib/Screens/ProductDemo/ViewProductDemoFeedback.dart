@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Resource/colors.dart';
 import 'package:grain_n_grace/Screens/ProductDemo/CustomFeedbackList.dart';
 import 'package:intl/intl.dart';
@@ -57,7 +59,7 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
           centerTitle: false,
           leading: InkWell(
             onTap: () {
-              Navigator.of(context).pop(true);
+              Get.back();
             },
             child: const Icon(
               Icons.arrow_back_ios,
@@ -75,9 +77,7 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
           actions: [
             InkWell(
               onTap: () {
-                Navigator.of(context).push(MaterialPageRoute(
-                  builder: (context) => const NotificationsListing(),
-                ));
+                Get.to(NotificationsListing());
               },
               child: Container(
                 margin: const EdgeInsets.only(right: 15),

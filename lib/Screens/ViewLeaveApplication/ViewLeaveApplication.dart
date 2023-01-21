@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/get_navigation.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Resource/Strings.dart';
@@ -30,7 +32,7 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
           centerTitle: false,
           leading: InkWell(
             onTap: () {
-              Navigator.of(context).pop(true);
+             Get.back();
             },
             child: const Icon(
               Icons.arrow_back_ios,

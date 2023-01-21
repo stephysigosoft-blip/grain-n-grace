@@ -3,6 +3,8 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/get_navigation.dart';
 
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
@@ -92,7 +94,7 @@ class _NotificationsListingState extends State<NotificationsListing> {
         centerTitle: false,
         leading: InkWell(
           onTap: () {
-            Navigator.of(context).pop(true);
+            Get.back();
           },
           child: const Icon(
             Icons.arrow_back_ios,
@@ -110,9 +112,7 @@ class _NotificationsListingState extends State<NotificationsListing> {
         actions: [
           InkWell(
             onTap: () {
-              // Navigator.of(context).push(MaterialPageRoute(
-              //   builder: (context) => NotificationsListing(),
-              // ));
+              Get.to(NotificationsListing());
             },
             child:
             Container(

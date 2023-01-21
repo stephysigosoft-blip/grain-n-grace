@@ -52,9 +52,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
             actions: [
               InkWell(
                 onTap: () {
-                  Navigator.of(context).push(MaterialPageRoute(
-                    builder: (context) => const NotificationsListing(),
-                  ));
+                  Get.to(NotificationsListing());
                 },
                 child:
                 Container(

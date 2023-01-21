@@ -3,6 +3,8 @@
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/Person.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
@@ -77,7 +79,7 @@ class _ItemWiseForecastState extends State<ItemWiseForecast> {
             centerTitle: false,
             leading: InkWell(
               onTap: () {
-                Navigator.of(context).pop(true);
+               Get.back();
               },
               child: const Icon(
                 Icons.arrow_back_ios,
@@ -95,9 +97,7 @@ class _ItemWiseForecastState extends State<ItemWiseForecast> {
             actions: [
               InkWell(
                 onTap: () {
-                  Navigator.of(context).push(MaterialPageRoute(
-                    builder: (context) => NotificationsListing(),
-                  ));
+                  Get.to(NotificationsListing());
                 },
                 child: Container(
                   margin: EdgeInsets.only(right: 15),

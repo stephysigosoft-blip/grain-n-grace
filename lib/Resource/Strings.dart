@@ -246,4 +246,5 @@ class Strings {
   static const variance = "Variance";
   static const forecastquantity = 'Forecast Quantity';
   static const achievedquantity = 'Achieved Quantity';
+  static const salesinvoice = 'Sales Invoice';
 }

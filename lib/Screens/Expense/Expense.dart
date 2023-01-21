@@ -4,12 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Screens/Expense/CustomExpenseList.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
+import '../Notifications/NotificationsListing.dart';
 import '../Widgets/GradientButton.dart';
 
 class Expense extends StatefulWidget {
@@ -53,7 +56,7 @@ class _ExpensePageState extends State<Expense> {
           centerTitle: false,
           leading: InkWell(
             onTap: () {
-              Navigator.of(context).pop(true);
+              Get.back();
             },
             child: const Icon(
               Icons.arrow_back_ios,
@@ -71,9 +74,7 @@ class _ExpensePageState extends State<Expense> {
           actions: [
             InkWell(
               onTap: () {
-                // Navigator.of(context).push(MaterialPageRoute(
-                //   builder: (context) => NotificationsListing(),
-                // ));
+                Get.to(NotificationsListing());
               },
               child: Container(
                 margin: EdgeInsets.only(right: 15),
