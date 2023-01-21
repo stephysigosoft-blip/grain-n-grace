@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
+import 'package:get/get.dart';
 import 'package:grain_n_grace/Screens/Home/Barchart.dart';
 import 'package:grain_n_grace/Screens/Home/LineChart.dart';
 import 'package:grain_n_grace/Screens/Home/PieChart.dart';
@@ -22,7 +23,18 @@ class HomeItems extends StatefulWidget {
   State<HomeItems> createState() => _HomeItemsState();
 }
 
-class _HomeItemsState extends State<HomeItems> {
+class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
+  late TabController tabController;
+  @override
+  void initState() {
+    super.initState();
+    tabController = TabController(
+      initialIndex: 0,
+      length: 2,
+      vsync: this,
+    );
+  }
+
   LineChartBarData? lineChartBarData;
 
   List<String> list = <String>[
@@ -63,6 +75,7 @@ class _HomeItemsState extends State<HomeItems> {
   String dropdownValue4 = "December";
   String dropdownValue5 = "July";
   String dropdownValue6 = "All Distributors";
+  TabController? _controller;
 
   @override
   Widget build(BuildContext context) {
@@ -228,7 +241,7 @@ class _HomeItemsState extends State<HomeItems> {
             Container(
               margin: EdgeInsets.symmetric(horizontal: 15),
               width: MediaQuery.of(context).size.width,
-              height: 290,
+              height: 330,
               decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10), color: Colors.white),
               child: Column(
@@ -368,67 +381,60 @@ class _HomeItemsState extends State<HomeItems> {
                       )
                     ],
                   ),
-                  SizedBox(
-                    height: 20,
-                  ),
                   Container(
-                    margin: EdgeInsets.symmetric(horizontal: 15),
-                    width: MediaQuery.of(context).size.width,
-                    height: 35,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(5),
-                      color: Color(0xffEDE7D1).withOpacity(.7),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(3),
-                            color: colorPrimary,
-                          ),
-                          width: 60,
-                          height: 25,
-                          child: Center(
-                              child: Text(
-                            "Cash",
-                            style: TextStyle(
-                                color: Colors.white,
-                                fontFamily: "Poppins-Regular"),
-                          )),
-                        ),
-                        SizedBox(
-                          width: 10,
-                        ),
-                        InkWell(
-                          onTap: () {},
-                          child: Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(3),
-                            ),
-                            width: 60,
-                            height: 25,
-                            // ignore: prefer_const_constructors
-                            child: Center(
-                                child: Text(
-                              "Cheque",
-                              style: TextStyle(
+                    margin: EdgeInsets.only(top: 10, right: 10, left: 10),
+                    color: Color(0xffAF7900).withOpacity(.2),
+                    padding: EdgeInsets.only(top: 10),
+                    width: 400,
+                    height: 48,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 80),
+                      child: SizedBox(
+                        width: 110,
+                        child: Padding(
+                          padding: const EdgeInsets.only(bottom: 6),
+                          child: TabBar(
+                              labelColor: tabController.index == 0
+                                  ? Colors.white
+                                  : Colors.black,
+                              indicator: BoxDecoration(
                                   color: colorPrimary,
-                                  fontFamily: "Poppins-Regular"),
-                            )),
-                          ),
-                        )
-                      ],
+                                  borderRadius: BorderRadius.circular(5)),
+                              unselectedLabelColor: Colors.grey,
+                              controller: tabController,
+                              tabs: [
+                                Text(
+                                  "Cash",
+                                  style:
+                                      TextStyle(fontFamily: "Poppins-Regular"),
+                                ),
+                                Text("Cheque",
+                                    style: TextStyle(
+                                      fontFamily: "Poppins-Regular",
+                                    )),
+                              ]),
+                        ),
+                      ),
                     ),
                   ),
                   SizedBox(
-                    height: 20,
+                    height: 10,
                   ),
-                  Container(
-                      margin: EdgeInsets.symmetric(horizontal: 15),
-                      height: 120,
-                      width: MediaQuery.of(context).size.width,
-                      child: BarChartItems())
+                  Expanded(
+                      child: TabBarView(controller: tabController, children: [
+                    Container(
+                      margin:
+                          EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+                      width: 400,
+                      child: BarChartItems(),
+                    ),
+                    Container(
+                      margin:
+                          EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+                      width: 400,
+                      child: BarChartItems(),
+                    ),
+                  ]))
                 ],
               ),
             ),

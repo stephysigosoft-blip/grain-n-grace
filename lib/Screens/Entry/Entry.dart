@@ -5,6 +5,8 @@ import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:grain_n_grace/Resource/Strings.dart';
 import 'package:grain_n_grace/Resource/colors.dart';
+import 'package:grain_n_grace/Screens/Entry/CustomEntryList.dart';
+import 'package:grain_n_grace/Screens/Expense/CustomExpenseList.dart';
 import 'package:sizer/sizer.dart';
 
 class Entry extends StatelessWidget {
@@ -58,75 +60,135 @@ class Entry extends StatelessWidget {
         body: Container(
           width: MediaQuery.of(context).size.width,
           height: MediaQuery.of(context).size.height,
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                SizedBox(
-                  height: 10,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              SizedBox(
+                height: 10,
+              ),
+              Container(
+                width: double.infinity,
+                height: 65,
+                margin: EdgeInsets.only(top: 1.h, left: 15, right: 15),
+                padding: EdgeInsets.only(
+                  left: 15,
+                  right: 15,
                 ),
-                Container(
-                  width: double.infinity,
-                  height: 65,
-                  margin: EdgeInsets.only(top: 1.h, left: 15, right: 15),
-                  padding: EdgeInsets.only(
-                    left: 15,
-                    right: 15,
+                // margin: EdgeInsets.only(bottom:
+                // 10),
+                decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.all(Radius.circular(80)),
+                    border: Border.all(color: Colors.grey.shade300)),
+                child: DropdownSearch<String>(
+                  popupProps: PopupProps.menu(
+                    showSelectedItems: true,
+                    showSearchBox: true,
+                    textStyle: TextStyle(
+                        color: colorPrimary.withOpacity(0.5),
+                        fontSize: 12,
+                        fontFamily: 'Poppins-Regular',
+                        fontWeight: FontWeight.bold),
                   ),
-                  // margin: EdgeInsets.only(bottom:
-                  // 10),
-                  decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.all(Radius.circular(80)),
-                      border: Border.all(color: Colors.grey.shade300)),
-                  child: DropdownSearch<String>(
-                    popupProps: PopupProps.menu(
-                      showSelectedItems: true,
-                      showSearchBox: true,
-                      textStyle: TextStyle(
-                          color: colorPrimary.withOpacity(0.5),
-                          fontSize: 12,
-                          fontFamily: 'Poppins-Regular',
-                          fontWeight: FontWeight.bold),
+                  items: [
+                    "Territory A",
+                    "Territory B",
+                    "Territory C",
+                    'Territory D'
+                  ],
+                  dropdownDecoratorProps: DropDownDecoratorProps(
+                    dropdownSearchDecoration: InputDecoration(
+                      border: InputBorder.none,
+                      label: Text(
+                        Strings.distributor_name,
+                        style: TextStyle(
+                            color: colorPrimary.withOpacity(0.5),
+                            fontSize: 12,
+                            fontFamily: 'Poppins-Regular',
+                            fontWeight: FontWeight.bold),
+                      ),
                     ),
-                    items: [
-                      "Territory A",
-                      "Territory B",
-                      "Territory C",
-                      'Territory D'
-                    ],
-                    dropdownDecoratorProps: DropDownDecoratorProps(
-                      dropdownSearchDecoration: InputDecoration(
-                        border: InputBorder.none,
-                        label: Text(
-                          Strings.distributor_name,
+                  ),
+                  dropdownButtonProps: DropdownButtonProps(
+                    icon: Image.asset(
+                      'lib/Assets/Images/upanddownarrow.png',
+                      height: 14,
+                      width: 14,
+                      color: Colors.grey.shade900,
+                    ),
+                  ),
+                  onChanged: print,
+                  selectedItem: Strings.distributerName1,
+                ),
+              ),
+              SizedBox(
+                height: 10,
+              ),
+              Container(
+                margin: EdgeInsets.symmetric(horizontal: 15),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Container(
+                      width: 118,
+                      height: 35,
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(100),
+                          color: colorPrimary),
+                      child: Center(
+                        child: Text(
+                          Strings.lastonemonth,
                           style: TextStyle(
-                              color: colorPrimary.withOpacity(0.5),
-                              fontSize: 12,
-                              fontFamily: 'Poppins-Regular',
-                              fontWeight: FontWeight.bold),
+                              fontFamily: "Poppins-Regular",
+                              color: Colors.white,
+                              fontSize: 11),
                         ),
                       ),
                     ),
-                    dropdownButtonProps: DropdownButtonProps(
-                      icon: Image.asset(
-                        'lib/Assets/Images/upanddownarrow.png',
-                        height: 14,
-                        width: 14,
-                        color: Colors.grey.shade900,
+                    Container(
+                      width: 118,
+                      height: 35,
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(100),
+                          color: Colors.white),
+                      child: Center(
+                        child: Text(
+                          Strings.lastthreemonth,
+                          style: TextStyle(
+                              fontFamily: "Poppins-Regular",
+                              color: Colors.grey.shade800,
+                              fontSize: 11),
+                        ),
                       ),
                     ),
-                    onChanged: print,
-                    selectedItem: Strings.distributerName1,
-                  ),
+                    Container(
+                      width: 118,
+                      height: 35,
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(100),
+                          color: Colors.white),
+                      child: Center(
+                        child: Text(
+                          Strings.lastoneyear,
+                          style: TextStyle(
+                              fontFamily: "Poppins-Regular",
+                              color: Colors.grey.shade800,
+                              fontSize: 11),
+                        ),
+                      ),
+                    )
+                  ],
                 ),
-                SizedBox(
-                  height: 10,
-                ),
-                Container(
+              ),
+              SizedBox(
+                height: 10,
+              ),
+              InkWell(
+                onTap: () {},
+                child: Container(
                   margin: EdgeInsets.symmetric(horizontal: 15),
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       Container(
                         width: 118,
@@ -136,200 +198,124 @@ class Entry extends StatelessWidget {
                             color: colorPrimary),
                         child: Center(
                           child: Text(
-                            Strings.lastonemonth,
+                            Strings.submit,
                             style: TextStyle(
                                 fontFamily: "Poppins-Regular",
                                 color: Colors.white,
-                                fontSize: 11),
+                                fontWeight: FontWeight.bold,
+                                fontSize: 14),
                           ),
                         ),
                       ),
-                      Container(
-                        width: 118,
-                        height: 35,
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(100),
-                            color: Colors.white),
-                        child: Center(
-                          child: Text(
-                            Strings.lastthreemonth,
-                            style: TextStyle(
-                                fontFamily: "Poppins-Regular",
-                                color: Colors.grey.shade800,
-                                fontSize: 11),
-                          ),
-                        ),
-                      ),
-                      Container(
-                        width: 118,
-                        height: 35,
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(100),
-                            color: Colors.white),
-                        child: Center(
-                          child: Text(
-                            Strings.lastoneyear,
-                            style: TextStyle(
-                                fontFamily: "Poppins-Regular",
-                                color: Colors.grey.shade800,
-                                fontSize: 11),
-                          ),
-                        ),
-                      )
                     ],
                   ),
                 ),
-                SizedBox(
-                  height: 10,
-                ),
-                InkWell(
-                  onTap: () {},
-                  child: Container(
-                    margin: EdgeInsets.symmetric(horizontal: 15),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        Container(
-                          width: 118,
-                          height: 35,
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(100),
-                              color: colorPrimary),
-                          child: Center(
-                            child: Text(
-                              Strings.submit,
-                              style: TextStyle(
-                                  fontFamily: "Poppins-Regular",
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 14),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                SingleChildScrollView(
-                  child: ListView.builder(
-                    physics: NeverScrollableScrollPhysics(),
-                    shrinkWrap: true,
-                    itemCount: 18,
-                    itemBuilder: (context, index) => Column(
+              ),
+              Expanded(
+                child: SingleChildScrollView(
+                    child: ListView.builder(
+                  itemCount: 18,
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemBuilder: (context, index) {
+                    return EntryExpantionTile(
+                        title: Container(
+                            child: Column(
+                      // crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         SizedBox(
                           height: 10,
                         ),
                         Container(
-                          margin: EdgeInsets.symmetric(horizontal: 15),
-                          width: MediaQuery.of(context).size.width,
-                          height: 60,
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
-                              color: Colors.white),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
+                          padding:
+                              EdgeInsets.only(left: 10, right: 10, bottom: 0),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Container(
-                                margin: EdgeInsets.only(left: 15),
-                                child: Row(
-                                  children: [
-                                    Container(
-                                      width: 300,
-                                      height: 40,
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          RichText(
-                                              text: TextSpan(
-                                                  text: Strings.customerName,
-                                                  style: TextStyle(
-                                                      fontFamily:
-                                                          "Poppins-Regular",
-                                                      fontSize: 11,
-                                                      color:
-                                                          Colors.grey.shade600),
-                                                  children: [
-                                                TextSpan(
-                                                    text: "            :",
-                                                    style: TextStyle(
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                        color: Colors
-                                                            .grey.shade900)),
-                                                TextSpan(text: '    '),
-                                                TextSpan(
-                                                  text: "Customer A",
-                                                  style: TextStyle(
-                                                      fontFamily:
-                                                          "Poppins-Regular",
-                                                      fontSize: 11,
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                      color:
-                                                          Colors.grey.shade800),
-                                                )
-                                              ])),
-                                          SizedBox(
-                                            height: 5,
-                                          ),
-                                          RichText(
-                                              text: TextSpan(
-                                                  text: Strings.customerGroup,
-                                                  style: TextStyle(
-                                                      fontFamily:
-                                                          "Poppins-Regular",
-                                                      fontSize: 11,
-                                                      color:
-                                                          Colors.grey.shade600),
-                                                  children: [
-                                                TextSpan(
-                                                    text: "            :",
-                                                    style: TextStyle(
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                        color: Colors
-                                                            .grey.shade900)),
-                                                TextSpan(text: '    '),
-                                                TextSpan(
-                                                  text: "Group B",
-                                                  style: TextStyle(
-                                                      fontFamily:
-                                                          "Poppins-Regular",
-                                                      fontSize: 11,
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                      color:
-                                                          Colors.grey.shade800),
-                                                )
-                                              ])),
-                                        ],
-                                      ),
-                                    ),
-                                    SizedBox(
-                                      width: 15,
-                                    ),
-                                    Container(
-                                      margin: EdgeInsets.only(bottom: 30),
-                                      width: 20,
-                                      height: 30,
-                                      child: ImageIcon(AssetImage(
-                                          'lib/Assets/Images/downcircle.png')),
-                                    )
-                                  ],
-                                ),
-                              )
+                              Expanded(
+                                flex: 4,
+                                child: Text(Strings.customerName,
+                                    style: TextStyle(
+                                        color: Colors.grey.shade600,
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.normal,
+                                        fontFamily: "Poppins-Regular")),
+                              ),
+                              Text(" : ",
+                                  style: TextStyle(
+                                      color: Colors.black,
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.normal,
+                                      fontFamily: "Poppins-Regular")),
+                              SizedBox(
+                                width: 5,
+                              ),
+                              Expanded(
+                                flex: 3,
+                                child: Text("Customer A",
+                                    textAlign: TextAlign.start,
+                                    style: TextStyle(
+                                        color: Colors.black,
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.bold,
+                                        fontFamily: "Poppins-Regular")),
+                              ),
                             ],
                           ),
                         ),
+                        SizedBox(
+                          height: 10,
+                        ),
+                        Container(
+                          padding:
+                              EdgeInsets.only(left: 10, right: 10, bottom: 0),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                flex: 4,
+                                child: Text(Strings.customerGroup,
+                                    style: TextStyle(
+                                        color: Colors.grey.shade600,
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.normal,
+                                        fontFamily: "Poppins-Regular")),
+                              ),
+                              Text(" : ",
+                                  style: TextStyle(
+                                      color: Colors.black,
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.normal,
+                                      fontFamily: "Poppins-Regular")),
+                              SizedBox(
+                                width: 5,
+                              ),
+                              Expanded(
+                                flex: 3,
+                                child: Text("Group B",
+                                    textAlign: TextAlign.start,
+                                    style: TextStyle(
+                                        color: Colors.black,
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.bold,
+                                        fontFamily: "Poppins-Regular")),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        // MySeparator(
+                        //   color: lineColor,
+                        //   height: 1,
+                        // ),
                       ],
-                    ),
-                  ),
-                )
-              ],
-            ),
+                    )));
+                  },
+                )),
+              )
+            ],
           ),
         ),
       ),
