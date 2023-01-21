@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
+import 'package:flutter_time_picker_spinner/flutter_time_picker_spinner.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:sizer/sizer.dart';
@@ -21,6 +22,7 @@ class TodaysVisit extends StatefulWidget {
 }
 
 class _TodaysVisitState extends State<TodaysVisit> {
+  DateTime _dateTime = DateTime.now();
   bool checkedValue = false;
   bool checkedValue1 = false;
   @override
@@ -35,7 +37,7 @@ class _TodaysVisitState extends State<TodaysVisit> {
           centerTitle: false,
           leading: InkWell(
             onTap: () {
-             Get.back();
+              Get.back();
             },
             child: const Icon(
               Icons.arrow_back_ios,
@@ -306,7 +308,6 @@ class _TodaysVisitState extends State<TodaysVisit> {
                 SizedBox(
                   height: 10,
                 ),
-
                 Container(
                   width: MediaQuery.of(context).size.width,
                   height: 45,
@@ -324,9 +325,7 @@ class _TodaysVisitState extends State<TodaysVisit> {
                           hintText: "Start Time",
                           border: InputBorder.none,
                           suffixIcon: InkWell(
-                            onTap: () {
-
-                            },
+                            onTap: () {},
                             child: ImageIcon(
                               AssetImage(
                                 "lib/Assets/Images/clock.png",

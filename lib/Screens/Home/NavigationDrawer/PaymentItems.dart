@@ -7,7 +7,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 
 import '../../../Resource/Strings.dart';
-import '../../CollectionOfPayment/CollectionOfPaymentCash.dart';
+import '../../CollectionOfPayment/CollectionOfPayment.dart';
 import '../../Entry/Entry.dart';
 import '../../PaymentOutStanding/PaymentOutStanding.dart';
 import '../../ViewLeaveApplication/ViewLeaveApplication.dart';
