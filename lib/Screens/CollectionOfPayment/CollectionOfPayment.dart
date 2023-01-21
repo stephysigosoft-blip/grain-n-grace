@@ -14,12 +14,6 @@ import 'package:sizer/sizer.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 
-void main(List<String> args) {
-  runApp(MaterialApp(
-    home: CollectionOfPayment(),
-  ));
-}
-
 class CollectionOfPayment extends StatelessWidget {
   const CollectionOfPayment({Key? key}) : super(key: key);
 
