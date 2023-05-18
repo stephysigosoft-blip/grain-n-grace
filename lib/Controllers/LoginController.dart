@@ -91,4 +91,27 @@ class LoginController extends GetxController {
       }
     }
   }
+
+  Future<void> logoutUser() async {
+    try {
+      bool network = await InternetAvailability();
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.logout;
+      print(url);
+      Dio dio = Dio();
+      if (network) {
+        var result = await dio.get(url);
+        if (result.statusCode == 200) {
+          Get.offAll(const Login());
+        }
+      } else {
+        showToast("No internet");
+      }
+    } catch (error) {
+      if (error is DioError) {
+        showToast(error.response!.data['message']);
+      } else {
+        print(error.toString());
+      }
+    }
+  }
 }

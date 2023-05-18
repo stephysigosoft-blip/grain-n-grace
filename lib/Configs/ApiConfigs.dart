@@ -7,4 +7,5 @@ class ApiConfigs {
 class ApiEndPoints {
   static String login = "method/login";
   static String userStatus = "method/frappe.auth.get_logged_user";
+  static String logout = "method/logout";
 }
