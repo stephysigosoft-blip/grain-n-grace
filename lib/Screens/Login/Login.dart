@@ -1,8 +1,10 @@
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:grain_n_grace/Controllers/LoginController.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../../Resource/Strings.dart';
@@ -24,6 +26,8 @@ class _LoginState extends State<Login> {
   bool _obscureText = true;
   bool valuefirst = true;
   String _password = '';
+
+  LoginController loginController = Get.put(LoginController());
 
   void _toggle() {
     setState(() {
@@ -126,12 +130,9 @@ class _LoginState extends State<Login> {
                   child: Column(
                     children: [
                       TextFormField(
+                        controller: loginController.userNameController,
                         style: const TextStyle(color: colorPrimary),
                         cursorColor: Colors.black,
-                        inputFormatters: <TextInputFormatter>[
-                          LengthLimitingTextInputFormatter(10),
-                          FilteringTextInputFormatter.digitsOnly
-                        ],
                         validator: (value) {
                           if (value!.isEmpty) {
                             return "Please enter your name";
@@ -172,12 +173,11 @@ class _LoginState extends State<Login> {
                                 color: Colors.grey.shade300,
                               )),
                         ),
-                        keyboardType: TextInputType.number,
-                        controller: phoneController,
                         textInputAction: TextInputAction.next,
                       ),
                       const SizedBox(height: 15),
                       TextFormField(
+                        controller: loginController.passwordController,
                         keyboardType: TextInputType.text,
                         cursorColor: Colors.black,
                         inputFormatters: <TextInputFormatter>[
@@ -227,14 +227,16 @@ class _LoginState extends State<Login> {
                           ),
                         ),
                         validator: (password) {
-                          Pattern pattern =
-                              r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{8,}$';
-                          RegExp regex = RegExp(pattern.toString());
+                          // Pattern pattern =
+                          //     r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{8,}$';
+                          // RegExp regex = RegExp(pattern.toString());
                           if (password!.isEmpty) {
                             return Strings.enterpswd;
-                          } else if (!regex.hasMatch(password)) {
-                            return Strings.entervalidpswd;
-                          } else {
+                          }
+                          // else if (!regex.hasMatch(password)) {
+                          //   return Strings.entervalidpswd;
+                          // }
+                          else {
                             return null;
                           }
                         },
@@ -253,7 +255,7 @@ class _LoginState extends State<Login> {
                   width: double.infinity,
                   onPressed: () {
                     if (formKey.currentState!.validate()) {
-                      Get.to(const Home());
+                      loginController.loginUser();
                     }
                   },
                   borderRadius: BorderRadius.circular(80),
