@@ -30,13 +30,14 @@ class LoginController extends GetxController {
           await savename('fullName', result.data['full_name']);
           Get.offAll(() => const Home());
         }
-        checkUserStatus();
       } else {
         showToast("No internet");
       }
-    } catch (err) {
-      if (err is DioError) {
-        print(err.response!.data);
+    } catch (error) {
+      if (error is DioError) {
+        if (error.response!.statusCode == 401) {
+          showToast(error.response!.data['message']);
+        }
       }
     }
   }
@@ -56,11 +57,10 @@ class LoginController extends GetxController {
       } else {
         showToast("No internet");
       }
-    } catch (err) {
-      print('error ');
-      if (err is DioError) {
-        print(err.response!.data);
-        if (err.response!.statusCode == 403) {
+    } catch (error) {
+      if (error is DioError) {
+        print(error.response!.data);
+        if (error.response!.statusCode == 403) {
           Timer(const Duration(seconds: 3),
               () => Get.offAll(() => const Login()));
         }
