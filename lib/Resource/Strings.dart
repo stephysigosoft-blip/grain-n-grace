@@ -69,7 +69,7 @@ class Strings {
   static const String chef = "Chef";
   static const String chefname = "Chef Name";
   static const String dashboard = "Dashboard";
-  static const String enterpswd = 'Please Enter Password';
+  static const String enterpswd = 'Please enter password';
   static const String welcomronald = "Welcome Ronald!";
   static const String entervalidpswd = 'Enter valid password';
   static const String cheque = "CHEQUE";
