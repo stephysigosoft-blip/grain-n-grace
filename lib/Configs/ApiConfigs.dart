@@ -1,8 +1,7 @@
 class ApiConfigs {
   static String BASE_URL = "https://fimuat.grainngrace.co/api/";
   static String API_URL = BASE_URL + "api/method/";
-  static String IMAGE_URL =
-      "https://ourworks.co.in/medicino-backend/storage/app/public/";
+  static String IMAGE_URL = "";
 }
 
 class ApiEndPoints {
