@@ -2,15 +2,12 @@ import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Controllers/LoginController.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 
-import '../Home/Home.dart';
 import '../Widgets/GradientButton.dart';
 
 class Login extends StatefulWidget {
@@ -25,9 +22,7 @@ class _LoginState extends State<Login> {
   bool loading = true;
   bool _obscureText = true;
   bool valuefirst = true;
-  String _password = '';
-
-  LoginController loginController = Get.put(LoginController());
+  String password = '';
 
   void _toggle() {
     setState(() {
@@ -49,228 +44,229 @@ class _LoginState extends State<Login> {
   Widget build(BuildContext context) {
     return Sizer(builder: (context, orientation, deviceType) {
       return Scaffold(
-          body: SingleChildScrollView(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SizedBox(
-              width: double.infinity,
-              height: 275,
-              child: Image.asset(
-                'lib/Assets/Images/login.png',
-                fit: BoxFit.fill,
-              ),
-            ),
-            const SizedBox(
-              height: 40,
-            ),
-            const Text(
-              Strings.login,
-              style: TextStyle(
-                  color: colorPrimary,
-                  fontSize: 20,
-                  fontFamily: 'Poppins-Regular',
-                  fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-            const Text(
-              Strings.continueWith,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                  color: colorPrimary,
-                  fontSize: 14,
-                  fontFamily: 'Poppins-Regular',
-                  fontWeight: FontWeight.w500),
-            ),
-            const SizedBox(height: 15),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 15),
-              child: TextFormField(
-                decoration: InputDecoration(
-                  contentPadding: const EdgeInsets.only(left: 10.0, right: 10),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(80),
-                    borderSide: BorderSide(
-                      color: Colors.grey.shade300,
-                    ),
-                  ),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(80),
-                    borderSide: BorderSide(
-                      color: Colors.grey.shade300,
-                    ),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(80),
-                      borderSide: BorderSide(
-                        color: Colors.grey.shade300,
-                      )),
-                  label: Text(
-                    Strings.companyName,
-                    style: TextStyle(
-                        color: colorPrimary.withOpacity(0.5),
-                        fontSize: 12,
-                        fontFamily: 'Poppins-Regular',
-                        fontWeight: FontWeight.bold),
+          body: GetBuilder<LoginController>(
+        init: LoginController(),
+        initState: (_) {},
+        builder: (loginController) {
+          return SingleChildScrollView(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(
+                  width: double.infinity,
+                  height: 275,
+                  child: Image.asset(
+                    'lib/Assets/Images/login.png',
+                    fit: BoxFit.fill,
                   ),
                 ),
-                initialValue: "Grain N Grace",
-                readOnly: true,
-              ),
-            ),
-            const SizedBox(height: 15),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 15),
-              child: Form(
-                  key: formKey,
-                  child: Column(
-                    children: [
-                      TextFormField(
-                        controller: loginController.userNameController,
-                        style: const TextStyle(color: colorPrimary),
-                        cursorColor: Colors.black,
-                        validator: (value) {
-                          if (value!.isEmpty) {
-                            return "Please enter your name";
-                          }
-                          return null;
-                        },
-                        decoration: InputDecoration(
-                          label: const Text(Strings.username),
-                          fillColor: Colors.transparent,
-                          filled: true,
-                          labelStyle: const TextStyle(
-                              fontSize: 14,
-                              color: colorPrimary,
-                              fontFamily: 'Poppins-Regular'),
-                          contentPadding:
-                              const EdgeInsets.only(left: 10.0, right: 10),
-                          border: InputBorder.none,
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(80),
-                            borderSide: BorderSide(
-                              color: Colors.grey.shade300,
-                            ),
-                          ),
-                          focusedErrorBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(80),
-                              borderSide: BorderSide(
-                                color: Colors.grey.shade300,
-                              )),
-                          errorBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(80),
-                            borderSide: BorderSide(
-                              color: Colors.grey.shade300,
-                            ),
-                          ),
-                          focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(80),
-                              borderSide: BorderSide(
-                                color: Colors.grey.shade300,
-                              )),
+                const SizedBox(
+                  height: 40,
+                ),
+                const Text(
+                  Strings.login,
+                  style: TextStyle(
+                      color: colorPrimary,
+                      fontSize: 20,
+                      fontFamily: 'Poppins-Regular',
+                      fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                const Text(
+                  Strings.continueWith,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      color: colorPrimary,
+                      fontSize: 14,
+                      fontFamily: 'Poppins-Regular',
+                      fontWeight: FontWeight.w500),
+                ),
+                const SizedBox(height: 15),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 15),
+                  child: TextFormField(
+                    decoration: InputDecoration(
+                      contentPadding:
+                          const EdgeInsets.only(left: 10.0, right: 10),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(80),
+                        borderSide: BorderSide(
+                          color: Colors.grey.shade300,
                         ),
-                        textInputAction: TextInputAction.next,
                       ),
-                      const SizedBox(height: 15),
-                      TextFormField(
-                        controller: loginController.passwordController,
-                        keyboardType: TextInputType.text,
-                        cursorColor: Colors.black,
-                        inputFormatters: <TextInputFormatter>[
-                          LengthLimitingTextInputFormatter(16),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(80),
+                        borderSide: BorderSide(
+                          color: Colors.grey.shade300,
+                        ),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(80),
+                          borderSide: BorderSide(
+                            color: Colors.grey.shade300,
+                          )),
+                      label: Text(
+                        Strings.companyName,
+                        style: TextStyle(
+                            color: colorPrimary.withOpacity(0.5),
+                            fontSize: 12,
+                            fontFamily: 'Poppins-Regular',
+                            fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                    initialValue: "Grain N Grace",
+                    readOnly: true,
+                  ),
+                ),
+                const SizedBox(height: 15),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 15),
+                  child: Form(
+                      key: formKey,
+                      child: Column(
+                        children: [
+                          TextFormField(
+                            controller: loginController.userNameController,
+                            style: const TextStyle(color: colorPrimary),
+                            cursorColor: Colors.black,
+                            validator: (value) {
+                              if (value!.isEmpty) {
+                                return "Please enter your name";
+                              }
+                              return null;
+                            },
+                            decoration: InputDecoration(
+                              label: const Text(Strings.username),
+                              fillColor: Colors.transparent,
+                              filled: true,
+                              labelStyle: const TextStyle(
+                                  fontSize: 14,
+                                  color: colorPrimary,
+                                  fontFamily: 'Poppins-Regular'),
+                              contentPadding:
+                                  const EdgeInsets.only(left: 10.0, right: 10),
+                              border: InputBorder.none,
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(80),
+                                borderSide: BorderSide(
+                                  color: Colors.grey.shade300,
+                                ),
+                              ),
+                              focusedErrorBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(80),
+                                  borderSide: BorderSide(
+                                    color: Colors.grey.shade300,
+                                  )),
+                              errorBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(80),
+                                borderSide: BorderSide(
+                                  color: Colors.grey.shade300,
+                                ),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(80),
+                                  borderSide: BorderSide(
+                                    color: Colors.grey.shade300,
+                                  )),
+                            ),
+                            textInputAction: TextInputAction.next,
+                          ),
+                          const SizedBox(height: 15),
+                          TextFormField(
+                            controller: loginController.passwordController,
+                            keyboardType: TextInputType.text,
+                            cursorColor: Colors.black,
+                            inputFormatters: <TextInputFormatter>[
+                              LengthLimitingTextInputFormatter(16),
+                            ],
+                            decoration: InputDecoration(
+                              contentPadding:
+                                  const EdgeInsets.only(left: 10.0, right: 10),
+                              labelText: Strings.paswd,
+                              fillColor: Colors.white,
+                              border: InputBorder.none,
+                              filled: true,
+                              labelStyle: const TextStyle(
+                                  fontFamily: 'Poppins-Regular',
+                                  fontSize: 14,
+                                  color: colorPrimary),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(80),
+                                borderSide: BorderSide(
+                                  color: Colors.grey.shade300,
+                                ),
+                              ),
+                              errorBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(80),
+                                borderSide: BorderSide(
+                                  color: Colors.grey.shade300,
+                                ),
+                              ),
+                              focusedErrorBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(80),
+                                  borderSide: BorderSide(
+                                    color: Colors.grey.shade300,
+                                  )),
+                              focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(80),
+                                  borderSide: BorderSide(
+                                    color: Colors.grey.shade300,
+                                  )),
+                              suffixIcon: IconButton(
+                                icon: Icon(
+                                  _obscureText
+                                      ? Icons.visibility_off_outlined
+                                      : Icons.visibility_outlined,
+                                  color: Colors.grey,
+                                ),
+                                onPressed: _toggle,
+                              ),
+                            ),
+                            validator: (password) {
+                              if (password!.isEmpty) {
+                                return Strings.enterpswd;
+                              }
+                              else {
+                                return null;
+                              }
+                            },
+                            onChanged: (value) => password = value,
+                            onSaved: (password) => password = password!,
+                            textInputAction: TextInputAction.done,
+                            obscureText: _obscureText,
+                          ),
                         ],
-                        decoration: InputDecoration(
-                          contentPadding:
-                              const EdgeInsets.only(left: 10.0, right: 10),
-                          labelText: Strings.paswd,
-                          fillColor: Colors.white,
-                          border: InputBorder.none,
-                          filled: true,
-                          labelStyle: const TextStyle(
+                      )),
+                ),
+                Container(
+                  margin: EdgeInsets.only(left: 15, right: 15, top: 6.h),
+                  child: GradientButton(
+                      height: 50,
+                      width: double.infinity,
+                      onPressed: () {
+                        if (formKey.currentState!.validate()) {
+                          loginController.loginUser();
+                        }
+                      },
+                      borderRadius: BorderRadius.circular(80),
+                      child: Text(Strings.login.toUpperCase(),
+                          style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 13,
                               fontFamily: 'Poppins-Regular',
-                              fontSize: 14,
-                              color: colorPrimary),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(80),
-                            borderSide: BorderSide(
-                              color: Colors.grey.shade300,
-                            ),
-                          ),
-                          errorBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(80),
-                            borderSide: BorderSide(
-                              color: Colors.grey.shade300,
-                            ),
-                          ),
-                          focusedErrorBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(80),
-                              borderSide: BorderSide(
-                                color: Colors.grey.shade300,
-                              )),
-                          focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(80),
-                              borderSide: BorderSide(
-                                color: Colors.grey.shade300,
-                              )),
-                          suffixIcon: IconButton(
-                            icon: Icon(
-                              _obscureText
-                                  ? Icons.visibility_off_outlined
-                                  : Icons.visibility_outlined,
-                              color: Colors.grey,
-                            ),
-                            onPressed: _toggle,
-                          ),
-                        ),
-                        validator: (password) {
-                          // Pattern pattern =
-                          //     r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{8,}$';
-                          // RegExp regex = RegExp(pattern.toString());
-                          if (password!.isEmpty) {
-                            return Strings.enterpswd;
-                          }
-                          // else if (!regex.hasMatch(password)) {
-                          //   return Strings.entervalidpswd;
-                          // }
-                          else {
-                            return null;
-                          }
-                        },
-                        onChanged: (value) => _password = value,
-                        onSaved: (password) => _password = password!,
-                        textInputAction: TextInputAction.done,
-                        obscureText: _obscureText,
-                      ),
-                    ],
-                  )),
-            ),
-            Container(
-              margin: EdgeInsets.only(left: 15, right: 15, top: 6.h),
-              child: GradientButton(
+                              fontWeight: FontWeight.w600))),
+                ),
+                const SizedBox(
                   height: 50,
-                  width: double.infinity,
-                  onPressed: () {
-                    if (formKey.currentState!.validate()) {
-                      loginController.loginUser();
-                    }
-                  },
-                  borderRadius: BorderRadius.circular(80),
-                  child: Text(Strings.login.toUpperCase(),
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 13,
-                          fontFamily: 'Poppins-Regular',
-                          fontWeight: FontWeight.w600))),
+                ),
+              ],
             ),
-            const SizedBox(
-              height: 50,
-            ),
-          ],
-        ),
+          );
+        },
       ));
     });
   }

@@ -1,24 +1,50 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/src/foundation/key.dart';
-import 'package:flutter/src/widgets/container.dart';
-import 'package:flutter/src/widgets/framework.dart';
+import 'package:get/get.dart';
+import 'package:grain_n_grace/Controllers/LoginController.dart';
 
 import '../../../Resource/Strings.dart';
 
 class SettingsItem extends StatelessWidget {
   const SettingsItem({Key? key}) : super(key: key);
 
+  void logoutDialog(BuildContext context) {
+    showDialog(
+        context: context,
+        builder: (ctx) {
+          return AlertDialog(
+            title: const Text("Logout"),
+            content: const Text("Are you sure you want to logout?"),
+            actions: [
+              TextButton(
+                  onPressed: () {
+                    Get.back();
+                  },
+                  child: const Text("No")),
+              TextButton(
+                  onPressed: () {
+                    Get.put(LoginController());
+                    Get.find<LoginController>().logoutUser();
+                  },
+                  child: const Text("Yes"))
+            ],
+          );
+        });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
         InkWell(
-          onTap: (() {}),
+          onTap: () {
+            Get.back();
+            logoutDialog(context);
+          },
           child: Row(
             children: [
               Container(
-                  margin: EdgeInsets.only(left: 55),
-                  child: Text(
+                  margin: const EdgeInsets.only(left: 55),
+                  child: const Text(
                     Strings.logout,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
@@ -28,7 +54,7 @@ class SettingsItem extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(
+        const SizedBox(
           height: 10,
         )
       ],

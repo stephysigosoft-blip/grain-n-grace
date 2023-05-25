@@ -14,6 +14,14 @@ import '../Screens/Login/Login.dart';
 class LoginController extends GetxController {
   TextEditingController userNameController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
+
+  @override
+  void dispose() {
+    passwordController.dispose();
+    userNameController.dispose();
+    super.dispose();
+  }
+
   Future<void> loginUser() async {
     showDialog(
         context: Get.context!,
@@ -21,12 +29,12 @@ class LoginController extends GetxController {
         builder: (context) {
           return Center(
               child: Container(
-                  padding: EdgeInsets.all(15),
-                  decoration: BoxDecoration(
+                  padding: const EdgeInsets.all(15),
+                  decoration: const BoxDecoration(
                       color: Colors.white, shape: BoxShape.circle),
                   width: 50,
                   height: 50,
-                  child: CircularProgressIndicator(strokeWidth: 3)));
+                  child: const CircularProgressIndicator(strokeWidth: 3)));
         });
     try {
       bool network = await InternetAvailability();
@@ -35,16 +43,14 @@ class LoginController extends GetxController {
         'usr': userNameController.text.trim(),
         'pwd': passwordController.text.trim(),
       });
-      // var body = {
-      //   'usr': userNameController.text.trim(),
-      //   'pwd': passwordController.text.trim(),
-      // };
       Dio dio = Dio();
       if (network) {
         var result = await dio.post(url, data: formData);
-        print(result.data);
         if (result.statusCode == 200) {
-          // await savename('fullName', result.data['full_name']);
+          await savename('fullName', result.data['full_name']);
+          await savename('token', 'token 4d201f78c4d7e84:bfd534b2f37345f');
+          userNameController.clear();
+          passwordController.clear();
           Get.offAll(() => const Home());
         }
       } else {
@@ -52,11 +58,7 @@ class LoginController extends GetxController {
       }
     } catch (error) {
       if (error is DioError) {
-        if (error.response!.statusCode == 401) {
-          showToast(error.response!.data['message']);
-        } else {
-          showToast(error.response!.data['message']);
-        }
+        showToast(error.response!.data['message']);
       } else {
         showToast(error.toString());
       }
@@ -69,11 +71,9 @@ class LoginController extends GetxController {
     try {
       bool network = await InternetAvailability();
       var url = ApiConfigs.BASE_URL + ApiEndPoints.userStatus;
-      print(url);
       Dio dio = Dio();
       if (network) {
         var result = await dio.get(url);
-        print(result.data);
         if (result.statusCode == 200) {
           Timer(const Duration(seconds: 3), () => Get.offAll(const Home()));
         }
@@ -86,8 +86,6 @@ class LoginController extends GetxController {
           Timer(const Duration(seconds: 3),
               () => Get.offAll(() => const Login()));
         }
-      } else {
-        print(error.toString());
       }
     }
   }
@@ -96,7 +94,6 @@ class LoginController extends GetxController {
     try {
       bool network = await InternetAvailability();
       var url = ApiConfigs.BASE_URL + ApiEndPoints.logout;
-      print(url);
       Dio dio = Dio();
       if (network) {
         var result = await dio.get(url);

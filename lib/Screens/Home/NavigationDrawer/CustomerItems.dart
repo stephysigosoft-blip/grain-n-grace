@@ -1,8 +1,5 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/foundation/key.dart';
-import 'package:flutter/src/widgets/container.dart';
-import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Screens/Feedback/FeedbackScreen.dart';
@@ -22,13 +19,14 @@ class CustomerItems extends StatelessWidget {
       children: [
         InkWell(
           onTap: (() {
-            Get.to(NewPrimaryCustomer());
+            Get.back();
+            Get.to(const NewPrimaryCustomer());
           }),
           child: Row(
             children: [
               Container(
-                  margin: EdgeInsets.only(left: 55),
-                  child: Text(
+                  margin: const EdgeInsets.only(left: 55),
+                  child: const Text(
                     Strings.newPrimaryCustomer,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
@@ -38,18 +36,19 @@ class CustomerItems extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(
+        const SizedBox(
           height: 15,
         ),
         InkWell(
           onTap: (() {
-            Get.to(NewSecondaryCustomer());
+            Get.back();
+            Get.to(const NewSecondaryCustomer());
           }),
           child: Row(
             children: [
               Container(
-                  margin: EdgeInsets.only(left: 55),
-                  child: Text(
+                  margin: const EdgeInsets.only(left: 55),
+                  child: const Text(
                     Strings.newSecondaryCustomers,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
@@ -59,18 +58,19 @@ class CustomerItems extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(
+        const SizedBox(
           height: 15,
         ),
         InkWell(
           onTap: (() {
-            Get.to(PrimaryCustomersListing());
+            Get.back();
+            Get.to(const PrimaryCustomersListing());
           }),
           child: Row(
             children: [
               Container(
-                  margin: EdgeInsets.only(left: 55),
-                  child: Text(
+                  margin: const EdgeInsets.only(left: 55),
+                  child: const Text(
                     Strings.viewPrimaryCustomers,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
@@ -80,18 +80,19 @@ class CustomerItems extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(
+        const SizedBox(
           height: 15,
         ),
         InkWell(
           onTap: (() {
-            Get.to(SecondaryCustomersListing());
+            Get.back();
+            Get.to(const SecondaryCustomersListing());
           }),
           child: Row(
             children: [
               Container(
-                  margin: EdgeInsets.only(left: 55),
-                  child: Text(
+                  margin: const EdgeInsets.only(left: 55),
+                  child: const Text(
                     Strings.viewSecondaryCustomers,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
@@ -101,18 +102,19 @@ class CustomerItems extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(
+        const SizedBox(
           height: 15,
         ),
         InkWell(
           onTap: (() {
-            Get.to(FeedbackScreen());
+            Get.back();
+            Get.to(const FeedbackScreen());
           }),
           child: Row(
             children: [
               Container(
-                  margin: EdgeInsets.only(left: 55),
-                  child: Text(
+                  margin: const EdgeInsets.only(left: 55),
+                  child: const Text(
                     Strings.feedback,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",

@@ -7,8 +7,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
+import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:grain_n_grace/Controllers/HomeController.dart';
 import 'package:grain_n_grace/Screens/Home/NavigationDrawer/ChefItems.dart';
 import 'package:grain_n_grace/Screens/Home/NavigationDrawer/CompetitorItems.dart';
 import 'package:grain_n_grace/Screens/Home/NavigationDrawer/EmployeeItems.dart';
@@ -59,7 +61,7 @@ class _HomeState extends State<Home> {
             actions: [
               InkWell(
                 onTap: () {
-                 Get.to(NotificationsListing());
+                  Get.to(NotificationsListing());
                 },
                 child: Container(
                   margin: EdgeInsets.only(right: 15),
@@ -83,69 +85,78 @@ class _HomeState extends State<Home> {
                 child: SingleChildScrollView(
                   child: Column(
                     children: [
-                      Container(
-                        width: MediaQuery.of(context).size.width,
-                        height: 80,
-                        color: colorPrimary,
-                        child: Container(
-                          margin:
-                              EdgeInsets.only(bottom: 5, left: 10, right: 10),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                Strings.welcomronald,
-                                style: TextStyle(
-                                    fontFamily: "Poppins-Regular",
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 18),
+                      GetBuilder<HomeController>(
+                        init: HomeController(),
+                        initState: (_) {},
+                        builder: (controller) {
+                          return Container(
+                            width: MediaQuery.of(context).size.width,
+                            height: 80,
+                            color: colorPrimary,
+                            child: Container(
+                              margin: EdgeInsets.only(
+                                  bottom: 5, left: 10, right: 10),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Obx(() => Expanded(
+                                        child: Text(
+                                          'Welcome ${controller.userName}',
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                              fontFamily: "Poppins-Regular",
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 18),
+                                        ),
+                                      )),
+                                  InkWell(
+                                      onTap: () {
+                                        Get.back();
+                                      },
+                                      child: Icon(
+                                        Icons.close,
+                                        color: Colors.white,
+                                        size: 21,
+                                      )),
+                                ],
                               ),
-                              InkWell(
-                                onTap: (){
-                                  Get.back();
-                                },
-                                  child:
-                              Icon(
-                                Icons.close,
-                                color: Colors.white,
-                                size: 21,
-                              )),
-                            ],
-                          ),
-                        ),
+                            ),
+                          );
+                        },
                       ),
                       SizedBox(
                         height: 20,
                       ),
                       InkWell(
-                        onTap: (){
+                        onTap: () {
                           Get.back();
                         },
-                        child:
-                      Container(
-                        margin: EdgeInsets.symmetric(horizontal: 15),
-                        child: Row(
-                          children: [
-                            ImageIcon(
-                              AssetImage("lib/Assets/Images/dashboard.png"),
-                              color: Color(0xff554625),
-                            ),
-                            SizedBox(
-                              width: 15,
-                            ),
-                            Text(
-                              Strings.dashboard,
-                              style: TextStyle(
-                                  fontFamily: "Poppins-Regular",
-                                  color: Color(0xff554625),
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 14),
-                            )
-                          ],
+                        child: Container(
+                          margin: EdgeInsets.symmetric(horizontal: 15),
+                          child: Row(
+                            children: [
+                              ImageIcon(
+                                AssetImage("lib/Assets/Images/dashboard.png"),
+                                color: Color(0xff554625),
+                              ),
+                              SizedBox(
+                                width: 15,
+                              ),
+                              Text(
+                                Strings.dashboard,
+                                style: TextStyle(
+                                    fontFamily: "Poppins-Regular",
+                                    color: Color(0xff554625),
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 14),
+                              )
+                            ],
+                          ),
                         ),
-                      ),),
+                      ),
                       SizedBox(
                         height: 10,
                       ),
@@ -399,32 +410,32 @@ class _HomeState extends State<Home> {
                         height: 10,
                       ),
                       InkWell(
-                        onTap: (){
+                        onTap: () {
                           Get.to(Brochures());
                         },
-                        child:
-                      Container(
-                        margin: EdgeInsets.symmetric(horizontal: 15),
-                        child: Row(
-                          children: const [
-                            ImageIcon(
-                              AssetImage("lib/Assets/Images/brochures.png"),
-                              color: Color(0xff554625),
-                            ),
-                            SizedBox(
-                              width: 15,
-                            ),
-                            Text(
-                              Strings.brochures,
-                              style: TextStyle(
-                                  fontFamily: "Poppins-Regular",
-                                  color: Color(0xff554625),
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 14),
-                            )
-                          ],
+                        child: Container(
+                          margin: EdgeInsets.symmetric(horizontal: 15),
+                          child: Row(
+                            children: const [
+                              ImageIcon(
+                                AssetImage("lib/Assets/Images/brochures.png"),
+                                color: Color(0xff554625),
+                              ),
+                              SizedBox(
+                                width: 15,
+                              ),
+                              Text(
+                                Strings.brochures,
+                                style: TextStyle(
+                                    fontFamily: "Poppins-Regular",
+                                    color: Color(0xff554625),
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 14),
+                              )
+                            ],
+                          ),
                         ),
-                      ),),
+                      ),
                       SizedBox(
                         height: 10,
                       ),

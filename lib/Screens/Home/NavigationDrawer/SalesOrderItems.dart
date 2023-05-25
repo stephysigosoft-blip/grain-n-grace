@@ -1,8 +1,5 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/foundation/key.dart';
-import 'package:flutter/src/widgets/container.dart';
-import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Screens/SecondaryCustomer/ViewSecondarySale.dart';
@@ -11,7 +8,6 @@ import 'package:grain_n_grace/Screens/Stock/ViewStockReturn.dart';
 
 import '../../../Resource/Strings.dart';
 import '../../DailyConsolidation/DailyConsolidation.dart';
-import '../../Feedback/ReviewFeedback.dart';
 import '../../PrimaryCustomer/NewPrimarySalesOrder.dart';
 import '../../PrimaryCustomer/ViewPrimarySales.dart';
 import '../../SecondaryCustomer/NewSecondarySalesOrder.dart';
@@ -26,13 +22,14 @@ class SalesOderItems extends StatelessWidget {
       children: [
         InkWell(
           onTap: (() {
-            Get.to(NewPrimarySalesOrder());
+            Get.back();
+            Get.to(const NewPrimarySalesOrder());
           }),
           child: Row(
             children: [
               Container(
-                  margin: EdgeInsets.only(left: 55),
-                  child: Text(
+                  margin: const EdgeInsets.only(left: 55),
+                  child: const Text(
                     Strings.newPrimarySalesOrder,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
@@ -42,18 +39,18 @@ class SalesOderItems extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(
+        const SizedBox(
           height: 20,
         ),
         InkWell(
           onTap: (() {
-            Get.to(NewSecondarySalesOrder());
+            Get.to(const NewSecondarySalesOrder());
           }),
           child: Row(
             children: [
               Container(
-                  margin: EdgeInsets.only(left: 55),
-                  child: Text(
+                  margin: const EdgeInsets.only(left: 55),
+                  child: const Text(
                     Strings.newsecondarysalesorder,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
@@ -63,18 +60,18 @@ class SalesOderItems extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(
+        const SizedBox(
           height: 20,
         ),
         InkWell(
           onTap: (() {
-            Get.to(ViewPrimarySales());
+            Get.to(const ViewPrimarySales());
           }),
           child: Row(
             children: [
               Container(
-                  margin: EdgeInsets.only(left: 55),
-                  child: Text(
+                  margin: const EdgeInsets.only(left: 55),
+                  child: const Text(
                     Strings.viewprimarysalesorder,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
@@ -84,18 +81,18 @@ class SalesOderItems extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(
+        const SizedBox(
           height: 20,
         ),
         InkWell(
           onTap: (() {
-            Get.to(ViewSecondarySale());
+            Get.to(const ViewSecondarySale());
           }),
           child: Row(
             children: [
               Container(
-                  margin: EdgeInsets.only(left: 55),
-                  child: Text(
+                  margin: const EdgeInsets.only(left: 55),
+                  child: const Text(
                     Strings.view_secondary_sale,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
@@ -105,18 +102,18 @@ class SalesOderItems extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(
+        const SizedBox(
           height: 20,
         ),
         InkWell(
           onTap: (() {
-            Get.to(DailyConsolidation());
+            Get.to(const DailyConsolidation());
           }),
           child: Row(
             children: [
               Container(
-                  margin: EdgeInsets.only(left: 55),
-                  child: Text(
+                  margin: const EdgeInsets.only(left: 55),
+                  child: const Text(
                     Strings.dailyConsolidation,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
@@ -126,18 +123,18 @@ class SalesOderItems extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(
+        const SizedBox(
           height: 20,
         ),
         InkWell(
           onTap: (() {
-            Get.to(NewStockReturn());
+            Get.to(const NewStockReturn());
           }),
           child: Row(
             children: [
               Container(
-                  margin: EdgeInsets.only(left: 55),
-                  child: Text(
+                  margin: const EdgeInsets.only(left: 55),
+                  child: const Text(
                     Strings.addnewstockreturn,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
@@ -147,18 +144,18 @@ class SalesOderItems extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(
+        const SizedBox(
           height: 20,
         ),
         InkWell(
           onTap: (() {
-            Get.to(ViewStockReturn());
+            Get.to(const ViewStockReturn());
           }),
           child: Row(
             children: [
               Container(
-                  margin: EdgeInsets.only(left: 55),
-                  child: Text(
+                  margin: const EdgeInsets.only(left: 55),
+                  child: const Text(
                     Strings.viewStockReturn,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
@@ -168,18 +165,18 @@ class SalesOderItems extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(
+        const SizedBox(
           height: 20,
         ),
         InkWell(
           onTap: (() {
-            Get.to(LiveStock());
+            Get.to(const LiveStock());
           }),
           child: Row(
             children: [
               Container(
-                  margin: EdgeInsets.only(left: 55),
-                  child: Text(
+                  margin: const EdgeInsets.only(left: 55),
+                  child: const Text(
                     Strings.liveStock,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
