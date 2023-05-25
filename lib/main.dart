@@ -26,18 +26,19 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         scaffoldBackgroundColor: Colors.white,
         primaryColor: colorPrimary,
-        backgroundColor: Colors.white,
         fontFamily: "Poppins",
-        textTheme: TextTheme(
-          bodyText2: const TextStyle(
+        textTheme: const TextTheme(
+          bodyMedium: TextStyle(
             fontSize: 14.0,
           ),
-          bodyText1: TextStyle(
+          bodyLarge: TextStyle(
             fontSize: 14.0,
             color: colorPrimary,
           ),
         ),
-        primarySwatch: Colors.brown,
+        colorScheme: ColorScheme.fromSwatch(
+                primarySwatch: getMaterialColor(colorPrimary))
+            .copyWith(background: Colors.white),
       ),
       initialRoute: isInDebugMode ? Splash.routeName : Splash.routeName,
       routes: {
@@ -58,4 +59,25 @@ class MyRouteObserver extends RouteObserver {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setString('last_route', lastRoute);
   }
+}
+
+MaterialColor getMaterialColor(Color color) {
+  final int red = color.red;
+  final int green = color.green;
+  final int blue = color.blue;
+
+  final Map<int, Color> shades = {
+    50: Color.fromRGBO(red, green, blue, .1),
+    100: Color.fromRGBO(red, green, blue, .2),
+    200: Color.fromRGBO(red, green, blue, .3),
+    300: Color.fromRGBO(red, green, blue, .4),
+    400: Color.fromRGBO(red, green, blue, .5),
+    500: Color.fromRGBO(red, green, blue, .6),
+    600: Color.fromRGBO(red, green, blue, .7),
+    700: Color.fromRGBO(red, green, blue, .8),
+    800: Color.fromRGBO(red, green, blue, .9),
+    900: Color.fromRGBO(red, green, blue, 1),
+  };
+
+  return MaterialColor(color.value, shades);
 }

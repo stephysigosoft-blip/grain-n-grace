@@ -41,7 +41,7 @@ class Strings {
   static const String lastonemonth = "Last 1 Month";
   static const String lastthreemonth = "Last 3 Month";
   static const String saleschart = "Sales Chart";
-  static const String logout = "LogOut";
+  static const String logout = "Logout";
   static const String collectionchart = "Collection Chart";
   static const String addnewtxt = "Add New";
   static const String chefperfomence = "Chef Performance";

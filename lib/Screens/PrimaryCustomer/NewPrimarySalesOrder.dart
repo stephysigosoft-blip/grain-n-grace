@@ -1,12 +1,15 @@
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Screens/Widgets/GradientButton.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
+import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
+import '../../Controllers/SalesOrderController.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
@@ -20,8 +23,6 @@ class NewPrimarySalesOrder extends StatefulWidget {
 }
 
 class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
-  String? selectedCountryCode;
-
   @override
   Widget build(BuildContext context) {
     return Sizer(builder: (context, orientation, deviceType) {
@@ -41,50 +42,82 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                 color: Colors.white,
               ),
             ),
-            title:  const Text(Strings.newPrimarySalesOrder,
+            title: const Text(
+              Strings.newPrimarySalesOrder,
               style: TextStyle(
                   color: Colors.white,
                   fontSize: 18,
                   fontFamily: 'Poppins-Regular',
-                  fontWeight: FontWeight.bold
-              ),),
-
+                  fontWeight: FontWeight.bold),
+            ),
             actions: [
               InkWell(
                 onTap: () {
-                  Get.to(NotificationsListing());
+                  Get.to(const NotificationsListing());
                 },
-                child:
-                Container(
+                child: Container(
                   margin: const EdgeInsets.only(right: 15),
-                  child: Image.asset('lib/Assets/Images/bell.png',width: 25,height: 25,),
-                ),)
-
+                  child: Image.asset(
+                    'lib/Assets/Images/bell.png',
+                    width: 25,
+                    height: 25,
+                  ),
+                ),
+              )
             ],
           ),
-          body: SingleChildScrollView(
-              child: Container(
+          body: GetBuilder<SalesOrderController>(
+            init: SalesOrderController(),
+            initState: (_) {},
+            builder: (controller) {
+              return SingleChildScrollView(
+                  child: Container(
                 color: bgGray,
-                child:Column(
+                child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const CustomTextField(label: Strings.date,fillColor: textfieldGrey,),
                     Container(
                       width: double.infinity,
                       height: 45,
-                      margin: EdgeInsets.only(top: 15,left: 15,right: 15),
-                      padding:  EdgeInsets.only(
-                        left: 15, right: 15, ),
+                      margin:
+                          const EdgeInsets.only(top: 15, left: 15, right: 15),
+                      padding: const EdgeInsets.only(
+                        left: 15,
+                        right: 15,
+                      ),
+                      decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(80)),
+                          border: Border.all(color: Colors.grey.shade300)),
+                      child: TextFormField(
+                        controller: controller.dateController,
+                        readOnly: true,
+                        onTap: () {
+                          controller.selectDatePicker(context);
+                        },
+                        decoration: const InputDecoration(
+                            border: InputBorder.none, hintText: "Date"),
+                      ),
+                    ),
+                    Container(
+                      width: double.infinity,
+                      height: 45,
+                      margin:
+                          const EdgeInsets.only(top: 15, left: 15, right: 15),
+                      padding: const EdgeInsets.only(
+                        left: 15,
+                        right: 15,
+                      ),
                       // margin: EdgeInsets.only(bottom:
                       // 10),
                       decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.all(
-                              Radius.circular(80)),
-                          border: Border.all(color: Colors.grey.shade300)
-                      ),
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(80)),
+                          border: Border.all(color: Colors.grey.shade300)),
                       child: DropdownSearch<String>(
                         popupProps: PopupProps.menu(
                           showSelectedItems: true,
@@ -94,45 +127,53 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                               fontSize: 12,
                               fontFamily: 'Poppins-Regular',
                               fontWeight: FontWeight.bold),
-
                         ),
-                        items: ["Grain N Grace", "Grain N Grace1","Grain N Grace 3"],
-                        dropdownDecoratorProps:DropDownDecoratorProps(
+                        items: const [
+                          "Grain N Grace",
+                          "Grain N Grace1",
+                          "Grain N Grace 3"
+                        ],
+                        dropdownDecoratorProps: const DropDownDecoratorProps(
                           dropdownSearchDecoration: InputDecoration(
                             border: InputBorder.none,
                             hintText: Strings.distributor_name,
                             floatingLabelBehavior: FloatingLabelBehavior.never,
-                            hintStyle: const TextStyle(
+                            hintStyle: TextStyle(
                                 color: Colors.black,
                                 fontSize: 14.0,
                                 fontFamily: "Poppins-Regular"),
                           ),
-                        ) ,
+                        ),
                         dropdownButtonProps: DropdownButtonProps(
-                          icon: Image.asset('lib/Assets/Images/upanddownarrow.png',
+                          icon: Image.asset(
+                            'lib/Assets/Images/upanddownarrow.png',
                             height: 14,
                             width: 14,
                             color: Colors.grey.shade900,
                           ),
                         ),
-                        onChanged: print,
+                        onChanged: (value) {
+                          controller.distributorController.text = value!;
+                        },
                         selectedItem: Strings.distributor_name,
                       ),
                     ),
                     Container(
                       width: double.infinity,
                       height: 45,
-                      margin: EdgeInsets.only(top: 15,left: 15,right: 15),
-                      padding:  EdgeInsets.only(
-                        left: 15, right: 15, ),
+                      margin:
+                          const EdgeInsets.only(top: 15, left: 15, right: 15),
+                      padding: const EdgeInsets.only(
+                        left: 15,
+                        right: 15,
+                      ),
                       // margin: EdgeInsets.only(bottom:
                       // 10),
                       decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.all(
-                              Radius.circular(80)),
-                          border: Border.all(color: Colors.grey.shade300)
-                      ),
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(80)),
+                          border: Border.all(color: Colors.grey.shade300)),
                       child: DropdownSearch<String>(
                         popupProps: PopupProps.menu(
                           showSelectedItems: true,
@@ -142,183 +183,158 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                               fontSize: 12,
                               fontFamily: 'Poppins-Regular',
                               fontWeight: FontWeight.bold),
-
                         ),
-                        items: ["Grain N Grace", "Grain N Grace1","Grain N Grace 3"],
-                        dropdownDecoratorProps:DropDownDecoratorProps(
+                        items: const [
+                          "Grain N Grace",
+                          "Grain N Grace1",
+                          "Grain N Grace 3"
+                        ],
+                        onSaved: controller.dropDownOnSave,
+                        dropdownDecoratorProps: const DropDownDecoratorProps(
                           dropdownSearchDecoration: InputDecoration(
                             border: InputBorder.none,
                             hintText: Strings.item_code,
                             floatingLabelBehavior: FloatingLabelBehavior.never,
-                            hintStyle: const TextStyle(
+                            hintStyle: TextStyle(
                                 color: Colors.black,
                                 fontSize: 14.0,
                                 fontFamily: "Poppins-Regular"),
                           ),
-                        ) ,
+                        ),
                         dropdownButtonProps: DropdownButtonProps(
-                          icon: Image.asset('lib/Assets/Images/upanddownarrow.png',
+                          icon: Image.asset(
+                            'lib/Assets/Images/upanddownarrow.png',
                             height: 14,
                             width: 14,
                             color: Colors.grey.shade900,
                           ),
                         ),
-                        onChanged: print,
+                        onChanged: (value) {
+                          controller.itemCodeController.text = value!;
+                        },
                         selectedItem: Strings.itemCode,
                       ),
                     ),
 
-                    const CustomTextField(label: Strings.item_name,),
-                    const CustomTextField(label: Strings.quantity,),
-                    const CustomTextField(label: Strings.rate,),
-                    const CustomTextField(label: Strings.basic_amount,),
+                    CustomTextField(
+                      controller: controller.itemNameController,
+                      label: Strings.item_name,
+                    ),
+                    CustomTextField(
+                      controller: controller.quantityController,
+                      label: Strings.quantity,
+                    ),
+                    CustomTextField(
+                      controller: controller.rateController,
+                      label: Strings.rate,
+                    ),
+                    CustomTextField(
+                      controller: controller.basicAmountController,
+                      label: Strings.basic_amount,
+                    ),
                     Container(
-                      margin: EdgeInsets.only(right: 15,top: 15),
-                      child:
-                    Align(
-                      alignment: Alignment.topRight,
-                    child:GradientButton(
-                        onPressed: () {
-                          // Navigator.push(
-                          //     context, MaterialPageRoute(builder: (context) => TrackDelivery()));
-                        },
-                        height: 40,
-                        width: 140,
-                        borderRadius: BorderRadius.circular(20),
-                        child: const Text(Strings.addNewItem,
-                            style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 14,
-                                fontFamily: 'Poppins-Regular',
-                                fontWeight: FontWeight.normal))
-                    ),),),
-
-                    Container(
-                      width: double.infinity,
-                      height: 45,
-                      margin: EdgeInsets.only(top: 15,left: 15,right: 15),
-                      padding:  EdgeInsets.only(
-                        left: 15, right: 15, ),
-                      // margin: EdgeInsets.only(bottom:
-                      // 10),
-                      decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.all(
-                              Radius.circular(80)),
-                          border: Border.all(color: Colors.grey.shade300)
-                      ),
-                      child: DropdownSearch<String>(
-                        popupProps: PopupProps.menu(
-                          showSelectedItems: true,
-                          showSearchBox: true,
-                          textStyle: TextStyle(
-                              color: colorPrimary.withOpacity(0.7),
-                              fontSize: 12,
-                              fontFamily: 'Poppins-Regular',
-                              fontWeight: FontWeight.bold),
-
-                        ),
-                        items: ["Grain N Grace", "Grain N Grace1","Grain N Grace 3"],
-                        dropdownDecoratorProps:DropDownDecoratorProps(
-                          dropdownSearchDecoration: InputDecoration(
-                            border: InputBorder.none,
-                            hintText: Strings.tax,
-                            floatingLabelBehavior: FloatingLabelBehavior.never,
-                            hintStyle: const TextStyle(
-                                color: Colors.black,
-                                fontSize: 14.0,
-                                fontFamily: "Poppins-Regular"),
-                          ),
-                        ) ,
-                        dropdownButtonProps: DropdownButtonProps(
-                          icon: Image.asset('lib/Assets/Images/upanddownarrow.png',
-                            height: 14,
-                            width: 14,
-                            color: Colors.grey.shade900,
-                          ),
-                        ),
-                        onChanged: print,
-                        selectedItem: Strings.tax,
+                      margin: const EdgeInsets.only(right: 15, top: 15),
+                      child: Align(
+                        alignment: Alignment.topRight,
+                        child: GradientButton(
+                            onPressed: () {
+                              controller.addItems();
+                            },
+                            height: 40,
+                            width: 140,
+                            borderRadius: BorderRadius.circular(20),
+                            child: const Text(Strings.addNewItem,
+                                style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 14,
+                                    fontFamily: 'Poppins-Regular',
+                                    fontWeight: FontWeight.normal))),
                       ),
                     ),
-                    const CustomTextField(label: Strings.final_amount,),
-                    const CustomTextField(label: Strings.scheme,),
 
+                    CustomTextField(
+                      controller: controller.taxController,
+                      label: Strings.tax,
+                    ),
+
+                    CustomTextField(
+                      controller: controller.finalAmountController,
+                      label: Strings.final_amount,
+                    ),
+                    CustomTextField(
+                      controller: controller.schemeController,
+                      label: Strings.scheme,
+                    ),
                     const SizedBox(
                       height: 10,
                     ),
                     Container(
                       margin: const EdgeInsets.all(15),
-                      child:
-                      Row(
+                      child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Expanded(
-                            child:
-                            Container(
+                            child: Container(
                               height: 40,
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
                                   color: colorPrimary,
                                   borderRadius: BorderRadius.circular(50),
-                                  border: Border.all(color: colorPrimary)
-                              ),
+                                  border: Border.all(color: colorPrimary)),
                               child: TextButton(
-                                  child: const Text(
-                                      Strings.cancel,
-                                      style: TextStyle(fontSize: 14,
+                                  style: ButtonStyle(
+                                      backgroundColor:
+                                          MaterialStateProperty.all<Color>(
+                                              Colors.white),
+                                      foregroundColor:
+                                          MaterialStateProperty.all<Color>(
+                                              colorPrimary),
+                                      fixedSize: MaterialStateProperty.all(
+                                          const Size(200, 40)),
+                                      shape: MaterialStateProperty.all<
+                                              RoundedRectangleBorder>(
+                                          RoundedRectangleBorder(
+                                        borderRadius:
+                                            BorderRadius.circular(50.0),
+                                        // side: BorderSide(color: colorPrimary),
+                                      ))),
+                                  onPressed: () => {Navigator.pop(context)},
+                                  child: const Text(Strings.cancel,
+                                      style: TextStyle(
+                                          fontSize: 14,
                                           color: colorPrimary,
                                           fontFamily: 'Poppins-Regular',
-                                          fontWeight: FontWeight.normal
-                                      )
-                                  ),
-                                  style: ButtonStyle(
-                                      backgroundColor: MaterialStateProperty.all<Color>(Colors.white),
-                                      // padding: MaterialStateProperty.all<EdgeInsets>(EdgeInsets.only(left: 60,right: 60,)),
-                                      foregroundColor: MaterialStateProperty.all<Color>(colorPrimary),
-                                      fixedSize: MaterialStateProperty.all(const Size(200, 40)),
-                                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                                          RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.circular(50.0),
-                                            // side: BorderSide(color: colorPrimary),
-                                          )
-                                      )
-                                  ),
-                                  onPressed: () => {
-                                    Navigator.pop(context)
-                                  }
-                              ),
-                            ),),
-
-                          const SizedBox(width: 15,),
-
-                          Expanded(child:
-                          GradientButton(
-                              onPressed: () {
-                                // Navigator.push(
-                                //     context, MaterialPageRoute(builder: (context) => TrackDelivery()));
-                              },
-                              height: 40,
-                              borderRadius: BorderRadius.circular(20),
-                              child: const Text(Strings.submit,
-                                  style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 14,
-                                      fontFamily: 'Poppins-Regular',
-                                      fontWeight: FontWeight.normal))
-                          ))
+                                          fontWeight: FontWeight.normal))),
+                            ),
+                          ),
+                          const SizedBox(
+                            width: 15,
+                          ),
+                          Expanded(
+                              child: GradientButton(
+                                  onPressed: () {
+                                    controller.createSaleOrderAPI();
+                                  },
+                                  height: 40,
+                                  borderRadius: BorderRadius.circular(20),
+                                  child: const Text(Strings.submit,
+                                      style: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 14,
+                                          fontFamily: 'Poppins-Regular',
+                                          fontWeight: FontWeight.normal))))
                         ],
-                      ),),
+                      ),
+                    ),
                     // SizedBox(
                     //   height: 30,
                     // ),
-
                   ],
                 ),
-              )
+              ));
+            },
           ));
     });
-
   }
 }
