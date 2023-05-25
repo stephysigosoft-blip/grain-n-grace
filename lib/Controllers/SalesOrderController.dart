@@ -12,6 +12,7 @@ import '../Utils/Utils.dart';
 class SalesOrderController extends GetxController {
   String? selectedCountryCode;
   String selectedDate = '';
+  String orderStatus = "";
   TextEditingController dateController = TextEditingController();
   TextEditingController distributorController = TextEditingController();
   TextEditingController itemCodeController = TextEditingController();
@@ -23,6 +24,10 @@ class SalesOrderController extends GetxController {
   TextEditingController finalAmountController = TextEditingController();
   TextEditingController schemeController = TextEditingController();
   List<Map<String, dynamic>> items = [];
+  RxBool isLoading = false.obs;
+
+  String distributorName = "";
+  String deliveryStatus = "";
 
   Future<void> selectDatePicker(BuildContext context) async {
     DateTime? date = await showDatePicker(
@@ -56,7 +61,7 @@ class SalesOrderController extends GetxController {
 
   createSaleOrderAPI() async {
     try {
-      var token = await getSavedObject("token");
+      var token = await getSavedObject("token") ?? "";
       var url = ApiConfigs.BASE_URL + ApiEndPoints.createSalesOrder;
       Dio dio = Dio();
       var body = {
@@ -72,17 +77,22 @@ class SalesOrderController extends GetxController {
           "items": jsonEncode(items),
           "total_taxes_and_charges": "\$ ${taxController.text.trim()}",
           "grand_total": "\$ ${finalAmountController.text.trim()}",
-          "order_type": "Sales",
+          "order_type": schemeController.text.trim(),
           "delivery_date": "2023-03-30"
         }
       };
-      dio.options.headers["Authorization"] = "Bearer " + token;
+      dio.options.headers["Authorization"] = "Bearer $token";
       dio.options.headers['Content-Type'] = 'application/json';
       dio.options.headers["Accept"] = 'application/json';
       var response = await dio.post(url, data: body);
       print(response.data);
       if (response.statusCode == 200) {
+        taxController.clear();
+        dateController.clear();
+        finalAmountController.clear();
+        schemeController.clear();
         NewSalesOrder requests = NewSalesOrder.fromJson(response.data);
+        Get.back();
       }
     } catch (error) {
       if (error is DioError) {
@@ -101,5 +111,44 @@ class SalesOrderController extends GetxController {
 
   dropDownOnSave(String? value) {
     value = "";
+  }
+
+  viewSalesOrder() async {
+    try {
+      isLoading(true);
+      var token = await getSavedObject("token") ?? "";
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.viewSalesOrder;
+      Dio dio = Dio();
+      var body = {
+        'filter': {"customer": distributorName, "status": deliveryStatus}
+      };
+      dio.options.headers["Authorization"] = "Bearer $token";
+      dio.options.headers['Content-Type'] = 'application/json';
+      dio.options.headers["Accept"] = 'application/json';
+      var response = await dio.get(url, queryParameters: body);
+      print(response.data);
+      if (response.statusCode == 200) {
+        taxController.clear();
+        dateController.clear();
+        finalAmountController.clear();
+        schemeController.clear();
+        NewSalesOrder requests = NewSalesOrder.fromJson(response.data);
+        Get.back();
+      }
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print('error on view salesorder:${e.response!.data}');
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response!.data['message']);
+        }
+      }
+      throw Exception(error);
+    } finally {
+      isLoading(false);
+    }
+    return null;
   }
 }

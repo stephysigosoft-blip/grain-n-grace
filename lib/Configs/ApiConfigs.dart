@@ -10,4 +10,5 @@ class ApiEndPoints {
   static String logout = "method/logout";
   static String home = "method/sales_invoice";
   static String createSalesOrder = "resource/Sales Order";
+  static String viewSalesOrder = "method/primary_sales_order";
 }
