@@ -32,24 +32,19 @@ class ReportController extends GetxController {
           "item_code": itemCode
         }
       };
-      print('''
-   $customer,
-       $fromDate,
-         $toData,
-           $itemCode
-''');
       dio.options.headers["Authorization"] = "Bearer $token";
       dio.options.headers['Content-Type'] = 'application/json';
       dio.options.headers["Accept"] = 'application/json';
       var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
         DailySalesModel data = DailySalesModel.fromJson(response.data);
+        dailySalesList.clear();
         data.message.map((e) => dailySalesList.add(e)).toList();
       }
     } catch (error) {
       if (error is DioError) {
         DioError e = error;
-        print('error on view daily salesorder:${e.response!.data}');
+        // print('error on view daily salesorder:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         } else {
