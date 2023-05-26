@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 import 'package:grain_n_grace/Resource/colors.dart';
 
 import '../../Resource/Strings.dart';
-import '../Resource/Strings.dart';
 
 class EntryTabController extends GetxController
     with GetSingleTickerProviderStateMixin {

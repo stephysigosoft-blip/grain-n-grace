@@ -6,14 +6,15 @@ LiveStocks liveStocksFromJson(String str) =>
 String liveStocksToJson(LiveStocks data) => json.encode(data.toJson());
 
 class LiveStocks {
-  List<Datum> data;
+  List<LiveStockData> data;
 
   LiveStocks({
     required this.data,
   });
 
   factory LiveStocks.fromJson(Map<String, dynamic> json) => LiveStocks(
-        data: List<Datum>.from(json["data"].map((x) => Datum.fromJson(x))),
+        data: List<LiveStockData>.from(
+            json["data"].map((x) => LiveStockData.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -21,20 +22,20 @@ class LiveStocks {
       };
 }
 
-class Datum {
+class LiveStockData {
   String itemCode;
   double actualQty;
   String stockUom;
   String warehouse;
 
-  Datum({
+  LiveStockData({
     required this.itemCode,
     required this.actualQty,
     required this.stockUom,
     required this.warehouse,
   });
 
-  factory Datum.fromJson(Map<String, dynamic> json) => Datum(
+  factory LiveStockData.fromJson(Map<String, dynamic> json) => LiveStockData(
         itemCode: json["item_code"],
         actualQty: json["actual_qty"]?.toDouble(),
         stockUom: json["stock_uom"],

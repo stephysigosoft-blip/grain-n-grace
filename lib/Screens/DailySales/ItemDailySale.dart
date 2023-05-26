@@ -1,13 +1,15 @@
 // ignore_for_file: prefer_const_constructors
 
 import 'package:flutter/material.dart';
+import 'package:grain_n_grace/Model/DailySalesModel.dart';
 
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../../Utils/GeneralDateFormat.dart';
 
 class ItemDailySale extends StatelessWidget {
-  ItemDailySale({Key? key}) : super(key: key);
+  final DailySalesData data;
+  const ItemDailySale({Key? key, required this.data}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +54,7 @@ class ItemDailySale extends StatelessWidget {
                         ),
                         Expanded(
                           flex: 1,
-                          child: Text("1234",
+                          child: Text(data.itemCode,
                               textAlign: TextAlign.start,
                               style: TextStyle(
                                   color: Colors.black,
@@ -92,7 +94,7 @@ class ItemDailySale extends StatelessWidget {
                         ),
                         Expanded(
                           flex: 1,
-                          child: Text("Item A",
+                          child: Text(data.itemName,
                               textAlign: TextAlign.start,
                               style: TextStyle(
                                   color: Colors.black,
@@ -129,7 +131,7 @@ class ItemDailySale extends StatelessWidget {
                         ),
                         Expanded(
                           flex: 1,
-                          child: Text("3",
+                          child: Text(data.qty.toString(),
                               textAlign: TextAlign.start,
                               style: TextStyle(
                                   color: Colors.black,

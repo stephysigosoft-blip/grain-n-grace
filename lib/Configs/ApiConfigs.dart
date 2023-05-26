@@ -11,4 +11,5 @@ class ApiEndPoints {
   static String home = "method/sales_invoice";
   static String createSalesOrder = "resource/Sales Order";
   static String viewSalesOrder = "method/primary_sales_order";
+  static String viewDailySales = "method/daily_sales";
 }
