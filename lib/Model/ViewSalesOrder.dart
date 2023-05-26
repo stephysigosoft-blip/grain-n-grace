@@ -10,15 +10,15 @@ ViewSalesOrder viewSalesOrderFromJson(String str) =>
 String viewSalesOrderToJson(ViewSalesOrder data) => json.encode(data.toJson());
 
 class ViewSalesOrder {
-  List<Message> message;
+  List<SalesData> message;
 
   ViewSalesOrder({
     required this.message,
   });
 
   factory ViewSalesOrder.fromJson(Map<String, dynamic> json) => ViewSalesOrder(
-        message:
-            List<Message>.from(json["message"].map((x) => Message.fromJson(x))),
+        message: List<SalesData>.from(
+            json["message"].map((x) => SalesData.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -26,18 +26,18 @@ class ViewSalesOrder {
       };
 }
 
-class Message {
+class SalesData {
   String name;
   String customer;
   String customerName;
-  Status status;
+  String status;
   String itemCode;
   String itemName;
   double qty;
   double rate;
   double amount;
 
-  Message({
+  SalesData({
     required this.name,
     required this.customer,
     required this.customerName,
@@ -49,11 +49,11 @@ class Message {
     required this.amount,
   });
 
-  factory Message.fromJson(Map<String, dynamic> json) => Message(
+  factory SalesData.fromJson(Map<String, dynamic> json) => SalesData(
         name: json["name"],
         customer: json["customer"],
         customerName: json["customer_name"],
-        status: statusValues.map[json["status"]]!,
+        status: json["status"],
         itemCode: json["item_code"],
         itemName: json["item_name"],
         qty: json["qty"]?.toDouble(),
@@ -65,27 +65,11 @@ class Message {
         "name": name,
         "customer": customer,
         "customer_name": customerName,
-        "status": statusValues.reverse[status],
+        "status": status,
         "item_code": itemCode,
         "item_name": itemName,
         "qty": qty,
         "rate": rate,
         "amount": amount,
       };
-}
-
-enum Status { COMPLETED }
-
-final statusValues = EnumValues({"Completed": Status.COMPLETED});
-
-class EnumValues<T> {
-  Map<String, T> map;
-  late Map<T, String> reverseMap;
-
-  EnumValues(this.map);
-
-  Map<T, String> get reverse {
-    reverseMap = map.map((k, v) => MapEntry(v, k));
-    return reverseMap;
-  }
 }

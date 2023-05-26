@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Model/NewSalesOrder.dart';
+import 'package:grain_n_grace/Model/ViewSalesOrder.dart';
 import 'package:intl/intl.dart';
 
 import '../Configs/ApiConfigs.dart';
@@ -26,8 +27,10 @@ class SalesOrderController extends GetxController {
   List<Map<String, dynamic>> items = [];
   RxBool isLoading = false.obs;
 
-  String distributorName = "";
+  String distributorName = "GNGR0073";
   String deliveryStatus = "";
+
+  List<SalesData> salesData = <SalesData>[].obs;
 
   Future<void> selectDatePicker(BuildContext context) async {
     DateTime? date = await showDatePicker(
@@ -128,12 +131,8 @@ class SalesOrderController extends GetxController {
       var response = await dio.get(url, queryParameters: body);
       print(response.data);
       if (response.statusCode == 200) {
-        taxController.clear();
-        dateController.clear();
-        finalAmountController.clear();
-        schemeController.clear();
-        NewSalesOrder requests = NewSalesOrder.fromJson(response.data);
-        Get.back();
+        ViewSalesOrder data = ViewSalesOrder.fromJson(response.data);
+        data.message.map((e) => salesData.add(e)).toList();
       }
     } catch (error) {
       if (error is DioError) {
