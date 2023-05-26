@@ -1,5 +1,44 @@
+enum BaseUrl {
+  grainAndGrace,
+  matrixIndia,
+}
+
+abstract class BaseUrlConfig {
+  late String baseUrl;
+  factory BaseUrlConfig(BaseUrl url) {
+    switch (url) {
+      case BaseUrl.grainAndGrace:
+        return GrainAndGrace();
+      case BaseUrl.matrixIndia:
+        return MatrixIndia();
+      default:
+        return GrainAndGrace();
+    }
+  }
+}
+
+class GrainAndGrace implements BaseUrlConfig {
+  @override
+  String get baseUrl => "https://fimuat.grainngrace.co/api/";
+
+  @override
+  set baseUrl(String baseUrl) {
+    baseUrl = "https://fimuat.grainngrace.co/api/";
+  }
+}
+
+class MatrixIndia implements BaseUrlConfig {
+  @override
+  String get baseUrl => 'https://arouat.matrixindia.net.in/api/';
+
+  @override
+  set baseUrl(String baseUrl) {
+    baseUrl = 'https://arouat.matrixindia.net.in/api/';
+  }
+}
+
 class ApiConfigs {
-  static String BASE_URL = "https://fimuat.grainngrace.co/api/";
+  static String BASE_URL = '';
   // static String API_URL = BASE_URL + "api/method/";
   static String IMAGE_URL = "";
 }

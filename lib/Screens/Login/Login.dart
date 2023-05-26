@@ -2,7 +2,9 @@ import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:grain_n_grace/Configs/ApiConfigs.dart';
 import 'package:grain_n_grace/Controllers/LoginController.dart';
+import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../../Resource/Strings.dart';
@@ -40,6 +42,7 @@ class _LoginState extends State<Login> {
     super.initState();
   }
 
+  BaseUrl? url;
   @override
   Widget build(BuildContext context) {
     return Sizer(builder: (context, orientation, deviceType) {
@@ -86,41 +89,49 @@ class _LoginState extends State<Login> {
                       fontWeight: FontWeight.w500),
                 ),
                 const SizedBox(height: 15),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 15),
-                  child: TextFormField(
-                    decoration: InputDecoration(
-                      contentPadding:
-                          const EdgeInsets.only(left: 10.0, right: 10),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(80),
-                        borderSide: BorderSide(
-                          color: Colors.grey.shade300,
-                        ),
-                      ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(80),
-                        borderSide: BorderSide(
-                          color: Colors.grey.shade300,
-                        ),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(80),
-                          borderSide: BorderSide(
-                            color: Colors.grey.shade300,
-                          )),
-                      label: Text(
-                        Strings.companyName,
-                        style: TextStyle(
-                            color: colorPrimary.withOpacity(0.5),
-                            fontSize: 12,
-                            fontFamily: 'Poppins-Regular',
-                            fontWeight: FontWeight.bold),
-                      ),
-                    ),
-                    initialValue: "Grain N Grace",
-                    readOnly: true,
+                Container(
+                  width: double.infinity,
+                  margin: EdgeInsets.only(top: 1.h, left: 15, right: 15),
+                  padding: const EdgeInsets.only(
+                    left: 15,
+                    right: 15,
                   ),
+                  decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: const BorderRadius.all(Radius.circular(80)),
+                      border: Border.all(color: Colors.grey.shade300)),
+                  child: DropdownButtonHideUnderline(
+                      child: DropdownButton<BaseUrl>(
+                    isExpanded: false,
+                    icon: Image.asset('lib/Assets/Images/upanddownarrow.png',
+                        height: 13.0, color: Colors.grey.shade600),
+                    iconSize: 24,
+                    hint: const Text(
+                      "Company Name",
+                      style: TextStyle(
+                          fontSize: 14,
+                          color: colorPrimary,
+                          fontFamily: 'Poppins-Regular'),
+                    ),
+                    value: url,
+                    style: const TextStyle(
+                        fontSize: 14,
+                        color: colorPrimary,
+                        fontFamily: "Poppins-Regular"),
+                    items: [BaseUrl.grainAndGrace, BaseUrl.matrixIndia]
+                        .map((BaseUrl value) {
+                      return DropdownMenuItem<BaseUrl>(
+                        value: value,
+                        child: Text(value.name),
+                      );
+                    }).toList(),
+                    onChanged: (BaseUrl? newValue) {
+                      url = newValue;
+                      BaseUrlConfig config = BaseUrlConfig(newValue!);
+                      ApiConfigs.BASE_URL = config.baseUrl;
+                      setState(() {});
+                    },
+                  )),
                 ),
                 const SizedBox(height: 15),
                 Padding(
@@ -136,6 +147,9 @@ class _LoginState extends State<Login> {
                             validator: (value) {
                               if (value!.isEmpty) {
                                 return "Please enter your name";
+                              }
+                              if (value.length < 3) {
+                                return "Name should contain more than 3 letters";
                               }
                               return null;
                             },
@@ -229,8 +243,9 @@ class _LoginState extends State<Login> {
                             validator: (password) {
                               if (password!.isEmpty) {
                                 return Strings.enterpswd;
-                              }
-                              else {
+                              } else if (password.length < 6) {
+                                return "Password should atleast 6 character";
+                              } else {
                                 return null;
                               }
                             },
@@ -248,8 +263,12 @@ class _LoginState extends State<Login> {
                       height: 50,
                       width: double.infinity,
                       onPressed: () {
-                        if (formKey.currentState!.validate()) {
-                          loginController.loginUser();
+                        if (url != null) {
+                          if (formKey.currentState!.validate()) {
+                            loginController.loginUser();
+                          }
+                        } else {
+                          showToast("Please select a company");
                         }
                       },
                       borderRadius: BorderRadius.circular(80),

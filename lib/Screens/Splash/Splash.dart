@@ -15,17 +15,18 @@ class Splash extends StatefulWidget {
 }
 
 class _SplashState extends State<Splash> {
-  LoginController loginController = Get.put(LoginController());
+  // LoginController loginController = Get.put(LoginController());
   @override
   void initState() {
     super.initState();
-    // startTime();
-    loginController.checkUserStatus();
+    startTime();
+    // loginController.checkUserStatus();
   }
 
   startTime() async {
     var loginStatus = await getSavedObject("@loginStatus");
     if (loginStatus != null) {
+      Timer(const Duration(seconds: 3), () => Get.offAll(const Login()));
       /* Timer(Duration(seconds: 3),
               () =>
               Navigator.pushReplacement(
