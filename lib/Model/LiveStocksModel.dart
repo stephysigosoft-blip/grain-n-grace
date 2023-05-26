@@ -1,18 +1,19 @@
 import 'dart:convert';
 
-LiveStocks liveStocksFromJson(String str) =>
-    LiveStocks.fromJson(json.decode(str));
+LiveStocksModel liveStocksFromJson(String str) =>
+    LiveStocksModel.fromJson(json.decode(str));
 
-String liveStocksToJson(LiveStocks data) => json.encode(data.toJson());
+String liveStocksToJson(LiveStocksModel data) => json.encode(data.toJson());
 
-class LiveStocks {
+class LiveStocksModel {
   List<LiveStockData> data;
 
-  LiveStocks({
+  LiveStocksModel({
     required this.data,
   });
 
-  factory LiveStocks.fromJson(Map<String, dynamic> json) => LiveStocks(
+  factory LiveStocksModel.fromJson(Map<String, dynamic> json) =>
+      LiveStocksModel(
         data: List<LiveStockData>.from(
             json["data"].map((x) => LiveStockData.fromJson(x))),
       );
@@ -25,27 +26,19 @@ class LiveStocks {
 class LiveStockData {
   String itemCode;
   double actualQty;
-  String stockUom;
-  String warehouse;
 
   LiveStockData({
     required this.itemCode,
     required this.actualQty,
-    required this.stockUom,
-    required this.warehouse,
   });
 
   factory LiveStockData.fromJson(Map<String, dynamic> json) => LiveStockData(
         itemCode: json["item_code"],
         actualQty: json["actual_qty"]?.toDouble(),
-        stockUom: json["stock_uom"],
-        warehouse: json["warehouse"],
       );
 
   Map<String, dynamic> toJson() => {
         "item_code": itemCode,
         "actual_qty": actualQty,
-        "stock_uom": stockUom,
-        "warehouse": warehouse,
       };
 }

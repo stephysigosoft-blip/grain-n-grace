@@ -1,8 +1,10 @@
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:grain_n_grace/Controllers/SalesOrderController.dart';
 import 'package:grain_n_grace/Resource/Strings.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/Person.dart';
 import 'package:intl/intl.dart';
@@ -57,14 +59,14 @@ class _LiveStockState extends State<LiveStock> {
             centerTitle: false,
             leading: InkWell(
               onTap: () {
-               Get.back();
+                Get.back();
               },
               child: const Icon(
                 Icons.arrow_back_ios,
                 color: Colors.white,
               ),
             ),
-            title: Text(
+            title: const Text(
               Strings.liveStock,
               style: TextStyle(
                   color: Colors.white,
@@ -75,10 +77,10 @@ class _LiveStockState extends State<LiveStock> {
             actions: [
               InkWell(
                 onTap: () {
-                  Get.to(NotificationsListing());
+                  Get.to(const NotificationsListing());
                 },
                 child: Container(
-                  margin: EdgeInsets.only(right: 15),
+                  margin: const EdgeInsets.only(right: 15),
                   child: Image.asset(
                     'lib/Assets/Images/bell.png',
                     width: 25,
@@ -88,117 +90,223 @@ class _LiveStockState extends State<LiveStock> {
               )
             ],
           ),
-          body: Container(
-            color: bgGray,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: double.infinity,
-                  height: 65,
-                  margin: EdgeInsets.only(top: 2.h, left: 15, right: 15),
-                  padding: EdgeInsets.only(
-                    left: 15,
-                    right: 15,
-                  ),
-                  // margin: EdgeInsets.only(bottom:
-                  // 10),
-                  decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.all(Radius.circular(80)),
-                      border: Border.all(color: Colors.grey.shade300)),
-                  child: DropdownSearch<String>(
-                    popupProps: PopupProps.menu(
-                      showSelectedItems: true,
-                      showSearchBox: true,
-                      textStyle: TextStyle(
-                          color: colorPrimary.withOpacity(0.5),
-                          fontSize: 12,
-                          fontFamily: 'Poppins-Regular',
-                          fontWeight: FontWeight.bold),
-                    ),
-                    items: ["Item A", "Item B", "Item C", 'Item D'],
-                    dropdownDecoratorProps: DropDownDecoratorProps(
-                      dropdownSearchDecoration: InputDecoration(
-                        border: InputBorder.none,
-                        label: Text(
-                          Strings.itemname_code,
-                          style: TextStyle(
+          body: GetBuilder<SalesOrderController>(
+            init: SalesOrderController(),
+            initState: (_) {},
+            builder: (controller) {
+              return Container(
+                color: bgGray,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: double.infinity,
+                      height: 65,
+                      margin: EdgeInsets.only(top: 2.h, left: 15, right: 15),
+                      padding: const EdgeInsets.only(
+                        left: 15,
+                        right: 15,
+                      ),
+                      // margin: EdgeInsets.only(bottom:
+                      // 10),
+                      decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(80)),
+                          border: Border.all(color: Colors.grey.shade300)),
+                      child: DropdownSearch<String>(
+                        popupProps: PopupProps.menu(
+                          showSelectedItems: true,
+                          showSearchBox: true,
+                          textStyle: TextStyle(
                               color: colorPrimary.withOpacity(0.5),
                               fontSize: 12,
                               fontFamily: 'Poppins-Regular',
                               fontWeight: FontWeight.bold),
                         ),
-                      ),
-                    ),
-                    dropdownButtonProps: DropdownButtonProps(
-                      icon: Image.asset(
-                        'lib/Assets/Images/upanddownarrow.png',
-                        height: 14,
-                        width: 14,
-                        color: Colors.grey.shade900,
-                      ),
-                    ),
-                    onChanged: print,
-                    selectedItem: "Distributor A",
-                  ),
-                ),
-                Container(
-                  margin: EdgeInsets.all(15),
-                  child: Card(
-                    elevation: 2,
-                    shadowColor: Colors.black,
-                    color: Colors.white,
-                    child: SizedBox(
-                      width: double.infinity,
-                      height: 150,
-                      child: Padding(
-                        padding: const EdgeInsets.only(
-                            top: 10.0, bottom: 10, left: 20, right: 10),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SizedBox(
-                              height: 10,
-                            ),
-                            Text(
-                              "Item Name A",
-                              style: TextStyle(
-                                  color: colorPrimary,
-                                  fontSize: 20,
-                                  fontFamily: 'Poppins-Regular',
-                                  fontWeight: FontWeight.bold),
-                            ),
-                            SizedBox(
-                              height: 20,
-                            ),
-                            Text(
-                              Strings.balance_stock,
+                        items: const ["Item A", "Item B", "Item C", 'Item D'],
+                        dropdownDecoratorProps: DropDownDecoratorProps(
+                          dropdownSearchDecoration: InputDecoration(
+                            border: InputBorder.none,
+                            label: Text(
+                              Strings.itemname_code,
+                              textAlign: TextAlign.center,
                               style: TextStyle(
                                   color: colorPrimary.withOpacity(0.5),
-                                  fontSize: 12,
+                                  fontSize: 14,
                                   fontFamily: 'Poppins-Regular',
                                   fontWeight: FontWeight.bold),
                             ),
-                            Text(
-                              "500 Kg",
-                              style: TextStyle(
-                                  color: colorPrimary,
-                                  fontSize: 20,
-                                  fontFamily: 'Poppins-Regular',
-                                  fontWeight: FontWeight.normal),
-                            ),
-                          ],
-                        ), //Column
-                      ), //Padding
-                    ), //SizedBox
-                  ), //Card
-                )
-              ],
-            ),
+                          ),
+                        ),
+                        dropdownButtonProps: DropdownButtonProps(
+                          icon: Image.asset(
+                            'lib/Assets/Images/upanddownarrow.png',
+                            height: 14,
+                            width: 14,
+                            color: Colors.grey.shade900,
+                          ),
+                        ),
+                        onChanged: (value) {
+                          controller.itemCode = value!;
+                        },
+                        selectedItem: controller.itemCode.isEmpty
+                            ? null
+                            : controller.itemCode,
+                      ),
+                    ),
+                    Obx(() => controller.isLoading.value
+                        ? const Center(
+                            child: CircularProgressIndicator(),
+                          )
+                        : controller.salesData.isEmpty
+                            ? Container(
+                                alignment: Alignment.center,
+                                margin: const EdgeInsets.only(
+                                    left: 15, right: 15, top: 100),
+                                child: SafeArea(
+                                    child: Stack(
+                                  children: <Widget>[
+                                    Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        Container(
+                                          alignment: Alignment.center,
+                                          margin: const EdgeInsets.only(
+                                              bottom: 50,
+                                              // top: 100,
+                                              left: 40,
+                                              right: 40),
+                                          child: Image.asset(
+                                            "lib/Assets/Images/nodata.png",
+                                          ),
+                                        ),
+                                        Container(
+                                          alignment: Alignment.center,
+                                          child: Column(
+                                            children: const [
+                                              Text(
+                                                "No Data Found",
+                                                style: TextStyle(
+                                                  color: Colors.black,
+                                                  fontSize: 22,
+                                                  fontWeight: FontWeight.bold,
+                                                  fontFamily: 'Poppins-Regular',
+                                                ),
+                                              ),
+                                              SizedBox(
+                                                height: 20,
+                                              ),
+                                              Text(
+                                                "There is no data to show",
+                                                style: TextStyle(
+                                                    fontFamily:
+                                                        'Poppins-Regular',
+                                                    fontSize: 16,
+                                                    color: Colors.black,
+                                                    fontWeight:
+                                                        FontWeight.normal),
+                                              ),
+                                              SizedBox(
+                                                height: 3,
+                                              ),
+                                              Text(
+                                                "you right now.",
+                                                style: TextStyle(
+                                                    fontFamily:
+                                                        'Poppins-Regular',
+                                                    fontSize: 16,
+                                                    color: Colors.black,
+                                                    fontWeight:
+                                                        FontWeight.normal),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                )))
+                            : ListView.builder(
+                                itemCount: controller.liveStockData.length,
+                                shrinkWrap: true,
+                                itemBuilder: (context, index) {
+                                  var liveStock =
+                                      controller.liveStockData[index];
+                                  return Container(
+                                    margin: const EdgeInsets.all(15),
+                                    child: Card(
+                                      elevation: 2,
+                                      shadowColor: Colors.black,
+                                      color: Colors.white,
+                                      child: SizedBox(
+                                        width: double.infinity,
+                                        height: 150,
+                                        child: Padding(
+                                          padding: const EdgeInsets.only(
+                                              top: 10.0,
+                                              bottom: 10,
+                                              left: 20,
+                                              right: 10),
+                                          child: Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.start,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              const SizedBox(
+                                                height: 10,
+                                              ),
+                                              Text(
+                                                liveStock.itemCode,
+                                                style: TextStyle(
+                                                    color: colorPrimary,
+                                                    fontSize: 20,
+                                                    fontFamily:
+                                                        'Poppins-Regular',
+                                                    fontWeight:
+                                                        FontWeight.bold),
+                                              ),
+                                              const SizedBox(
+                                                height: 20,
+                                              ),
+                                              Text(
+                                                Strings.balance_stock,
+                                                style: TextStyle(
+                                                    color: colorPrimary
+                                                        .withOpacity(0.5),
+                                                    fontSize: 12,
+                                                    fontFamily:
+                                                        'Poppins-Regular',
+                                                    fontWeight:
+                                                        FontWeight.bold),
+                                              ),
+                                              Text(
+                                                "${liveStock.actualQty} Kg",
+                                                style: TextStyle(
+                                                    color: colorPrimary,
+                                                    fontSize: 20,
+                                                    fontFamily:
+                                                        'Poppins-Regular',
+                                                    fontWeight:
+                                                        FontWeight.normal),
+                                              ),
+                                            ],
+                                          ), //Column
+                                        ), //Padding
+                                      ), //SizedBox
+                                    ), //Card
+                                  );
+                                }))
+                  ],
+                ),
+              );
+            },
           ));
     });
   }

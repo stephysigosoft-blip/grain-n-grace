@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grain_n_grace/Model/NewSalesOrder.dart';
+import 'package:grain_n_grace/Model/NewSalesOrderModel.dart';
 import 'package:intl/intl.dart';
 
 import '../Configs/ApiConfigs.dart';

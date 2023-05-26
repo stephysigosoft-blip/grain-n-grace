@@ -4,19 +4,21 @@
 
 import 'dart:convert';
 
-ViewSalesOrder viewSalesOrderFromJson(String str) =>
-    ViewSalesOrder.fromJson(json.decode(str));
+ViewSalesOrderModel viewSalesOrderFromJson(String str) =>
+    ViewSalesOrderModel.fromJson(json.decode(str));
 
-String viewSalesOrderToJson(ViewSalesOrder data) => json.encode(data.toJson());
+String viewSalesOrderToJson(ViewSalesOrderModel data) =>
+    json.encode(data.toJson());
 
-class ViewSalesOrder {
+class ViewSalesOrderModel {
   List<SalesData> message;
 
-  ViewSalesOrder({
+  ViewSalesOrderModel({
     required this.message,
   });
 
-  factory ViewSalesOrder.fromJson(Map<String, dynamic> json) => ViewSalesOrder(
+  factory ViewSalesOrderModel.fromJson(Map<String, dynamic> json) =>
+      ViewSalesOrderModel(
         message: List<SalesData>.from(
             json["message"].map((x) => SalesData.fromJson(x))),
       );

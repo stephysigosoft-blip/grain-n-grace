@@ -3,11 +3,12 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grain_n_grace/Model/NewSalesOrder.dart';
-import 'package:grain_n_grace/Model/ViewSalesOrder.dart';
+import 'package:grain_n_grace/Model/NewSalesOrderModel.dart';
+import 'package:grain_n_grace/Model/ViewSalesOrderModel.dart';
 import 'package:intl/intl.dart';
 
 import '../Configs/ApiConfigs.dart';
+import '../Model/LiveStocksModel.dart';
 import '../Utils/Utils.dart';
 
 class SalesOrderController extends GetxController {
@@ -31,6 +32,10 @@ class SalesOrderController extends GetxController {
   String deliveryStatus = "";
 
   List<SalesData> salesData = <SalesData>[].obs;
+
+  List<LiveStockData> liveStockData = [];
+
+  String itemCode = "";
 
   Future<void> selectDatePicker(BuildContext context) async {
     DateTime? date = await showDatePicker(
@@ -131,13 +136,48 @@ class SalesOrderController extends GetxController {
       var response = await dio.get(url, queryParameters: body);
       print(response.data);
       if (response.statusCode == 200) {
-        ViewSalesOrder data = ViewSalesOrder.fromJson(response.data);
+        ViewSalesOrderModel data = ViewSalesOrderModel.fromJson(response.data);
         data.message.map((e) => salesData.add(e)).toList();
       }
     } catch (error) {
       if (error is DioError) {
         DioError e = error;
         print('error on view salesorder:${e.response!.data}');
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response!.data['message']);
+        }
+      }
+      throw Exception(error);
+    } finally {
+      isLoading(false);
+    }
+    return null;
+  }
+
+  viewLiveStock() async {
+    try {
+      isLoading(true);
+      var token = await getSavedObject("token") ?? "";
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.liveStock;
+      Dio dio = Dio();
+      var body = {
+        'fields': ["item_code", "actual_qty"],
+      };
+      dio.options.headers["Authorization"] = "Bearer $token";
+      dio.options.headers['Content-Type'] = 'application/json';
+      dio.options.headers["Accept"] = 'application/json';
+      var response = await dio.get(url, queryParameters: body);
+      if (response.statusCode == 200) {
+        LiveStocksModel data = LiveStocksModel.fromJson(response.data);
+        liveStockData.clear();
+        data.data.map((e) => liveStockData.add(e)).toList();
+      }
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print('error on livestock:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         } else {
