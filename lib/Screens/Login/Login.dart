@@ -128,6 +128,7 @@ class _LoginState extends State<Login> {
                     onChanged: (BaseUrl? newValue) {
                       url = newValue;
                       BaseUrlConfig config = BaseUrlConfig(newValue!);
+                      config.saveBaseUrl();
                       ApiConfigs.BASE_URL = config.baseUrl;
                       setState(() {});
                     },

@@ -1,3 +1,5 @@
+import 'package:grain_n_grace/Utils/Utils.dart';
+
 enum BaseUrl {
   grainAndGrace,
   matrixIndia,
@@ -5,6 +7,7 @@ enum BaseUrl {
 
 abstract class BaseUrlConfig {
   late String baseUrl;
+  saveBaseUrl();
   factory BaseUrlConfig(BaseUrl url) {
     switch (url) {
       case BaseUrl.grainAndGrace:
@@ -25,6 +28,11 @@ class GrainAndGrace implements BaseUrlConfig {
   set baseUrl(String baseUrl) {
     baseUrl = "https://fimuat.grainngrace.co/api/";
   }
+
+  @override
+  saveBaseUrl() async {
+    await savename('baseUrl', "https://fimuat.grainngrace.co/api/");
+  }
 }
 
 class MatrixIndia implements BaseUrlConfig {
@@ -34,6 +42,11 @@ class MatrixIndia implements BaseUrlConfig {
   @override
   set baseUrl(String baseUrl) {
     baseUrl = 'https://arouat.matrixindia.net.in/api/';
+  }
+
+  @override
+  saveBaseUrl() async {
+    await savename('baseUrl', 'https://arouat.matrixindia.net.in/api/');
   }
 }
 
