@@ -1,6 +1,6 @@
 class ApiConfigs {
   static String BASE_URL = "https://fimuat.grainngrace.co/api/";
-  static String API_URL = BASE_URL + "api/method/";
+  // static String API_URL = BASE_URL + "api/method/";
   static String IMAGE_URL = "";
 }
 
@@ -11,4 +11,7 @@ class ApiEndPoints {
   static String home = "method/sales_invoice";
   static String createSalesOrder = "resource/Sales Order";
   static String viewSalesOrder = "method/primary_sales_order";
+
+  ///////////////////Primay customer///////////////////////////
+  static String createPrimaryCustomer = "resource/Customer";
 }

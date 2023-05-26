@@ -5,10 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:grain_n_grace/Screens/Widgets/GradientButton.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:sizer/sizer.dart';
 
+import '../../Controllers/PrimaryCustomerController.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
@@ -67,7 +69,11 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
               )
             ],
           ),
-          body: SingleChildScrollView(
+          body: GetBuilder<PrimaryCustomerController>(
+    init: PrimaryCustomerController(),
+    initState: (_) {},
+    builder: (controller) {
+      return SingleChildScrollView(
               child: Container(
             color: bgGray,
             child: Column(
@@ -75,7 +81,8 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
-                const CustomTextField(
+                 CustomTextField(
+                  controller: controller.nameController,
                   label: Strings.fullName,
                   isRequired: true,
                 ),
@@ -187,13 +194,16 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                     selectedItem: Strings.territory,
                   ),
                 ),
-                const CustomTextField(
+                 CustomTextField(
+                  controller: controller.taxIdController,
                   label: Strings.taxID,
                 ),
-                const CustomTextField(
+                 CustomTextField(
+                   controller: controller.gstCategoryController,
                   label: Strings.GSTcategory,
                 ),
-                const CustomTextField(
+                 CustomTextField(
+                   controller: controller.addressController,
                   label: Strings.primaryAddressAndContactDetails,
                   isRequired: true,
                 ),
@@ -297,7 +307,8 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                     ],
                   ),
                 ),
-                const CustomTextField(
+                 CustomTextField(
+                  controller: controller.emailIdController,
                   label: Strings.emailID,
                 ),
                 Container(
@@ -447,8 +458,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                       Expanded(
                           child: GradientButton(
                               onPressed: () {
-                                // Navigator.push(
-                                //     context, MaterialPageRoute(builder: (context) => TrackDelivery()));
+                              controller.createPrimaryCustomerSubmit();
                               },
                               height: 40,
                               borderRadius: BorderRadius.circular(20),
@@ -462,11 +472,11 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                   ),
                 ),
                 // SizedBox(
-                //   height: 30,
+                //   height: 30,munavvirfailas@gmail.com
                 // ),
               ],
             ),
-          )));
+          ));}));
     });
   }
 }

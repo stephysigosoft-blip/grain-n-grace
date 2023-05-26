@@ -23,6 +23,7 @@ class NewPrimarySalesOrder extends StatefulWidget {
 }
 
 class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
+
   @override
   Widget build(BuildContext context) {
     return Sizer(builder: (context, orientation, deviceType) {
@@ -314,6 +315,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                           Expanded(
                               child: GradientButton(
                                   onPressed: () {
+
                                     controller.createSaleOrderAPI();
                                   },
                                   height: 40,
@@ -337,4 +339,6 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
           ));
     });
   }
+
+
 }
