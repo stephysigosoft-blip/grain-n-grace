@@ -101,37 +101,40 @@ class _LoginState extends State<Login> {
                       borderRadius: const BorderRadius.all(Radius.circular(80)),
                       border: Border.all(color: Colors.grey.shade300)),
                   child: DropdownButtonHideUnderline(
-                      child: DropdownButton<BaseUrl>(
-                    isExpanded: false,
-                    icon: Image.asset('lib/Assets/Images/upanddownarrow.png',
-                        height: 13.0, color: Colors.grey.shade600),
-                    iconSize: 24,
-                    hint: const Text(
-                      "Company Name",
-                      style: TextStyle(
+                      child: ButtonTheme(
+                    alignedDropdown: true,
+                    child: DropdownButton<BaseUrl>(
+                      isExpanded: false,
+                      icon: Image.asset('lib/Assets/Images/upanddownarrow.png',
+                          height: 13.0, color: Colors.grey.shade600),
+                      iconSize: 24,
+                      hint: const Text(
+                        "Company Name",
+                        style: TextStyle(
+                            fontSize: 14,
+                            color: colorPrimary,
+                            fontFamily: 'Poppins-Regular'),
+                      ),
+                      value: url,
+                      style: const TextStyle(
                           fontSize: 14,
                           color: colorPrimary,
-                          fontFamily: 'Poppins-Regular'),
+                          fontFamily: "Poppins-Regular"),
+                      items: [BaseUrl.grainAndGrace, BaseUrl.matrixIndia]
+                          .map((BaseUrl value) {
+                        return DropdownMenuItem<BaseUrl>(
+                          value: value,
+                          child: Text(value.name),
+                        );
+                      }).toList(),
+                      onChanged: (BaseUrl? newValue) {
+                        url = newValue;
+                        BaseUrlConfig config = BaseUrlConfig(newValue!);
+                        config.saveBaseUrl();
+                        ApiConfigs.BASE_URL = config.baseUrl;
+                        setState(() {});
+                      },
                     ),
-                    value: url,
-                    style: const TextStyle(
-                        fontSize: 14,
-                        color: colorPrimary,
-                        fontFamily: "Poppins-Regular"),
-                    items: [BaseUrl.grainAndGrace, BaseUrl.matrixIndia]
-                        .map((BaseUrl value) {
-                      return DropdownMenuItem<BaseUrl>(
-                        value: value,
-                        child: Text(value.name),
-                      );
-                    }).toList(),
-                    onChanged: (BaseUrl? newValue) {
-                      url = newValue;
-                      BaseUrlConfig config = BaseUrlConfig(newValue!);
-                      config.saveBaseUrl();
-                      ApiConfigs.BASE_URL = config.baseUrl;
-                      setState(() {});
-                    },
                   )),
                 ),
                 const SizedBox(height: 15),
