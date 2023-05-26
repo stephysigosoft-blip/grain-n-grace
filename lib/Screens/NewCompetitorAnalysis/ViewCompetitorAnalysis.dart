@@ -7,12 +7,12 @@ import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Resource/Strings.dart';
-import 'package:grain_n_grace/Screens/NewCompetitorAnalysis/CompetitorTileList.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Resource/colors.dart';
 
 import '../PrimaryCustomer/Person.dart';
+import '../Widgets/CustomExpantionTile.dart';
 import '../Widgets/MySeperator.dart';
 
 import '../Notifications/NotificationsListing.dart';
@@ -235,10 +235,10 @@ class _ViewCompetitorAnalysisState extends State<ViewCompetitorAnalysis> {
 
                                 // final String bookingDateFormated =
                                 // formatter.format(previousPrescriptionsList[index].createdAt);
-                                return ViewCompetitorExpansionTileCustom(
+                                return ExpantionTileCustom(
                                     headerBackgroundColor: Colors.white,
                                     iconColor: Colors.black,
-                                    // ignore: sort_child_properties_last
+                                    isEditButton: true,
                                     children: [
                                       Container(
                                         alignment: Alignment.topLeft,

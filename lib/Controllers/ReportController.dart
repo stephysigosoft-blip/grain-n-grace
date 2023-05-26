@@ -44,7 +44,7 @@ class ReportController extends GetxController {
     } catch (error) {
       if (error is DioError) {
         DioError e = error;
-        // print('error on view daily salesorder:${e.response!.data}');
+        print('error on view daily salesorder:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         } else {

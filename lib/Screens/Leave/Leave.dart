@@ -8,13 +8,13 @@ import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
-import 'package:grain_n_grace/Screens/Leave/CustomLeaveLists.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
+import '../Widgets/CustomExpantionTile.dart';
 import '../Widgets/GradientButton.dart';
 
 class Leave extends StatefulWidget {
@@ -339,7 +339,7 @@ class _LeaveState extends State<Leave> {
                 ),
                 ListView.builder(
                   itemBuilder: (context, index) {
-                    return LeaveExpantionTileCustom(
+                    return ExpantionTileCustom(
                         children: [
                           Container(
                             alignment: Alignment.topLeft,
