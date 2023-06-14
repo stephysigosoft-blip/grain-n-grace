@@ -27,7 +27,7 @@ class ReportController extends GetxController {
       Dio dio = Dio();
       var body = {
         "filters":
-            '{"customer": "GNGR0075", "from_date": "2022-03-18","to_date": "2022-04-18", "item_name": "Custard Powder - Vanilla Flavour" }'
+            '{"customer": "GNGR0075", "from_date":"$fromDate","to_date": "$toData", "item_name": "Custard Powder - Vanilla Flavour" }'
       };
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
