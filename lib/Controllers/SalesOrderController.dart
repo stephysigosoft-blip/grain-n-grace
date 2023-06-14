@@ -128,16 +128,31 @@ class SalesOrderController extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.viewSalesOrder;
       Dio dio = Dio();
       var body = {
-        'filter': {"customer": distributorName, "status": deliveryStatus}
+        'filters': '{"customer": "Manoj Traders", "status": "$deliveryStatus"}'
       };
-      dio.options.headers["Authorization"] = "Bearer $token";
-      dio.options.headers['Content-Type'] = 'application/json';
-      dio.options.headers["Accept"] = 'application/json';
+      dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
-      print(response.data);
       if (response.statusCode == 200) {
-        ViewSalesOrderModel data = ViewSalesOrderModel.fromJson(response.data);
-        data.message.map((e) => salesData.add(e)).toList();
+        salesData.clear();
+        int i = 0;
+        List<dynamic> data = response.data['message'];
+        for (var e in data) {
+          i += 1;
+          if (i < 5) {
+            SalesData sales = SalesData(
+                amount: e['amount'],
+                customer: e['customer'],
+                customerName: e['customer_name'],
+                itemCode: e['item_code'],
+                itemName: e['item_name'],
+                name: e['name'],
+                qty: e['qty'],
+                rate: e['rate'],
+                status: e['status']);
+            salesData.add(sales);
+          }
+        }
+        update();
       }
     } catch (error) {
       if (error is DioError) {
@@ -169,7 +184,6 @@ class SalesOrderController extends GetxController {
         LiveStocksModel data = LiveStocksModel.fromJson(response.data);
         liveStockData.clear();
         data.message.map((e) => liveStockData.add(e)).toList();
-
         update();
       }
     } catch (error) {

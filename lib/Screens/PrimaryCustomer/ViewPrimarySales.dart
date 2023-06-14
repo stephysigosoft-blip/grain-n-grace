@@ -227,8 +227,10 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                       ),
                     ),
                     Obx(() => controller.isLoading.value
-                        ? const Center(
-                            child: CircularProgressIndicator(),
+                        ? Expanded(
+                            child: const Center(
+                              child: CircularProgressIndicator(),
+                            ),
                           )
                         : Expanded(
                             child: SingleChildScrollView(
@@ -305,23 +307,231 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                           ),
                                         ],
                                       )))
-                                  : Column(
-                                      children: [
-                                        ListView.builder(
-                                          physics:
-                                              const NeverScrollableScrollPhysics(),
-                                          shrinkWrap: true,
-                                          itemBuilder: (BuildContext context,
-                                              int index) {
-                                            var salesData =
-                                                controller.salesData[index];
-                                            return ExpansionTileCustom(
-                                                headerBackgroundColor:
-                                                    Colors.white,
-                                                iconColor: Colors.black,
-                                                title: Column(
-                                                  // crossAxisAlignment: CrossAxisAlignment.start,
+                                  : ListView.builder(
+                                      itemCount: controller.salesData.length,
+                                      physics:
+                                          const NeverScrollableScrollPhysics(),
+                                      shrinkWrap: true,
+                                      itemBuilder:
+                                          (BuildContext context, int index) {
+                                        var salesData =
+                                            controller.salesData[index];
+                                        return ExpansionTileCustom(
+                                            headerBackgroundColor: Colors.white,
+                                            iconColor: Colors.black,
+                                            title: Column(
+                                              children: [
+                                                const SizedBox(
+                                                  height: 15,
+                                                ),
+                                                Container(
+                                                  padding:
+                                                      const EdgeInsets.only(
+                                                          left: 10,
+                                                          right: 10,
+                                                          bottom: 0),
+                                                  child: Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      Expanded(
+                                                        flex: 4,
+                                                        child: Text(
+                                                            Strings.item_code,
+                                                            style: TextStyle(
+                                                                color: Colors
+                                                                    .grey
+                                                                    .shade600,
+                                                                fontSize: 13,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .normal,
+                                                                fontFamily:
+                                                                    "Poppins-Regular")),
+                                                      ),
+                                                      const Text(" : ",
+                                                          style: TextStyle(
+                                                              color:
+                                                                  Colors.black,
+                                                              fontSize: 13,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .normal,
+                                                              fontFamily:
+                                                                  "Poppins-Regular")),
+                                                      const SizedBox(
+                                                        width: 5,
+                                                      ),
+                                                      Expanded(
+                                                        flex: 3,
+                                                        child: Text(
+                                                            salesData.itemCode,
+                                                            textAlign:
+                                                                TextAlign.start,
+                                                            style: TextStyle(
+                                                                color: Colors
+                                                                    .black,
+                                                                fontSize: 13,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .bold,
+                                                                fontFamily:
+                                                                    "Poppins-Regular")),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                                const SizedBox(
+                                                  height: 10,
+                                                ),
+                                                Container(
+                                                  padding:
+                                                      const EdgeInsets.only(
+                                                          left: 10,
+                                                          right: 10,
+                                                          bottom: 0),
+                                                  child: Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      Expanded(
+                                                        flex: 4,
+                                                        child: Text(
+                                                            Strings.item_name,
+                                                            style: TextStyle(
+                                                                color: Colors
+                                                                    .grey
+                                                                    .shade600,
+                                                                fontSize: 13,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .normal,
+                                                                fontFamily:
+                                                                    "Poppins-Regular")),
+                                                      ),
+                                                      const Text(" : ",
+                                                          style: TextStyle(
+                                                              color:
+                                                                  Colors.black,
+                                                              fontSize: 13,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .normal,
+                                                              fontFamily:
+                                                                  "Poppins-Regular")),
+                                                      const SizedBox(
+                                                        width: 5,
+                                                      ),
+                                                      Expanded(
+                                                        flex: 3,
+                                                        child: Text(
+                                                            salesData.itemName,
+                                                            textAlign:
+                                                                TextAlign.start,
+                                                            style: TextStyle(
+                                                                color: Colors
+                                                                    .black,
+                                                                fontSize: 13,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .bold,
+                                                                fontFamily:
+                                                                    "Poppins-Regular")),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+
+                                                // MySeparator(
+                                                //   color: lineColor,
+                                                //   height: 1,
+                                                // ),
+                                              ],
+                                            ),
+                                            children: [
+                                              Container(
+                                                alignment: Alignment.topLeft,
+                                                color: Colors.white,
+                                                padding: const EdgeInsets.only(
+                                                    bottom: 10, top: 10),
+                                                child: Column(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.start,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
                                                   children: [
+                                                    Container(
+                                                      padding:
+                                                          const EdgeInsets.only(
+                                                              left: 10,
+                                                              right: 10,
+                                                              bottom: 0),
+                                                      child: Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceBetween,
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          Expanded(
+                                                            flex: 1,
+                                                            child: Text(Strings.quantity,
+                                                                style: TextStyle(
+                                                                    color: Colors
+                                                                        .grey
+                                                                        .shade600,
+                                                                    fontSize:
+                                                                        13,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .normal,
+                                                                    fontFamily:
+                                                                        "Poppins-Regular")),
+                                                          ),
+                                                          const Text(" : ",
+                                                              style: TextStyle(
+                                                                  color: Colors
+                                                                      .black,
+                                                                  fontSize: 13,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .normal,
+                                                                  fontFamily:
+                                                                      "Poppins-Regular")),
+                                                          const SizedBox(
+                                                            width: 5,
+                                                          ),
+                                                          Expanded(
+                                                            flex: 1,
+                                                            child: Text(
+                                                                salesData.qty
+                                                                    .toString(),
+                                                                textAlign:
+                                                                    TextAlign
+                                                                        .start,
+                                                                style: TextStyle(
+                                                                    color: Colors
+                                                                        .black,
+                                                                    fontSize:
+                                                                        13,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .bold,
+                                                                    fontFamily:
+                                                                        "Poppins-Regular")),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
                                                     const SizedBox(
                                                       height: 15,
                                                     ),
@@ -340,10 +550,9 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                                 .start,
                                                         children: [
                                                           Expanded(
-                                                            flex: 4,
+                                                            flex: 1,
                                                             child: Text(
-                                                                Strings
-                                                                    .item_code,
+                                                                Strings.rate,
                                                                 style: TextStyle(
                                                                     color: Colors
                                                                         .grey
@@ -370,10 +579,10 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                             width: 5,
                                                           ),
                                                           Expanded(
-                                                            flex: 3,
+                                                            flex: 1,
                                                             child: Text(
-                                                                salesData
-                                                                    .itemCode,
+                                                                salesData.rate
+                                                                    .toString(),
                                                                 textAlign:
                                                                     TextAlign
                                                                         .start,
@@ -392,7 +601,7 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                       ),
                                                     ),
                                                     const SizedBox(
-                                                      height: 10,
+                                                      height: 15,
                                                     ),
                                                     Container(
                                                       padding:
@@ -409,10 +618,10 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                                 .start,
                                                         children: [
                                                           Expanded(
-                                                            flex: 4,
+                                                            flex: 1,
                                                             child: Text(
                                                                 Strings
-                                                                    .item_name,
+                                                                    .basic_amount,
                                                                 style: TextStyle(
                                                                     color: Colors
                                                                         .grey
@@ -439,10 +648,10 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                             width: 5,
                                                           ),
                                                           Expanded(
-                                                            flex: 3,
+                                                            flex: 1,
                                                             child: Text(
-                                                                salesData
-                                                                    .itemName,
+                                                                salesData.amount
+                                                                    .toString(),
                                                                 textAlign:
                                                                     TextAlign
                                                                         .start,
@@ -460,598 +669,373 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                         ],
                                                       ),
                                                     ),
-
-                                                    // MySeparator(
-                                                    //   color: lineColor,
-                                                    //   height: 1,
-                                                    // ),
-                                                  ],
-                                                ),
-                                                children: [
-                                                  Container(
-                                                    alignment:
-                                                        Alignment.topLeft,
-                                                    color: Colors.white,
-                                                    padding:
-                                                        const EdgeInsets.only(
-                                                            bottom: 10,
-                                                            top: 10),
-                                                    child: Column(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .start,
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        Container(
-                                                          padding:
-                                                              const EdgeInsets
-                                                                      .only(
-                                                                  left: 10,
-                                                                  right: 10,
-                                                                  bottom: 0),
-                                                          child: Row(
-                                                            mainAxisAlignment:
-                                                                MainAxisAlignment
-                                                                    .spaceBetween,
-                                                            crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .start,
-                                                            children: [
-                                                              Expanded(
-                                                                flex: 1,
-                                                                child: Text(
-                                                                    Strings
-                                                                        .quantity,
-                                                                    style: TextStyle(
-                                                                        color: Colors
-                                                                            .grey
-                                                                            .shade600,
-                                                                        fontSize:
-                                                                            13,
-                                                                        fontWeight:
-                                                                            FontWeight
-                                                                                .normal,
-                                                                        fontFamily:
-                                                                            "Poppins-Regular")),
-                                                              ),
-                                                              const Text(" : ",
-                                                                  style: TextStyle(
-                                                                      color: Colors
-                                                                          .black,
-                                                                      fontSize:
-                                                                          13,
-                                                                      fontWeight:
-                                                                          FontWeight
-                                                                              .normal,
-                                                                      fontFamily:
-                                                                          "Poppins-Regular")),
-                                                              const SizedBox(
-                                                                width: 5,
-                                                              ),
-                                                              Expanded(
-                                                                flex: 1,
-                                                                child: Text(
-                                                                    salesData
-                                                                        .qty
-                                                                        .toString(),
-                                                                    textAlign:
-                                                                        TextAlign
-                                                                            .start,
-                                                                    style: TextStyle(
-                                                                        color: Colors
-                                                                            .black,
-                                                                        fontSize:
-                                                                            13,
-                                                                        fontWeight:
-                                                                            FontWeight
-                                                                                .bold,
-                                                                        fontFamily:
-                                                                            "Poppins-Regular")),
-                                                              ),
-                                                            ],
+                                                    const SizedBox(
+                                                      height: 15,
+                                                    ),
+                                                    Container(
+                                                      padding:
+                                                          const EdgeInsets.only(
+                                                              left: 10,
+                                                              right: 10,
+                                                              bottom: 0),
+                                                      child: Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceBetween,
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          Expanded(
+                                                            flex: 1,
+                                                            child: Text(
+                                                                Strings.tax,
+                                                                style: TextStyle(
+                                                                    color: Colors
+                                                                        .grey
+                                                                        .shade600,
+                                                                    fontSize:
+                                                                        13,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .normal,
+                                                                    fontFamily:
+                                                                        "Poppins-Regular")),
                                                           ),
-                                                        ),
-                                                        const SizedBox(
-                                                          height: 15,
-                                                        ),
-                                                        Container(
-                                                          padding:
-                                                              const EdgeInsets
-                                                                      .only(
-                                                                  left: 10,
-                                                                  right: 10,
-                                                                  bottom: 0),
-                                                          child: Row(
-                                                            mainAxisAlignment:
-                                                                MainAxisAlignment
-                                                                    .spaceBetween,
-                                                            crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .start,
-                                                            children: [
-                                                              Expanded(
-                                                                flex: 1,
-                                                                child: Text(
-                                                                    Strings
-                                                                        .rate,
-                                                                    style: TextStyle(
-                                                                        color: Colors
-                                                                            .grey
-                                                                            .shade600,
-                                                                        fontSize:
-                                                                            13,
-                                                                        fontWeight:
-                                                                            FontWeight
-                                                                                .normal,
-                                                                        fontFamily:
-                                                                            "Poppins-Regular")),
-                                                              ),
-                                                              const Text(" : ",
-                                                                  style: TextStyle(
-                                                                      color: Colors
-                                                                          .black,
-                                                                      fontSize:
-                                                                          13,
-                                                                      fontWeight:
-                                                                          FontWeight
-                                                                              .normal,
-                                                                      fontFamily:
-                                                                          "Poppins-Regular")),
-                                                              const SizedBox(
-                                                                width: 5,
-                                                              ),
-                                                              Expanded(
-                                                                flex: 1,
-                                                                child: Text(
-                                                                    salesData
-                                                                        .rate
-                                                                        .toString(),
-                                                                    textAlign:
-                                                                        TextAlign
-                                                                            .start,
-                                                                    style: TextStyle(
-                                                                        color: Colors
-                                                                            .black,
-                                                                        fontSize:
-                                                                            13,
-                                                                        fontWeight:
-                                                                            FontWeight
-                                                                                .bold,
-                                                                        fontFamily:
-                                                                            "Poppins-Regular")),
-                                                              ),
-                                                            ],
+                                                          const Text(" : ",
+                                                              style: TextStyle(
+                                                                  color: Colors
+                                                                      .black,
+                                                                  fontSize: 13,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .normal,
+                                                                  fontFamily:
+                                                                      "Poppins-Regular")),
+                                                          const SizedBox(
+                                                            width: 5,
                                                           ),
-                                                        ),
-                                                        const SizedBox(
-                                                          height: 15,
-                                                        ),
-                                                        Container(
-                                                          padding:
-                                                              const EdgeInsets
-                                                                      .only(
-                                                                  left: 10,
-                                                                  right: 10,
-                                                                  bottom: 0),
-                                                          child: Row(
-                                                            mainAxisAlignment:
-                                                                MainAxisAlignment
-                                                                    .spaceBetween,
-                                                            crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .start,
-                                                            children: [
-                                                              Expanded(
-                                                                flex: 1,
-                                                                child: Text(
-                                                                    Strings
-                                                                        .basic_amount,
-                                                                    style: TextStyle(
-                                                                        color: Colors
-                                                                            .grey
-                                                                            .shade600,
-                                                                        fontSize:
-                                                                            13,
-                                                                        fontWeight:
-                                                                            FontWeight
-                                                                                .normal,
-                                                                        fontFamily:
-                                                                            "Poppins-Regular")),
-                                                              ),
-                                                              const Text(" : ",
-                                                                  style: TextStyle(
-                                                                      color: Colors
-                                                                          .black,
-                                                                      fontSize:
-                                                                          13,
-                                                                      fontWeight:
-                                                                          FontWeight
-                                                                              .normal,
-                                                                      fontFamily:
-                                                                          "Poppins-Regular")),
-                                                              const SizedBox(
-                                                                width: 5,
-                                                              ),
-                                                              Expanded(
-                                                                flex: 1,
-                                                                child: Text(
-                                                                    salesData
-                                                                        .amount
-                                                                        .toString(),
-                                                                    textAlign:
-                                                                        TextAlign
-                                                                            .start,
-                                                                    style: TextStyle(
-                                                                        color: Colors
-                                                                            .black,
-                                                                        fontSize:
-                                                                            13,
-                                                                        fontWeight:
-                                                                            FontWeight
-                                                                                .bold,
-                                                                        fontFamily:
-                                                                            "Poppins-Regular")),
-                                                              ),
-                                                            ],
+                                                          Expanded(
+                                                            flex: 1,
+                                                            child: Text("₹100",
+                                                                textAlign:
+                                                                    TextAlign
+                                                                        .start,
+                                                                style: TextStyle(
+                                                                    color: Colors
+                                                                        .black,
+                                                                    fontSize:
+                                                                        13,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .bold,
+                                                                    fontFamily:
+                                                                        "Poppins-Regular")),
                                                           ),
-                                                        ),
-                                                        const SizedBox(
-                                                          height: 15,
-                                                        ),
-                                                        Container(
-                                                          padding:
-                                                              const EdgeInsets
-                                                                      .only(
-                                                                  left: 10,
-                                                                  right: 10,
-                                                                  bottom: 0),
-                                                          child: Row(
-                                                            mainAxisAlignment:
-                                                                MainAxisAlignment
-                                                                    .spaceBetween,
-                                                            crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .start,
-                                                            children: [
-                                                              Expanded(
-                                                                flex: 1,
-                                                                child: Text(
-                                                                    Strings.tax,
-                                                                    style: TextStyle(
-                                                                        color: Colors
-                                                                            .grey
-                                                                            .shade600,
-                                                                        fontSize:
-                                                                            13,
-                                                                        fontWeight:
-                                                                            FontWeight
-                                                                                .normal,
-                                                                        fontFamily:
-                                                                            "Poppins-Regular")),
-                                                              ),
-                                                              const Text(" : ",
-                                                                  style: TextStyle(
-                                                                      color: Colors
-                                                                          .black,
-                                                                      fontSize:
-                                                                          13,
-                                                                      fontWeight:
-                                                                          FontWeight
-                                                                              .normal,
-                                                                      fontFamily:
-                                                                          "Poppins-Regular")),
-                                                              const SizedBox(
-                                                                width: 5,
-                                                              ),
-                                                               Expanded(
-                                                                flex: 1,
-                                                                child: Text(
-                                                                    "₹100",
-                                                                    textAlign:
-                                                                        TextAlign
-                                                                            .start,
-                                                                    style: TextStyle(
-                                                                        color: Colors
-                                                                            .black,
-                                                                        fontSize:
-                                                                            13,
-                                                                        fontWeight:
-                                                                            FontWeight
-                                                                                .bold,
-                                                                        fontFamily:
-                                                                            "Poppins-Regular")),
-                                                              ),
-                                                            ],
+                                                        ],
+                                                      ),
+                                                    ),
+                                                    const SizedBox(
+                                                      height: 15,
+                                                    ),
+                                                    Container(
+                                                      padding:
+                                                          const EdgeInsets.only(
+                                                              left: 10,
+                                                              right: 10,
+                                                              bottom: 0),
+                                                      child: Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceBetween,
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          Expanded(
+                                                            flex: 1,
+                                                            child: Text(
+                                                                Strings
+                                                                    .final_amount,
+                                                                style: TextStyle(
+                                                                    color: Colors
+                                                                        .grey
+                                                                        .shade600,
+                                                                    fontSize:
+                                                                        13,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .normal,
+                                                                    fontFamily:
+                                                                        "Poppins-Regular")),
                                                           ),
-                                                        ),
-                                                        const SizedBox(
-                                                          height: 15,
-                                                        ),
-                                                        Container(
-                                                          padding:
-                                                              const EdgeInsets
-                                                                      .only(
-                                                                  left: 10,
-                                                                  right: 10,
-                                                                  bottom: 0),
-                                                          child: Row(
-                                                            mainAxisAlignment:
-                                                                MainAxisAlignment
-                                                                    .spaceBetween,
-                                                            crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .start,
-                                                            children: [
-                                                              Expanded(
-                                                                flex: 1,
-                                                                child: Text(
-                                                                    Strings
-                                                                        .final_amount,
-                                                                    style: TextStyle(
-                                                                        color: Colors
-                                                                            .grey
-                                                                            .shade600,
-                                                                        fontSize:
-                                                                            13,
-                                                                        fontWeight:
-                                                                            FontWeight
-                                                                                .normal,
-                                                                        fontFamily:
-                                                                            "Poppins-Regular")),
-                                                              ),
-                                                              const Text(" : ",
-                                                                  style: TextStyle(
-                                                                      color: Colors
-                                                                          .black,
-                                                                      fontSize:
-                                                                          13,
-                                                                      fontWeight:
-                                                                          FontWeight
-                                                                              .normal,
-                                                                      fontFamily:
-                                                                          "Poppins-Regular")),
-                                                              const SizedBox(
-                                                                width: 5,
-                                                              ),
-                                                              const Expanded(
-                                                                flex: 1,
-                                                                child: Text(
-                                                                    "₹100",
-                                                                    textAlign:
-                                                                        TextAlign
-                                                                            .start,
-                                                                    style: TextStyle(
-                                                                        color: Colors
-                                                                            .black,
-                                                                        fontSize:
-                                                                            13,
-                                                                        fontWeight:
-                                                                            FontWeight
-                                                                                .bold,
-                                                                        fontFamily:
-                                                                            "Poppins-Regular")),
-                                                              ),
-                                                            ],
+                                                          const Text(" : ",
+                                                              style: TextStyle(
+                                                                  color: Colors
+                                                                      .black,
+                                                                  fontSize: 13,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .normal,
+                                                                  fontFamily:
+                                                                      "Poppins-Regular")),
+                                                          const SizedBox(
+                                                            width: 5,
                                                           ),
-                                                        ),
-                                                        const SizedBox(
-                                                          height: 15,
-                                                        ),
-                                                        Container(
-                                                          padding:
-                                                              const EdgeInsets
-                                                                      .only(
-                                                                  left: 10,
-                                                                  right: 10,
-                                                                  bottom: 0),
-                                                          child: Row(
-                                                            mainAxisAlignment:
-                                                                MainAxisAlignment
-                                                                    .spaceBetween,
-                                                            crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .start,
-                                                            children: [
-                                                              Expanded(
-                                                                flex: 1,
-                                                                child: Text(
-                                                                    Strings
-                                                                        .scheme_discount,
-                                                                    style: TextStyle(
-                                                                        color: Colors
-                                                                            .grey
-                                                                            .shade600,
-                                                                        fontSize:
-                                                                            13,
-                                                                        fontWeight:
-                                                                            FontWeight
-                                                                                .normal,
-                                                                        fontFamily:
-                                                                            "Poppins-Regular")),
-                                                              ),
-                                                              const Text(" : ",
-                                                                  style: TextStyle(
-                                                                      color: Colors
-                                                                          .black,
-                                                                      fontSize:
-                                                                          13,
-                                                                      fontWeight:
-                                                                          FontWeight
-                                                                              .normal,
-                                                                      fontFamily:
-                                                                          "Poppins-Regular")),
-                                                              const SizedBox(
-                                                                width: 5,
-                                                              ),
-                                                              const Expanded(
-                                                                flex: 1,
-                                                                child: Text(
-                                                                    "₹100",
-                                                                    textAlign:
-                                                                        TextAlign
-                                                                            .start,
-                                                                    style: TextStyle(
-                                                                        color: Colors
-                                                                            .black,
-                                                                        fontSize:
-                                                                            13,
-                                                                        fontWeight:
-                                                                            FontWeight
-                                                                                .bold,
-                                                                        fontFamily:
-                                                                            "Poppins-Regular")),
-                                                              ),
-                                                            ],
+                                                          const Expanded(
+                                                            flex: 1,
+                                                            child: Text("₹100",
+                                                                textAlign:
+                                                                    TextAlign
+                                                                        .start,
+                                                                style: TextStyle(
+                                                                    color: Colors
+                                                                        .black,
+                                                                    fontSize:
+                                                                        13,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .bold,
+                                                                    fontFamily:
+                                                                        "Poppins-Regular")),
                                                           ),
-                                                        ),
-                                                        const SizedBox(
-                                                          height: 15,
-                                                        ),
-                                                        Container(
-                                                          padding:
-                                                              const EdgeInsets
-                                                                      .only(
-                                                                  left: 10,
-                                                                  right: 10,
-                                                                  bottom: 0),
-                                                          child: Row(
-                                                            mainAxisAlignment:
-                                                                MainAxisAlignment
-                                                                    .spaceBetween,
-                                                            crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .start,
-                                                            children: [
-                                                              Expanded(
-                                                                flex: 1,
-                                                                child: Text(
-                                                                    Strings
-                                                                        .status,
-                                                                    style: TextStyle(
-                                                                        color: Colors
-                                                                            .grey
-                                                                            .shade600,
-                                                                        fontSize:
-                                                                            13,
-                                                                        fontWeight:
-                                                                            FontWeight
-                                                                                .normal,
-                                                                        fontFamily:
-                                                                            "Poppins-Regular")),
-                                                              ),
-                                                              const Text(" : ",
-                                                                  style: TextStyle(
-                                                                      color: Colors
-                                                                          .black,
-                                                                      fontSize:
-                                                                          13,
-                                                                      fontWeight:
-                                                                          FontWeight
-                                                                              .normal,
-                                                                      fontFamily:
-                                                                          "Poppins-Regular")),
-                                                              const SizedBox(
-                                                                width: 5,
-                                                              ),
-                                                              Expanded(
-                                                                  flex: 1,
-                                                                  child:
-                                                                      Container(
-                                                                    margin: const EdgeInsets
+                                                        ],
+                                                      ),
+                                                    ),
+                                                    const SizedBox(
+                                                      height: 15,
+                                                    ),
+                                                    Container(
+                                                      padding:
+                                                          const EdgeInsets.only(
+                                                              left: 10,
+                                                              right: 10,
+                                                              bottom: 0),
+                                                      child: Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceBetween,
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          Expanded(
+                                                            flex: 1,
+                                                            child: Text(
+                                                                Strings
+                                                                    .scheme_discount,
+                                                                style: TextStyle(
+                                                                    color: Colors
+                                                                        .grey
+                                                                        .shade600,
+                                                                    fontSize:
+                                                                        13,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .normal,
+                                                                    fontFamily:
+                                                                        "Poppins-Regular")),
+                                                          ),
+                                                          const Text(" : ",
+                                                              style: TextStyle(
+                                                                  color: Colors
+                                                                      .black,
+                                                                  fontSize: 13,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .normal,
+                                                                  fontFamily:
+                                                                      "Poppins-Regular")),
+                                                          const SizedBox(
+                                                            width: 5,
+                                                          ),
+                                                          const Expanded(
+                                                            flex: 1,
+                                                            child: Text("₹100",
+                                                                textAlign:
+                                                                    TextAlign
+                                                                        .start,
+                                                                style: TextStyle(
+                                                                    color: Colors
+                                                                        .black,
+                                                                    fontSize:
+                                                                        13,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .bold,
+                                                                    fontFamily:
+                                                                        "Poppins-Regular")),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                    const SizedBox(
+                                                      height: 15,
+                                                    ),
+                                                    Container(
+                                                      padding:
+                                                          const EdgeInsets.only(
+                                                              left: 10,
+                                                              right: 10,
+                                                              bottom: 0),
+                                                      child: Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceBetween,
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          Expanded(
+                                                            flex: 1,
+                                                            child: Text(
+                                                                Strings.status,
+                                                                style: TextStyle(
+                                                                    color: Colors
+                                                                        .grey
+                                                                        .shade600,
+                                                                    fontSize:
+                                                                        13,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .normal,
+                                                                    fontFamily:
+                                                                        "Poppins-Regular")),
+                                                          ),
+                                                          const Text(" : ",
+                                                              style: TextStyle(
+                                                                  color: Colors
+                                                                      .black,
+                                                                  fontSize: 13,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .normal,
+                                                                  fontFamily:
+                                                                      "Poppins-Regular")),
+                                                          const SizedBox(
+                                                            width: 5,
+                                                          ),
+                                                          Expanded(
+                                                              flex: 1,
+                                                              child: Container(
+                                                                margin:
+                                                                    const EdgeInsets
                                                                             .only(
                                                                         right:
                                                                             35),
-                                                                    padding: const EdgeInsets
+                                                                padding:
+                                                                    const EdgeInsets
                                                                             .only(
                                                                         top: 5,
                                                                         bottom:
                                                                             5),
-                                                                    decoration: const BoxDecoration(
+                                                                decoration:
+                                                                    const BoxDecoration(
                                                                         // border: Border.all(
-                                                                        color: lightgreen,
-                                                                        // ),
-                                                                        borderRadius: BorderRadius.all(Radius.circular(20))),
-                                                                    child: Text(
-                                                                        Strings
-                                                                            .complete
-                                                                            .toUpperCase(),
-                                                                        textAlign:
-                                                                            TextAlign
-                                                                                .center,
-                                                                        style: const TextStyle(
-                                                                            color: Colors
-                                                                                .black,
-                                                                            fontSize:
-                                                                                13,
-                                                                            fontWeight:
-                                                                                FontWeight.bold,
-                                                                            fontFamily: "Poppins-Regular")),
-                                                                  )),
-                                                            ],
-                                                          ),
-                                                        ),
-                                                        Column(
-                                                            crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .end,
-                                                            children: [
-                                                              const SizedBox(
-                                                                height: 10,
-                                                              ),
-                                                              const MySeparator(
-                                                                color:
-                                                                    lineColor,
-                                                                height: 1,
-                                                              ),
-                                                              Container(
-                                                                height: 30,
-                                                                width: 70,
-                                                                margin:
-                                                                    const EdgeInsets
-                                                                            .only(
-                                                                        top: 10,
-                                                                        bottom:
-                                                                            0),
-                                                                // width: double.infinity,
-                                                                alignment: Alignment
-                                                                    .centerRight,
-                                                                decoration: BoxDecoration(
-                                                                    color:
-                                                                        colorPrimary,
-                                                                    borderRadius:
-                                                                        BorderRadius.circular(
-                                                                            30),
-                                                                    border: Border.all(
                                                                         color:
-                                                                            colorPrimary)),
-                                                                child: TextButton(
-                                                                    child: const Text(Strings.edit, textAlign: TextAlign.center, style: TextStyle(fontSize: 11, color: colorPrimary, fontFamily: 'Poppins-Regular', fontWeight: FontWeight.normal)),
-                                                                    style: ButtonStyle(
-                                                                        backgroundColor: MaterialStateProperty.all<Color>(lightprimaryColor),
+                                                                            lightgreen,
+                                                                        // ),
+                                                                        borderRadius:
+                                                                            BorderRadius.all(Radius.circular(20))),
+                                                                child: Text(
+                                                                    Strings
+                                                                        .complete
+                                                                        .toUpperCase(),
+                                                                    textAlign:
+                                                                        TextAlign
+                                                                            .center,
+                                                                    style: const TextStyle(
+                                                                        color: Colors
+                                                                            .black,
+                                                                        fontSize:
+                                                                            13,
+                                                                        fontWeight:
+                                                                            FontWeight
+                                                                                .bold,
+                                                                        fontFamily:
+                                                                            "Poppins-Regular")),
+                                                              )),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                    Column(
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .end,
+                                                        children: [
+                                                          const SizedBox(
+                                                            height: 10,
+                                                          ),
+                                                          const MySeparator(
+                                                            color: lineColor,
+                                                            height: 1,
+                                                          ),
+                                                          Container(
+                                                            height: 30,
+                                                            width: 70,
+                                                            margin:
+                                                                const EdgeInsets
+                                                                        .only(
+                                                                    top: 10,
+                                                                    bottom: 0),
+                                                            // width: double.infinity,
+                                                            alignment: Alignment
+                                                                .centerRight,
+                                                            decoration: BoxDecoration(
+                                                                color:
+                                                                    colorPrimary,
+                                                                borderRadius:
+                                                                    BorderRadius
+                                                                        .circular(
+                                                                            30),
+                                                                border: Border.all(
+                                                                    color:
+                                                                        colorPrimary)),
+                                                            child: TextButton(
+                                                                child: const Text(
+                                                                    Strings
+                                                                        .edit,
+                                                                    textAlign:
+                                                                        TextAlign
+                                                                            .center,
+                                                                    style: TextStyle(
+                                                                        fontSize:
+                                                                            11,
+                                                                        color:
+                                                                            colorPrimary,
+                                                                        fontFamily:
+                                                                            'Poppins-Regular',
+                                                                        fontWeight:
+                                                                            FontWeight
+                                                                                .normal)),
+                                                                style:
+                                                                    ButtonStyle(
+                                                                        backgroundColor:
+                                                                            MaterialStateProperty.all<Color>(
+                                                                                lightprimaryColor),
                                                                         // padding: MaterialStateProperty.all<EdgeInsets>(EdgeInsets.only(left: 60,right: 60,)),
-                                                                        foregroundColor: MaterialStateProperty.all<Color>(colorPrimary),
-                                                                        fixedSize: MaterialStateProperty.all(const Size(70, 30)),
-                                                                        shape: MaterialStateProperty.all<RoundedRectangleBorder>(RoundedRectangleBorder(
+                                                                        foregroundColor:
+                                                                            MaterialStateProperty.all<Color>(
+                                                                                colorPrimary),
+                                                                        fixedSize: MaterialStateProperty.all(const Size(
+                                                                            70,
+                                                                            30)),
+                                                                        shape:
+                                                                            MaterialStateProperty.all<RoundedRectangleBorder>(RoundedRectangleBorder(
                                                                           borderRadius:
                                                                               BorderRadius.circular(30.0),
                                                                           // side: BorderSide(color: colorPrimary),
                                                                         ))),
-                                                                    onPressed: () => {
-                                                                          // Navigator.pop(context)
-                                                                        }),
-                                                              ),
-                                                            ]),
-                                                      ],
-                                                    ),
-                                                  )
-                                                ]);
-                                          },
-                                          itemCount:
-                                              controller.salesData.length,
-                                        ),
-                                      ],
+                                                                onPressed: () => {
+                                                                      // Navigator.pop(context)
+                                                                    }),
+                                                          ),
+                                                        ]),
+                                                  ],
+                                                ),
+                                              )
+                                            ]);
+                                      },
                                     ),
                             ),
                           ))
