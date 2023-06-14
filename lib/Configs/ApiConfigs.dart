@@ -19,19 +19,33 @@ abstract class BaseUrlConfig {
     }
   }
 }
+// class GrainAndGrace implements BaseUrlConfig {
+//   @override
+//   String get baseUrl => "https://fimuat.grainngrace.co/api/";
+
+//   @override
+//   set baseUrl(String baseUrl) {
+//     baseUrl = "https://fimuat.grainngrace.co/api/";
+//   }
+
+//   @override
+//   saveBaseUrl() async {
+//     await savename('baseUrl', "https://fimuat.grainngrace.co/api/");
+//   }
+// }
 
 class GrainAndGrace implements BaseUrlConfig {
   @override
-  String get baseUrl => "https://fimuat.grainngrace.co/api/";
+  String get baseUrl => "https://fim.grainngrace.co/api/";
 
   @override
   set baseUrl(String baseUrl) {
-    baseUrl = "https://fimuat.grainngrace.co/api/";
+    baseUrl = "https://fim.grainngrace.co/api/";
   }
 
   @override
   saveBaseUrl() async {
-    await savename('baseUrl', "https://fimuat.grainngrace.co/api/");
+    await savename('baseUrl', "https://fim.grainngrace.co/api/");
   }
 }
 
@@ -66,4 +80,5 @@ class ApiEndPoints {
   static String viewDailySales = "method/daily_sales";
   static String createPrimaryCustomer = "resource/Customer";
   static String liveStock = "/resource/Bin";
+  static String getToken = "method/get_token";
 }

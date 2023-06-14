@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -48,7 +50,7 @@ class LoginController extends GetxController {
         var result = await dio.post(url, data: formData);
         if (result.statusCode == 200) {
           await savename('fullName', result.data['full_name']);
-          await savename('token', 'token 4d201f78c4d7e84:bfd534b2f37345f');
+          await savename('token', 'token b93a3c6496ca9e6:a7e092cb7bfeb90');
           userNameController.clear();
           passwordController.clear();
           Get.offAll(() => const Home());
@@ -58,9 +60,9 @@ class LoginController extends GetxController {
       }
     } catch (error) {
       if (error is DioError) {
-        showToast(error.response!.data['message']);
+        print(error.response!.data);
       } else {
-        showToast(error.toString());
+        showToast("login${error.toString()}");
       }
     } finally {
       Get.back();
@@ -87,6 +89,39 @@ class LoginController extends GetxController {
               () => Get.offAll(() => const Login()));
         }
       }
+    }
+  }
+
+  Future<void> getToken(String email, List<Cookie> cookies) async {
+    try {
+      bool network = await InternetAvailability();
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.getToken;
+      Dio dio = Dio();
+      if (network) {
+        var body = {
+          'filters': {"user": email}
+        };
+        print(body);
+        dio.options.headers['Cookie'] = cookies;
+        var result = await dio.get(url, queryParameters: body);
+        if (result.statusCode == 200) {
+          print('api success');
+          // var jsonData = jsonEncode(result.data);
+          // print(jsonData);
+          // print(result.data['message'][0]['token_key']);
+          // await savename('token', 'token 4d201f78c4d7e84:bfd534b2f37345f');
+        }
+      } else {
+        showToast("No internet");
+      }
+    } catch (error) {
+      if (error is DioError) {
+        print('getToken dio ${error.response!.data['exception']}');
+        // showToast();
+      } else {
+        print('getToken ${error.toString()}');
+      }
+      throw error;
     }
   }
 
