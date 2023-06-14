@@ -74,19 +74,24 @@ class SalesOrderController extends GetxController {
       Dio dio = Dio();
       var body = {
         {
-          "naming_series": "SAL-ORD-.YYYY.-",
-          "transaction_date": selectedDate,
+          // "naming_series": "SAL-ORD-.YYYY.-",
+          // "delivery_date": selectedDate,
+          // "customer": "GNGE0004",
+          // "secondary_sales_order": "0",
+          // "currency": "USD",
+          // "conversion_rate": "81.788622",
+          // "set_warehouse": "All Warehouses - GGFM",
+          // "cost_center": "CC - K Elangovan - GGFM",
+          // "items": jsonEncode(items),
+          // "total_taxes_and_charges": "\$ ${taxController.text.trim()}",
+          // "grand_total": "\$ ${finalAmountController.text.trim()}",
+          // "order_type": schemeController.text.trim(),
+          "delivery_date": selectedDate,
           "customer": "GNGE0004",
           "secondary_sales_order": "0",
-          "currency": "USD",
-          "conversion_rate": "81.788622",
-          "set_warehouse": "All Warehouses - GGFM",
-          "cost_center": "CC - K Elangovan - GGFM",
           "items": jsonEncode(items),
           "total_taxes_and_charges": "\$ ${taxController.text.trim()}",
           "grand_total": "\$ ${finalAmountController.text.trim()}",
-          "order_type": schemeController.text.trim(),
-          "delivery_date": "2023-03-30"
         }
       };
       dio.options.headers["Authorization"] = "Bearer $token";
