@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Configs/ApiConfigs.dart';
 import 'package:grain_n_grace/Controllers/LoginController.dart';
+import 'package:grain_n_grace/Screens/Home/Home.dart';
 
 import '../../Utils/Utils.dart';
 import '../Login/Login.dart';
@@ -25,11 +26,11 @@ class _SplashState extends State<Splash> {
   }
 
   startTime() async {
-    var loginStatus = await getSavedObject("@loginStatus");
+    var token = await getSavedObject("token");
     var url = await getSavedObject("baseUrl") ?? "";
     ApiConfigs.BASE_URL = url;
-    if (loginStatus != null) {
-      Timer(const Duration(seconds: 3), () => Get.offAll(const Login()));
+    if (token != null) {
+      Timer(const Duration(seconds: 3), () => Get.offAll(const Home()));
       /* Timer(Duration(seconds: 3),
               () =>
               Navigator.pushReplacement(
