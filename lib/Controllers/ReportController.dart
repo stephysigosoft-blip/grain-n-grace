@@ -7,11 +7,13 @@ import 'package:intl/intl.dart';
 
 import '../Configs/ApiConfigs.dart';
 import '../Model/DailySalesModel.dart';
+import '../Model/TodayVisitModel.dart';
 import '../Utils/Utils.dart';
 
 class ReportController extends GetxController {
   RxBool isLoading = false.obs;
   List<DailySalesData> dailySalesList = <DailySalesData>[].obs;
+  List<TodayVisitData> todaysVisitList = <TodayVisitData>[].obs;
   String customer = '';
   String fromDate = "";
   String toData = "";
@@ -27,7 +29,7 @@ class ReportController extends GetxController {
       Dio dio = Dio();
       var body = {
         "filters":
-            '{"customer": "GNGR0075", "from_date": "2022-03-18","to_date": "2022-04-18", "item_name": "Custard Powder - Vanilla Flavour" }'
+            '{"customer": "GNGR0075", "from_date":"$fromDate","to_date": "$toData", "item_name": "Custard Powder - Vanilla Flavour" }'
       };
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
@@ -66,5 +68,39 @@ class ReportController extends GetxController {
     } else {
       return "";
     }
+  }
+
+  viewTodayVisit() async {
+    try {
+      isLoading(true);
+      update();
+      var token = await getSavedObject("token") ?? "";
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.todayVisit;
+      Dio dio = Dio();
+      var body = {"filters": '{ "from_date":"$fromDate","to_date": "$toData"}'};
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url, queryParameters: body);
+      if (response.statusCode == 200) {
+        TodaysVisitModel data = TodaysVisitModel.fromJson(response.data);
+        todaysVisitList.clear();
+        data.message.map((e) => todaysVisitList.add(e)).toList();
+        update();
+      }
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print('error on view today visit:${e.response!.data}');
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response!.data['exception']);
+        }
+      }
+      throw Exception(error);
+    } finally {
+      isLoading(false);
+      update();
+    }
+    return null;
   }
 }
