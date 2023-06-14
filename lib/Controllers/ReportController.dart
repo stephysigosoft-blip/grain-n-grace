@@ -1,7 +1,8 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grain_n_grace/Screens/DailySales/DailySales.dart';
 import 'package:intl/intl.dart';
 
 import '../Configs/ApiConfigs.dart';
@@ -25,16 +26,10 @@ class ReportController extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.viewDailySales;
       Dio dio = Dio();
       var body = {
-        'filter': {
-          "customer": customer,
-          "from_date": fromDate,
-          "to_date": toData,
-          "item_code": itemCode
-        }
+        "filters":
+            '{"customer": "GNGR0075", "from_date": "2022-03-18","to_date": "2022-04-18", "item_name": "Custard Powder - Vanilla Flavour" }'
       };
-      dio.options.headers["Authorization"] = "Bearer $token";
-      dio.options.headers['Content-Type'] = 'application/json';
-      dio.options.headers["Accept"] = 'application/json';
+      dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
         DailySalesModel data = DailySalesModel.fromJson(response.data);
@@ -48,7 +43,7 @@ class ReportController extends GetxController {
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response!.data['message']);
+          showToast(e.response!.data['exception']);
         }
       }
       throw Exception(error);

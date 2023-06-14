@@ -162,26 +162,24 @@ class SalesOrderController extends GetxController {
       var token = await getSavedObject("token") ?? "";
       var url = ApiConfigs.BASE_URL + ApiEndPoints.liveStock;
       Dio dio = Dio();
-      var body = {
-        'fields': ["item_code", "actual_qty"],
-      };
-      dio.options.headers["Authorization"] = "Bearer $token";
-      dio.options.headers['Content-Type'] = 'application/json';
-      dio.options.headers["Accept"] = 'application/json';
-      var response = await dio.get(url, queryParameters: body);
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio
+          .get(url, queryParameters: {"filters": '{"item_code": "0002UT"}'});
       if (response.statusCode == 200) {
         LiveStocksModel data = LiveStocksModel.fromJson(response.data);
         liveStockData.clear();
-        data.data.map((e) => liveStockData.add(e)).toList();
+        data.message.map((e) => liveStockData.add(e)).toList();
+
+        update();
       }
     } catch (error) {
       if (error is DioError) {
         DioError e = error;
         print('error on livestock:${e.response!.data}');
-        if (e.response!.statusCode == 404) {
+        if (e.response?.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response!.data['message']);
+          showToast(e.response?.data['message']);
         }
       }
       throw Exception(error);

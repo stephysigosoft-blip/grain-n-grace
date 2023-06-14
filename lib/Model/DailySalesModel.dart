@@ -4,8 +4,6 @@
 
 import 'dart:convert';
 
-import 'package:grain_n_grace/Screens/DailySales/DailySales.dart';
-
 DailySalesModel dailySalesModelFromJson(String str) =>
     DailySalesModel.fromJson(json.decode(str));
 
@@ -36,7 +34,7 @@ class DailySalesData {
   DateTime postingDate;
   String itemCode;
   String itemName;
-  int qty;
+  String qty;
 
   DailySalesData({
     required this.name,
@@ -53,7 +51,7 @@ class DailySalesData {
         postingDate: DateTime.parse(json["posting_date"]),
         itemCode: json["item_code"],
         itemName: json["item_name"],
-        qty: json["qty"],
+        qty: json["qty"].toString(),
       );
 
   Map<String, dynamic> toJson() => {
