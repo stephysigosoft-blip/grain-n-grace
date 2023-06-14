@@ -1,13 +1,18 @@
 // ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables, sort_child_properties_last
 
+import 'dart:io';
+
 import 'package:dropdown_search/dropdown_search.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
+import 'package:grain_n_grace/Model/TerritoryModel.dart';
 import 'package:grain_n_grace/Screens/Widgets/GradientButton.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Controllers/PrimaryCustomerController.dart';
@@ -15,6 +20,7 @@ import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
 import '../Widgets/CustomTextField.dart';
+
 
 class NewPrimaryCustomer extends StatefulWidget {
   const NewPrimaryCustomer({Key? key}) : super(key: key);
@@ -73,7 +79,13 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
     init: PrimaryCustomerController(),
     initState: (_) {},
     builder: (controller) {
-      return SingleChildScrollView(
+      return controller.isLoading.value
+          ? const Center(
+        child: CircularProgressIndicator(
+          color: colorPrimary,
+        ),
+      )
+          : SingleChildScrollView(
               child: Container(
             color: bgGray,
             child: Column(
@@ -114,11 +126,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                           fontFamily: 'Poppins-Regular',
                           fontWeight: FontWeight.bold),
                     ),
-                    items: [
-                      "Grain N Grace",
-                      "Grain N Grace1",
-                      "Grain N Grace 3"
-                    ],
+                    items: controller.customerGroupData,
                     dropdownDecoratorProps: DropDownDecoratorProps(
                       dropdownSearchDecoration: InputDecoration(
                         border: InputBorder.none,
@@ -138,8 +146,10 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                         color: Colors.grey.shade900,
                       ),
                     ),
-                    onChanged: print,
-                    selectedItem: Strings.customerGroup,
+                    onChanged: (value){
+                      controller.customer_group =  value!;
+                    },
+                    selectedItem: Strings.customer_group,
                   ),
                 ),
                 Container(
@@ -166,11 +176,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                           fontFamily: 'Poppins-Regular',
                           fontWeight: FontWeight.bold),
                     ),
-                    items: [
-                      "Grain N Grace",
-                      "Grain N Grace1",
-                      "Grain N Grace 3"
-                    ],
+                    items: controller.territoryData,
                     dropdownDecoratorProps: DropDownDecoratorProps(
                       dropdownSearchDecoration: InputDecoration(
                         border: InputBorder.none,
@@ -190,7 +196,9 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                         color: Colors.grey.shade900,
                       ),
                     ),
-                    onChanged: print,
+                    onChanged: (value){
+                      controller.territory =  value!;
+                    },
                     selectedItem: Strings.territory,
                   ),
                 ),
@@ -240,10 +248,10 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                             fontSize: 14.0,
                             fontFamily: "Poppins-Regular"),
                         hint: Text(
-                          '+252 ',
+                          '+91 ',
                           style: TextStyle(color: Colors.black),
                         ),
-                        items: ['+91 ', '+971 '].map((String value) {
+                        items: ['+91 '].map((String value) {
                           return DropdownMenuItem<String>(
                             value: value,
                             child: Text(value),
@@ -262,6 +270,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                         child: Padding(
                           padding: EdgeInsets.symmetric(horizontal: 0),
                           child: TextField(
+                            controller: controller.mobileController,
                             style: TextStyle(color: Colors.black),
                             cursorColor: Colors.black,
                             // maxLength: 10,
@@ -335,11 +344,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                           fontFamily: 'Poppins-Regular',
                           fontWeight: FontWeight.bold),
                     ),
-                    items: [
-                      "Grain N Grace",
-                      "Grain N Grace1",
-                      "Grain N Grace 3"
-                    ],
+                    items: controller.routeData,
                     dropdownDecoratorProps: DropDownDecoratorProps(
                       dropdownSearchDecoration: InputDecoration(
                         border: InputBorder.none,
@@ -359,12 +364,19 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                         color: Colors.grey.shade900,
                       ),
                     ),
-                    onChanged: print,
+                    onChanged: (value){
+                      controller.route =  value!;
+                      // showToast(value);
+                    },
                     selectedItem: Strings.route,
                   ),
                 ),
 
-                Container(
+                InkWell(
+                  onTap: (){
+                    myAlert(context);
+                  },
+                    child:Container(
                   width: double.infinity,
                   margin: EdgeInsets.only(top: 2.h, left: 15, right: 15),
                   padding: const EdgeInsets.only(
@@ -380,11 +392,17 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
+                      controller.profilepic==null?
                       Image.asset(
                         "lib/Assets/Images/addPhoto.png",
                         height: 100,
                         width: 100,
                         fit: BoxFit.fill,
+                      ): Image.file(
+                        controller.profilepic!,
+                        height: 100,
+                        width: 100,
+                        // width: 100,
                       ),
                       SizedBox(
                         width: 10,
@@ -407,7 +425,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                       ))
                     ],
                   ),
-                ),
+                )),
 
                 const SizedBox(
                   height: 50,
@@ -479,4 +497,53 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
           ));}));
     });
   }
+
+  //show popup dialog
+  void myAlert(BuildContext context) {
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return GetBuilder<PrimaryCustomerController>(
+              builder: (controller) => AlertDialog(
+            shape:
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            title: Text('Please choose media to select'),
+            content: Container(
+              height: MediaQuery.of(context).size.height / 6,
+              child: Column(
+                children: [
+                  ElevatedButton(
+                    //if user click this button, user can upload image from gallery
+                    onPressed: () {
+                      Navigator.pop(context);
+                      controller.getImage(ImageSource.gallery);
+                    },
+                    child: Row(
+                      children: [
+                        Icon(Icons.image),
+                        Text('From Gallery'),
+                      ],
+                    ),
+                  ),
+                  ElevatedButton(
+                    //if user click this button. user can upload image from camera
+                    onPressed: () {
+                      Navigator.pop(context);
+                      controller.getImage(ImageSource.camera);
+                    },
+                    child: Row(
+                      children: [
+                        Icon(Icons.camera),
+                        Text('From Camera'),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ));
+        });
+  }
+
 }
+
