@@ -74,19 +74,24 @@ class SalesOrderController extends GetxController {
       Dio dio = Dio();
       var body = {
         {
-          "naming_series": "SAL-ORD-.YYYY.-",
-          "transaction_date": selectedDate,
+          // "naming_series": "SAL-ORD-.YYYY.-",
+          // "delivery_date": selectedDate,
+          // "customer": "GNGE0004",
+          // "secondary_sales_order": "0",
+          // "currency": "USD",
+          // "conversion_rate": "81.788622",
+          // "set_warehouse": "All Warehouses - GGFM",
+          // "cost_center": "CC - K Elangovan - GGFM",
+          // "items": jsonEncode(items),
+          // "total_taxes_and_charges": "\$ ${taxController.text.trim()}",
+          // "grand_total": "\$ ${finalAmountController.text.trim()}",
+          // "order_type": schemeController.text.trim(),
+          "delivery_date": selectedDate,
           "customer": "GNGE0004",
           "secondary_sales_order": "0",
-          "currency": "USD",
-          "conversion_rate": "81.788622",
-          "set_warehouse": "All Warehouses - GGFM",
-          "cost_center": "CC - K Elangovan - GGFM",
           "items": jsonEncode(items),
           "total_taxes_and_charges": "\$ ${taxController.text.trim()}",
           "grand_total": "\$ ${finalAmountController.text.trim()}",
-          "order_type": schemeController.text.trim(),
-          "delivery_date": "2023-03-30"
         }
       };
       dio.options.headers["Authorization"] = "Bearer $token";
@@ -128,16 +133,31 @@ class SalesOrderController extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.viewSalesOrder;
       Dio dio = Dio();
       var body = {
-        'filter': {"customer": distributorName, "status": deliveryStatus}
+        'filters': '{"customer": "Manoj Traders", "status": "$deliveryStatus"}'
       };
-      dio.options.headers["Authorization"] = "Bearer $token";
-      dio.options.headers['Content-Type'] = 'application/json';
-      dio.options.headers["Accept"] = 'application/json';
+      dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
-      print(response.data);
       if (response.statusCode == 200) {
-        ViewSalesOrderModel data = ViewSalesOrderModel.fromJson(response.data);
-        data.message.map((e) => salesData.add(e)).toList();
+        salesData.clear();
+        int i = 0;
+        List<dynamic> data = response.data['message'];
+        for (var e in data) {
+          i += 1;
+          if (i < 5) {
+            SalesData sales = SalesData(
+                amount: e['amount'],
+                customer: e['customer'],
+                customerName: e['customer_name'],
+                itemCode: e['item_code'],
+                itemName: e['item_name'],
+                name: e['name'],
+                qty: e['qty'],
+                rate: e['rate'],
+                status: e['status']);
+            salesData.add(sales);
+          }
+        }
+        update();
       }
     } catch (error) {
       if (error is DioError) {
@@ -162,26 +182,23 @@ class SalesOrderController extends GetxController {
       var token = await getSavedObject("token") ?? "";
       var url = ApiConfigs.BASE_URL + ApiEndPoints.liveStock;
       Dio dio = Dio();
-      var body = {
-        'fields': ["item_code", "actual_qty"],
-      };
-      dio.options.headers["Authorization"] = "Bearer $token";
-      dio.options.headers['Content-Type'] = 'application/json';
-      dio.options.headers["Accept"] = 'application/json';
-      var response = await dio.get(url, queryParameters: body);
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio
+          .get(url, queryParameters: {"filters": '{"item_code": "0002UT"}'});
       if (response.statusCode == 200) {
         LiveStocksModel data = LiveStocksModel.fromJson(response.data);
         liveStockData.clear();
-        data.data.map((e) => liveStockData.add(e)).toList();
+        data.message.map((e) => liveStockData.add(e)).toList();
+        update();
       }
     } catch (error) {
       if (error is DioError) {
         DioError e = error;
         print('error on livestock:${e.response!.data}');
-        if (e.response!.statusCode == 404) {
+        if (e.response?.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response!.data['message']);
+          showToast(e.response?.data['message']);
         }
       }
       throw Exception(error);

@@ -40,13 +40,14 @@ class _PrimaryOrderListsState extends State<PrimaryOrderLists> {
       firstDate: DateTime(1900),
       lastDate: DateTime.now().add(Duration(days: 1000)),
     );
-    if (d != null)
+    if (d != null) {
       setState(() {
         month = DateFormat('yyyy-MM').format(d);
         // _dateOfRegistration = new DateFormat.yMMMMd("en_US").format(d);
         month_Controller = DateFormat('MMM yyyy').format(d);
         print(month);
       });
+    }
   }
 
   @override
@@ -281,7 +282,7 @@ class _PrimaryOrderListsState extends State<PrimaryOrderLists> {
                 ),
                 Expanded(
                   child: SingleChildScrollView(
-                    child: persons.length == 0
+                    child: persons.isEmpty
                         ? Container(
                             color: Colors.white,
                             alignment: Alignment.center,
