@@ -28,7 +28,7 @@ class Message {
     String customer;
     String customerName;
     DateTime postingDate;
-    int paidAmount;
+    double paidAmount;
     String mode;
     String month;
 

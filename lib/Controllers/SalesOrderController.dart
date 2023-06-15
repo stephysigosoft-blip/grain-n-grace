@@ -34,6 +34,8 @@ class SalesOrderController extends GetxController {
   List<SalesData> salesData = <SalesData>[].obs;
 
   List<LiveStockData> liveStockData = [];
+  List<String> itemCodeList = [];
+  List<String> customerNameList = [];
 
   String itemCode = "";
 
@@ -184,7 +186,7 @@ class SalesOrderController extends GetxController {
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
       var response = await dio
-          .get(url, queryParameters: {"filters": '{"item_code": "0002UT"}'});
+          .get(url, queryParameters: {"filters": '{"item_code": "$itemCode"}'});
       if (response.statusCode == 200) {
         LiveStocksModel data = LiveStocksModel.fromJson(response.data);
         liveStockData.clear();

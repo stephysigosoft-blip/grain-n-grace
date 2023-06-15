@@ -2,6 +2,7 @@ import 'package:dotted_line/dotted_line.dart';
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:grain_n_grace/Controllers/HelperController.dart';
 import 'package:grain_n_grace/Controllers/ReportController.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
@@ -78,6 +79,12 @@ class _DailySalesState extends State<DailySales> {
           body: GetBuilder<ReportController>(
             init: ReportController(),
             initState: (_) {},
+            didChangeDependencies: (state) async {
+              await Get.put(HelperContrller()).getDistributors().then(
+                  (value) => state.controller?.customerName.addAll(value));
+              await Get.put(HelperContrller()).getItemName().then(
+                  (value) => state.controller?.itemNameList.addAll(value));
+            },
             builder: (controller) {
               return SingleChildScrollView(
                   child: Container(
@@ -197,12 +204,7 @@ class _DailySalesState extends State<DailySales> {
                               fontFamily: 'Poppins-Regular',
                               fontWeight: FontWeight.bold),
                         ),
-                        items: const [
-                          "Customer A",
-                          "Customer B",
-                          "Customer C",
-                          'Customer D'
-                        ],
+                        items: controller.customerName,
                         dropdownDecoratorProps: DropDownDecoratorProps(
                           dropdownSearchDecoration: InputDecoration(
                             border: InputBorder.none,
@@ -257,7 +259,7 @@ class _DailySalesState extends State<DailySales> {
                               fontFamily: 'Poppins-Regular',
                               fontWeight: FontWeight.bold),
                         ),
-                        items: const ["Item A", "Item B", "Item C", 'Item D'],
+                        items: controller.itemNameList,
                         dropdownDecoratorProps: DropDownDecoratorProps(
                           dropdownSearchDecoration: InputDecoration(
                             border: InputBorder.none,
@@ -280,11 +282,11 @@ class _DailySalesState extends State<DailySales> {
                           ),
                         ),
                         onChanged: (value) {
-                          controller.itemCode = value!;
+                          controller.itemName = value!;
                         },
-                        selectedItem: controller.itemCode.isEmpty
+                        selectedItem: controller.itemName.isEmpty
                             ? null
-                            : controller.itemCode,
+                            : controller.itemName,
                       ),
                     ),
                     const SizedBox(

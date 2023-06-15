@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -17,9 +15,12 @@ class ReportController extends GetxController {
   String customer = '';
   String fromDate = "";
   String toData = "";
-  String itemCode = '';
+  String itemName = '';
   TextEditingController fromDateController = TextEditingController();
   TextEditingController toDateController = TextEditingController();
+
+  List<String> customerName = <String>[].obs;
+  List<String> itemNameList = <String>[].obs;
 
   viewDailySalesOrder() async {
     try {
@@ -29,7 +30,7 @@ class ReportController extends GetxController {
       Dio dio = Dio();
       var body = {
         "filters":
-            '{"customer": "GNGR0075", "from_date":"$fromDate","to_date": "$toData", "item_name": "Custard Powder - Vanilla Flavour" }'
+            '{"customer": "${customer}", "from_date":"$fromDate","to_date": "$toData", "item_name": "${itemName}" }'
       };
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
