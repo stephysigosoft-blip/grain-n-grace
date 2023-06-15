@@ -85,7 +85,7 @@ class EmployeeItems extends StatelessWidget {
         ),
         InkWell(
           onTap: (() {
-            Get.to(ViewRRoutePlan());
+             Get.to(() => ViewRRoutePlan());
           }),
           child: Row(
             children: [

@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
+import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:grain_n_grace/Controllers/RouteplanController.dart';
 import 'package:grain_n_grace/Screens/ViewRoutePlan/CustomRoutes.dart';
 import 'package:sizer/sizer.dart';
 
@@ -12,7 +14,8 @@ import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
 
 class ViewRRoutePlan extends StatelessWidget {
-  const ViewRRoutePlan({Key? key}) : super(key: key);
+   ViewRRoutePlan({Key? key}) : super(key: key);
+  RouteplanController routeplanController=Get.put(RouteplanController());
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +60,14 @@ class ViewRRoutePlan extends StatelessWidget {
             )
           ],
         ),
-        body: Container(
+        body: Obx(
+            () => routeplanController.isLoading.value
+                ? Center(
+                    child: CircularProgressIndicator(
+                      color: colorPrimary,
+                    ),
+                  )
+                :Container(
           width: MediaQuery.of(context).size.width,
           height: MediaQuery.of(context).size.height,
           child: Column(
@@ -239,6 +249,7 @@ class ViewRRoutePlan extends StatelessWidget {
           ),
         ),
       ),
+      )
     );
   }
 }
