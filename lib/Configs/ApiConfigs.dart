@@ -82,4 +82,5 @@ class ApiEndPoints {
   static String liveStock = "method/live_stock";
   static String getToken = "method/get_token";
   static String todayVisit = "method/today_visit";
+  static String createTodayVisit = "resource/Todays Visit";
 }
