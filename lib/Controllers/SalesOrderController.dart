@@ -34,6 +34,8 @@ class SalesOrderController extends GetxController {
   List<SalesData> salesData = <SalesData>[].obs;
 
   List<LiveStockData> liveStockData = [];
+  List<String> itemNameList = [];
+  List<String> customerNameList = [];
 
   String itemCode = "";
 

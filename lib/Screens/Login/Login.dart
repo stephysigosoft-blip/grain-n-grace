@@ -127,11 +127,12 @@ class _LoginState extends State<Login> {
                           child: Text(value.name),
                         );
                       }).toList(),
-                      onChanged: (BaseUrl? newValue) {
+                      onChanged: (BaseUrl? newValue) async {
                         url = newValue;
                         BaseUrlConfig config = BaseUrlConfig(newValue!);
                         config.saveBaseUrl();
                         ApiConfigs.BASE_URL = config.baseUrl;
+                        await savename("companyname", newValue);
                         setState(() {});
                       },
                     ),

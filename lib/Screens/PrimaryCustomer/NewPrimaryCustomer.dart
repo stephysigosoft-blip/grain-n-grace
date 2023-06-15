@@ -76,7 +76,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
             ],
           ),
           body: GetBuilder<PrimaryCustomerController>(
-    init: PrimaryCustomerController(),
+    init: PrimaryCustomerController("create_customer"),
     initState: (_) {},
     builder: (controller) {
       return controller.isLoading.value
@@ -98,9 +98,11 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                   label: Strings.fullName,
                   isRequired: true,
                 ),
-                const CustomTextField(
+                 CustomTextField(
+                  controller: controller.companyNameController,
                   label: Strings.company,
                   fillColor: textfieldGrey,
+                  readOnly: true,
                 ),
                 Container(
                   width: double.infinity,
@@ -279,7 +281,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                               FilteringTextInputFormatter.digitsOnly
                             ],
                             decoration: InputDecoration(
-                              contentPadding: const EdgeInsets.only(bottom: 12),
+                              contentPadding: const EdgeInsets.only(bottom: 17),
                               // hintText: Strings.mobile,
                               fillColor: Colors.transparent,
                               floatingLabelBehavior:
@@ -374,7 +376,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
 
                 InkWell(
                   onTap: (){
-                    myAlert(context);
+                    showDialouge(context);
                   },
                     child:Container(
                   width: double.infinity,
@@ -499,7 +501,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
   }
 
   //show popup dialog
-  void myAlert(BuildContext context) {
+  void showDialouge(BuildContext context) {
     showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -507,7 +509,11 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
               builder: (controller) => AlertDialog(
             shape:
             RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-            title: Text('Please choose media to select'),
+            title: Text('Please choose media to select', style: TextStyle(
+                color: Colors.black,
+                fontSize: 14,
+                fontFamily: 'Poppins-Regular',
+                fontWeight: FontWeight.bold)),
             content: Container(
               height: MediaQuery.of(context).size.height / 6,
               child: Column(
@@ -521,7 +527,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                     child: Row(
                       children: [
                         Icon(Icons.image),
-                        Text('From Gallery'),
+                        Text('  From Gallery'),
                       ],
                     ),
                   ),
@@ -534,7 +540,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                     child: Row(
                       children: [
                         Icon(Icons.camera),
-                        Text('From Camera'),
+                        Text('  From Camera'),
                       ],
                     ),
                   ),
