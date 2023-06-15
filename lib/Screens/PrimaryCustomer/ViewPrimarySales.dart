@@ -10,6 +10,7 @@ import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../../Resource/Strings.dart';
+import '../../Controllers/HelperController.dart';
 import '../../Resource/colors.dart';
 
 import '../Notifications/NotificationsListing.dart';
@@ -106,8 +107,10 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
           body: GetBuilder<SalesOrderController>(
             init: SalesOrderController(),
             initState: (_) {},
-            didChangeDependencies: (state) {
+            didChangeDependencies: (state) async {
               state.controller?.viewSalesOrder();
+              await Get.put(HelperContrller()).getDistributors().then(
+                  (value) => state.controller?.customerNameList.addAll(value));
             },
             builder: (controller) {
               return Container(
@@ -142,11 +145,7 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                               fontFamily: 'Poppins-Regular',
                               fontWeight: FontWeight.bold),
                         ),
-                        items: const [
-                          "GNGR0073",
-                          "GNGR0074",
-                          "GNGR0075",
-                        ],
+                        items: controller.customerNameList,
                         dropdownDecoratorProps: DropDownDecoratorProps(
                           dropdownSearchDecoration: InputDecoration(
                             border: InputBorder.none,
