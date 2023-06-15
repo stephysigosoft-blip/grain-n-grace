@@ -4,12 +4,15 @@ import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/get_instance.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/Person.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../../Resource/Strings.dart';
+import '../../Controllers/PrimaryCustomerController.dart';
 import '../../Resource/colors.dart';
 
 import '../Notifications/NotificationsListing.dart';
@@ -26,23 +29,22 @@ class PrimaryCustomersListing extends StatefulWidget {
 }
 
 class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
-  List<Person> persons = [];
+  // List<Person> persons = [];
   bool visible = true;
-
   @override
   void initState() {
     super.initState();
 
-    persons.add(Person(
-        id: "1",
-        name: "Hari Prasad Chaudhary",
-        phone: "9812122233",
-        address: "Kathmandu, Nepal"));
-    persons.add(Person(
-        id: "2",
-        name: "Krishna Karki",
-        phone: "9812122244",
-        address: "Pokhara, Nepal"));
+    // persons.add(Person(
+    //     id: "1",
+    //     name: "Hari Prasad Chaudhary",
+    //     phone: "9812122233",
+    //     address: "Kathmandu, Nepal"));
+    // persons.add(Person(
+    //     id: "2",
+    //     name: "Krishna Karki",
+    //     phone: "9812122244",
+    //     address: "Pokhara, Nepal"));
   }
 
   @override
@@ -90,7 +92,18 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
           ),
           body: Container(
             color: bgGray,
-            child: Column(
+            child: GetBuilder<PrimaryCustomerController>(
+    init: PrimaryCustomerController("view_customer"),
+    initState: (_) {
+    },
+    builder: (controller) {
+    return controller.isLoading.value
+    ? const Center(
+    child: CircularProgressIndicator(
+    color: colorPrimary,
+    ),
+    )
+        : Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
@@ -119,12 +132,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                           fontFamily: 'Poppins-Regular',
                           fontWeight: FontWeight.bold),
                     ),
-                    items: [
-                      "Distributor A",
-                      "Distributor B",
-                      "Distributor C",
-                      'Distributor D'
-                    ],
+                    items: controller.distributorsData,
                     dropdownDecoratorProps: DropDownDecoratorProps(
                       dropdownSearchDecoration: InputDecoration(
                         border: InputBorder.none,
@@ -146,8 +154,11 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                         color: Colors.grey.shade900,
                       ),
                     ),
-                    onChanged: print,
-                    selectedItem: "Distributor A",
+                    onChanged: (value){
+                      controller.distibutor_name =  value!;
+                      controller.viewPrimaryCustomers();
+                    },
+                    selectedItem: controller.distributorsData.first,
                   ),
                 ),
                 Container(
@@ -174,12 +185,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                           fontFamily: 'Poppins-Regular',
                           fontWeight: FontWeight.bold),
                     ),
-                    items: [
-                      "Territory A",
-                      "Territory B",
-                      "Territory C",
-                      'Territory D'
-                    ],
+                    items: controller.territoryData,
                     dropdownDecoratorProps: DropDownDecoratorProps(
                       dropdownSearchDecoration: InputDecoration(
                         border: InputBorder.none,
@@ -201,15 +207,18 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                         color: Colors.grey.shade900,
                       ),
                     ),
-                    onChanged: print,
-                    selectedItem: "Territory A",
+                    onChanged: (value){
+                      controller.territory =  value!;
+                      controller.viewPrimaryCustomers();
+                    },
+                    selectedItem: controller.territoryData.first,
                   ),
                 ),
                 Expanded(
                   child: SingleChildScrollView(
-                    child: persons.length == 0
+                    child: controller.customerList.length == 0
                         ? Container(
-                            color: Colors.white,
+                            // color: Colors.white,
                             alignment: Alignment.center,
                             margin: const EdgeInsets.only(
                                 left: 15, right: 15, top: 100),
@@ -278,7 +287,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                               ListView.builder(
                                 physics: NeverScrollableScrollPhysics(),
                                 shrinkWrap: true,
-                                itemBuilder: (BuildContext context, int index) {
+                                itemBuilder: (BuildContext context, int i) {
                                   // List<Images> prescriptions =
                                   //     previousPrescriptionsList[index].images;
                                   // if (persons[index].id == "") {
@@ -345,7 +354,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                     ),
                                                     Expanded(
                                                       flex: 1,
-                                                      child: Text("Type A",
+                                                      child: Text(controller.customerList[i].customerType,
                                                           textAlign:
                                                               TextAlign.start,
                                                           style: TextStyle(
@@ -406,7 +415,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                     Expanded(
                                                       flex: 1,
                                                       child: Text(
-                                                          "Customer Group A",
+                                                          controller.customerList[i].customerGroup,
                                                           textAlign:
                                                               TextAlign.start,
                                                           style: TextStyle(
@@ -465,7 +474,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                     ),
                                                     Expanded(
                                                       flex: 1,
-                                                      child: Text("Territory A",
+                                                      child: Text(controller.customerList[i].territory,
                                                           textAlign:
                                                               TextAlign.start,
                                                           style: TextStyle(
@@ -523,7 +532,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                     ),
                                                     Expanded(
                                                       flex: 1,
-                                                      child: Text("ABCD1234",
+                                                      child: Text(controller.customerList[i].taxId.toString(),
                                                           textAlign:
                                                               TextAlign.start,
                                                           style: TextStyle(
@@ -581,7 +590,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                     ),
                                                     Expanded(
                                                       flex: 1,
-                                                      child: Text("Category A",
+                                                      child: Text(controller.customerList[i].gstCategory,
                                                           textAlign:
                                                               TextAlign.start,
                                                           style: TextStyle(
@@ -640,7 +649,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                     ),
                                                     Expanded(
                                                       flex: 1,
-                                                      child: Text("address",
+                                                      child: Text(controller.customerList[i].customerPrimaryAddress.toString(),
                                                           textAlign:
                                                               TextAlign.start,
                                                           style: TextStyle(
@@ -699,7 +708,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                     ),
                                                     Expanded(
                                                       flex: 1,
-                                                      child: Text("1234567890",
+                                                      child: Text("+91 "+controller.customerList[i].mobileNo.toString(),
                                                           textAlign:
                                                               TextAlign.start,
                                                           style: TextStyle(
@@ -757,7 +766,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                     ),
                                                     Expanded(
                                                       flex: 1,
-                                                      child: Text("Email",
+                                                      child: Text(controller.customerList[i].emailId.toString(),
                                                           textAlign:
                                                               TextAlign.start,
                                                           style: TextStyle(
@@ -815,7 +824,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                     ),
                                                     Expanded(
                                                       flex: 1,
-                                                      child: Text("Route A",
+                                                      child: Text(controller.customerList[i].route.toString(),
                                                           textAlign:
                                                               TextAlign.start,
                                                           style: TextStyle(
@@ -1009,7 +1018,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                 ),
                                                 Expanded(
                                                   flex: 3,
-                                                  child: Text("3210",
+                                                  child: Text(controller.customerList[i].series.toString(),
                                                       textAlign:
                                                           TextAlign.start,
                                                       style: TextStyle(
@@ -1061,7 +1070,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                 ),
                                                 Expanded(
                                                   flex: 3,
-                                                  child: Text("Customer A",
+                                                  child: Text(controller.customerList[i].name.toString(),
                                                       textAlign:
                                                           TextAlign.start,
                                                       style: TextStyle(
@@ -1083,15 +1092,15 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                         ],
                                       )));
                                 },
-                                itemCount: persons.length,
+                                itemCount: controller.customerList.length,
                               ),
                             ],
                           ),
                   ),
                 )
               ],
-            ),
-          ));
+            );},
+          )));
     });
   }
 }

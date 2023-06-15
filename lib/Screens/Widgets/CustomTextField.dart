@@ -10,6 +10,7 @@ class CustomTextField extends StatelessWidget {
   final bool isRequired;
   final Color fillColor;
   final String? Function(String?)? validator;
+  final bool readOnly;
 
   const CustomTextField({
     Key? key,
@@ -21,6 +22,7 @@ class CustomTextField extends StatelessWidget {
     this.isRequired = false,
     this.validator,
     this.fillColor = Colors.white,
+    this.readOnly = false
   }) : super(key: key);
 
   @override
@@ -28,6 +30,8 @@ class CustomTextField extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(left: 15, right: 15, top: 15),
       child: TextFormField(
+        readOnly: readOnly,
+        textCapitalization: TextCapitalization.words,
         style: const TextStyle(color: colorPrimary),
         cursorColor: Colors.black,
         decoration: InputDecoration(
@@ -65,7 +69,7 @@ class CustomTextField extends StatelessWidget {
                 BorderSide(color: colorPrimaryDark.withOpacity(0.2), width: 1),
           ),
         ),
-        keyboardType: TextInputType.text,
+        keyboardType: label.contains("Email")?TextInputType.emailAddress:TextInputType.text,
         controller: controller,
         validator: validator,
         textInputAction: TextInputAction.next,
