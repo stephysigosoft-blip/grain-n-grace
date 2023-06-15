@@ -81,6 +81,7 @@ class ApiEndPoints {
   static String createPrimaryCustomer = "resource/Customer";
   static String liveStock = "method/live_stock";
   static String getToken = "method/get_token";
+  static String collectionchart = "method/collection_chart";
   static String getTerritory = "resource/Territory";
   static String getCustomerGroup = "resource/Customer Group";
   static String getRoute = "resource/Route";
@@ -88,4 +89,5 @@ class ApiEndPoints {
   static String editPrimaryCustomers = "resource/Customer";
   static String getDistributors = "resource/Customer";
   static String viewPrimaryCustomer = "method/primary_customer";
+  static String createTodayVisit = "resource/Todays Visit";
 }
