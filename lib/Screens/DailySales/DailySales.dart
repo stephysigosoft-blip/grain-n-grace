@@ -2,6 +2,7 @@ import 'package:dotted_line/dotted_line.dart';
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:grain_n_grace/Controllers/HelperController.dart';
 import 'package:grain_n_grace/Controllers/ReportController.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
@@ -78,6 +79,10 @@ class _DailySalesState extends State<DailySales> {
           body: GetBuilder<ReportController>(
             init: ReportController(),
             initState: (_) {},
+            didChangeDependencies: (state) async {
+              await Get.put(HelperContrller()).getDistributors().then(
+                  (value) => state.controller?.customerName.addAll(value));
+            },
             builder: (controller) {
               return SingleChildScrollView(
                   child: Container(
@@ -197,12 +202,7 @@ class _DailySalesState extends State<DailySales> {
                               fontFamily: 'Poppins-Regular',
                               fontWeight: FontWeight.bold),
                         ),
-                        items: const [
-                          "Customer A",
-                          "Customer B",
-                          "Customer C",
-                          'Customer D'
-                        ],
+                        items: controller.customerName,
                         dropdownDecoratorProps: DropDownDecoratorProps(
                           dropdownSearchDecoration: InputDecoration(
                             border: InputBorder.none,

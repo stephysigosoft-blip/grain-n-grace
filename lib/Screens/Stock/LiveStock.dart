@@ -11,6 +11,7 @@ import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../../Resource/Strings.dart';
+import '../../Controllers/HelperController.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
@@ -91,8 +92,10 @@ class _LiveStockState extends State<LiveStock> {
           body: GetBuilder<SalesOrderController>(
             init: SalesOrderController(),
             initState: (_) {},
-            didChangeDependencies: (state) {
+            didChangeDependencies: (state) async {
               state.controller?.viewLiveStock();
+              await Get.put(HelperContrller()).getDistributors().then(
+                  (value) => state.controller?.itemNameList.addAll(value));
             },
             builder: (controller) {
               return Container(
@@ -241,7 +244,8 @@ class _LiveStockState extends State<LiveStock> {
                                       itemCount:
                                           controller.liveStockData.length,
                                       shrinkWrap: true,
-                                      physics: const NeverScrollableScrollPhysics(),
+                                      physics:
+                                          const NeverScrollableScrollPhysics(),
                                       itemBuilder: (context, index) {
                                         var liveStock =
                                             controller.liveStockData[index];

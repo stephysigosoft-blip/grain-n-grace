@@ -3,6 +3,7 @@
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:grain_n_grace/Controllers/HelperController.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
@@ -71,6 +72,13 @@ class _TodaysVisitState extends State<TodaysVisit> {
             body: GetBuilder<EmployeeController>(
               init: EmployeeController(),
               initState: (_) {},
+              didChangeDependencies: (state) async {
+                await Get.put(HelperContrller()).getDistributors().then(
+                    (value) => state.controller?.distributorList.addAll(value));
+                await Get.put(HelperContrller())
+                    .getRoutes()
+                    .then((value) => state.controller?.routeList.addAll(value));
+              },
               builder: (controller) {
                 return SizedBox(
                   width: MediaQuery.of(context).size.width,
@@ -214,12 +222,7 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                       fontFamily: 'Poppins-Regular',
                                       fontWeight: FontWeight.bold),
                                 ),
-                                items: [
-                                  "Route A",
-                                  "Route B",
-                                  "Route C",
-                                  "Route D",
-                                ],
+                                items: controller.routeList,
                                 dropdownDecoratorProps: DropDownDecoratorProps(
                                   dropdownSearchDecoration: InputDecoration(
                                     border: InputBorder.none,
@@ -282,12 +285,7 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                           fontFamily: 'Poppins-Regular',
                                           fontWeight: FontWeight.bold),
                                     ),
-                                    items: [
-                                      "GNGE0045",
-                                      "GNGE0046",
-                                      "GNGE0047",
-                                      "GNGE0048",
-                                    ],
+                                    items: controller.distributorList,
                                     dropdownDecoratorProps:
                                         DropDownDecoratorProps(
                                       dropdownSearchDecoration: InputDecoration(
