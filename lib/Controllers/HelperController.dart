@@ -51,15 +51,15 @@ class HelperContrller extends GetxController {
     List<String> itemCodeList = [];
     try {
       var token = await getSavedObject("token");
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.getItemCode;
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.getItem;
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
       var response =
-          await dio.get(url, queryParameters: {"fields": '["route"]'});
+          await dio.get(url, queryParameters: {'fields': '["item_code"]'});
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
         itemCodeList.clear();
-        jsonData.map((e) => itemCodeList.add(e['route'])).toList();
+        jsonData.map((e) => itemCodeList.add(e['item_code'])).toList();
       }
       return itemCodeList;
     } catch (error) {
@@ -72,15 +72,15 @@ class HelperContrller extends GetxController {
     List<String> itemName = [];
     try {
       var token = await getSavedObject("token");
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.getItemName;
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.getItem;
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
       var response =
-          await dio.get(url, queryParameters: {"fields": '["route"]'});
+          await dio.get(url, queryParameters: {"fields": '["item_name"]'});
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
         itemName.clear();
-        jsonData.map((e) => itemName.add(e['route'])).toList();
+        jsonData.map((e) => itemName.add(e['item_name'])).toList();
       }
       return itemName;
     } catch (error) {

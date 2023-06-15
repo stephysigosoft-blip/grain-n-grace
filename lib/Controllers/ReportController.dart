@@ -15,11 +15,13 @@ class ReportController extends GetxController {
   String customer = '';
   String fromDate = "";
   String toData = "";
-  String itemCode = '';
+  String itemName = '';
   TextEditingController fromDateController = TextEditingController();
   TextEditingController toDateController = TextEditingController();
 
   List<String> customerName = <String>[].obs;
+  List<String> itemNameList = <String>[].obs;
+
   viewDailySalesOrder() async {
     try {
       isLoading(true);
@@ -28,7 +30,7 @@ class ReportController extends GetxController {
       Dio dio = Dio();
       var body = {
         "filters":
-            '{"customer": "${customer}", "from_date":"$fromDate","to_date": "$toData", "item_name": "Custard Powder - Vanilla Flavour" }'
+            '{"customer": "${customer}", "from_date":"$fromDate","to_date": "$toData", "item_name": "${itemName}" }'
       };
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);

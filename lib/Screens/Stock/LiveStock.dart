@@ -93,9 +93,8 @@ class _LiveStockState extends State<LiveStock> {
             init: SalesOrderController(),
             initState: (_) {},
             didChangeDependencies: (state) async {
-              state.controller?.viewLiveStock();
-              await Get.put(HelperContrller()).getDistributors().then(
-                  (value) => state.controller?.itemNameList.addAll(value));
+              await Get.put(HelperContrller()).getItemCode().then(
+                  (value) => state.controller?.itemCodeList.addAll(value));
             },
             builder: (controller) {
               return Container(
@@ -128,7 +127,7 @@ class _LiveStockState extends State<LiveStock> {
                               fontFamily: 'Poppins-Regular',
                               fontWeight: FontWeight.bold),
                         ),
-                        items: const ["Item A", "Item B", "Item C", 'Item D'],
+                        items: controller.itemCodeList,
                         dropdownDecoratorProps: DropDownDecoratorProps(
                           dropdownSearchDecoration: InputDecoration(
                             border: InputBorder.none,
@@ -153,6 +152,7 @@ class _LiveStockState extends State<LiveStock> {
                         ),
                         onChanged: (value) {
                           controller.itemCode = value!;
+                          controller.viewLiveStock();
                         },
                         selectedItem: controller.itemCode.isEmpty
                             ? null
