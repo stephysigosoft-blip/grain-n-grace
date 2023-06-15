@@ -86,5 +86,8 @@ class ApiEndPoints {
   static String getCustomerGroup = "resource/Customer Group";
   static String getRoute = "resource/Route";
   static String todayVisit = "method/today_visit";
+  static String editPrimaryCustomers = "resource/Customer";
+  static String getDistributors = "resource/Customer";
+  static String viewPrimaryCustomer = "method/primary_customer";
   static String createTodayVisit = "resource/Todays Visit";
 }

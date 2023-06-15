@@ -15,13 +15,17 @@ import 'package:intl/intl.dart';
 
 import '../Configs/ApiConfigs.dart';
 import '../Model/CreatePrimaryCustomerModel.dart';
+import '../Model/DistributorModel.dart';
 import '../Model/TerritoryModel.dart';
 
+import '../Model/ViewPrimaryCustomerModel.dart';
+import '../Resource/Strings.dart';
 import '../Resource/colors.dart';
 import '../Utils/Utils.dart';
 
 class PrimaryCustomerController extends GetxController {
   TextEditingController nameController = TextEditingController();
+  TextEditingController companyNameController = TextEditingController();
   TextEditingController taxIdController = TextEditingController();
   TextEditingController gstCategoryController = TextEditingController();
   TextEditingController addressController = TextEditingController();
@@ -31,6 +35,8 @@ class PrimaryCustomerController extends GetxController {
   List<String> territoryData = <String>[].obs;
   List<String> customerGroupData = <String>[].obs;
   List<String> routeData = <String>[].obs;
+  List<String> distributorsData = <String>[].obs;
+  List<Message> customerList = <Message>[].obs;
   CroppedFile? croppedFile;
 
   XFile? image;
@@ -39,6 +45,11 @@ class PrimaryCustomerController extends GetxController {
   String route = '';
   String territory = '';
   String customer_group = '';
+  String distibutor_name = '';
+
+  var is_from;
+
+  PrimaryCustomerController (this.is_from);
 
   //we can upload image from camera or from gallery based on parameter
   Future getImage(ImageSource media) async {
@@ -50,9 +61,17 @@ class PrimaryCustomerController extends GetxController {
   void onInit() {
     // TODO: implement onInit
     super.onInit();
-    getTerritoryData();
-    getCustomerGroup();
-    getRoute();
+
+    if(is_from =="create_customer"){
+      getComapnyName();
+      getTerritoryData();
+      getCustomerGroup();
+      getRoute();
+    }else{
+      getDistributors();
+      // viewPrimaryCustomers();
+    }
+
   }
 
   createPrimaryCustomerSubmit() async {
@@ -98,6 +117,7 @@ class PrimaryCustomerController extends GetxController {
 
 
   Future<void> getTerritoryData() async {
+
     try {
       isLoading(true);
 
@@ -112,6 +132,11 @@ class PrimaryCustomerController extends GetxController {
       if (response.statusCode == 200) {
         for(int i=0;i<requests.data.length;i++) {
           territoryData.add(requests.data.elementAt(i).name);
+        }
+        if(is_from =="view_customer"){
+          territory = territoryData.first;
+          update();
+          viewPrimaryCustomers();
         }
         isLoading(false);
         update();
@@ -180,9 +205,41 @@ class PrimaryCustomerController extends GetxController {
       showErrorMessage(error);
     }
   }
-  createPrimaryCustomerAPI() async {
-    try {
 
+  Future<void> getDistributors() async {
+    try {
+      isLoading(true);
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.getDistributors;
+      Dio dio = new Dio();
+      dio.options.headers["Authorization"] = "$token";
+      print(url);
+      Response response = await dio.get(url,queryParameters:{"fields": '["customer_name"]'});
+      DistributorModel requests = DistributorModel.fromJson(response.data);
+
+      if (response.statusCode == 200) {
+        for(int i=0;i<requests.data.length;i++) {
+          distributorsData.add(requests.data.elementAt(i).customerName);
+        }
+        distibutor_name = distributorsData.first;
+        getTerritoryData();
+        // isLoading(false);
+        // update();
+      } else {
+        isLoading(false);
+      }
+      // return requests;
+    } catch (error) {
+      isLoading(false);
+      showErrorMessage(error);
+    }
+  }
+
+  createPrimaryCustomerAPI() async {
+
+    try {
+      isLoading(true);
+      update();
       var body = {
         "customer_name":nameController.text.trim().toString(),
         "customer_group":customer_group.toString(),
@@ -195,7 +252,7 @@ class PrimaryCustomerController extends GetxController {
         "route": route.toString(),
         "upload_photo": profilepic?.path.toString()
         };
-      // print("Ji"+body.toString());
+
       var token = await getSavedObject("token") ?? "";
       var url = ApiConfigs.BASE_URL + ApiEndPoints.createPrimaryCustomer;
 
@@ -212,13 +269,21 @@ class PrimaryCustomerController extends GetxController {
       log("data "+response.toString());
       if (response.statusCode == 200) {
         nameController.clear();
+        customer_group = Strings.customer_group;
+        territory = Strings.territory;
         gstCategoryController.clear();
         taxIdController.clear();
         addressController.clear();
-
+        mobileController.clear();
+        emailIdController.clear();
+        route = Strings.route;
+        profilepic = null;
+        isLoading(false);
         showToast("Primary customer added successfully");
+        Get.back();
       }
     } catch (error) {
+      isLoading(false);
       if (error is DioError) {
         DioError e = error;
         print(e.response?.data);
@@ -237,77 +302,45 @@ class PrimaryCustomerController extends GetxController {
     value = "";
   }
 
-  Future<XFile?> openCamera() async {
-    final imgPicker = ImagePicker();
-    final XFile? image =
-    await imgPicker.pickImage(source: ImageSource.camera, imageQuality: 50);
-    if (image != null) {
-      croppedFile = await ImageCropper().cropImage(
-        sourcePath: image.path,
-        aspectRatioPresets: [
-          CropAspectRatioPreset.square,
-          CropAspectRatioPreset.ratio3x2,
-          CropAspectRatioPreset.original,
-          CropAspectRatioPreset.ratio4x3,
-          CropAspectRatioPreset.ratio16x9
-        ],
-        uiSettings: [
-          AndroidUiSettings(
-              toolbarTitle: 'Image crop',
-              toolbarColor: colorPrimary,
-              toolbarWidgetColor: Colors.white,
-              initAspectRatio: CropAspectRatioPreset.original,
-              lockAspectRatio: false),
-          IOSUiSettings(
-            title: 'Cropper',
-          ),
-        ],
-      );
-      if (croppedFile != null) {
-        update();
-        return XFile(croppedFile!.path);
-      }
-    }
+
+  Future<void> getComapnyName() async {
+    var comapnyname = await getSavedObject("companyname");
+    companyNameController.text = comapnyname.toString();
     update();
-    return null;
   }
 
-  // viewSalesOrder() async {
-  //   try {
-  //     isLoading(true);
-  //     var token = await getSavedObject("token") ?? "";
-  //     var url = ApiConfigs.BASE_URL + ApiEndPoints.viewSalesOrder;
-  //     Dio dio = Dio();
-  //     var body = {
-  //       'filter': {"customer": distributorName, "status": deliveryStatus}
-  //     };
-  //     dio.options.headers["Authorization"] = "Bearer $token";
-  //     dio.options.headers['Content-Type'] = 'application/json';
-  //     dio.options.headers["Accept"] = 'application/json';
-  //     var response = await dio.get(url, queryParameters: body);
-  //     print(response.data);
-  //     if (response.statusCode == 200) {
-  //       taxController.clear();
-  //       dateController.clear();
-  //       finalAmountController.clear();
-  //       schemeController.clear();
-  //       NewSalesOrder requests = NewSalesOrder.fromJson(response.data);
-  //       Get.back();
-  //     }
-  //   } catch (error) {
-  //     if (error is DioError) {
-  //       DioError e = error;
-  //       print('error on view salesorder:${e.response!.data}');
-  //       if (e.response!.statusCode == 404) {
-  //         showToast("Error 404");
-  //       } else {
-  //         showToast(e.response!.data['message']);
-  //       }
-  //     }
-  //     throw Exception(error);
-  //   } finally {
-  //     isLoading(false);
-  //   }
-  //   return null;
-  // }
+  viewPrimaryCustomers() async {
+    try {
+      isLoading(true);
+      var token = await getSavedObject("token") ?? "";
+      print(distibutor_name+" "+territory);
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.viewPrimaryCustomer;
+      Dio dio = Dio();
+      var body = {
+        'filters': '{"customer_name": "$distibutor_name","territory": "$territory"}'
+      };
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url, queryParameters: body);
+      print(response.data);
+      if (response.statusCode == 200) {
+        ViewPrimaryCustomerModel requests = ViewPrimaryCustomerModel.fromJson(response.data);
+        customerList = requests.message;
+        update();
+      }
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print('error on view customer:${e.response!.data}');
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response!.data['exception']);
+        }
+      }
+      throw Exception(error);
+    } finally {
+      isLoading(false);
+    }
+    return null;
+  }
 }
