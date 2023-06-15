@@ -48,13 +48,16 @@ class EmployeeController extends GetxController {
         "route": "$route",
         "single": single.value ? 1 : "0",
         "joint": joint.value ? 1 : "0",
-        "todays_visit": jsonEncode(todayVisitData)
+        "todays_visit": todayVisitData
       };
 
       print(body);
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.post(url, data: body);
-      if (response.statusCode == 200) {}
+      if (response.statusCode == 200) {
+        showToast('Date added successfully');
+        Get.back();
+      }
     } catch (error) {
       if (error is DioError) {
         DioError e = error;

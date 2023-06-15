@@ -540,13 +540,13 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                           "end_customer":
                                               controller.secondaryCustomer,
                                           "start_time": DateFormat(
-                                                  "yyyy-MM-dd hh:mm:ss.SSS'Z'")
+                                                  "yyyy-MM-dd hh:mm:ss")
                                               .format(DateTime.parse(
-                                                  '${DateFormat('yyyy-MM-dd').format(DateTime.now())} ${controller.startTime!.hour}:${controller.startTime!.minute}:10.141024')),
+                                                  '${DateFormat('yyyy-MM-dd').format(DateTime.now())} ${controller.startTime!.hour}:${controller.startTime!.minute < 10 ? "0${controller.startTime!.minute}" : controller.startTime!.minute}:10.141024')),
                                           "end_time": DateFormat(
-                                                  "yyyy-MM-dd hh:mm:ss.SSS'Z'")
+                                                  "yyyy-MM-dd hh:mm:ss")
                                               .format(DateTime.parse(
-                                                  '${DateFormat('yyyy-MM-dd').format(DateTime.now())} ${controller.endTime!.hour}:${controller.endTime!.minute}:10.141024'))
+                                                  '${DateFormat('yyyy-MM-dd').format(DateTime.now())} ${controller.endTime!.hour}:${controller.endTime!.minute < 10 ? "0${controller.endTime!.minute}" : controller.endTime!.minute}:10.141024'))
                                         };
                                         controller
                                             .addDataToTodaysVisitList(data);
