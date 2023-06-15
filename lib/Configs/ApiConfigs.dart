@@ -81,4 +81,6 @@ class ApiEndPoints {
   static String createPrimaryCustomer = "resource/Customer";
   static String liveStock = "/resource/Bin";
   static String getToken = "method/get_token";
+  static String collectionchart = "method/collection_chart";
+
 }
