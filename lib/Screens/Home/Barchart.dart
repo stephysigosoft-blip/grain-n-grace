@@ -2,6 +2,12 @@ import 'package:flutter/material.dart';
 import 'dart:math';
 
 import 'package:fl_chart/fl_chart.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:grain_n_grace/Controllers/HomeController.dart';
+import 'package:grain_n_grace/Model/CollectionChartModel.dart';
+import 'package:grain_n_grace/Resource/colors.dart';
 
 class BarChartItems extends StatelessWidget {
   @override
@@ -41,8 +47,16 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+  HomeController   homeController=Get.put(HomeController()) ;
     return Scaffold(
-      body: BarChart(BarChartData(
+      body:Obx(
+            () => homeController.isLoading.value
+                ? Center(
+                    child: CircularProgressIndicator(
+                      color: colorPrimary,
+                    ),
+                  )
+                : BarChart(BarChartData(
           titlesData: FlTitlesData(show: false),
           gridData: FlGridData(show: false),
           borderData: FlBorderData(
@@ -257,6 +271,7 @@ class HomePage extends StatelessWidget {
                   color: Color(0xffAF7900).withOpacity(.3)),
             ]),
           ])),
+      )
     );
   }
 }
