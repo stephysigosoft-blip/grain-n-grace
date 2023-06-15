@@ -18,6 +18,7 @@ import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
 import '../Widgets/GradientButton.dart';
 import '../Widgets/MySeperator.dart';
+import 'EditPrimaryCustomer.dart';
 import 'ExpansionTileCustom.dart';
 
 class PrimaryCustomersListing extends StatefulWidget {
@@ -29,22 +30,11 @@ class PrimaryCustomersListing extends StatefulWidget {
 }
 
 class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
-  // List<Person> persons = [];
+
   bool visible = true;
   @override
   void initState() {
     super.initState();
-
-    // persons.add(Person(
-    //     id: "1",
-    //     name: "Hari Prasad Chaudhary",
-    //     phone: "9812122233",
-    //     address: "Kathmandu, Nepal"));
-    // persons.add(Person(
-    //     id: "2",
-    //     name: "Krishna Karki",
-    //     phone: "9812122244",
-    //     address: "Pokhara, Nepal"));
   }
 
   @override
@@ -968,7 +958,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                                 // side: BorderSide(color: colorPrimary),
                                                               ))),
                                                           onPressed: () => {
-                                                                // Navigator.pop(context)
+                                                               Get.to(EditPrimaryCustomer(data:controller.customerList[i]))
                                                               }),
                                                     ),
                                                   ]),
@@ -1018,7 +1008,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                 ),
                                                 Expanded(
                                                   flex: 3,
-                                                  child: Text(controller.customerList[i].series.toString(),
+                                                  child: Text(controller.customerList[i].name.toString(),
                                                       textAlign:
                                                           TextAlign.start,
                                                       style: TextStyle(
@@ -1070,7 +1060,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                 ),
                                                 Expanded(
                                                   flex: 3,
-                                                  child: Text(controller.customerList[i].name.toString(),
+                                                  child: Text(controller.customerList[i].customerName.toString(),
                                                       textAlign:
                                                           TextAlign.start,
                                                       style: TextStyle(
