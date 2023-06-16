@@ -1,9 +1,7 @@
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/animation.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/src/foundation/key.dart';
-import 'package:flutter/src/widgets/container.dart';
-import 'package:flutter/src/widgets/framework.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:grain_n_grace/Controllers/HomeController.dart';
 
 import '../../Resource/colors.dart';
 
@@ -12,7 +10,15 @@ class LineGraph extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    HomeController homeController= Get.put(HomeController());
+    return Obx(
+            () => homeController.dataloading.value
+                ? Center(
+                    child: CircularProgressIndicator(
+                      color: colorPrimary,
+                    ),
+                  )
+                :Container(
         margin: EdgeInsets.symmetric(horizontal: 10),
         width: MediaQuery.of(context).size.width,
         height: 90,
@@ -71,6 +77,6 @@ class LineGraph extends StatelessWidget {
               ),
             ),
           ],
-        )));
+        ))));
   }
 }
