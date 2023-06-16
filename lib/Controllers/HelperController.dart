@@ -88,4 +88,25 @@ class HelperContrller extends GetxController {
       rethrow;
     }
   }
+
+  Future<List<String>> getCustomerName() async {
+    List<String> customerList = [];
+    try {
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.getDistributors;
+      Dio dio = Dio();
+      dio.options.headers["Authorization"] = "$token";
+      var response =
+          await dio.get(url, queryParameters: {"fields": '["customer_name"]'});
+      List<dynamic> jsonData = response.data['data'];
+      if (response.statusCode == 200) {
+        customerList.clear();
+        jsonData.map((e) => customerList.add(e['customer_name'])).toList();
+      }
+      return customerList;
+    } catch (error) {
+      showErrorMessage(error);
+      rethrow;
+    }
+  }
 }

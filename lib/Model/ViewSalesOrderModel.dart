@@ -35,9 +35,9 @@ class SalesData {
   String status;
   String itemCode;
   String itemName;
-  double qty;
-  double rate;
-  double amount;
+  String qty;
+  String rate;
+  String amount;
 
   SalesData({
     required this.name,
@@ -58,9 +58,9 @@ class SalesData {
         status: json["status"],
         itemCode: json["item_code"],
         itemName: json["item_name"],
-        qty: json["qty"]?.toDouble(),
-        rate: json["rate"]?.toDouble(),
-        amount: json["amount"]?.toDouble(),
+        qty: json["qty"].toString(),
+        rate: json["rate"].toString(),
+        amount: json["amount"].toString(),
       );
 
   Map<String, dynamic> toJson() => {

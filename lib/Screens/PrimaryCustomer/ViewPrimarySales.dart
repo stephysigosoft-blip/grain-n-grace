@@ -109,7 +109,7 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
             initState: (_) {},
             didChangeDependencies: (state) async {
               state.controller?.viewSalesOrder();
-              await Get.put(HelperContrller()).getDistributors().then(
+              await Get.put(HelperContrller()).getCustomerName().then(
                   (value) => state.controller?.customerNameList.addAll(value));
             },
             builder: (controller) {
@@ -149,6 +149,7 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                         dropdownDecoratorProps: DropDownDecoratorProps(
                           dropdownSearchDecoration: InputDecoration(
                             border: InputBorder.none,
+                            hintText: Strings.distributor_name,
                             label: Text(
                               Strings.distributor_name,
                               style: TextStyle(
@@ -226,8 +227,8 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                       ),
                     ),
                     Obx(() => controller.isLoading.value
-                        ? Expanded(
-                            child: const Center(
+                        ? const Expanded(
+                            child: Center(
                               child: CircularProgressIndicator(),
                             ),
                           )
@@ -371,7 +372,7 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                             salesData.itemCode,
                                                             textAlign:
                                                                 TextAlign.start,
-                                                            style: TextStyle(
+                                                            style: const TextStyle(
                                                                 color: Colors
                                                                     .black,
                                                                 fontSize: 13,
@@ -435,7 +436,7 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                             salesData.itemName,
                                                             textAlign:
                                                                 TextAlign.start,
-                                                            style: TextStyle(
+                                                            style: const TextStyle(
                                                                 color: Colors
                                                                     .black,
                                                                 fontSize: 13,
@@ -517,7 +518,7 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                                 textAlign:
                                                                     TextAlign
                                                                         .start,
-                                                                style: TextStyle(
+                                                                style: const TextStyle(
                                                                     color: Colors
                                                                         .black,
                                                                     fontSize:
@@ -585,7 +586,7 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                                 textAlign:
                                                                     TextAlign
                                                                         .start,
-                                                                style: TextStyle(
+                                                                style: const TextStyle(
                                                                     color: Colors
                                                                         .black,
                                                                     fontSize:
@@ -654,7 +655,7 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                                 textAlign:
                                                                     TextAlign
                                                                         .start,
-                                                                style: TextStyle(
+                                                                style: const TextStyle(
                                                                     color: Colors
                                                                         .black,
                                                                     fontSize:
@@ -714,7 +715,7 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                           const SizedBox(
                                                             width: 5,
                                                           ),
-                                                          Expanded(
+                                                          const Expanded(
                                                             flex: 1,
                                                             child: Text("₹100",
                                                                 textAlign:

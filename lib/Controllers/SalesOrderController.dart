@@ -16,8 +16,6 @@ class SalesOrderController extends GetxController {
   String selectedDate = '';
   String orderStatus = "";
   TextEditingController dateController = TextEditingController();
-  TextEditingController distributorController = TextEditingController();
-  TextEditingController itemCodeController = TextEditingController();
   TextEditingController itemNameController = TextEditingController();
   TextEditingController quantityController = TextEditingController();
   TextEditingController rateController = TextEditingController();
@@ -28,7 +26,7 @@ class SalesOrderController extends GetxController {
   List<Map<String, dynamic>> items = [];
   RxBool isLoading = false.obs;
 
-  String distributorName = "GNGR0073";
+  String distributorName = "";
   String deliveryStatus = "";
 
   List<SalesData> salesData = <SalesData>[].obs;
@@ -55,14 +53,13 @@ class SalesOrderController extends GetxController {
 
   addItems() {
     Map<String, dynamic> data = {
-      "item_code": itemCodeController.text.trim(),
+      "item_code": itemCode,
       "item_name": itemNameController.text.trim(),
       "qty": quantityController.text.trim(),
       "rate": "\$ ${rateController.text.trim()}",
       "amount": "\$ ${basicAmountController.text.trim()}"
     };
     items.add(data);
-    itemCodeController.clear();
     itemNameController.clear();
     quantityController.clear();
     rateController.clear();
@@ -89,7 +86,7 @@ class SalesOrderController extends GetxController {
           // "grand_total": "\$ ${finalAmountController.text.trim()}",
           // "order_type": schemeController.text.trim(),
           "delivery_date": selectedDate,
-          "customer": "GNGE0004",
+          "customer": "${distributorName}",
           "secondary_sales_order": "0",
           "items": jsonEncode(items),
           "total_taxes_and_charges": "\$ ${taxController.text.trim()}",
@@ -112,7 +109,7 @@ class SalesOrderController extends GetxController {
     } catch (error) {
       if (error is DioError) {
         DioError e = error;
-        print(e.response!.data);
+        print(e.response?.data);
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         } else {
@@ -135,7 +132,8 @@ class SalesOrderController extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.viewSalesOrder;
       Dio dio = Dio();
       var body = {
-        'filters': '{"customer": "Manoj Traders", "status": "$deliveryStatus"}'
+        'filters':
+            '{"customer": "$distributorName", "status": "$deliveryStatus"}'
       };
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
@@ -146,17 +144,20 @@ class SalesOrderController extends GetxController {
         for (var e in data) {
           i += 1;
           if (i < 5) {
-            SalesData sales = SalesData(
-                amount: e['amount'],
-                customer: e['customer'],
-                customerName: e['customer_name'],
-                itemCode: e['item_code'],
-                itemName: e['item_name'],
-                name: e['name'],
-                qty: e['qty'],
-                rate: e['rate'],
-                status: e['status']);
-            salesData.add(sales);
+            print(e);
+
+            // SalesData sales = SalesData(
+            //   amount: e['amount'] ?? "",
+            //   customer: e['customer'] ?? "",
+            //   customerName: e['customer_name'] ?? "",
+            //   itemCode: e['item_code'] ?? "",
+            //   itemName: e['item_name'] ?? "",
+            //   name: e['name'] ?? "",
+            //   qty: e['qty'] ?? "",
+            //   rate: e['rate'] ?? "",
+            //   status: e['status'] ?? "",
+            // );
+            // salesData.add(sales);
           }
         }
         update();
