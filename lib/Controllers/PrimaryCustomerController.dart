@@ -37,9 +37,9 @@ class PrimaryCustomerController extends GetxController {
   List<String> routeData = <String>[].obs;
   List<String> distributorsData = <String>[].obs;
   List<Message> customerList = <Message>[].obs;
-  CroppedFile? croppedFile;
+  // CroppedFile? croppedFile;
 
-  XFile? image;
+  // XFile? image;
   File? profilepic = null;
   final ImagePicker picker = ImagePicker();
   String route = '';
@@ -340,6 +340,69 @@ class PrimaryCustomerController extends GetxController {
       throw Exception(error);
     } finally {
       isLoading(false);
+    }
+    return null;
+  }
+
+  editPrimaryCustomerAPI() async {
+
+    try {
+      isLoading(true);
+      update();
+      var body = {
+        "customer_name":nameController.text.trim().toString(),
+        "customer_group":customer_group.toString(),
+        "territory":territory.toString(),
+        "tax_id":taxIdController.text.trim().toString(),
+        "gst_category": gstCategoryController.text.trim().toString(),
+        "primary_address":addressController.text.trim().toString(),
+        "email_id":emailIdController.text.trim().toString(),
+        "mobile_no":mobileController.text.trim().toString(),
+        "route": route.toString(),
+        "upload_photo": profilepic?.path.toString()
+      };
+
+      var token = await getSavedObject("token") ?? "";
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.editPrimaryCustomers;
+
+      Dio dio = new Dio();
+      dio.options.headers["Authorization"] = "$token";
+      Response response = await dio.post(url,
+        options: Options(headers: {
+          HttpHeaders.contentTypeHeader: "application/json",
+        }),
+        data: body,
+      );
+      CreatePrimaryCustomerModel requests = CreatePrimaryCustomerModel.fromJson(response.data);
+
+      log("data "+response.toString());
+      if (response.statusCode == 200) {
+        nameController.clear();
+        customer_group = Strings.customer_group;
+        territory = Strings.territory;
+        gstCategoryController.clear();
+        taxIdController.clear();
+        addressController.clear();
+        mobileController.clear();
+        emailIdController.clear();
+        route = Strings.route;
+        profilepic = null;
+        isLoading(false);
+        showToast("Primary customer data updated successfully");
+        Get.back();
+      }
+    } catch (error) {
+      isLoading(false);
+      if (error is DioError) {
+        DioError e = error;
+        print(e.response?.data);
+        if (e.response?.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response?.data['exc_type']+" "+e.response?.data['exception']);
+        }
+      }
+      throw Exception(error);
     }
     return null;
   }
