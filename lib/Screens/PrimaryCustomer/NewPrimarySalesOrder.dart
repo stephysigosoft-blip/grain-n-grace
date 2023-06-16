@@ -159,11 +159,11 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                         popupProps: PopupProps.menu(
                           showSelectedItems: true,
                           showSearchBox: true,
-                          textStyle: TextStyle(
-                              color: colorPrimary.withOpacity(0.7),
-                              fontSize: 12,
-                              fontFamily: 'Poppins-Regular',
-                              fontWeight: FontWeight.bold),
+                          // textStyle: TextStyle(
+                          //     color: colorPrimary.withOpacity(0.7),
+                          //     fontSize: 12,
+                          //     fontFamily: 'Poppins-Regular',
+                          //     fontWeight: FontWeight.bold),
                         ),
                         items: controller.customerNameList,
                         dropdownDecoratorProps: const DropDownDecoratorProps(
@@ -216,11 +216,11 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                         popupProps: PopupProps.menu(
                           showSelectedItems: true,
                           showSearchBox: true,
-                          textStyle: TextStyle(
-                              color: colorPrimary.withOpacity(0.7),
-                              fontSize: 12,
-                              fontFamily: 'Poppins-Regular',
-                              fontWeight: FontWeight.bold),
+                          // textStyle: TextStyle(
+                          //     color: colorPrimary.withOpacity(0.7),
+                          //     fontSize: 12,
+                          //     fontFamily: 'Poppins-Regular',
+                          //     fontWeight: FontWeight.bold),
                         ),
                         items: controller.itemCodeList,
                         onSaved: controller.dropDownOnSave,

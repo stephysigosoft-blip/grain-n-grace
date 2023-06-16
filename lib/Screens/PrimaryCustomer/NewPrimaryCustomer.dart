@@ -76,7 +76,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
             ],
           ),
           body: GetBuilder<PrimaryCustomerController>(
-    init: PrimaryCustomerController("create_customer"),
+    init: PrimaryCustomerController(null),
     initState: (_) {},
     builder: (controller) {
       return controller.isLoading.value
@@ -122,11 +122,11 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                     popupProps: PopupProps.menu(
                       showSelectedItems: true,
                       showSearchBox: true,
-                      textStyle: TextStyle(
-                          color: colorPrimary.withOpacity(0.7),
-                          fontSize: 12,
-                          fontFamily: 'Poppins-Regular',
-                          fontWeight: FontWeight.bold),
+                      // textStyle: TextStyle(
+                      //     color: colorPrimary.withOpacity(0.7),
+                      //     fontSize: 12,
+                      //     fontFamily: 'Poppins-Regular',
+                      //     fontWeight: FontWeight.bold),
                     ),
                     items: controller.customerGroupData,
                     dropdownDecoratorProps: DropDownDecoratorProps(
@@ -172,11 +172,11 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                     popupProps: PopupProps.menu(
                       showSelectedItems: true,
                       showSearchBox: true,
-                      textStyle: TextStyle(
-                          color: colorPrimary.withOpacity(0.7),
-                          fontSize: 12,
-                          fontFamily: 'Poppins-Regular',
-                          fontWeight: FontWeight.bold),
+                      // textStyle: TextStyle(
+                      //     color: colorPrimary.withOpacity(0.7),
+                      //     fontSize: 12,
+                      //     fontFamily: 'Poppins-Regular',
+                      //     fontWeight: FontWeight.bold),
                     ),
                     items: controller.territoryData,
                     dropdownDecoratorProps: DropDownDecoratorProps(
@@ -340,11 +340,11 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                     popupProps: PopupProps.menu(
                       showSelectedItems: true,
                       showSearchBox: true,
-                      textStyle: TextStyle(
-                          color: colorPrimary.withOpacity(0.7),
-                          fontSize: 12,
-                          fontFamily: 'Poppins-Regular',
-                          fontWeight: FontWeight.bold),
+                      // textStyle: TextStyle(
+                      //     color: colorPrimary.withOpacity(0.7),
+                      //     fontSize: 12,
+                      //     fontFamily: 'Poppins-Regular',
+                      //     fontWeight: FontWeight.bold),
                     ),
                     items: controller.routeData,
                     dropdownDecoratorProps: DropDownDecoratorProps(
@@ -527,7 +527,11 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                     child: Row(
                       children: [
                         Icon(Icons.image),
-                        Text('  From Gallery'),
+                        Text('  From Gallery', style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                            fontFamily: 'Poppins-Regular',
+                            fontWeight: FontWeight.bold)),
                       ],
                     ),
                   ),
@@ -540,7 +544,11 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                     child: Row(
                       children: [
                         Icon(Icons.camera),
-                        Text('  From Camera'),
+                        Text('  From Camera', style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                            fontFamily: 'Poppins-Regular',
+                            fontWeight: FontWeight.bold)),
                       ],
                     ),
                   ),

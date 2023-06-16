@@ -47,9 +47,9 @@ class PrimaryCustomerController extends GetxController {
   String customer_group = '';
   String distibutor_name = '';
 
-  var is_from;
+  Message?data;
 
-  PrimaryCustomerController (this.is_from);
+  PrimaryCustomerController (this.data);
 
   //we can upload image from camera or from gallery based on parameter
   Future getImage(ImageSource media) async {
@@ -61,17 +61,18 @@ class PrimaryCustomerController extends GetxController {
   void onInit() {
     // TODO: implement onInit
     super.onInit();
-
-    if(is_from =="create_customer"){
+    if(data!=null){
+      nameController= TextEditingController(text:data?.customerName);
+      taxIdController= TextEditingController(text:data?.taxId);
+      gstCategoryController= TextEditingController(text:data?.gstCategory);
+      addressController= TextEditingController(text:data?.customerPrimaryAddress);
+      mobileController= TextEditingController(text:data?.mobileNo);
+      emailIdController= TextEditingController(text:data?.emailId);
+    }
       getComapnyName();
       getTerritoryData();
       getCustomerGroup();
       getRoute();
-    }else{
-      getDistributors();
-      // viewPrimaryCustomers();
-    }
-
   }
 
   createPrimaryCustomerSubmit() async {
@@ -98,7 +99,11 @@ class PrimaryCustomerController extends GetxController {
       showToast("Please enter your route");
     }
     else{
-      createPrimaryCustomerAPI();
+      if(data==null) {//from new primary customer
+        createPrimaryCustomerAPI();
+      }else{//edit customer
+        editPrimaryCustomerAPI();
+      }
     }
     }else {
       if (!RegExp(
@@ -109,7 +114,11 @@ class PrimaryCustomerController extends GetxController {
         showToast("Please enter your route");
       }
       else{
-        createPrimaryCustomerAPI();
+        if(data==null) {//from new primary customer
+          createPrimaryCustomerAPI();
+        }else{//edit customer
+          editPrimaryCustomerAPI();
+        }
       }
     }
 
@@ -133,10 +142,16 @@ class PrimaryCustomerController extends GetxController {
         for(int i=0;i<requests.data.length;i++) {
           territoryData.add(requests.data.elementAt(i).name);
         }
-        if(is_from =="view_customer"){
-          territory = territoryData.first;
-          update();
-          viewPrimaryCustomers();
+        if(data!=null){//from edit page
+          for(int i=0;i<territoryData.length;i++) {
+            if(data?.territory!=null&&data?.territory==territoryData[i]) {
+              territory =territoryData[i];
+              update();
+            }
+          }
+        }
+        if(data?.territory==null){
+          territory = Strings.territory;
         }
         isLoading(false);
         update();
@@ -166,6 +181,18 @@ class PrimaryCustomerController extends GetxController {
         for(int i=0;i<requests.data.length;i++) {
           customerGroupData.add(requests.data.elementAt(i).name);
         }
+        if(data!=null){//from edit page
+          for(int i=0;i<customerGroupData.length;i++) {
+            if(data?.customerGroup!=null&&data?.customerGroup==customerGroupData[i]) {
+              customer_group =customerGroupData[i];
+              update();
+            }
+          }
+        }
+
+        if(data?.customerGroup==null){
+          customer_group = Strings.customer_group;
+        }
         isLoading(false);
         update();
       } else {
@@ -194,6 +221,18 @@ class PrimaryCustomerController extends GetxController {
         for(int i=0;i<requests.data.length;i++) {
           routeData.add(requests.data.elementAt(i).name);
         }
+
+        if(data!=null){//from edit page
+          for(int i=0;i<routeData.length;i++) {
+            if(data?.route!=null&&data?.route==routeData[i]) {
+              route =routeData[i];
+              update();
+            }
+          }
+        }
+        if(data?.route==null){
+          route = Strings.route;
+        }
         isLoading(false);
         update();
       } else {
@@ -206,34 +245,6 @@ class PrimaryCustomerController extends GetxController {
     }
   }
 
-  Future<void> getDistributors() async {
-    try {
-      isLoading(true);
-      var token = await getSavedObject("token");
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.getDistributors;
-      Dio dio = new Dio();
-      dio.options.headers["Authorization"] = "$token";
-      print(url);
-      Response response = await dio.get(url,queryParameters:{"fields": '["customer_name"]'});
-      DistributorModel requests = DistributorModel.fromJson(response.data);
-
-      if (response.statusCode == 200) {
-        for(int i=0;i<requests.data.length;i++) {
-          distributorsData.add(requests.data.elementAt(i).customerName);
-        }
-        distibutor_name = distributorsData.first;
-        getTerritoryData();
-        // isLoading(false);
-        // update();
-      } else {
-        isLoading(false);
-      }
-      // return requests;
-    } catch (error) {
-      isLoading(false);
-      showErrorMessage(error);
-    }
-  }
 
   createPrimaryCustomerAPI() async {
 
@@ -305,44 +316,11 @@ class PrimaryCustomerController extends GetxController {
 
   Future<void> getComapnyName() async {
     var comapnyname = await getSavedObject("companyname");
+    print(comapnyname);
     companyNameController.text = comapnyname.toString();
     update();
   }
 
-  viewPrimaryCustomers() async {
-    try {
-      isLoading(true);
-      var token = await getSavedObject("token") ?? "";
-      print(distibutor_name+" "+territory);
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.viewPrimaryCustomer;
-      Dio dio = Dio();
-      var body = {
-        'filters': '{"customer_name": "$distibutor_name","territory": "$territory"}'
-      };
-      dio.options.headers["Authorization"] = "$token";
-      var response = await dio.get(url, queryParameters: body);
-      print(response.data);
-      if (response.statusCode == 200) {
-        ViewPrimaryCustomerModel requests = ViewPrimaryCustomerModel.fromJson(response.data);
-        customerList = requests.message;
-        update();
-      }
-    } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
-        print('error on view customer:${e.response!.data}');
-        if (e.response!.statusCode == 404) {
-          showToast("Error 404");
-        } else {
-          showToast(e.response!.data['exception']);
-        }
-      }
-      throw Exception(error);
-    } finally {
-      isLoading(false);
-    }
-    return null;
-  }
 
   editPrimaryCustomerAPI() async {
 

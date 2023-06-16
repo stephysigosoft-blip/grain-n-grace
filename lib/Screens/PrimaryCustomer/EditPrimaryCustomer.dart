@@ -16,6 +16,7 @@ import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sizer/sizer.dart';
 
+import '../../Configs/ApiConfigs.dart';
 import '../../Controllers/PrimaryCustomerController.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
@@ -33,18 +34,10 @@ class EditPrimaryCustomer extends StatefulWidget {
 
 class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
   String? selectedCountryCode;
-  // PrimaryCustomerController primaryCustomerController = Get.put(PrimaryCustomerController("edit_customer"));
   bool visible = true;
   @override
   void initState() {
     super.initState();
-
-    // primaryCustomerController.nameController= TextEditingController(text:widget.data.customerName);
-    // primaryCustomerController.taxIdController= TextEditingController(text:widget.data.taxId);
-    // primaryCustomerController.gstCategoryController= TextEditingController(text:widget.data.gstCategory);
-    // primaryCustomerController.addressController= TextEditingController(text:widget.data.customerPrimaryAddress);
-    // primaryCustomerController.mobileController= TextEditingController(text:widget.data.mobileNo);
-    // primaryCustomerController.emailIdController= TextEditingController(text:widget.data.emailId);
 
   }
   @override
@@ -91,7 +84,7 @@ class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
             ],
           ),
           body: GetBuilder<PrimaryCustomerController>(
-    init: PrimaryCustomerController("edit_customer"),
+    init: PrimaryCustomerController(widget.data),
     initState: (_) {},
     builder: (controller) {
       return controller.isLoading.value
@@ -137,11 +130,11 @@ class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
                     popupProps: PopupProps.menu(
                       showSelectedItems: true,
                       showSearchBox: true,
-                      textStyle: TextStyle(
-                          color: colorPrimary.withOpacity(0.7),
-                          fontSize: 12,
-                          fontFamily: 'Poppins-Regular',
-                          fontWeight: FontWeight.bold),
+                      // textStyle: TextStyle(
+                      //     color: colorPrimary.withOpacity(0.7),
+                      //     fontSize: 12,
+                      //     fontFamily: 'Poppins-Regular',
+                      //     fontWeight: FontWeight.bold),
                     ),
                     items: controller.customerGroupData,
                     dropdownDecoratorProps: DropDownDecoratorProps(
@@ -166,7 +159,7 @@ class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
                     onChanged: (value){
                       controller.customer_group =  value!;
                     },
-                    selectedItem: Strings.customer_group,
+                    selectedItem: controller.customer_group,
                   ),
                 ),
                 Container(
@@ -187,11 +180,11 @@ class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
                     popupProps: PopupProps.menu(
                       showSelectedItems: true,
                       showSearchBox: true,
-                      textStyle: TextStyle(
-                          color: colorPrimary.withOpacity(0.7),
-                          fontSize: 12,
-                          fontFamily: 'Poppins-Regular',
-                          fontWeight: FontWeight.bold),
+                      // textStyle: TextStyle(
+                      //     color: colorPrimary.withOpacity(0.7),
+                      //     fontSize: 12,
+                      //     fontFamily: 'Poppins-Regular',
+                      //     fontWeight: FontWeight.bold),
                     ),
                     items: controller.territoryData,
                     dropdownDecoratorProps: DropDownDecoratorProps(
@@ -216,7 +209,7 @@ class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
                     onChanged: (value){
                       controller.territory =  value!;
                     },
-                    selectedItem: Strings.territory,
+                    selectedItem: controller.territory,
                   ),
                 ),
                  CustomTextField(
@@ -355,11 +348,11 @@ class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
                     popupProps: PopupProps.menu(
                       showSelectedItems: true,
                       showSearchBox: true,
-                      textStyle: TextStyle(
-                          color: colorPrimary.withOpacity(0.7),
-                          fontSize: 12,
-                          fontFamily: 'Poppins-Regular',
-                          fontWeight: FontWeight.bold),
+                      // textStyle: TextStyle(
+                      //     color: colorPrimary.withOpacity(0.7),
+                      //     fontSize: 12,
+                      //     fontFamily: 'Poppins-Regular',
+                      //     fontWeight: FontWeight.bold),
                     ),
                     items: controller.routeData,
                     dropdownDecoratorProps: DropDownDecoratorProps(
@@ -385,7 +378,7 @@ class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
                       controller.route =  value!;
                       // showToast(value);
                     },
-                    selectedItem: Strings.route,
+                    selectedItem: controller.route,
                   ),
                 ),
 
@@ -410,12 +403,18 @@ class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       controller.profilepic==null?
+                          controller.data?.image==null?
                       Image.asset(
                         "lib/Assets/Images/addPhoto.png",
                         height: 100,
                         width: 100,
                         fit: BoxFit.fill,
-                      ): Image.file(
+                      ):SizedBox(height: 100,width: 100,child: Image.network(
+                            ApiConfigs.BASE_URL.replaceAll("/api/", '')+controller.data?.image,
+                            height: 100,
+                            width: 100,
+                            // width: 100,
+                          )): Image.file(
                         controller.profilepic!,
                         height: 100,
                         width: 100,
@@ -542,7 +541,11 @@ class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
                     child: Row(
                       children: [
                         Icon(Icons.image),
-                        Text('  From Gallery'),
+                        Text('  From Gallery', style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                            fontFamily: 'Poppins-Regular',
+                            fontWeight: FontWeight.bold)),
                       ],
                     ),
                   ),
@@ -555,7 +558,11 @@ class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
                     child: Row(
                       children: [
                         Icon(Icons.camera),
-                        Text('  From Camera'),
+                        Text('  From Camera', style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                            fontFamily: 'Poppins-Regular',
+                            fontWeight: FontWeight.bold)),
                       ],
                     ),
                   ),

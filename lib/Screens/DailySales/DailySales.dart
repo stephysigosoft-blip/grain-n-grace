@@ -198,11 +198,11 @@ class _DailySalesState extends State<DailySales> {
                         popupProps: PopupProps.menu(
                           showSelectedItems: true,
                           showSearchBox: true,
-                          textStyle: TextStyle(
-                              color: colorPrimary.withOpacity(0.5),
-                              fontSize: 12,
-                              fontFamily: 'Poppins-Regular',
-                              fontWeight: FontWeight.bold),
+                          // textStyle: TextStyle(
+                          //     color: colorPrimary.withOpacity(0.5),
+                          //     fontSize: 12,
+                          //     fontFamily: 'Poppins-Regular',
+                          //     fontWeight: FontWeight.bold),
                         ),
                         items: controller.customerName,
                         dropdownDecoratorProps: DropDownDecoratorProps(
@@ -253,11 +253,11 @@ class _DailySalesState extends State<DailySales> {
                         popupProps: PopupProps.menu(
                           showSelectedItems: true,
                           showSearchBox: true,
-                          textStyle: TextStyle(
-                              color: colorPrimary.withOpacity(0.5),
-                              fontSize: 12,
-                              fontFamily: 'Poppins-Regular',
-                              fontWeight: FontWeight.bold),
+                          // textStyle: TextStyle(
+                          //     color: colorPrimary.withOpacity(0.5),
+                          //     fontSize: 12,
+                          //     fontFamily: 'Poppins-Regular',
+                          //     fontWeight: FontWeight.bold),
                         ),
                         items: controller.itemNameList,
                         dropdownDecoratorProps: DropDownDecoratorProps(

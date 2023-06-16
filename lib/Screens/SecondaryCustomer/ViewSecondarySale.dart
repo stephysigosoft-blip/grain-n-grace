@@ -102,11 +102,11 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                     popupProps: PopupProps.menu(
                       showSelectedItems: true,
                       showSearchBox: true,
-                      textStyle: TextStyle(
-                          color: colorPrimary.withOpacity(0.5),
-                          fontSize: 12,
-                          fontFamily: 'Poppins-Regular',
-                          fontWeight: FontWeight.bold),
+                      // textStyle: TextStyle(
+                      //     color: colorPrimary.withOpacity(0.5),
+                      //     fontSize: 12,
+                      //     fontFamily: 'Poppins-Regular',
+                      //     fontWeight: FontWeight.bold),
 
                     ),
                     items: ["Customer A", "Customer B", "Customer C", 'Customer D'],
@@ -154,11 +154,11 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                     popupProps: PopupProps.menu(
                       showSelectedItems: true,
                       showSearchBox: true,
-                      textStyle: TextStyle(
-                          color: colorPrimary.withOpacity(0.5),
-                          fontSize: 12,
-                          fontFamily: 'Poppins-Regular',
-                          fontWeight: FontWeight.bold),
+                      // textStyle: TextStyle(
+                      //     color: colorPrimary.withOpacity(0.5),
+                      //     fontSize: 12,
+                      //     fontFamily: 'Poppins-Regular',
+                      //     fontWeight: FontWeight.bold),
 
                     ),
                     items: ["Customer A", "Customer B", "Customer D"],
@@ -206,11 +206,11 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                     popupProps: PopupProps.menu(
                       showSelectedItems: true,
                       showSearchBox: true,
-                      textStyle: TextStyle(
-                          color: colorPrimary.withOpacity(0.5),
-                          fontSize: 12,
-                          fontFamily: 'Poppins-Regular',
-                          fontWeight: FontWeight.bold),
+                      // textStyle: TextStyle(
+                      //     color: colorPrimary.withOpacity(0.5),
+                      //     fontSize: 12,
+                      //     fontFamily: 'Poppins-Regular',
+                      //     fontWeight: FontWeight.bold),
 
                     ),
                     items: ["Item A", "Item B", "Item D"],

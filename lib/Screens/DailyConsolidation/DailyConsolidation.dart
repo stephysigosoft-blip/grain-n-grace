@@ -191,11 +191,11 @@ class _DailyConsolidationState extends State<DailyConsolidation> {
                     popupProps: PopupProps.menu(
                       showSelectedItems: true,
                       showSearchBox: true,
-                      textStyle: TextStyle(
-                          color: colorPrimary.withOpacity(0.5),
-                          fontSize: 12,
-                          fontFamily: 'Poppins-Regular',
-                          fontWeight: FontWeight.bold),
+                      // textStyle: TextStyle(
+                      //     color: colorPrimary.withOpacity(0.5),
+                      //     fontSize: 12,
+                      //     fontFamily: 'Poppins-Regular',
+                      //     fontWeight: FontWeight.bold),
                     ),
                     items: [
                       "Distributor A",
