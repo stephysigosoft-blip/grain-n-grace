@@ -919,25 +919,18 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                           Expanded(
                                                               flex: 1,
                                                               child: Container(
-                                                                margin:
-                                                                    const EdgeInsets
-                                                                            .only(
-                                                                        right:
-                                                                            35),
                                                                 padding:
                                                                     const EdgeInsets
-                                                                            .only(
-                                                                        top: 5,
-                                                                        bottom:
-                                                                            5),
+                                                                        .all(5),
                                                                 decoration: BoxDecoration(
-                                                                    color: salesData.status ==
-                                                                            "Pending"
+                                                                    color: salesData.status.toUpperCase() ==
+                                                                            "TO DELIVER AND BILL"
                                                                         ? lightblue
                                                                         : lightgreen,
-                                                                    borderRadius:
-                                                                        BorderRadius.all(
-                                                                            Radius.circular(20))),
+                                                                    borderRadius: const BorderRadius
+                                                                            .all(
+                                                                        Radius.circular(
+                                                                            20))),
                                                                 child: Text(
                                                                     salesData
                                                                         .status
@@ -945,9 +938,13 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                                     textAlign:
                                                                         TextAlign
                                                                             .center,
-                                                                    style: const TextStyle(
-                                                                        color: Colors
-                                                                            .black,
+                                                                    style: TextStyle(
+                                                                        color: salesData.status.toUpperCase() ==
+                                                                                "TO DELIVER AND BILL"
+                                                                            ? Colors
+                                                                                .white
+                                                                            : Colors
+                                                                                .black,
                                                                         fontSize:
                                                                             12,
                                                                         fontWeight:
