@@ -1,12 +1,8 @@
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Controllers/SalesOrderController.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/Person.dart';
-import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../../Resource/Strings.dart';
@@ -108,7 +104,6 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
             init: SalesOrderController(),
             initState: (_) {},
             didChangeDependencies: (state) async {
-              state.controller?.viewSalesOrder();
               await Get.put(HelperContrller()).getCustomerName().then(
                   (value) => state.controller?.customerNameList.addAll(value));
             },
@@ -172,7 +167,9 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                           controller.distributorName = value!;
                           controller.viewSalesOrder();
                         },
-                        selectedItem: controller.distributorName,
+                        selectedItem: controller.distributorName.isEmpty
+                            ? null
+                            : controller.distributorName,
                       ),
                     ),
                     Container(
@@ -201,6 +198,7 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                         dropdownDecoratorProps: DropDownDecoratorProps(
                           dropdownSearchDecoration: InputDecoration(
                             border: InputBorder.none,
+                            hintText: Strings.delivery_status,
                             label: Text(
                               Strings.delivery_status,
                               style: TextStyle(
@@ -223,7 +221,9 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                           controller.deliveryStatus = value!;
                           controller.viewSalesOrder();
                         },
-                        selectedItem: "Pending",
+                        selectedItem: controller.deliveryStatus.isEmpty
+                            ? null
+                            : controller.deliveryStatus,
                       ),
                     ),
                     Obx(() => controller.isLoading.value
@@ -522,7 +522,7 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                                     color: Colors
                                                                         .black,
                                                                     fontSize:
-                                                                        13,
+                                                                        12,
                                                                     fontWeight:
                                                                         FontWeight
                                                                             .bold,
@@ -581,8 +581,7 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                           Expanded(
                                                             flex: 1,
                                                             child: Text(
-                                                                salesData.rate
-                                                                    .toString(),
+                                                                "₹${salesData.rate.toString()}",
                                                                 textAlign:
                                                                     TextAlign
                                                                         .start,
@@ -650,8 +649,7 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                           Expanded(
                                                             flex: 1,
                                                             child: Text(
-                                                                salesData.amount
-                                                                    .toString(),
+                                                                "₹${salesData.amount.toString()}",
                                                                 textAlign:
                                                                     TextAlign
                                                                         .start,
@@ -715,9 +713,10 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                           const SizedBox(
                                                             width: 5,
                                                           ),
-                                                          const Expanded(
+                                                          Expanded(
                                                             flex: 1,
-                                                            child: Text("₹100",
+                                                            child: Text(
+                                                                "₹${salesData.tax}",
                                                                 textAlign:
                                                                     TextAlign
                                                                         .start,
@@ -782,9 +781,10 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                           const SizedBox(
                                                             width: 5,
                                                           ),
-                                                          const Expanded(
+                                                          Expanded(
                                                             flex: 1,
-                                                            child: Text("₹100",
+                                                            child: Text(
+                                                                "₹${salesData.finalAmount}",
                                                                 textAlign:
                                                                     TextAlign
                                                                         .start,
@@ -849,9 +849,10 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                           const SizedBox(
                                                             width: 5,
                                                           ),
-                                                          const Expanded(
+                                                          Expanded(
                                                             flex: 1,
-                                                            child: Text("₹100",
+                                                            child: Text(
+                                                                "₹${salesData.discount}",
                                                                 textAlign:
                                                                     TextAlign
                                                                         .start,
@@ -929,17 +930,17 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                                         top: 5,
                                                                         bottom:
                                                                             5),
-                                                                decoration:
-                                                                    const BoxDecoration(
-                                                                        // border: Border.all(
-                                                                        color:
-                                                                            lightgreen,
-                                                                        // ),
-                                                                        borderRadius:
-                                                                            BorderRadius.all(Radius.circular(20))),
+                                                                decoration: BoxDecoration(
+                                                                    color: salesData.status ==
+                                                                            "Pending"
+                                                                        ? lightblue
+                                                                        : lightgreen,
+                                                                    borderRadius:
+                                                                        BorderRadius.all(
+                                                                            Radius.circular(20))),
                                                                 child: Text(
-                                                                    Strings
-                                                                        .complete
+                                                                    salesData
+                                                                        .status
                                                                         .toUpperCase(),
                                                                     textAlign:
                                                                         TextAlign
@@ -948,7 +949,7 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                                         color: Colors
                                                                             .black,
                                                                         fontSize:
-                                                                            13,
+                                                                            12,
                                                                         fontWeight:
                                                                             FontWeight
                                                                                 .bold,

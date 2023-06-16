@@ -10,6 +10,7 @@ const textfieldGrey = Color(0xFFD9D9D9);
 const lineColor = Color(0xFFCDCDCD);
 const lightprimaryColor = Color(0xFFEDE7D1);
 const lightgreen = Color(0xFFBCFFCB);
+const lightblue = Color.fromARGB(255, 30, 124, 230);
 
 
 

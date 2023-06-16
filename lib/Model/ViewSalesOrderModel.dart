@@ -38,29 +38,36 @@ class SalesData {
   String qty;
   String rate;
   String amount;
-
-  SalesData({
-    required this.name,
-    required this.customer,
-    required this.customerName,
-    required this.status,
-    required this.itemCode,
-    required this.itemName,
-    required this.qty,
-    required this.rate,
-    required this.amount,
-  });
+  String finalAmount;
+  String tax;
+  String discount;
+  SalesData(
+      {required this.name,
+      required this.customer,
+      required this.customerName,
+      required this.status,
+      required this.itemCode,
+      required this.itemName,
+      required this.qty,
+      required this.rate,
+      required this.amount,
+      required this.finalAmount,
+      required this.tax,
+      required this.discount});
 
   factory SalesData.fromJson(Map<String, dynamic> json) => SalesData(
-        name: json["name"],
-        customer: json["customer"],
-        customerName: json["customer_name"],
-        status: json["status"],
-        itemCode: json["item_code"],
-        itemName: json["item_name"],
+        name: json["name"].toString(),
+        customer: json["customer"].toString(),
+        customerName: json["customer_name"].toString(),
+        status: json["status"].toString(),
+        itemCode: json["item_code"].toString(),
+        itemName: json["item_name"].toString(),
         qty: json["qty"].toString(),
         rate: json["rate"].toString(),
-        amount: json["amount"].toString(),
+        amount: json["basic_amount"].toString(),
+        finalAmount: json["final_amount"].toString(),
+        tax: json["tax"].toString(),
+        discount: json["discount_amount"].toString(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -72,6 +79,9 @@ class SalesData {
         "item_name": itemName,
         "qty": qty,
         "rate": rate,
-        "amount": amount,
+        "basic_amount": amount,
+        "final_amount": finalAmount,
+        "tax": tax,
+        "discount_amount": discount,
       };
 }
