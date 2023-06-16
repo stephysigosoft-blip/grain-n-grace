@@ -14,6 +14,10 @@ class HomeController extends GetxController {
   RxString userName = "".obs;
   String payment = "";
   String distributors = "";
+  String distributoroutlet = "";
+  String distributorsales = "";
+
+
   String month = "";
   CollectionchartModel? collectionchart;
   RxBool isLoading = false.obs;
