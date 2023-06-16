@@ -1,12 +1,8 @@
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/get_navigation.dart';
+import 'package:grain_n_grace/Controllers/HelperController.dart';
 import 'package:grain_n_grace/Screens/Widgets/GradientButton.dart';
-import 'package:grain_n_grace/Utils/Utils.dart';
-import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Controllers/SalesOrderController.dart';
@@ -71,6 +67,12 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
           body: GetBuilder<SalesOrderController>(
             init: SalesOrderController(),
             initState: (_) {},
+            didChangeDependencies: (state) {
+              Get.put(HelperContrller()).getDistributors().then(
+                  (value) => state.controller?.customerNameList.addAll(value));
+              Get.put(HelperContrller()).getItemCode().then(
+                  (value) => state.controller?.itemCodeList.addAll(value));
+            },
             builder: (controller) {
               return SingleChildScrollView(
                   child: Form(
@@ -98,7 +100,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                         },
                         decoration: InputDecoration(
                             contentPadding:
-                                EdgeInsets.symmetric(horizontal: 10),
+                                const EdgeInsets.symmetric(horizontal: 10),
                             border: InputBorder.none,
                             fillColor: Colors.white,
                             filled: true,
@@ -142,8 +144,6 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                         left: 15,
                         right: 15,
                       ),
-                      // margin: EdgeInsets.only(bottom:
-                      // 10),
                       decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius:
@@ -159,17 +159,13 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                         popupProps: PopupProps.menu(
                           showSelectedItems: true,
                           showSearchBox: true,
-                          textStyle: TextStyle(
-                              color: colorPrimary.withOpacity(0.7),
-                              fontSize: 12,
-                              fontFamily: 'Poppins-Regular',
-                              fontWeight: FontWeight.bold),
+                          // textStyle: TextStyle(
+                          //     color: colorPrimary.withOpacity(0.7),
+                          //     fontSize: 12,
+                          //     fontFamily: 'Poppins-Regular',
+                          //     fontWeight: FontWeight.bold),
                         ),
-                        items: const [
-                          "Grain N Grace",
-                          "Grain N Grace1",
-                          "Grain N Grace 3"
-                        ],
+                        items: controller.customerNameList,
                         dropdownDecoratorProps: const DropDownDecoratorProps(
                           dropdownSearchDecoration: InputDecoration(
                             border: InputBorder.none,
@@ -190,7 +186,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                           ),
                         ),
                         onChanged: (value) {
-                          controller.distributorController.text = value!;
+                          controller.distributorName = value!;
                         },
                         selectedItem: Strings.distributor_name,
                       ),
@@ -204,8 +200,6 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                         left: 15,
                         right: 15,
                       ),
-                      // margin: EdgeInsets.only(bottom:
-                      // 10),
                       decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius:
@@ -222,17 +216,13 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                         popupProps: PopupProps.menu(
                           showSelectedItems: true,
                           showSearchBox: true,
-                          textStyle: TextStyle(
-                              color: colorPrimary.withOpacity(0.7),
-                              fontSize: 12,
-                              fontFamily: 'Poppins-Regular',
-                              fontWeight: FontWeight.bold),
+                          // textStyle: TextStyle(
+                          //     color: colorPrimary.withOpacity(0.7),
+                          //     fontSize: 12,
+                          //     fontFamily: 'Poppins-Regular',
+                          //     fontWeight: FontWeight.bold),
                         ),
-                        items: const [
-                          "Grain N Grace",
-                          "Grain N Grace1",
-                          "Grain N Grace 3"
-                        ],
+                        items: controller.itemCodeList,
                         onSaved: controller.dropDownOnSave,
                         dropdownDecoratorProps: const DropDownDecoratorProps(
                           dropdownSearchDecoration: InputDecoration(
@@ -254,7 +244,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                           ),
                         ),
                         onChanged: (value) {
-                          controller.itemCodeController.text = value!;
+                          controller.itemCode = value!;
                         },
                         selectedItem: Strings.itemCode,
                       ),

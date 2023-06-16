@@ -2,9 +2,13 @@ import 'dart:convert';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/get_navigation.dart';
+import 'package:get/get_rx/get_rx.dart';
+import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:grain_n_grace/Model/NewSalesOrderModel.dart';
 import 'package:grain_n_grace/Model/ViewSalesOrderModel.dart';
+import 'package:grain_n_grace/Resource/Strings.dart';
 import 'package:intl/intl.dart';
 
 import '../Configs/ApiConfigs.dart';
@@ -16,8 +20,6 @@ class SalesOrderController extends GetxController {
   String selectedDate = '';
   String orderStatus = "";
   TextEditingController dateController = TextEditingController();
-  TextEditingController distributorController = TextEditingController();
-  TextEditingController itemCodeController = TextEditingController();
   TextEditingController itemNameController = TextEditingController();
   TextEditingController quantityController = TextEditingController();
   TextEditingController rateController = TextEditingController();
@@ -28,7 +30,7 @@ class SalesOrderController extends GetxController {
   List<Map<String, dynamic>> items = [];
   RxBool isLoading = false.obs;
 
-  String distributorName = "GNGR0073";
+  String distributorName = "";
   String deliveryStatus = "";
 
   List<SalesData> salesData = <SalesData>[].obs;
@@ -55,14 +57,13 @@ class SalesOrderController extends GetxController {
 
   addItems() {
     Map<String, dynamic> data = {
-      "item_code": itemCodeController.text.trim(),
-      "item_name": itemNameController.text.trim(),
-      "qty": quantityController.text.trim(),
-      "rate": "\$ ${rateController.text.trim()}",
-      "amount": "\$ ${basicAmountController.text.trim()}"
+      "item_code": "$itemCode",
+      "item_name": "${itemNameController.text.trim()}",
+      "qty": "${quantityController.text.trim()}",
+      "rate": "${rateController.text.trim()}",
+      "amount": "${basicAmountController.text.trim()}"
     };
     items.add(data);
-    itemCodeController.clear();
     itemNameController.clear();
     quantityController.clear();
     rateController.clear();
@@ -74,31 +75,15 @@ class SalesOrderController extends GetxController {
       var token = await getSavedObject("token") ?? "";
       var url = ApiConfigs.BASE_URL + ApiEndPoints.createSalesOrder;
       Dio dio = Dio();
-      var body = {
-        {
-          // "naming_series": "SAL-ORD-.YYYY.-",
-          // "delivery_date": selectedDate,
-          // "customer": "GNGE0004",
-          // "secondary_sales_order": "0",
-          // "currency": "USD",
-          // "conversion_rate": "81.788622",
-          // "set_warehouse": "All Warehouses - GGFM",
-          // "cost_center": "CC - K Elangovan - GGFM",
-          // "items": jsonEncode(items),
-          // "total_taxes_and_charges": "\$ ${taxController.text.trim()}",
-          // "grand_total": "\$ ${finalAmountController.text.trim()}",
-          // "order_type": schemeController.text.trim(),
-          "delivery_date": selectedDate,
-          "customer": "GNGE0004",
-          "secondary_sales_order": "0",
-          "items": jsonEncode(items),
-          "total_taxes_and_charges": "\$ ${taxController.text.trim()}",
-          "grand_total": "\$ ${finalAmountController.text.trim()}",
-        }
-      };
-      dio.options.headers["Authorization"] = "Bearer $token";
-      dio.options.headers['Content-Type'] = 'application/json';
-      dio.options.headers["Accept"] = 'application/json';
+      var body = jsonEncode({
+        "delivery_date": "${selectedDate}",
+        "customer": "${distributorName}",
+        "secondary_sales_order": "0",
+        "items": items,
+        "total_taxes_and_charges": "${taxController.text.trim()}",
+        "grand_total": "${finalAmountController.text.trim()}"
+      });
+      dio.options.headers["Authorization"] = "$token";
       var response = await dio.post(url, data: body);
       print(response.data);
       if (response.statusCode == 200) {
@@ -106,19 +91,20 @@ class SalesOrderController extends GetxController {
         dateController.clear();
         finalAmountController.clear();
         schemeController.clear();
-        NewSalesOrder requests = NewSalesOrder.fromJson(response.data);
+        // NewSalesOrder requests = NewSalesOrder.fromJson(response.data);
         Get.back();
       }
     } catch (error) {
       if (error is DioError) {
         DioError e = error;
-        print(e.response!.data);
-        if (e.response!.statusCode == 404) {
+        print(e.response?.data);
+        if (e.response?.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response!.data['message']);
+          showToast(e.response?.data['exception'] ?? "Error occured");
         }
       }
+      print(error.toString());
       throw Exception(error);
     }
     return null;
@@ -135,7 +121,8 @@ class SalesOrderController extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.viewSalesOrder;
       Dio dio = Dio();
       var body = {
-        'filters': '{"customer": "Manoj Traders", "status": "$deliveryStatus"}'
+        'filters':
+            '{"customer": "$distributorName", "status": "$deliveryStatus"}'
       };
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
@@ -146,19 +133,24 @@ class SalesOrderController extends GetxController {
         for (var e in data) {
           i += 1;
           if (i < 5) {
+            print(e);
             SalesData sales = SalesData(
-                amount: e['amount'],
-                customer: e['customer'],
-                customerName: e['customer_name'],
-                itemCode: e['item_code'],
-                itemName: e['item_name'],
-                name: e['name'],
-                qty: e['qty'],
-                rate: e['rate'],
-                status: e['status']);
+                amount: e['basic_amount'].toString(),
+                customer: e['customer'] ?? "",
+                customerName: e['customer_name'] ?? "",
+                itemCode: e['item_code'] ?? "",
+                itemName: e['item_name'] ?? "",
+                name: e['name'] ?? "",
+                qty: e['qty'].toString(),
+                rate: e['rate'].toString(),
+                status: e['status'].toString(),
+                tax: e['tax'].toString(),
+                discount: e['discount_amount'].toString(),
+                finalAmount: e['final_amount'].toString());
             salesData.add(sales);
           }
         }
+        print(i);
         update();
       }
     } catch (error) {

@@ -92,16 +92,14 @@ class PrimaryCustomerListingController extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.viewPrimaryCustomer;
       Dio dio = Dio();
       var body = {
-        'filters': '{"customer_name": "","territory": ""}'
+        'filters': '{"customer_name": "$distibutor_name","territory": "$territory"}'
       };
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
       print(response.data);
       if (response.statusCode == 200) {
         ViewPrimaryCustomerModel requests = ViewPrimaryCustomerModel.fromJson(response.data);
-        for(int i = 43;i<44;i++) {
-          customerList.add(requests.message[i]);
-        }
+        customerList = requests.message;
         isLoading(false);
         update();
       }

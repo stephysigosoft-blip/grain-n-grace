@@ -216,11 +216,11 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                 popupProps: PopupProps.menu(
                                   showSelectedItems: true,
                                   showSearchBox: true,
-                                  textStyle: TextStyle(
-                                      color: colorPrimary.withOpacity(0.7),
-                                      fontSize: 12,
-                                      fontFamily: 'Poppins-Regular',
-                                      fontWeight: FontWeight.bold),
+                                  // textStyle: TextStyle(
+                                  //     color: colorPrimary.withOpacity(0.7),
+                                  //     fontSize: 12,
+                                  //     fontFamily: 'Poppins-Regular',
+                                  //     fontWeight: FontWeight.bold),
                                 ),
                                 items: controller.routeList,
                                 dropdownDecoratorProps: DropDownDecoratorProps(
@@ -279,11 +279,11 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                     popupProps: PopupProps.menu(
                                       showSelectedItems: true,
                                       showSearchBox: true,
-                                      textStyle: TextStyle(
-                                          color: colorPrimary.withOpacity(0.7),
-                                          fontSize: 12,
-                                          fontFamily: 'Poppins-Regular',
-                                          fontWeight: FontWeight.bold),
+                                      // textStyle: TextStyle(
+                                      //     color: colorPrimary.withOpacity(0.7),
+                                      //     fontSize: 12,
+                                      //     fontFamily: 'Poppins-Regular',
+                                      //     fontWeight: FontWeight.bold),
                                     ),
                                     items: controller.distributorList,
                                     dropdownDecoratorProps:
@@ -344,11 +344,11 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                     popupProps: PopupProps.menu(
                                       showSelectedItems: true,
                                       showSearchBox: true,
-                                      textStyle: TextStyle(
-                                          color: colorPrimary.withOpacity(0.7),
-                                          fontSize: 12,
-                                          fontFamily: 'Poppins-Regular',
-                                          fontWeight: FontWeight.bold),
+                                      // textStyle: TextStyle(
+                                      //     color: colorPrimary.withOpacity(0.7),
+                                      //     fontSize: 12,
+                                      //     fontFamily: 'Poppins-Regular',
+                                      //     fontWeight: FontWeight.bold),
                                     ),
                                     items: [
                                       "ECUST0009",

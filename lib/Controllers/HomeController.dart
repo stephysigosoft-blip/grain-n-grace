@@ -8,19 +8,37 @@ import 'package:grain_n_grace/Model/ViewSalesOrderModel.dart';
 import '../Configs/ApiConfigs.dart';
 import '../Utils/InternetAvailability.dart';
 import '../Utils/Utils.dart';
+import 'HelperController.dart';
 
 class HomeController extends GetxController {
   RxString userName = "".obs;
   String payment = "";
   String distributors = "";
+  String distributoroutlet = "";
+  String distributorsales = "";
+
+
   String month = "";
- CollectionchartModel? collectionchart;
+  CollectionchartModel? collectionchart;
   RxBool isLoading = false.obs;
+
+  List<String> customerName = [];
 
   @override
   void onInit() {
     getSavedObject('fullName').then((value) => userName.value = value);
+    assignName();
+    update();
     super.onInit();
+  }
+
+  assignName() async {
+    await Get.put(HelperContrller()).getCustomerName().then((value) {
+      print(value);
+      customerName.addAll(value);
+      print(customerName[0]);
+    });
+    update();
   }
 
   collectionChart() async {

@@ -70,6 +70,7 @@ class PrimaryCustomersListing extends StatelessWidget {
             ],
           ),
           body: Container(
+
               color: bgGray,
               child: GetBuilder<PrimaryCustomerListingController>(
                 init: PrimaryCustomerListingController(),
@@ -79,6 +80,7 @@ class PrimaryCustomersListing extends StatelessWidget {
                       ? const Center(
                           child: CircularProgressIndicator(
                             color: colorPrimary,
+
                           ),
                         )
                       : Column(
@@ -107,11 +109,11 @@ class PrimaryCustomersListing extends StatelessWidget {
                                 popupProps: PopupProps.menu(
                                   showSelectedItems: true,
                                   showSearchBox: true,
-                                  textStyle: TextStyle(
-                                      color: colorPrimary.withOpacity(0.5),
-                                      fontSize: 12,
-                                      fontFamily: 'Poppins-Regular',
-                                      fontWeight: FontWeight.bold),
+                                  // textStyle: TextStyle(
+                                  //     color: colorPrimary.withOpacity(0.5),
+                                  //     fontSize: 12,
+                                  //     fontFamily: 'Poppins-Regular',
+                                  //     fontWeight: FontWeight.bold),
                                 ),
                                 items: controller.distributorsData,
                                 dropdownDecoratorProps: DropDownDecoratorProps(
@@ -163,11 +165,11 @@ class PrimaryCustomersListing extends StatelessWidget {
                                 popupProps: PopupProps.menu(
                                   showSelectedItems: true,
                                   showSearchBox: true,
-                                  textStyle: TextStyle(
-                                      color: colorPrimary.withOpacity(0.5),
-                                      fontSize: 12,
-                                      fontFamily: 'Poppins-Regular',
-                                      fontWeight: FontWeight.bold),
+                                  // textStyle: TextStyle(
+                                  //     color: colorPrimary.withOpacity(0.5),
+                                  //     fontSize: 12,
+                                  //     fontFamily: 'Poppins-Regular',
+                                  //     fontWeight: FontWeight.bold),
                                 ),
                                 items: controller.territoryData,
                                 dropdownDecoratorProps: DropDownDecoratorProps(
