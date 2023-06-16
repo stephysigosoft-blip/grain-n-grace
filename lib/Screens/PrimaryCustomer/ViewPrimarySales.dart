@@ -139,11 +139,11 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                         popupProps: PopupProps.menu(
                           showSelectedItems: true,
                           showSearchBox: true,
-                          textStyle: TextStyle(
-                              color: colorPrimary.withOpacity(0.5),
-                              fontSize: 12,
-                              fontFamily: 'Poppins-Regular',
-                              fontWeight: FontWeight.bold),
+                          // textStyle: TextStyle(
+                          //     color: colorPrimary.withOpacity(0.5),
+                          //     fontSize: 12,
+                          //     fontFamily: 'Poppins-Regular',
+                          //     fontWeight: FontWeight.bold),
                         ),
                         items: controller.customerNameList,
                         dropdownDecoratorProps: DropDownDecoratorProps(
@@ -191,11 +191,11 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                         popupProps: PopupProps.menu(
                           showSelectedItems: true,
                           showSearchBox: false,
-                          textStyle: TextStyle(
-                              color: colorPrimary.withOpacity(0.5),
-                              fontSize: 12,
-                              fontFamily: 'Poppins-Regular',
-                              fontWeight: FontWeight.bold),
+                          // textStyle: TextStyle(
+                          //     color: colorPrimary.withOpacity(0.5),
+                          //     fontSize: 12,
+                          //     fontFamily: 'Poppins-Regular',
+                          //     fontWeight: FontWeight.bold),
                         ),
                         items: const ["Pending", "Confirmed", "Completed"],
                         dropdownDecoratorProps: DropDownDecoratorProps(

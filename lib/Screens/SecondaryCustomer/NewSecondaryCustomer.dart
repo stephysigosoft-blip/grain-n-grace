@@ -91,11 +91,11 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                     popupProps: PopupProps.menu(
                       showSelectedItems: true,
                       showSearchBox: true,
-                      textStyle: TextStyle(
-                          color: colorPrimary.withOpacity(0.7),
-                          fontSize: 12,
-                          fontFamily: 'Poppins-Regular',
-                          fontWeight: FontWeight.bold),
+                      // textStyle: TextStyle(
+                      //     color: colorPrimary.withOpacity(0.7),
+                      //     fontSize: 12,
+                      //     fontFamily: 'Poppins-Regular',
+                      //     fontWeight: FontWeight.bold),
                     ),
                     items: [
                       "Grain N Grace",
@@ -251,11 +251,11 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                     popupProps: PopupProps.menu(
                       showSelectedItems: true,
                       showSearchBox: true,
-                      textStyle: TextStyle(
-                          color: colorPrimary.withOpacity(0.7),
-                          fontSize: 12,
-                          fontFamily: 'Poppins-Regular',
-                          fontWeight: FontWeight.bold),
+                      // textStyle: TextStyle(
+                      //     color: colorPrimary.withOpacity(0.7),
+                      //     fontSize: 12,
+                      //     fontFamily: 'Poppins-Regular',
+                      //     fontWeight: FontWeight.bold),
                     ),
                     items: [
                       "Grain N Grace",
