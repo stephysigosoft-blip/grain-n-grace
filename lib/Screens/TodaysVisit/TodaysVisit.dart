@@ -20,7 +20,6 @@ class TodaysVisit extends StatefulWidget {
 }
 
 class _TodaysVisitState extends State<TodaysVisit> {
-  DateTime _dateTime = DateTime.now();
   bool checkedValue = false;
   bool checkedValue1 = false;
 
@@ -180,6 +179,7 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                         if (value!.isEmpty) {
                                           return "Enter a value";
                                         }
+                                        return null;
                                       },
                                       controller: controller.toWhomController,
                                       decoration: InputDecoration(
@@ -256,6 +256,7 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                   if (value!.isEmpty) {
                                     return "Select a route";
                                   }
+                                  return null;
                                 },
                                 selectedItem: "Route",
                                 onSaved: controller.onDropDownSave),
