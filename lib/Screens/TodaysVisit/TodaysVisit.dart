@@ -20,7 +20,6 @@ class TodaysVisit extends StatefulWidget {
 }
 
 class _TodaysVisitState extends State<TodaysVisit> {
-  DateTime _dateTime = DateTime.now();
   bool checkedValue = false;
   bool checkedValue1 = false;
 
@@ -175,7 +174,14 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                       )),
                                   child: Padding(
                                     padding: const EdgeInsets.only(left: 15),
-                                    child: TextField(
+                                    child: TextFormField(
+                                      validator: (value) {
+                                        if (value!.isEmpty) {
+                                          return "Enter a value";
+                                        }
+                                        return null;
+                                      },
+                                      controller: controller.toWhomController,
                                       decoration: InputDecoration(
                                           border: InputBorder.none,
                                           hintText: "With Whom",
@@ -250,6 +256,7 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                   if (value!.isEmpty) {
                                     return "Select a route";
                                   }
+                                  return null;
                                 },
                                 selectedItem: "Route",
                                 onSaved: controller.onDropDownSave),
@@ -540,11 +547,11 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                           "start_time": DateFormat(
                                                   "yyyy-MM-dd hh:mm:ss")
                                               .format(DateTime.parse(
-                                                  '${DateFormat('yyyy-MM-dd').format(DateTime.now())} ${controller.startTime!.hour}:${controller.startTime!.minute < 10 ? "0${controller.startTime!.minute}" : controller.startTime!.minute}:10.141024')),
+                                                  '${DateFormat('yyyy-MM-dd').format(DateTime.now())} ${controller.startTime!.hour < 10 ? "0${controller.startTime!.hour}" : controller.startTime!.hour}:${controller.startTime!.minute < 10 ? "0${controller.startTime!.minute}" : controller.startTime!.minute}:10.141024')),
                                           "end_time": DateFormat(
                                                   "yyyy-MM-dd hh:mm:ss")
                                               .format(DateTime.parse(
-                                                  '${DateFormat('yyyy-MM-dd').format(DateTime.now())} ${controller.endTime!.hour}:${controller.endTime!.minute < 10 ? "0${controller.endTime!.minute}" : controller.endTime!.minute}:10.141024'))
+                                                  '${DateFormat('yyyy-MM-dd').format(DateTime.now())} ${controller.endTime!.hour < 10 ? "0${controller.endTime!.hour}" : controller.endTime!.hour}:${controller.endTime!.minute < 10 ? "0${controller.endTime!.minute}" : controller.endTime!.minute}:10.141024'))
                                         };
                                         controller
                                             .addDataToTodaysVisitList(data);

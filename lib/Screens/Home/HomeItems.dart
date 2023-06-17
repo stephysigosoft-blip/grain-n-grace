@@ -24,7 +24,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
   @override
   void initState() {
     if (homeController.month.isEmpty) {
-      homeController.month = dropdownValue4;
+      homeController.month = dropdownValue3;
     } else if (homeController.distributors.isEmpty) {}
 
     homeController.collectionChart();
@@ -75,12 +75,9 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
   
   
   
-  String dropdownValue = "All Distributors";
-  String dropdownValue2 = "July";
+ 
   String dropdownValue3 = "All Distributors";
-  String dropdownValue4 = "December";
-  String dropdownValue5 = "July";
-  String dropdownValue6 = "All Distributors";
+  
   TabController? _controller;
 
   @override
@@ -393,8 +390,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                     onChanged: (String? val4) {
                                       // This is called when the user selects an item.
                                       setState(() {
-                                        dropdownValue4 = val4!;
-                                        homeController.month = val4;
+                                        homeController.month = val4!;
                                       });
                                       homeController.collectionChart();
                                     },

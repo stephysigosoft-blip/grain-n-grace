@@ -30,11 +30,13 @@ class ReportController extends GetxController {
       Dio dio = Dio();
       var body = {
         "filters":
-            '{"customer": "${customer}", "from_date":"$fromDate","to_date": "$toData", "item_name": "${itemName}" }'
+            '{"customer":"${customer}","from_date":"$fromDate","to_date":"$toData","item_name":"${itemName}"}'
       };
+      print(body);
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
+        print(response.data);
         DailySalesModel data = DailySalesModel.fromJson(response.data);
         dailySalesList.clear();
         data.message.map((e) => dailySalesList.add(e)).toList();
@@ -59,7 +61,7 @@ class ReportController extends GetxController {
   Future<String> selectMonth(BuildContext context) async {
     DateTime? date = await showDatePicker(
       context: context,
-      initialDate: DateTime.now().subtract(const Duration(days: 1)),
+      initialDate: DateTime.now(),
       firstDate: DateTime(1900),
       lastDate: DateTime.now().add(const Duration(days: 1000)),
     );
@@ -82,6 +84,7 @@ class ReportController extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
+        print(response.data);
         TodaysVisitModel data = TodaysVisitModel.fromJson(response.data);
         todaysVisitList.clear();
         data.message.map((e) => todaysVisitList.add(e)).toList();

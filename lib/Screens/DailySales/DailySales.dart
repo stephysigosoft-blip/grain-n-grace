@@ -1,4 +1,3 @@
-import 'package:dotted_line/dotted_line.dart';
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -23,7 +22,6 @@ class DailySales extends StatefulWidget {
 
 class _DailySalesState extends State<DailySales> {
   bool visible = true;
-  String month_Controller = "01 Jan 2023";
   bool loading = true;
 
   String month = '';
@@ -195,7 +193,7 @@ class _DailySalesState extends State<DailySales> {
                               const BorderRadius.all(Radius.circular(80)),
                           border: Border.all(color: Colors.grey.shade300)),
                       child: DropdownSearch<String>(
-                        popupProps: PopupProps.menu(
+                        popupProps: const PopupProps.menu(
                           showSelectedItems: true,
                           showSearchBox: true,
                           // textStyle: TextStyle(
@@ -250,7 +248,7 @@ class _DailySalesState extends State<DailySales> {
                               const BorderRadius.all(Radius.circular(80)),
                           border: Border.all(color: Colors.grey.shade300)),
                       child: DropdownSearch<String>(
-                        popupProps: PopupProps.menu(
+                        popupProps: const PopupProps.menu(
                           showSelectedItems: true,
                           showSearchBox: true,
                           // textStyle: TextStyle(

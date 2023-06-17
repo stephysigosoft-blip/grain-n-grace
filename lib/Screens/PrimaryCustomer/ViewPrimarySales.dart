@@ -131,7 +131,7 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                               const BorderRadius.all(Radius.circular(80)),
                           border: Border.all(color: Colors.grey.shade300)),
                       child: DropdownSearch<String>(
-                        popupProps: PopupProps.menu(
+                        popupProps: const PopupProps.menu(
                           showSelectedItems: true,
                           showSearchBox: true,
                           // textStyle: TextStyle(
@@ -185,7 +185,7 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                               const BorderRadius.all(Radius.circular(80)),
                           border: Border.all(color: Colors.grey.shade300)),
                       child: DropdownSearch<String>(
-                        popupProps: PopupProps.menu(
+                        popupProps: const PopupProps.menu(
                           showSelectedItems: true,
                           showSearchBox: false,
                           // textStyle: TextStyle(
@@ -720,7 +720,7 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                                 textAlign:
                                                                     TextAlign
                                                                         .start,
-                                                                style: TextStyle(
+                                                                style: const TextStyle(
                                                                     color: Colors
                                                                         .black,
                                                                     fontSize:
@@ -788,7 +788,7 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                                 textAlign:
                                                                     TextAlign
                                                                         .start,
-                                                                style: TextStyle(
+                                                                style: const TextStyle(
                                                                     color: Colors
                                                                         .black,
                                                                     fontSize:
@@ -856,7 +856,7 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                                 textAlign:
                                                                     TextAlign
                                                                         .start,
-                                                                style: TextStyle(
+                                                                style: const TextStyle(
                                                                     color: Colors
                                                                         .black,
                                                                     fontSize:
@@ -990,22 +990,6 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                                     color:
                                                                         colorPrimary)),
                                                             child: TextButton(
-                                                                child: const Text(
-                                                                    Strings
-                                                                        .edit,
-                                                                    textAlign:
-                                                                        TextAlign
-                                                                            .center,
-                                                                    style: TextStyle(
-                                                                        fontSize:
-                                                                            11,
-                                                                        color:
-                                                                            colorPrimary,
-                                                                        fontFamily:
-                                                                            'Poppins-Regular',
-                                                                        fontWeight:
-                                                                            FontWeight
-                                                                                .normal)),
                                                                 style:
                                                                     ButtonStyle(
                                                                         backgroundColor:
@@ -1026,7 +1010,23 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                                                         ))),
                                                                 onPressed: () => {
                                                                       // Navigator.pop(context)
-                                                                    }),
+                                                                    },
+                                                                child: const Text(
+                                                                    Strings
+                                                                        .edit,
+                                                                    textAlign:
+                                                                        TextAlign
+                                                                            .center,
+                                                                    style: TextStyle(
+                                                                        fontSize:
+                                                                            11,
+                                                                        color:
+                                                                            colorPrimary,
+                                                                        fontFamily:
+                                                                            'Poppins-Regular',
+                                                                        fontWeight:
+                                                                            FontWeight
+                                                                                .normal))),
                                                           ),
                                                         ]),
                                                   ],
