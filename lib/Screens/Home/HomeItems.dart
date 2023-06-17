@@ -6,6 +6,7 @@ import 'package:grain_n_grace/Controllers/HomeController.dart';
 import 'package:grain_n_grace/Screens/Home/Barchart.dart';
 import 'package:grain_n_grace/Screens/Home/LineChart.dart';
 import 'package:grain_n_grace/Screens/Home/PieChart.dart';
+import 'package:intl/intl.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 
@@ -20,14 +21,21 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
   HomeController homeController = Get.put(HomeController());
   late TabController tabController;
   String value = "";
+  String distributors = "";
+  String month = "";
+  String payment = "";
+  String distributoroutlet = "";
+  String monthoutlet = "";
+  String distributorsales = "";
+  String salesmonth = "";
+
+  String currentMonth = DateFormat.MMMM().format(DateTime.now());
 
   @override
   void initState() {
-    if (homeController.month.isEmpty) {
-      homeController.month = dropdownValue3;
-    } else if (homeController.distributors.isEmpty) {}
-
-    homeController.collectionChart();
+    homeController.pieChart(distributoroutlet, monthoutlet);
+    homeController.lineChart(distributorsales, salesmonth);
+    homeController.collectionChart(distributors, payment, month);
     super.initState();
     tabController = TabController(
       initialIndex: 0,
@@ -42,11 +50,11 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
 
   void _addressControllerListener() {
     if (tabController.index == 0) {
-      homeController.payment = "cash";
-      homeController.collectionChart();
+      payment = "cash";
+      homeController.collectionChart(distributors, payment, month);
     } else {
-      homeController.payment = "cheque";
-      homeController.collectionChart();
+      payment = "cheque";
+      homeController.collectionChart(distributors, payment, month);
     }
   }
 
@@ -58,7 +66,6 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
 
   LineChartBarData? lineChartBarData;
 
-  
   List<String> list2 = <String>[
     'January',
     'February',
@@ -72,18 +79,13 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
     'November',
     'December',
   ];
-  
-  
-  
- 
-  String dropdownValue3 = "All Distributors";
-  
+
   TabController? _controller;
 
   @override
   Widget build(BuildContext context) {
     return Obx(() => homeController.mainloading.value
-        ? Center(
+        ? const Center(
             child: CircularProgressIndicator(
               color: colorPrimary,
             ),
@@ -157,9 +159,11 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                 padding: const EdgeInsets.only(left: 10),
                                 child: DropdownButton(
                                   // Initial Value
-                                  value:homeController.distributorsales.isEmpty? homeController.customerName[0]:homeController.distributorsales,
+                                  value: distributorsales.isEmpty
+                                      ? homeController.customerName[0]
+                                      : distributorsales,
                                   style: TextStyle(
-                                    overflow: TextOverflow.ellipsis,
+                                      overflow: TextOverflow.ellipsis,
                                       fontFamily: "Poppins-Regular",
                                       fontSize: 12,
                                       color: Colors.grey.shade800),
@@ -183,9 +187,10 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                   onChanged: (String? value) {
                                     // This is called when the user selects an item.
                                     setState(() {
-                                     homeController.distributorsales=value!;
+                                      distributorsales = value!;
                                     });
-                                    homeController.lineChart();
+                                    homeController.lineChart(
+                                        distributorsales, salesmonth);
                                   },
                                   isExpanded: true,
                                   // After selecting the desired option,it will
@@ -206,8 +211,13 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                 padding: const EdgeInsets.only(left: 10),
                                 child: DropdownButton(
                                   // Initial Value
-                                  value: list2[0],
+                                  value: salesmonth.isEmpty
+                                      ? list2.contains(currentMonth)
+                                          ? currentMonth
+                                          : ""
+                                      : salesmonth,
                                   style: TextStyle(
+                                    overflow: TextOverflow.ellipsis,
                                       fontFamily: "Poppins-Regular",
                                       fontSize: 12,
                                       color: Colors.grey.shade800),
@@ -231,9 +241,10 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                   onChanged: (String? val) {
                                     // This is called when the user selects an item.
                                     setState(() {
-                                      homeController.salesmonth= val!;
+                                      salesmonth = val!;
                                     });
-                                    homeController.lineChart();
+                                    homeController.lineChart(
+                                        distributorsales, salesmonth);
                                   },
                                   isExpanded: true,
                                   // After selecting the desired option,it will
@@ -313,10 +324,11 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                 child: DropdownButtonHideUnderline(
                                   child: DropdownButton(
                                     // Initial Value
-                                    value: homeController.distributors.isEmpty
+                                    value: distributors.isEmpty
                                         ? homeController.customerName[0]
-                                        : homeController.distributors,
+                                        : distributors,
                                     style: TextStyle(
+                                       overflow: TextOverflow.ellipsis,
                                         fontFamily: "Poppins-Regular",
                                         fontSize: 12,
                                         color: Colors.grey.shade800),
@@ -340,9 +352,10 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                     onChanged: (String? value3) {
                                       // This is called when the user selects an item.
                                       setState(() {
-                                        homeController.distributors = value3!;
+                                        distributors = value3!;
                                       });
-                                      homeController.collectionChart();
+                                      homeController.collectionChart(
+                                          distributors, payment, month);
                                     },
                                     isExpanded: true,
                                     // After selecting the desired option,it will
@@ -365,8 +378,9 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                 child: DropdownButtonHideUnderline(
                                   child: DropdownButton(
                                     // Initial Value
-                                    value: list2[0],
+                                    value: month.isEmpty ? currentMonth : month,
                                     style: TextStyle(
+                                       overflow: TextOverflow.ellipsis,
                                         fontFamily: "Poppins-Regular",
                                         fontSize: 12,
                                         color: Colors.grey.shade800),
@@ -390,9 +404,10 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                     onChanged: (String? val4) {
                                       // This is called when the user selects an item.
                                       setState(() {
-                                        homeController.month = val4!;
+                                        month = val4!;
                                       });
-                                      homeController.collectionChart();
+                                      homeController.collectionChart(
+                                          distributors, payment, month);
                                     },
                                     isExpanded: true,
                                     // After selecting the desired option,it will
@@ -525,10 +540,11 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                 child: DropdownButtonHideUnderline(
                                   child: DropdownButton(
                                     // Initial Value
-                                    value:  homeController.distributoroutlet.isEmpty
+                                    value: distributoroutlet.isEmpty
                                         ? homeController.customerName[0]
-                                        : homeController.distributoroutlet,
-                                    style: TextStyle(
+                                        : distributoroutlet,
+                                    style: TextStyle( 
+                                       overflow: TextOverflow.ellipsis,
                                         fontFamily: "Poppins-Regular",
                                         fontSize: 12,
                                         color: Colors.grey.shade800),
@@ -553,9 +569,10 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                     onChanged: (String? value6) {
                                       // This is called when the user selects an item.
                                       setState(() {
-                                        homeController.distributoroutlet = value6!;
+                                        distributoroutlet = value6!;
                                       });
-                                      homeController.pieChart();
+                                      homeController.pieChart(
+                                          distributoroutlet, monthoutlet);
                                     },
                                     isExpanded: true,
                                     // After selecting the desired option,it will
@@ -578,8 +595,13 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                 child: DropdownButtonHideUnderline(
                                   child: DropdownButton(
                                     // Initial Value
-                                    value: list2[0],
+                                    value: monthoutlet.isEmpty
+                                        ? list2.contains(currentMonth)
+                                            ? currentMonth
+                                            : ""
+                                        : monthoutlet,
                                     style: TextStyle(
+                                       overflow: TextOverflow.ellipsis,
                                         fontFamily: "Poppins-Regular",
                                         fontSize: 12,
                                         color: Colors.grey.shade800),
@@ -603,9 +625,10 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                     onChanged: (String? val5) {
                                       // This is called when the user selects an item.
                                       setState(() {
-                                        homeController.monthoutlet=val5!;
+                                        monthoutlet = val5!;
                                       });
-                                      homeController.pieChart();
+                                      homeController.pieChart(
+                                          distributoroutlet, monthoutlet);
                                     },
                                     isExpanded: true,
                                     // After selecting the desired option,it will
