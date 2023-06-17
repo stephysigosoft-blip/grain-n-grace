@@ -6,7 +6,6 @@ import 'package:grain_n_grace/Controllers/HomeController.dart';
 import 'package:grain_n_grace/Screens/Home/Barchart.dart';
 import 'package:grain_n_grace/Screens/Home/LineChart.dart';
 import 'package:grain_n_grace/Screens/Home/PieChart.dart';
-import 'package:intl/intl.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 
@@ -73,8 +72,6 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
     'November',
     'December',
   ];
-  String currentMonth = DateFormat.MMMM().format(DateTime.now());
-
   
   
   
@@ -209,7 +206,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                 padding: const EdgeInsets.only(left: 10),
                                 child: DropdownButton(
                                   // Initial Value
-                                  value:homeController.salesmonth.isEmpty ? list2.contains(currentMonth) ? currentMonth : "" :  homeController.salesmonth,
+                                  value: list2[0],
                                   style: TextStyle(
                                       fontFamily: "Poppins-Regular",
                                       fontSize: 12,
@@ -368,7 +365,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                 child: DropdownButtonHideUnderline(
                                   child: DropdownButton(
                                     // Initial Value
-                                    value: homeController.month.isEmpty ? list2.contains(currentMonth) ? currentMonth : "" :  homeController.month,
+                                    value: list2[0],
                                     style: TextStyle(
                                         fontFamily: "Poppins-Regular",
                                         fontSize: 12,
@@ -581,7 +578,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                 child: DropdownButtonHideUnderline(
                                   child: DropdownButton(
                                     // Initial Value
-                                    value:homeController.monthoutlet.isEmpty ? list2.contains(currentMonth) ? currentMonth : "" :  homeController.monthoutlet,
+                                    value: list2[0],
                                     style: TextStyle(
                                         fontFamily: "Poppins-Regular",
                                         fontSize: 12,
