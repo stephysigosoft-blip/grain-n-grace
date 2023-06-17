@@ -94,12 +94,18 @@ class PrimaryCustomerListingController extends GetxController {
       var body = {
         'filters': '{"customer_name": "$distibutor_name","territory": "$territory"}'
       };
+      // var body = {
+      //   'filters': '{"customer_name": "","territory": ""}'
+      // };
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
       print(response.data);
       if (response.statusCode == 200) {
         ViewPrimaryCustomerModel requests = ViewPrimaryCustomerModel.fromJson(response.data);
         customerList = requests.message;
+        // for(int i =40;i<41;i++){
+        //   customerList.add(requests.message[i]);
+        // }
         isLoading(false);
         update();
       }
