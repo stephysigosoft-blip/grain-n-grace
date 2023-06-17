@@ -16,6 +16,7 @@ class EmployeeController extends GetxController {
   RxBool joint = false.obs;
   TextEditingController startTimeController = TextEditingController();
   TextEditingController endTimeController = TextEditingController();
+  TextEditingController toWhomController = TextEditingController();
   String route = "";
   String primaryCustomer = "";
   String secondaryCustomer = '';
