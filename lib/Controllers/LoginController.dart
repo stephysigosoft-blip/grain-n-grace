@@ -51,6 +51,7 @@ class LoginController extends GetxController {
         if (result.statusCode == 200) {
           await savename('fullName', result.data['full_name']);
           await savename('token', 'token b93a3c6496ca9e6:a7e092cb7bfeb90');
+          await savename('employeeCode', userNameController.text.trim());
           userNameController.clear();
           passwordController.clear();
           Get.offAll(() => const Home());
