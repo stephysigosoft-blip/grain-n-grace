@@ -6,6 +6,7 @@ import 'package:grain_n_grace/Controllers/HomeController.dart';
 import 'package:grain_n_grace/Screens/Home/Barchart.dart';
 import 'package:grain_n_grace/Screens/Home/LineChart.dart';
 import 'package:grain_n_grace/Screens/Home/PieChart.dart';
+import 'package:intl/intl.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 
@@ -24,7 +25,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
   @override
   void initState() {
     if (homeController.month.isEmpty) {
-      homeController.month = dropdownValue4;
+      homeController.month = dropdownValue3;
     } else if (homeController.distributors.isEmpty) {}
 
     homeController.collectionChart();
@@ -72,15 +73,14 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
     'November',
     'December',
   ];
+  String currentMonth = DateFormat.MMMM().format(DateTime.now());
+
   
   
   
-  String dropdownValue = "All Distributors";
-  String dropdownValue2 = "July";
+ 
   String dropdownValue3 = "All Distributors";
-  String dropdownValue4 = "December";
-  String dropdownValue5 = "July";
-  String dropdownValue6 = "All Distributors";
+  
   TabController? _controller;
 
   @override
@@ -209,7 +209,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                 padding: const EdgeInsets.only(left: 10),
                                 child: DropdownButton(
                                   // Initial Value
-                                  value: list2[0],
+                                  value:homeController.salesmonth.isEmpty ? list2.contains(currentMonth) ? currentMonth : "" :  homeController.salesmonth,
                                   style: TextStyle(
                                       fontFamily: "Poppins-Regular",
                                       fontSize: 12,
@@ -368,7 +368,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                 child: DropdownButtonHideUnderline(
                                   child: DropdownButton(
                                     // Initial Value
-                                    value: list2[0],
+                                    value: homeController.month.isEmpty ? list2.contains(currentMonth) ? currentMonth : "" :  homeController.month,
                                     style: TextStyle(
                                         fontFamily: "Poppins-Regular",
                                         fontSize: 12,
@@ -393,8 +393,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                     onChanged: (String? val4) {
                                       // This is called when the user selects an item.
                                       setState(() {
-                                        dropdownValue4 = val4!;
-                                        homeController.month = val4;
+                                        homeController.month = val4!;
                                       });
                                       homeController.collectionChart();
                                     },
@@ -582,7 +581,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                 child: DropdownButtonHideUnderline(
                                   child: DropdownButton(
                                     // Initial Value
-                                    value: list2[0],
+                                    value:homeController.monthoutlet.isEmpty ? list2.contains(currentMonth) ? currentMonth : "" :  homeController.monthoutlet,
                                     style: TextStyle(
                                         fontFamily: "Poppins-Regular",
                                         fontSize: 12,
