@@ -94,4 +94,8 @@ class ApiEndPoints {
   static String createTodayVisit = "resource/Todays Visit";
   static String getRoutes = "resource/Route";
   static String getItem = "resource/Item";
+  static String piechart = "method/secondary_sales_invoice";
+  static String linechart = "method/sales_invoice";
+
+
 }

@@ -1,19 +1,11 @@
 import 'package:dotted_line/dotted_line.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/animation.dart';
-import 'package:flutter/cupertino.dart';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/src/foundation/key.dart';
-import 'package:flutter/src/widgets/container.dart';
-import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/HomeController.dart';
 import 'package:grain_n_grace/Screens/Home/Barchart.dart';
 import 'package:grain_n_grace/Screens/Home/LineChart.dart';
 import 'package:grain_n_grace/Screens/Home/PieChart.dart';
-
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 
@@ -27,11 +19,12 @@ class HomeItems extends StatefulWidget {
 class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
   HomeController homeController = Get.put(HomeController());
   late TabController tabController;
+  String value = "";
 
   @override
   void initState() {
     if (homeController.month.isEmpty) {
-      homeController.month = dropdownValue4;
+      homeController.month = dropdownValue3;
     } else if (homeController.distributors.isEmpty) {}
 
     homeController.collectionChart();
@@ -80,44 +73,16 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
     'December',
   ];
   
-  List<String> list4 = <String>[
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'November',
-    'December',
-  ];
-  List<String> list5 = <String>[
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'November',
-    'December',
-  ];
   
-  String dropdownValue = "All Distributors";
-  String dropdownValue2 = "July";
+  
+ 
   String dropdownValue3 = "All Distributors";
-  String dropdownValue4 = "December";
-  String dropdownValue5 = "July";
-  String dropdownValue6 = "All Distributors";
+  
   TabController? _controller;
 
   @override
   Widget build(BuildContext context) {
-    return Obx(() => homeController.isLoading.value
+    return Obx(() => homeController.mainloading.value
         ? Center(
             child: CircularProgressIndicator(
               color: colorPrimary,
@@ -194,6 +159,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                   // Initial Value
                                   value:homeController.distributorsales.isEmpty? homeController.customerName[0]:homeController.distributorsales,
                                   style: TextStyle(
+                                    overflow: TextOverflow.ellipsis,
                                       fontFamily: "Poppins-Regular",
                                       fontSize: 12,
                                       color: Colors.grey.shade800),
@@ -219,6 +185,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                     setState(() {
                                      homeController.distributorsales=value!;
                                     });
+                                    homeController.lineChart();
                                   },
                                   isExpanded: true,
                                   // After selecting the desired option,it will
@@ -239,7 +206,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                 padding: const EdgeInsets.only(left: 10),
                                 child: DropdownButton(
                                   // Initial Value
-                                  value: dropdownValue2,
+                                  value: list2[0],
                                   style: TextStyle(
                                       fontFamily: "Poppins-Regular",
                                       fontSize: 12,
@@ -264,8 +231,9 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                   onChanged: (String? val) {
                                     // This is called when the user selects an item.
                                     setState(() {
-                                      dropdownValue2 = val!;
+                                      homeController.salesmonth= val!;
                                     });
+                                    homeController.lineChart();
                                   },
                                   isExpanded: true,
                                   // After selecting the desired option,it will
@@ -397,7 +365,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                 child: DropdownButtonHideUnderline(
                                   child: DropdownButton(
                                     // Initial Value
-                                    value: dropdownValue4,
+                                    value: list2[0],
                                     style: TextStyle(
                                         fontFamily: "Poppins-Regular",
                                         fontSize: 12,
@@ -410,7 +378,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                           Icons.keyboard_arrow_down,
                                           size: 20,
                                         )),
-                                    items: list4.map<DropdownMenuItem<String>>(
+                                    items: list2.map<DropdownMenuItem<String>>(
                                         (String val4) {
                                       return DropdownMenuItem<String>(
                                         value: val4,
@@ -422,8 +390,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                     onChanged: (String? val4) {
                                       // This is called when the user selects an item.
                                       setState(() {
-                                        dropdownValue4 = val4!;
-                                        homeController.month = val4;
+                                        homeController.month = val4!;
                                       });
                                       homeController.collectionChart();
                                     },
@@ -588,6 +555,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                       setState(() {
                                         homeController.distributoroutlet = value6!;
                                       });
+                                      homeController.pieChart();
                                     },
                                     isExpanded: true,
                                     // After selecting the desired option,it will
@@ -610,7 +578,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                 child: DropdownButtonHideUnderline(
                                   child: DropdownButton(
                                     // Initial Value
-                                    value: dropdownValue5,
+                                    value: list2[0],
                                     style: TextStyle(
                                         fontFamily: "Poppins-Regular",
                                         fontSize: 12,
@@ -623,7 +591,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                           Icons.keyboard_arrow_down,
                                           size: 20,
                                         )),
-                                    items: list5.map<DropdownMenuItem<String>>(
+                                    items: list2.map<DropdownMenuItem<String>>(
                                         (String val5) {
                                       return DropdownMenuItem<String>(
                                         value: val5,
@@ -635,8 +603,9 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                     onChanged: (String? val5) {
                                       // This is called when the user selects an item.
                                       setState(() {
-                                        dropdownValue5 = val5!;
+                                        homeController.monthoutlet=val5!;
                                       });
+                                      homeController.pieChart();
                                     },
                                     isExpanded: true,
                                     // After selecting the desired option,it will

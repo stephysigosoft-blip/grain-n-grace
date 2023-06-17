@@ -4,10 +4,14 @@
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_core/get_core.dart';
+import 'package:get/get_navigation/get_navigation.dart';
+import 'package:grain_n_grace/Utils/Utils.dart';
 
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../Widgets/MySeperator.dart';
+import 'EditPrimaryCustomer.dart';
 
 const Duration _kExpand = Duration(milliseconds: 200);
 
@@ -30,7 +34,7 @@ class ExpansionTileCustom extends StatefulWidget {
   /// Creates a single-line [ListTile] with a trailing button that expands or collapses
   /// the tile to reveal or hide the [children]. The [initiallyExpanded] property must
   /// be non-null
-  const ExpansionTileCustom({
+    ExpansionTileCustom({
     Key? key,
     this.headerBackgroundColor,
     this.leading,
@@ -41,6 +45,7 @@ class ExpansionTileCustom extends StatefulWidget {
     this.children = const <Widget>[],
     this.trailing,
     this.initiallyExpanded = false,
+     this.editClick,
   })  : assert(initiallyExpanded != null),
         super(key: key);
 
@@ -48,7 +53,7 @@ class ExpansionTileCustom extends StatefulWidget {
   ///
   /// Typically a [CircleAvatar] widget.
   final Widget? leading;
-
+    VoidCallback? editClick;
   /// The primary content of the list item.
   ///
   /// Typically a [Text] widget.
@@ -245,8 +250,10 @@ class _ExpansionTileCustomState extends State<ExpansionTileCustom>
                         )
                     ),
                     onPressed: () => {
+                     widget.editClick!()
+                   }
                       // Navigator.pop(context)
-                    }
+
                 ),
               ),]),
               ClipRect(
