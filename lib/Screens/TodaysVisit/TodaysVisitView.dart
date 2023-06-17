@@ -26,22 +26,6 @@ class _TodaysVisitView extends State<TodaysVisitView> {
   bool loading = true;
 
   String month = '';
-  Future<void> _selectMonth(BuildContext context) async {
-    final DateTime? d = await showDatePicker(
-      context: context,
-      initialDate: DateTime.now().subtract(Duration(days: 1)),
-      firstDate: DateTime(1900),
-      lastDate: DateTime.now().add(Duration(days: 1000)),
-    );
-    if (d != null)
-      // ignore: curly_braces_in_flow_control_structures
-      setState(() {
-        month = DateFormat('yyyy-MM-dd').format(d);
-        // // _dateOfRegistration = new DateFormat.yMMMMd("en_US").format(d);
-        // month_Controller = DateFormat('dd MMM yyyy').format(d);
-        print(month);
-      });
-  }
 
   @override
   Widget build(BuildContext context) {

@@ -61,7 +61,7 @@ class ReportController extends GetxController {
   Future<String> selectMonth(BuildContext context) async {
     DateTime? date = await showDatePicker(
       context: context,
-      initialDate: DateTime.now().subtract(const Duration(days: 1)),
+      initialDate: DateTime.now(),
       firstDate: DateTime(1900),
       lastDate: DateTime.now().add(const Duration(days: 1000)),
     );
