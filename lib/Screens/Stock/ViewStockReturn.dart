@@ -2,19 +2,17 @@
 
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
-import 'package:grain_n_grace/Screens/PrimaryCustomer/Person.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
+import 'package:grain_n_grace/Screens/PrimaryCustomer/Person.dart';
+
 import '../../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
-
 import '../Notifications/NotificationsListing.dart';
 import '../PrimaryCustomer/ExpansionTileCustom.dart';
-import '../Widgets/GradientButton.dart';
 import '../Widgets/MySeperator.dart';
 
 class ViewStockReturn extends StatefulWidget {
@@ -230,8 +228,6 @@ class _ViewStockReturnState extends State<ViewStockReturn> {
                                   // } else {
                                   //   visible = true;
                                   // }
-                                  final DateFormat formatter =
-                                      DateFormat('dd MMM yyy');
                                   // final String bookingDateFormated =
                                   // formatter.format(previousPrescriptionsList[index].createdAt);
                                   return ExpansionTileCustom(

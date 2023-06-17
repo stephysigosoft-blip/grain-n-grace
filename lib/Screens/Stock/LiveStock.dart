@@ -1,25 +1,15 @@
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/get_navigation.dart';
+import 'package:sizer/sizer.dart';
+
 import 'package:grain_n_grace/Controllers/SalesOrderController.dart';
 import 'package:grain_n_grace/Resource/Strings.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/Person.dart';
-import 'package:intl/intl.dart';
-import 'package:sizer/sizer.dart';
 
-import '../../../Resource/Strings.dart';
 import '../../Controllers/HelperController.dart';
-import '../../Resource/Strings.dart';
-import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
-
 import '../Notifications/NotificationsListing.dart';
-import '../PrimaryCustomer/ExpansionTileCustom.dart';
-import '../Widgets/GradientButton.dart';
-import '../Widgets/MySeperator.dart';
 
 class LiveStock extends StatefulWidget {
   const LiveStock({Key? key}) : super(key: key);
@@ -118,7 +108,7 @@ class _LiveStockState extends State<LiveStock> {
                               const BorderRadius.all(Radius.circular(80)),
                           border: Border.all(color: Colors.grey.shade300)),
                       child: DropdownSearch<String>(
-                        popupProps: PopupProps.menu(
+                        popupProps: const PopupProps.menu(
                           showSelectedItems: true,
                           showSearchBox: true,
                           // textStyle: TextStyle(

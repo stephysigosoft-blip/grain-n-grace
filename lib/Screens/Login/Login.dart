@@ -132,7 +132,8 @@ class _LoginState extends State<Login> {
                         BaseUrlConfig config = BaseUrlConfig(newValue!);
                         config.saveBaseUrl();
                         ApiConfigs.BASE_URL = config.baseUrl;
-                        await savename("companyname", newValue);
+                        print(config.companyName);
+                        await savename("companyname", config.companyName);
                         setState(() {});
                       },
                     ),

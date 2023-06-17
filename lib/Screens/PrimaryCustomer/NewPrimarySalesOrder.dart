@@ -156,7 +156,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                           }
                           return null;
                         },
-                        popupProps: PopupProps.menu(
+                        popupProps: const PopupProps.menu(
                           showSelectedItems: true,
                           showSearchBox: true,
                           // textStyle: TextStyle(
@@ -213,7 +213,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                           }
                           return null;
                         },
-                        popupProps: PopupProps.menu(
+                        popupProps: const PopupProps.menu(
                           showSelectedItems: true,
                           showSearchBox: true,
                           // textStyle: TextStyle(
