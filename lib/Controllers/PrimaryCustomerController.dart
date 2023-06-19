@@ -351,7 +351,7 @@ class PrimaryCustomerController extends GetxController {
 
       Dio dio = new Dio();
       dio.options.headers["Authorization"] = "$token";
-      Response response = await dio.post(
+      Response response = await dio.put(
         url,
         options: Options(headers: {
           HttpHeaders.contentTypeHeader: "application/json",
