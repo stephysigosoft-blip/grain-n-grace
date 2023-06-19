@@ -24,6 +24,7 @@ class EmployeeController extends GetxController {
   TimeOfDay? endTime;
 
   List<String> distributorList = [];
+  List<String> secondaryCustomerList = [];
   List<String> routeList = [];
   @override
   void dispose() {

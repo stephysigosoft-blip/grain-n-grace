@@ -77,6 +77,9 @@ class _TodaysVisitState extends State<TodaysVisit> {
                 await Get.put(HelperContrller())
                     .getRoutes()
                     .then((value) => state.controller?.routeList.addAll(value));
+                await Get.put(HelperContrller()).getSecondaryCustomer().then(
+                    (value) =>
+                        state.controller?.secondaryCustomerList.addAll(value));
               },
               builder: (controller) {
                 return SizedBox(
@@ -357,12 +360,7 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                       //     fontFamily: 'Poppins-Regular',
                                       //     fontWeight: FontWeight.bold),
                                     ),
-                                    items: [
-                                      "ECUST0009",
-                                      "ECUST0010",
-                                      "ECUST0011",
-                                      "ECUST0012"
-                                    ],
+                                    items: controller.secondaryCustomerList,
                                     validator: (value) {
                                       if (value!.isEmpty) {
                                         return "Select secondary customer";
