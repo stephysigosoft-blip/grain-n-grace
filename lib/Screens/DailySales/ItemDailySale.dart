@@ -4,8 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:grain_n_grace/Model/DailySalesModel.dart';
 
 import '../../Resource/Strings.dart';
-import '../../Resource/colors.dart';
-import '../../Utils/GeneralDateFormat.dart';
 
 class ItemDailySale extends StatelessWidget {
   final DailySalesData data;

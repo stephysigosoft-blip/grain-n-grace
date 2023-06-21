@@ -42,8 +42,8 @@ class Message {
     });
 
     factory Message.fromJson(Map<String, dynamic> json) => Message(
-        customer: json["customer"],
-        customerName: json["customer_name"],
+        customer: json["customer"]??"",
+        customerName: json["customer_name"]??"",
         postingDate: DateTime.parse(json["posting_date"]),
         paidAmount: json["paid_amount"],
         mode: json["mode"],

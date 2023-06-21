@@ -38,6 +38,7 @@ class Message {
   dynamic mobileNo;
   dynamic route;
   dynamic emailId;
+  dynamic image;
 
   Message({
     required this.name,
@@ -52,6 +53,7 @@ class Message {
     required this.mobileNo,
     required this.route,
     required this.emailId,
+    required this.image
   });
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
@@ -67,6 +69,7 @@ class Message {
     mobileNo: json["mobile_no"],
     route: json["route"],
     emailId: json["email_id"],
+    image: json["image"]
   );
 
   Map<String, dynamic> toJson() => {
@@ -82,5 +85,6 @@ class Message {
     "mobile_no": mobileNo,
     "route": route,
     "email_id": emailId,
+    "image": image
   };
 }

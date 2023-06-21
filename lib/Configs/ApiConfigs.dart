@@ -7,7 +7,8 @@ enum BaseUrl {
 
 abstract class BaseUrlConfig {
   late String baseUrl;
-  saveBaseUrl();
+  late String companyName;
+  void saveBaseUrl();
   factory BaseUrlConfig(BaseUrl url) {
     switch (url) {
       case BaseUrl.grainAndGrace:
@@ -39,13 +40,21 @@ class GrainAndGrace implements BaseUrlConfig {
   String get baseUrl => "https://fim.grainngrace.co/api/";
 
   @override
+  saveBaseUrl() async {
+    await savename('baseUrl', "https://fim.grainngrace.co/api/");
+  }
+
+  @override
+  String get companyName => "Grain and Grace";
+
+  @override
   set baseUrl(String baseUrl) {
     baseUrl = "https://fim.grainngrace.co/api/";
   }
 
   @override
-  saveBaseUrl() async {
-    await savename('baseUrl', "https://fim.grainngrace.co/api/");
+  set companyName(String companyName) {
+    companyName = "Grain and Grace";
   }
 }
 
@@ -54,13 +63,21 @@ class MatrixIndia implements BaseUrlConfig {
   String get baseUrl => 'https://arouat.matrixindia.net.in/api/';
 
   @override
-  set baseUrl(String baseUrl) {
-    baseUrl = 'https://arouat.matrixindia.net.in/api/';
-  }
+  String get companyName => "Matrix India";
 
   @override
   saveBaseUrl() async {
     await savename('baseUrl', 'https://arouat.matrixindia.net.in/api/');
+  }
+
+  @override
+  set baseUrl(String _baseUrl) {
+    baseUrl = 'https://arouat.matrixindia.net.in/api/';
+  }
+
+  @override
+  set companyName(String _companyName) {
+    companyName = "Matrix India";
   }
 }
 
@@ -94,4 +111,7 @@ class ApiEndPoints {
   static String createTodayVisit = "resource/Todays Visit";
   static String getRoutes = "resource/Route";
   static String getItem = "resource/Item";
+  static String piechart = "method/secondary_sales_invoice";
+  static String linechart = "method/sales_invoice";
+  static String getSecondaryCustomer = "resource/End Customer";
 }

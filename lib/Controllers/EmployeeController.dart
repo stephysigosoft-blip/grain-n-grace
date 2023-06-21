@@ -16,6 +16,7 @@ class EmployeeController extends GetxController {
   RxBool joint = false.obs;
   TextEditingController startTimeController = TextEditingController();
   TextEditingController endTimeController = TextEditingController();
+  TextEditingController toWhomController = TextEditingController();
   String route = "";
   String primaryCustomer = "";
   String secondaryCustomer = '';
@@ -23,6 +24,7 @@ class EmployeeController extends GetxController {
   TimeOfDay? endTime;
 
   List<String> distributorList = [];
+  List<String> secondaryCustomerList = [];
   List<String> routeList = [];
   @override
   void dispose() {
