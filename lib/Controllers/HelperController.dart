@@ -12,8 +12,8 @@ class HelperContrller extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getDistributors;
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
-      var response =
-          await dio.get(url, queryParameters: {"fields": '["name"]'});
+      var response = await dio.get(url,
+          queryParameters: {"fields": '["name"]', "limit_page_length": "500"});
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
         distributorList.clear();
@@ -33,8 +33,8 @@ class HelperContrller extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getRoutes;
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
-      var response =
-          await dio.get(url, queryParameters: {"fields": '["name"]'});
+      var response = await dio.get(url,
+          queryParameters: {"fields": '["name"]', "limit_page_length": "500"});
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
         routeList.clear();
@@ -54,8 +54,10 @@ class HelperContrller extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getItem;
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
-      var response =
-          await dio.get(url, queryParameters: {'fields': '["item_code"]'});
+      var response = await dio.get(url, queryParameters: {
+        'fields': '["item_code"]',
+        "limit_page_length": "500"
+      });
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
         itemCodeList.clear();
@@ -75,8 +77,10 @@ class HelperContrller extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getItem;
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
-      var response =
-          await dio.get(url, queryParameters: {"fields": '["item_name"]'});
+      var response = await dio.get(url, queryParameters: {
+        "fields": '["item_name"]',
+        "limit_page_length": "500"
+      });
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
         itemName.clear();
@@ -96,12 +100,36 @@ class HelperContrller extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getDistributors;
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
-      var response =
-          await dio.get(url, queryParameters: {"fields": '["customer_name"]'});
+      var response = await dio.get(url, queryParameters: {
+        "fields": '["customer_name"]',
+        "limit_page_length": "500"
+      });
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
         customerList.clear();
         jsonData.map((e) => customerList.add(e['customer_name'])).toList();
+      }
+      return customerList;
+    } catch (error) {
+      showErrorMessage(error);
+      rethrow;
+    }
+  }
+
+  Future<List<String>> getSecondaryCustomer() async {
+    List<String> customerList = [];
+    try {
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.getSecondaryCustomer;
+      Dio dio = Dio();
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url,
+          queryParameters: {"fields": '["name"]', "limit_page_length": "500"});
+      print(response.data);
+      List<dynamic> jsonData = response.data['data'];
+      if (response.statusCode == 200) {
+        customerList.clear();
+        jsonData.map((e) => customerList.add(e['name'])).toList();
       }
       return customerList;
     } catch (error) {

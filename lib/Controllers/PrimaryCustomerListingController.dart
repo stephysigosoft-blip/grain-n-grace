@@ -2,7 +2,6 @@ import 'package:dio/dio.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:get/state_manager.dart';
 
-
 import '../Configs/ApiConfigs.dart';
 import '../Model/DistributorModel.dart';
 import '../Model/TerritoryModel.dart';
@@ -22,9 +21,9 @@ class PrimaryCustomerListingController extends GetxController {
   void onInit() {
     // TODO: implement onInit
     super.onInit();
-      getDistributors();
-
+    getDistributors();
   }
+
   Future<void> getDistributors() async {
     try {
       isLoading(true);
@@ -33,11 +32,14 @@ class PrimaryCustomerListingController extends GetxController {
       Dio dio = new Dio();
       dio.options.headers["Authorization"] = "$token";
       print(url);
-      Response response = await dio.get(url,queryParameters:{"fields": '["customer_name"]'});
+      Response response = await dio.get(url, queryParameters: {
+        "fields": '["customer_name"]',
+        "limit_page_length": "500"
+      });
       DistributorModel requests = DistributorModel.fromJson(response.data);
 
       if (response.statusCode == 200) {
-        for(int i=0;i<requests.data.length;i++) {
+        for (int i = 0; i < requests.data.length; i++) {
           distributorsData.add(requests.data.elementAt(i).customerName);
         }
         distibutor_name = distributorsData.first;
@@ -53,7 +55,6 @@ class PrimaryCustomerListingController extends GetxController {
   }
 
   Future<void> getTerritoryData() async {
-
     try {
       isLoading(true);
 
@@ -62,16 +63,17 @@ class PrimaryCustomerListingController extends GetxController {
       Dio dio = new Dio();
       dio.options.headers["Authorization"] = "$token";
       print(url);
-      Response response = await dio.get(url,queryParameters:{"fields": '["name"]'});
+      Response response = await dio.get(url,
+          queryParameters: {"fields": '["name"]', "limit_page_length": "500"});
       DropDownModel requests = DropDownModel.fromJson(response.data);
 
       if (response.statusCode == 200) {
-        for(int i=0;i<requests.data.length;i++) {
+        for (int i = 0; i < requests.data.length; i++) {
           territoryData.add(requests.data.elementAt(i).name);
         }
-          territory = territoryData.first;
-          update();
-          viewPrimaryCustomers();
+        territory = territoryData.first;
+        update();
+        viewPrimaryCustomers();
         isLoading(false);
       } else {
         isLoading(false);
@@ -88,11 +90,12 @@ class PrimaryCustomerListingController extends GetxController {
       isLoading(true);
       customerList.clear();
       var token = await getSavedObject("token") ?? "";
-      print(distibutor_name+" "+territory);
+      print(distibutor_name + " " + territory);
       var url = ApiConfigs.BASE_URL + ApiEndPoints.viewPrimaryCustomer;
       Dio dio = Dio();
       var body = {
-        'filters': '{"customer_name": "$distibutor_name","territory": "$territory"}'
+        'filters':
+            '{"customer_name": "$distibutor_name","territory": "$territory"}'
       };
       // var body = {
       //   'filters': '{"customer_name": "","territory": ""}'
@@ -101,7 +104,8 @@ class PrimaryCustomerListingController extends GetxController {
       var response = await dio.get(url, queryParameters: body);
       print(response.data);
       if (response.statusCode == 200) {
-        ViewPrimaryCustomerModel requests = ViewPrimaryCustomerModel.fromJson(response.data);
+        ViewPrimaryCustomerModel requests =
+            ViewPrimaryCustomerModel.fromJson(response.data);
         customerList = requests.message;
         // for(int i =40;i<41;i++){
         //   customerList.add(requests.message[i]);
@@ -125,5 +129,4 @@ class PrimaryCustomerListingController extends GetxController {
     }
     return null;
   }
-
 }

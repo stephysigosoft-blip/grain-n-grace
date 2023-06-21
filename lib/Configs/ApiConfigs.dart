@@ -113,4 +113,5 @@ class ApiEndPoints {
   static String getItem = "resource/Item";
   static String piechart = "method/secondary_sales_invoice";
   static String linechart = "method/sales_invoice";
+  static String getSecondaryCustomer = "resource/End Customer";
 }
