@@ -1,15 +1,24 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:grain_n_grace/Utils/InternetAvailability.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 
-class NoInternetConnection extends StatelessWidget {
+class NoInternetConnection extends StatefulWidget {
   const NoInternetConnection({Key? key}) : super(key: key);
 
+  @override
+  State<NoInternetConnection> createState() => _NoInternetConnectionState();
+}
+
+class _NoInternetConnectionState extends State<NoInternetConnection> {
   @override
   Widget build(BuildContext context) {
     return Sizer(
@@ -70,20 +79,32 @@ class NoInternetConnection extends StatelessWidget {
               SizedBox(
                 height: 90,
               ),
-              Container(
-                margin: EdgeInsets.symmetric(horizontal: 15),
-                width: MediaQuery.of(context).size.width,
-                height: 40,
-                decoration: BoxDecoration(
-                    color: colorPrimary,
-                    borderRadius: BorderRadius.circular(100)),
-                child: Center(
-                  child: Text(
-                    Strings.tryagain,
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontFamily: "Poppins-Regular",
-                        fontWeight: FontWeight.bold),
+              InkWell(
+                onTap: () {
+                  InternetAvailability().then((intenet) {
+                    if (intenet) {
+                      Get.back();
+                      setState(() {});
+                    } else {
+                      connectivityDialog(context);
+                    }
+                  });
+                },
+                child: Container(
+                  margin: EdgeInsets.symmetric(horizontal: 15),
+                  width: MediaQuery.of(context).size.width,
+                  height: 40,
+                  decoration: BoxDecoration(
+                      color: colorPrimary,
+                      borderRadius: BorderRadius.circular(100)),
+                  child: Center(
+                    child: Text(
+                      Strings.tryagain,
+                      style: TextStyle(
+                          color: Colors.white,
+                          fontFamily: "Poppins-Regular",
+                          fontWeight: FontWeight.bold),
+                    ),
                   ),
                 ),
               )
@@ -93,4 +114,41 @@ class NoInternetConnection extends StatelessWidget {
       ),
     );
   }
+
+void connectivityDialog(BuildContext context) {
+  showDialog(
+    context: context,
+    barrierDismissible: true,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        title: Text("No connection"),
+        content: Text(
+          "Please check your internet connectivity",
+          style: TextStyle(
+            color: Colors.black,
+            fontFamily: 'Poppins-Regular',
+            fontSize: 12,
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+            child: Text(
+              "OK",
+              style: TextStyle(
+                color: Colors.black,
+                fontFamily: 'Poppins-Regular',
+                fontSize: 13,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ],
+      );
+    },
+  );
+}
+
 }
