@@ -11,6 +11,12 @@ class LineGraph extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     HomeController homeController= Get.put(HomeController());
+    List<FlSpot>flspots = [];
+    for(int i=0;i<homeController.lineChartList.length;i++){
+      double x_value = i+1;
+      double y_value = homeController.lineChartList[0].message[i].grandTotal/1000000;
+      flspots.add(FlSpot(x_value,y_value));
+    }
     return Obx(
             () => homeController.dataloading.value
                 ? Center(
@@ -22,7 +28,8 @@ class LineGraph extends StatelessWidget {
         margin: EdgeInsets.symmetric(horizontal: 10),
         width: MediaQuery.of(context).size.width,
         height: 90,
-        child: LineChart(LineChartData(
+        child: LineChart(
+            LineChartData(
           titlesData: FlTitlesData(
             show: false,
             bottomTitles: AxisTitles(
@@ -44,22 +51,25 @@ class LineGraph extends StatelessWidget {
           maxX: 12.5,
           minY: -3,
           maxY: 6,
+
           lineBarsData: [
             LineChartBarData(
-              spots: [
-                FlSpot(0, 1),
-                FlSpot(1.1, 2.2),
-                FlSpot(2.2, 3),
-                FlSpot(4, 4),
-                FlSpot(5, 5),
-                FlSpot(6, 6),
-                FlSpot(7, 3),
-                FlSpot(8, 4),
-                FlSpot(9, 2),
-                FlSpot(10, 4),
-                FlSpot(11, 5),
-                FlSpot(12.5, 2)
-              ],
+              spots: flspots,
+              // [
+
+                // FlSpot(0, 1),
+                // FlSpot(1.1, 2.2),
+                // FlSpot(2.2, 3),
+                // FlSpot(4, 4),
+                // FlSpot(5, 5),
+                // FlSpot(6, 6),
+                // FlSpot(7, 3),
+                // FlSpot(8, 4),
+                // FlSpot(9, 2),
+                // FlSpot(10, 4),
+                // FlSpot(11, 5),
+                // FlSpot(12.5, 2)
+              // ],
               isCurved: true,
               color: colorPrimary,
               barWidth: -1,
