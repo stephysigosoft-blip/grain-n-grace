@@ -11,6 +11,7 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Controllers/HomeController.dart';
+import 'package:grain_n_grace/Controllers/InternetController.dart';
 import 'package:grain_n_grace/Screens/Home/NavigationDrawer/ChefItems.dart';
 import 'package:grain_n_grace/Screens/Home/NavigationDrawer/CompetitorItems.dart';
 import 'package:grain_n_grace/Screens/Home/NavigationDrawer/EmployeeItems.dart';
@@ -36,10 +37,13 @@ class Home extends StatefulWidget {
   @override
   State<Home> createState() => _HomeState();
 }
+  NetworkController networkController = Get.put(NetworkController());
 
 class _HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) {
+    NetworkController networkController = Get.put(NetworkController());
+
     return Sizer(
       builder: (context, orientation, deviceType) => Scaffold(
           appBar: AppBar(
