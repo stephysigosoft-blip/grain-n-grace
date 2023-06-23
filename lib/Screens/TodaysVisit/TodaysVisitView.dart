@@ -4,12 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Resource/Strings.dart';
 import 'package:grain_n_grace/Screens/TodaysVisit/CustomTodaysList.dart';
+import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Controllers/ReportController.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
+import '../Pdf Viewer/PdfViewer.dart';
 import '../Widgets/GradientButton.dart';
 
 class TodaysVisitView extends StatefulWidget {
@@ -245,7 +247,26 @@ class _TodaysVisitView extends State<TodaysVisitView> {
                           alignment: Alignment.topRight,
                           margin: EdgeInsets.only(right: 10),
                           child: InkWell(
-                            onTap: () {},
+                            onTap: () async {
+                              var data = await controller.downloadPdf(
+                                  controller.todaysVisitList,
+                                  title: <String>[
+                                    'Date',
+                                    'Route',
+                                    'Primary Customers',
+                                    'Secondary Customer',
+                                    'Start Time',
+                                    'End Time'
+                                  ]);
+                              if (data.isNotEmpty) {
+                                Get.to(() => PdfPreviewPage(
+                                      title: "Todays Visit",
+                                      dataList: data,
+                                    ));
+                              } else {
+                                showToast("Error creating pdf");
+                              }
+                            },
                             overlayColor:
                                 MaterialStateProperty.all(Colors.grey),
                             child: Container(
@@ -674,142 +695,134 @@ class _TodaysVisitView extends State<TodaysVisitView> {
                                                 title: Column(
                                                   // crossAxisAlignment: CrossAxisAlignment.start,
                                                   children: [
-                                                SizedBox(
-                                                  height: 10,
-                                                ),
-                                                Container(
-                                                  padding: EdgeInsets.only(
-                                                      left: 10,
-                                                      right: 10,
-                                                      bottom: 0),
-                                                  child: Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .spaceBetween,
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      Expanded(
-                                                        flex: 4,
-                                                        child: Text(
-                                                            Strings.date,
-                                                            style: TextStyle(
-                                                                color: Colors
-                                                                    .grey
-                                                                    .shade600,
-                                                                fontSize:
-                                                                    13,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .normal,
-                                                                fontFamily:
-                                                                    "Poppins-Regular")),
+                                                    SizedBox(height: 10),
+                                                    Container(
+                                                      padding: EdgeInsets.only(
+                                                          left: 10,
+                                                          right: 10,
+                                                          bottom: 0),
+                                                      child: Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceBetween,
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          Expanded(
+                                                            flex: 4,
+                                                            child: Text(
+                                                                Strings.date,
+                                                                style: TextStyle(
+                                                                    color: Colors
+                                                                        .grey
+                                                                        .shade600,
+                                                                    fontSize:
+                                                                        13,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .normal,
+                                                                    fontFamily:
+                                                                        "Poppins-Regular")),
+                                                          ),
+                                                          Text(" : ",
+                                                              style: TextStyle(
+                                                                  color: Colors
+                                                                      .black,
+                                                                  fontSize: 13,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .normal,
+                                                                  fontFamily:
+                                                                      "Poppins-Regular")),
+                                                          SizedBox(width: 5),
+                                                          Expanded(
+                                                            flex: 3,
+                                                            child: Text(
+                                                                DateFormat(
+                                                                        'dd MMM yyyy')
+                                                                    .format(
+                                                                        todayVisit
+                                                                            .date),
+                                                                textAlign:
+                                                                    TextAlign
+                                                                        .start,
+                                                                style: TextStyle(
+                                                                    color:
+                                                                        Colors
+                                                                            .black,
+                                                                    fontSize:
+                                                                        13,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .bold,
+                                                                    fontFamily:
+                                                                        "Poppins-Regular")),
+                                                          ),
+                                                        ],
                                                       ),
-                                                      Text(" : ",
-                                                          style: TextStyle(
-                                                              color: Colors
-                                                                  .black,
-                                                              fontSize: 13,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .normal,
-                                                              fontFamily:
-                                                                  "Poppins-Regular")),
-                                                      SizedBox(
-                                                        width: 5,
-                                                      ),
-                                                      Expanded(
-                                                        flex: 3,
-                                                        child: Text(
-                                                            DateFormat(
-                                                                    'dd MMM yyyy')
-                                                                .format(
-                                                                    todayVisit
-                                                                        .date),
-                                                            textAlign:
-                                                                TextAlign
-                                                                    .start,
-                                                            style: TextStyle(
-                                                                color:
-                                                                    Colors
+                                                    ),
+                                                    SizedBox(height: 10),
+                                                    Container(
+                                                      padding: EdgeInsets.only(
+                                                          left: 10,
+                                                          right: 10,
+                                                          bottom: 0),
+                                                      child: Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceBetween,
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          Expanded(
+                                                            flex: 4,
+                                                            child: Text(
+                                                                Strings.route,
+                                                                style: TextStyle(
+                                                                    color: Colors
+                                                                        .grey
+                                                                        .shade600,
+                                                                    fontSize:
+                                                                        13,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .normal,
+                                                                    fontFamily:
+                                                                        "Poppins-Regular")),
+                                                          ),
+                                                          Text(" : ",
+                                                              style: TextStyle(
+                                                                  color: Colors
+                                                                      .black,
+                                                                  fontSize: 13,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .normal,
+                                                                  fontFamily:
+                                                                      "Poppins-Regular")),
+                                                          SizedBox(width: 5),
+                                                          Expanded(
+                                                            flex: 3,
+                                                            child: Text(todayVisit.route,
+                                                                textAlign:
+                                                                    TextAlign
+                                                                        .start,
+                                                                style: TextStyle(
+                                                                    color: Colors
                                                                         .black,
-                                                                fontSize:
-                                                                    13,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .bold,
-                                                                fontFamily:
-                                                                    "Poppins-Regular")),
+                                                                    fontSize:
+                                                                        13,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .bold,
+                                                                    fontFamily:
+                                                                        "Poppins-Regular")),
+                                                          ),
+                                                        ],
                                                       ),
-                                                    ],
-                                                  ),
-                                                ),
-                                                SizedBox(
-                                                  height: 10,
-                                                ),
-                                                Container(
-                                                  padding: EdgeInsets.only(
-                                                      left: 10,
-                                                      right: 10,
-                                                      bottom: 0),
-                                                  child: Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .spaceBetween,
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      Expanded(
-                                                        flex: 4,
-                                                        child: Text(
-                                                            Strings.route,
-                                                            style: TextStyle(
-                                                                color: Colors
-                                                                    .grey
-                                                                    .shade600,
-                                                                fontSize:
-                                                                    13,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .normal,
-                                                                fontFamily:
-                                                                    "Poppins-Regular")),
-                                                      ),
-                                                      Text(" : ",
-                                                          style: TextStyle(
-                                                              color: Colors
-                                                                  .black,
-                                                              fontSize: 13,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .normal,
-                                                              fontFamily:
-                                                                  "Poppins-Regular")),
-                                                      SizedBox(
-                                                        width: 5,
-                                                      ),
-                                                      Expanded(
-                                                        flex: 3,
-                                                        child: Text(todayVisit.route,
-                                                            textAlign:
-                                                                TextAlign
-                                                                    .start,
-                                                            style: TextStyle(
-                                                                color: Colors
-                                                                    .black,
-                                                                fontSize:
-                                                                    13,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .bold,
-                                                                fontFamily:
-                                                                    "Poppins-Regular")),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
+                                                    ),
                                                   ],
                                                 ))
                                           ],
