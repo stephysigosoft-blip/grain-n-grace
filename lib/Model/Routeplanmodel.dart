@@ -9,14 +9,14 @@ RouteplanModel routeplanModelFromJson(String str) => RouteplanModel.fromJson(jso
 String routeplanModelToJson(RouteplanModel data) => json.encode(data.toJson());
 
 class RouteplanModel {
-    List<Message> message;
+    List<RoutPlan> message;
 
     RouteplanModel({
         required this.message,
     });
 
     factory RouteplanModel.fromJson(Map<String, dynamic> json) => RouteplanModel(
-        message: List<Message>.from(json["message"].map((x) => Message.fromJson(x))),
+        message: List<RoutPlan>.from(json["message"].map((x) => RoutPlan.fromJson(x))),
     );
 
     Map<String, dynamic> toJson() => {
@@ -24,7 +24,7 @@ class RouteplanModel {
     };
 }
 
-class Message {
+class RoutPlan {
     String routePlanName;
     String nameOfAssociative;
     DateTime fromDate;
@@ -32,7 +32,7 @@ class Message {
     DateTime createdDate;
     List<RoutePlan> routePlan;
 
-    Message({
+    RoutPlan({
         required this.routePlanName,
         required this.nameOfAssociative,
         required this.fromDate,
@@ -41,7 +41,7 @@ class Message {
         required this.routePlan,
     });
 
-    factory Message.fromJson(Map<String, dynamic> json) => Message(
+    factory RoutPlan.fromJson(Map<String, dynamic> json) => RoutPlan(
         routePlanName: json["route_plan_name"],
         nameOfAssociative: json["name_of_associative"],
         fromDate: DateTime.parse(json["from_date"]),
