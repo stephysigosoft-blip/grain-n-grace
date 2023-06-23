@@ -122,8 +122,9 @@ class SalesOrderController extends GetxController {
       Dio dio = Dio();
       var body = {
         'filters':
-            '{"customer": "$distributorName", "status": "$deliveryStatus"}'
+            '{"customer_name": "$distributorName", "status": "$deliveryStatus"}'
       };
+      print(body);
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
@@ -133,7 +134,6 @@ class SalesOrderController extends GetxController {
         for (var e in data) {
           i += 1;
           if (i < 5) {
-            print(e);
             SalesData sales = SalesData(
                 amount: e['basic_amount'].toString(),
                 customer: e['customer'] ?? "",

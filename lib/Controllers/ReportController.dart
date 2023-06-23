@@ -107,4 +107,39 @@ class ReportController extends GetxController {
     }
     return null;
   }
+
+  downloadPdf(List<dynamic> itemList, {List<String> title = const <String>[]}) {
+    List<List<String>> dataList = [];
+    if (itemList.isNotEmpty) {
+      dataList.addAll([title]);
+      List<String> data = [];
+      for (var e in itemList) {
+        print(e);
+        data.addAll(getListItems(e));
+      }
+      dataList.addAll([data]);
+    }
+    print(dataList.toString());
+    return dataList;
+  }
+}
+
+List<String> getListItems(data) {
+  List<String> item = [];
+  switch (data.runtimeType) {
+    case TodayVisitData:
+      item.add(DateFormat('dd MMM yyyy').format(data.date));
+      item.add(data.route);
+      item.add(data.customer);
+      item.add(data.endcustomer);
+      item.add(DateFormat('hh:mm a').format(data.starttime));
+      item.add(DateFormat('hh:mm a').format(data.starttime));
+      break;
+    case DailySalesData:
+      item.add(data.itemCode);
+      item.add(data.itemName);
+      item.add(data.qty);
+      break;
+  }
+  return item;
 }

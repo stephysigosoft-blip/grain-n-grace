@@ -9,7 +9,9 @@ import 'package:sizer/sizer.dart';
 import '../../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 
+import '../../Utils/Utils.dart';
 import '../Notifications/NotificationsListing.dart';
+import '../Pdf Viewer/PdfViewer.dart';
 import '../Widgets/GradientButton.dart';
 import 'ItemDailySale.dart';
 
@@ -298,7 +300,23 @@ class _DailySalesState extends State<DailySales> {
                           alignment: Alignment.topRight,
                           margin: const EdgeInsets.only(right: 10),
                           child: InkWell(
-                            onTap: () {},
+                            onTap: () async {
+                              var data = await controller.downloadPdf(
+                                  controller.dailySalesList,
+                                  title: <String>[
+                                    'Item Code',
+                                    'Item Name',
+                                    'Quantity',
+                                  ]);
+                              if (data.isNotEmpty) {
+                                Get.to(() => PdfPreviewPage(
+                                      title: "Todays Visit",
+                                      dataList: data,
+                                    ));
+                              } else {
+                                showToast("Error creating pdf");
+                              }
+                            },
                             overlayColor:
                                 MaterialStateProperty.all(Colors.grey),
                             child: Container(
