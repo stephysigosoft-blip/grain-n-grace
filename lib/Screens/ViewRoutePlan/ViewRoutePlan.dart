@@ -12,6 +12,7 @@ import 'package:sizer/sizer.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
+import 'RoutePlan.dart';
 
 class ViewRRoutePlan extends StatelessWidget {
    ViewRRoutePlan({Key? key}) : super(key: key);
@@ -62,194 +63,16 @@ class ViewRRoutePlan extends StatelessWidget {
         ),
         body: Obx(
             () => routeplanController.isLoading.value
-                ? Center(
+                ? const Center(
                     child: CircularProgressIndicator(
                       color: colorPrimary,
                     ),
                   )
-                :Container(
-          width: MediaQuery.of(context).size.width,
-          height: MediaQuery.of(context).size.height,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              SizedBox(
-                height: 10,
-              ),
-              Container(
-                height: 335,
-                margin: EdgeInsets.symmetric(horizontal: 15),
-                width: MediaQuery.of(context).size.width,
-                decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(10)),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(
-                      height: 10,
-                    ),
-                    Container(
-                      margin: EdgeInsets.symmetric(horizontal: 10),
-                      child: Row(
-                        children: [
-                          RichText(
-                              text: TextSpan(
-                                  text: "Name Of Associate",
-                                  style: TextStyle(
-                                      fontFamily: "Poppins-Regular",
-                                      color: Colors.grey.shade700,
-                                      fontSize: 13),
-                                  children: [
-                                TextSpan(
-                                  text: "         :",
-                                  style: TextStyle(
-                                      fontFamily: "Poppins-Regular",
-                                      color: Colors.grey.shade700,
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                              ])),
-                          SizedBox(
-                            width: 15,
-                          ),
-                          Text(
-                            "Assosciate A",
-                            style: TextStyle(
-                                fontFamily: "Poppins-Regular",
-                                color: Colors.grey.shade700,
-                                fontSize: 13,
-                                fontWeight: FontWeight.bold),
-                          )
-                        ],
-                      ),
-                    ),
-                    SizedBox(
-                      height: 10,
-                    ),
-                    Container(
-                      margin: EdgeInsets.symmetric(horizontal: 10),
-                      child: Row(
-                        children: [
-                          RichText(
-                              text: TextSpan(
-                                  text: "From Date",
-                                  style: TextStyle(
-                                      fontFamily: "Poppins-Regular",
-                                      color: Colors.grey.shade700,
-                                      fontSize: 13),
-                                  children: [
-                                TextSpan(
-                                  text: "                          :",
-                                  style: TextStyle(
-                                      fontFamily: "Poppins-Regular",
-                                      color: Colors.grey.shade700,
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                              ])),
-                          SizedBox(
-                            width: 15,
-                          ),
-                          Text(
-                            "6 July 2022",
-                            style: TextStyle(
-                                fontFamily: "Poppins-Regular",
-                                color: Colors.grey.shade700,
-                                fontSize: 13,
-                                fontWeight: FontWeight.bold),
-                          )
-                        ],
-                      ),
-                    ),
-                    SizedBox(
-                      height: 10,
-                    ),
-                    Container(
-                      margin: EdgeInsets.symmetric(horizontal: 10),
-                      child: Row(
-                        children: [
-                          RichText(
-                              text: TextSpan(
-                                  text: "To Date",
-                                  style: TextStyle(
-                                      fontFamily: "Poppins-Regular",
-                                      color: Colors.grey.shade700,
-                                      fontSize: 13),
-                                  children: [
-                                TextSpan(
-                                  text: "                               :",
-                                  style: TextStyle(
-                                      fontFamily: "Poppins-Regular",
-                                      color: Colors.grey.shade700,
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                              ])),
-                          SizedBox(
-                            width: 15,
-                          ),
-                          Text(
-                            "11 July 2022",
-                            style: TextStyle(
-                                fontFamily: "Poppins-Regular",
-                                color: Colors.grey.shade700,
-                                fontSize: 13,
-                                fontWeight: FontWeight.bold),
-                          )
-                        ],
-                      ),
-                    ),
-                    SizedBox(
-                      height: 10,
-                    ),
-                    Container(
-                      margin: EdgeInsets.symmetric(horizontal: 10),
-                      child: Row(
-                        children: [
-                          RichText(
-                              text: TextSpan(
-                                  text: "Created Date",
-                                  style: TextStyle(
-                                      fontFamily: "Poppins-Regular",
-                                      color: Colors.grey.shade700,
-                                      fontSize: 13),
-                                  children: [
-                                TextSpan(
-                                  text: "                    :",
-                                  style: TextStyle(
-                                      fontFamily: "Poppins-Regular",
-                                      color: Colors.grey.shade700,
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                              ])),
-                          SizedBox(
-                            width: 15,
-                          ),
-                          Text(
-                            "6 July 2022",
-                            style: TextStyle(
-                                fontFamily: "Poppins-Regular",
-                                color: Colors.grey.shade700,
-                                fontSize: 13,
-                                fontWeight: FontWeight.bold),
-                          )
-                        ],
-                      ),
-                    ),
-                    SizedBox(
-                      height: 20,
-                    ),
-                    CustomRouts()
-                  ],
-                ),
-              )
-            ],
-          ),
-        ),
-      ),
-      )
-    );
-  }
-}
+                :ListView.builder(
+        itemCount: 1,
+        itemBuilder: (context, index) {
+          return route();
+           }
+        ))));
+          }
+          }
