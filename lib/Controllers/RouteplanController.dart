@@ -14,10 +14,7 @@ class RouteplanController extends GetxController {
     super.onInit();
     routeplan();
   }
-  List<Message> routeList = [];
-    List<RoutePlan> routePlan = [];
-
-
+  List<RoutPlan>routeList = [];
 
 
   routeplan() async {
@@ -35,7 +32,6 @@ class RouteplanController extends GetxController {
       if (response.statusCode == 200) {
         RouteplanModel data = RouteplanModel.fromJson(response.data);
         routeList=data.message;
-        routePlan=data.message[0].routePlan;
       }
     } catch (error) {
       if (error is DioError) {
