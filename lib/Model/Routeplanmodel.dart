@@ -9,105 +9,74 @@ RouteplanModel routeplanModelFromJson(String str) => RouteplanModel.fromJson(jso
 String routeplanModelToJson(RouteplanModel data) => json.encode(data.toJson());
 
 class RouteplanModel {
-    List<Datum>? data;
+    List<Message> message;
 
     RouteplanModel({
-        this.data,
+        required this.message,
     });
 
     factory RouteplanModel.fromJson(Map<String, dynamic> json) => RouteplanModel(
-        data: json["data"] == null ? [] : List<Datum>.from(json["data"]!.map((x) => Datum.fromJson(x))),
+        message: List<Message>.from(json["message"].map((x) => Message.fromJson(x))),
     );
 
     Map<String, dynamic> toJson() => {
-        "data": data == null ? [] : List<dynamic>.from(data!.map((x) => x.toJson())),
+        "message": List<dynamic>.from(message.map((x) => x.toJson())),
     };
 }
 
-class Datum {
-    String? name;
-    DateTime? creation;
-    DateTime? modified;
-    String? modifiedBy;
-    String? owner;
-    int? docstatus;
-    dynamic parent;
-    dynamic parentfield;
-    dynamic parenttype;
-    int? idx;
-    String? nameOfAssociative;
-    DateTime? fromDate;
-    DateTime? createdDate;
-    String? employeeName;
-    DateTime? toDate;
-    dynamic userTags;
-    dynamic comments;
-    dynamic assign;
-    dynamic likedBy;
+class Message {
+    String routePlanName;
+    String nameOfAssociative;
+    DateTime fromDate;
+    DateTime toDate;
+    DateTime createdDate;
+    List<RoutePlan> routePlan;
 
-    Datum({
-        this.name,
-        this.creation,
-        this.modified,
-        this.modifiedBy,
-        this.owner,
-        this.docstatus,
-        this.parent,
-        this.parentfield,
-        this.parenttype,
-        this.idx,
-        this.nameOfAssociative,
-        this.fromDate,
-        this.createdDate,
-        this.employeeName,
-        this.toDate,
-        this.userTags,
-        this.comments,
-        this.assign,
-        this.likedBy,
+    Message({
+        required this.routePlanName,
+        required this.nameOfAssociative,
+        required this.fromDate,
+        required this.toDate,
+        required this.createdDate,
+        required this.routePlan,
     });
 
-    factory Datum.fromJson(Map<String, dynamic> json) => Datum(
-        name: json["name"],
-        creation: json["creation"] == null ? null : DateTime.parse(json["creation"]),
-        modified: json["modified"] == null ? null : DateTime.parse(json["modified"]),
-        modifiedBy: json["modified_by"],
-        owner: json["owner"],
-        docstatus: json["docstatus"],
-        parent: json["parent"],
-        parentfield: json["parentfield"],
-        parenttype: json["parenttype"],
-        idx: json["idx"],
+    factory Message.fromJson(Map<String, dynamic> json) => Message(
+        routePlanName: json["route_plan_name"],
         nameOfAssociative: json["name_of_associative"],
-        fromDate: json["from_date"] == null ? null : DateTime.parse(json["from_date"]),
-        createdDate: json["created_date"] == null ? null : DateTime.parse(json["created_date"]),
-        employeeName: json["employee_name"],
-        toDate: json["to_date"] == null ? null : DateTime.parse(json["to_date"]),
-        userTags: json["_user_tags"],
-        comments: json["_comments"],
-        assign: json["_assign"],
-        likedBy: json["_liked_by"],
+        fromDate: DateTime.parse(json["from_date"]),
+        toDate: DateTime.parse(json["to_date"]),
+        createdDate: DateTime.parse(json["created_date"]),
+        routePlan: List<RoutePlan>.from(json["route_plan"].map((x) => RoutePlan.fromJson(x))),
     );
 
     Map<String, dynamic> toJson() => {
-        "name": name,
-        "creation": creation?.toIso8601String(),
-        "modified": modified?.toIso8601String(),
-        "modified_by": modifiedBy,
-        "owner": owner,
-        "docstatus": docstatus,
-        "parent": parent,
-        "parentfield": parentfield,
-        "parenttype": parenttype,
-        "idx": idx,
+        "route_plan_name": routePlanName,
         "name_of_associative": nameOfAssociative,
-        "from_date": "${fromDate!.year.toString().padLeft(4, '0')}-${fromDate!.month.toString().padLeft(2, '0')}-${fromDate!.day.toString().padLeft(2, '0')}",
-        "created_date": "${createdDate!.year.toString().padLeft(4, '0')}-${createdDate!.month.toString().padLeft(2, '0')}-${createdDate!.day.toString().padLeft(2, '0')}",
-        "employee_name": employeeName,
-        "to_date": "${toDate!.year.toString().padLeft(4, '0')}-${toDate!.month.toString().padLeft(2, '0')}-${toDate!.day.toString().padLeft(2, '0')}",
-        "_user_tags": userTags,
-        "_comments": comments,
-        "_assign": assign,
-        "_liked_by": likedBy,
+        "from_date": "${fromDate.year.toString().padLeft(4, '0')}-${fromDate.month.toString().padLeft(2, '0')}-${fromDate.day.toString().padLeft(2, '0')}",
+        "to_date": "${toDate.year.toString().padLeft(4, '0')}-${toDate.month.toString().padLeft(2, '0')}-${toDate.day.toString().padLeft(2, '0')}",
+        "created_date": "${createdDate.year.toString().padLeft(4, '0')}-${createdDate.month.toString().padLeft(2, '0')}-${createdDate.day.toString().padLeft(2, '0')}",
+        "route_plan": List<dynamic>.from(routePlan.map((x) => x.toJson())),
     };
 }
+
+class RoutePlan {
+    DateTime date;
+    String route;
+
+    RoutePlan({
+        required this.date,
+        required this.route,
+    });
+
+    factory RoutePlan.fromJson(Map<String, dynamic> json) => RoutePlan(
+        date: DateTime.parse(json["date"]),
+        route: json["route"],
+    );
+
+    Map<String, dynamic> toJson() => {
+        "date": "${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}",
+        "route": route,
+    };
+}
+

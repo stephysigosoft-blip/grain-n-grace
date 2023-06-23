@@ -23,6 +23,7 @@ class HomeController extends GetxController {
   RxBool mainloading = false.obs;
 
   List<String> customerName = [];
+  List<LineChartModel> lineChartList = [];
 
   @override
   void onInit() {
@@ -124,7 +125,8 @@ class HomeController extends GetxController {
               distributorsales == "All Distributors" ? bodys : body);
       if (response.statusCode == 200) {
         LineChartModel data = LineChartModel.fromJson(response.data);
-        print(response.data);
+        lineChartList.add(data);
+        // print(response.data);
       }
     } catch (error) {
       if (error is DioError) {
