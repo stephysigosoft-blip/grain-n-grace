@@ -1,0 +1,465 @@
+import 'package:flutter/material.dart';
+
+import 'package:grain_n_grace/Model/ViewSalesOrderModel.dart';
+
+import '../../Resource/Strings.dart';
+import '../../Resource/colors.dart';
+import '../PaymentView/CustomList.dart';
+import '../Widgets/MySeperator.dart';
+
+class SalesOrderItem extends StatelessWidget {
+  final SalesData salesData;
+  const SalesOrderItem({
+    Key? key,
+    required this.salesData,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return ExpansionTileCustom(
+        headerBackgroundColor: Colors.white,
+        iconColor: Colors.black,
+        title: Column(
+          children: [
+            const SizedBox(
+              height: 15,
+            ),
+            Container(
+              padding: const EdgeInsets.only(left: 10, right: 10, bottom: 0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    flex: 4,
+                    child: Text(Strings.item_code,
+                        style: TextStyle(
+                            color: Colors.grey.shade600,
+                            fontSize: 13,
+                            fontWeight: FontWeight.normal,
+                            fontFamily: "Poppins-Regular")),
+                  ),
+                  const Text(" : ",
+                      style: TextStyle(
+                          color: Colors.black,
+                          fontSize: 13,
+                          fontWeight: FontWeight.normal,
+                          fontFamily: "Poppins-Regular")),
+                  const SizedBox(
+                    width: 5,
+                  ),
+                  Expanded(
+                    flex: 3,
+                    child: Text(salesData.itemCode,
+                        textAlign: TextAlign.start,
+                        style: const TextStyle(
+                            color: Colors.black,
+                            fontSize: 13,
+                            fontWeight: FontWeight.bold,
+                            fontFamily: "Poppins-Regular")),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(
+              height: 10,
+            ),
+            Container(
+              padding: const EdgeInsets.only(left: 10, right: 10, bottom: 0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    flex: 4,
+                    child: Text(Strings.item_name,
+                        style: TextStyle(
+                            color: Colors.grey.shade600,
+                            fontSize: 13,
+                            fontWeight: FontWeight.normal,
+                            fontFamily: "Poppins-Regular")),
+                  ),
+                  const Text(" : ",
+                      style: TextStyle(
+                          color: Colors.black,
+                          fontSize: 13,
+                          fontWeight: FontWeight.normal,
+                          fontFamily: "Poppins-Regular")),
+                  const SizedBox(
+                    width: 5,
+                  ),
+                  Expanded(
+                    flex: 3,
+                    child: Text(salesData.itemName,
+                        textAlign: TextAlign.start,
+                        style: const TextStyle(
+                            color: Colors.black,
+                            fontSize: 13,
+                            fontWeight: FontWeight.bold,
+                            fontFamily: "Poppins-Regular")),
+                  ),
+                ],
+              ),
+            ),
+
+            // MySeparator(
+            //   color: lineColor,
+            //   height: 1,
+            // ),
+          ],
+        ),
+        children: [
+          Container(
+            alignment: Alignment.topLeft,
+            color: Colors.white,
+            padding: const EdgeInsets.only(bottom: 10, top: 10),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  padding:
+                      const EdgeInsets.only(left: 10, right: 10, bottom: 0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        flex: 1,
+                        child: Text(Strings.quantity,
+                            style: TextStyle(
+                                color: Colors.grey.shade600,
+                                fontSize: 13,
+                                fontWeight: FontWeight.normal,
+                                fontFamily: "Poppins-Regular")),
+                      ),
+                      const Text(" : ",
+                          style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 13,
+                              fontWeight: FontWeight.normal,
+                              fontFamily: "Poppins-Regular")),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      Expanded(
+                        flex: 1,
+                        child: Text(salesData.qty.toString(),
+                            textAlign: TextAlign.start,
+                            style: const TextStyle(
+                                color: Colors.black,
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                                fontFamily: "Poppins-Regular")),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(
+                  height: 15,
+                ),
+                Container(
+                  padding:
+                      const EdgeInsets.only(left: 10, right: 10, bottom: 0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        flex: 1,
+                        child: Text(Strings.rate,
+                            style: TextStyle(
+                                color: Colors.grey.shade600,
+                                fontSize: 13,
+                                fontWeight: FontWeight.normal,
+                                fontFamily: "Poppins-Regular")),
+                      ),
+                      const Text(" : ",
+                          style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 13,
+                              fontWeight: FontWeight.normal,
+                              fontFamily: "Poppins-Regular")),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      Expanded(
+                        flex: 1,
+                        child: Text("₹${salesData.rate.toString()}",
+                            textAlign: TextAlign.start,
+                            style: const TextStyle(
+                                color: Colors.black,
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                                fontFamily: "Poppins-Regular")),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(
+                  height: 15,
+                ),
+                Container(
+                  padding:
+                      const EdgeInsets.only(left: 10, right: 10, bottom: 0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        flex: 1,
+                        child: Text(Strings.basic_amount,
+                            style: TextStyle(
+                                color: Colors.grey.shade600,
+                                fontSize: 13,
+                                fontWeight: FontWeight.normal,
+                                fontFamily: "Poppins-Regular")),
+                      ),
+                      const Text(" : ",
+                          style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 13,
+                              fontWeight: FontWeight.normal,
+                              fontFamily: "Poppins-Regular")),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      Expanded(
+                        flex: 1,
+                        child: Text("₹${salesData.amount.toString()}",
+                            textAlign: TextAlign.start,
+                            style: const TextStyle(
+                                color: Colors.black,
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                                fontFamily: "Poppins-Regular")),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(
+                  height: 15,
+                ),
+                Container(
+                  padding:
+                      const EdgeInsets.only(left: 10, right: 10, bottom: 0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        flex: 1,
+                        child: Text(Strings.tax,
+                            style: TextStyle(
+                                color: Colors.grey.shade600,
+                                fontSize: 13,
+                                fontWeight: FontWeight.normal,
+                                fontFamily: "Poppins-Regular")),
+                      ),
+                      const Text(" : ",
+                          style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 13,
+                              fontWeight: FontWeight.normal,
+                              fontFamily: "Poppins-Regular")),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      Expanded(
+                        flex: 1,
+                        child: Text("₹${salesData.tax}",
+                            textAlign: TextAlign.start,
+                            style: const TextStyle(
+                                color: Colors.black,
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                                fontFamily: "Poppins-Regular")),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(
+                  height: 15,
+                ),
+                Container(
+                  padding:
+                      const EdgeInsets.only(left: 10, right: 10, bottom: 0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        flex: 1,
+                        child: Text(Strings.final_amount,
+                            style: TextStyle(
+                                color: Colors.grey.shade600,
+                                fontSize: 13,
+                                fontWeight: FontWeight.normal,
+                                fontFamily: "Poppins-Regular")),
+                      ),
+                      const Text(" : ",
+                          style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 13,
+                              fontWeight: FontWeight.normal,
+                              fontFamily: "Poppins-Regular")),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      Expanded(
+                        flex: 1,
+                        child: Text("₹${salesData.finalAmount}",
+                            textAlign: TextAlign.start,
+                            style: const TextStyle(
+                                color: Colors.black,
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                                fontFamily: "Poppins-Regular")),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(
+                  height: 15,
+                ),
+                Container(
+                  padding:
+                      const EdgeInsets.only(left: 10, right: 10, bottom: 0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        flex: 1,
+                        child: Text(Strings.scheme_discount,
+                            style: TextStyle(
+                                color: Colors.grey.shade600,
+                                fontSize: 13,
+                                fontWeight: FontWeight.normal,
+                                fontFamily: "Poppins-Regular")),
+                      ),
+                      const Text(" : ",
+                          style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 13,
+                              fontWeight: FontWeight.normal,
+                              fontFamily: "Poppins-Regular")),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      Expanded(
+                        flex: 1,
+                        child: Text("₹${salesData.discount}",
+                            textAlign: TextAlign.start,
+                            style: const TextStyle(
+                                color: Colors.black,
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                                fontFamily: "Poppins-Regular")),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(
+                  height: 15,
+                ),
+                Container(
+                  padding:
+                      const EdgeInsets.only(left: 10, right: 10, bottom: 0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        flex: 1,
+                        child: Text(Strings.status,
+                            style: TextStyle(
+                                color: Colors.grey.shade600,
+                                fontSize: 13,
+                                fontWeight: FontWeight.normal,
+                                fontFamily: "Poppins-Regular")),
+                      ),
+                      const Text(" : ",
+                          style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 13,
+                              fontWeight: FontWeight.normal,
+                              fontFamily: "Poppins-Regular")),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      Expanded(
+                          flex: 1,
+                          child: Container(
+                            padding: const EdgeInsets.all(5),
+                            decoration: BoxDecoration(
+                                color: salesData.status.toUpperCase() ==
+                                        "TO DELIVER AND BILL"
+                                    ? lightblue
+                                    : lightgreen,
+                                borderRadius: const BorderRadius.all(
+                                    Radius.circular(20))),
+                            child: Text(salesData.status.toUpperCase(),
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                    color: salesData.status.toUpperCase() ==
+                                            "TO DELIVER AND BILL"
+                                        ? Colors.white
+                                        : Colors.black,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.bold,
+                                    fontFamily: "Poppins-Regular")),
+                          )),
+                    ],
+                  ),
+                ),
+                Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  const MySeparator(
+                    color: lineColor,
+                    height: 1,
+                  ),
+                  Container(
+                    height: 30,
+                    width: 70,
+                    margin: const EdgeInsets.only(top: 10, bottom: 0),
+                    // width: double.infinity,
+                    alignment: Alignment.centerRight,
+                    decoration: BoxDecoration(
+                        color: colorPrimary,
+                        borderRadius: BorderRadius.circular(30),
+                        border: Border.all(color: colorPrimary)),
+                    child: TextButton(
+                        style: ButtonStyle(
+                            backgroundColor: MaterialStateProperty.all<Color>(
+                                lightprimaryColor),
+                            // padding: MaterialStateProperty.all<EdgeInsets>(EdgeInsets.only(left: 60,right: 60,)),
+                            foregroundColor:
+                                MaterialStateProperty.all<Color>(colorPrimary),
+                            fixedSize:
+                                MaterialStateProperty.all(const Size(70, 30)),
+                            shape: MaterialStateProperty.all<
+                                RoundedRectangleBorder>(RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(30.0),
+                              // side: BorderSide(color: colorPrimary),
+                            ))),
+                        onPressed: () => {
+                              // Navigator.pop(context)
+                            },
+                        child: const Text(Strings.edit,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                fontSize: 11,
+                                color: colorPrimary,
+                                fontFamily: 'Poppins-Regular',
+                                fontWeight: FontWeight.normal))),
+                  ),
+                ]),
+              ],
+            ),
+          )
+        ]);
+  }
+}

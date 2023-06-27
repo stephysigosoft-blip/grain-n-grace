@@ -41,6 +41,11 @@ class SalesOrderController extends GetxController {
 
   String itemCode = "";
 
+  int i = 0;
+  int itemCount = 10;
+  int startCount = 0;
+  var loadMore = false.obs;
+
   Future<void> selectDatePicker(BuildContext context) async {
     DateTime? date = await showDatePicker(
       context: context,
@@ -117,42 +122,16 @@ class SalesOrderController extends GetxController {
   viewSalesOrder() async {
     try {
       isLoading(true);
-      var token = await getSavedObject("token") ?? "";
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.viewSalesOrder;
-      Dio dio = Dio();
-      var body = {
-        'filters':
-            '{"customer_name": "$distributorName", "status": "$deliveryStatus"}'
-      };
-      print(body);
-      dio.options.headers["Authorization"] = "$token";
-      var response = await dio.get(url, queryParameters: body);
-      if (response.statusCode == 200) {
-        salesData.clear();
-        int i = 0;
-        List<dynamic> data = response.data['message'];
+      List<SalesData> data = await viewSalesOrderAPICall();
+      if (data.isNotEmpty) {
+        List<SalesData> newSalesList = [];
         for (var e in data) {
-          i += 1;
-          if (i < 5) {
-            SalesData sales = SalesData(
-                amount: e['basic_amount'].toString(),
-                customer: e['customer'] ?? "",
-                customerName: e['customer_name'] ?? "",
-                itemCode: e['item_code'] ?? "",
-                itemName: e['item_name'] ?? "",
-                name: e['name'] ?? "",
-                qty: e['qty'].toString(),
-                rate: e['rate'].toString(),
-                status: e['status'].toString(),
-                tax: e['tax'].toString(),
-                discount: e['discount_amount'].toString(),
-                finalAmount: e['final_amount'].toString());
-            salesData.add(sales);
-          }
+          newSalesList.add(e);
         }
-        print(i);
+        salesData.addAll(newSalesList);
         update();
       }
+      print('array length:${salesData.length}');
     } catch (error) {
       if (error is DioError) {
         DioError e = error;
@@ -200,5 +179,36 @@ class SalesOrderController extends GetxController {
       isLoading(false);
     }
     return null;
+  }
+
+  viewSalesOrderAPICall() async {
+    try {
+      var token = await getSavedObject("token") ?? "";
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.viewSalesOrder;
+      Dio dio = Dio();
+      var body = {
+        'filters':
+            '{"customer_name": "$distributorName", "status": "$deliveryStatus","limit":$itemCount,"start":$startCount}'
+      };
+      dio.options.headers["Authorization"] = "$token";
+      print(url);
+      var response = await dio.get(url, queryParameters: body);
+      if (response.statusCode == 200) {
+        ViewSalesOrderModel result =
+            ViewSalesOrderModel.fromJson(response.data);
+        return result.message;
+      }
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print('error on view salesorder:${e.response!.data}');
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response!.data['message']);
+        }
+      }
+      throw Exception(error);
+    }
   }
 }
