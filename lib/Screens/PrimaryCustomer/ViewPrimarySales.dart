@@ -170,11 +170,11 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                         ),
                         onChanged: (value) {
                           controller.distributorName = value!;
-                          controller.salesData.clear();
-                          controller.itemCount = 10;
-                          controller.startCount = 0;
                           if (controller.deliveryStatus.isNotEmpty &&
                               controller.distributorName.isNotEmpty) {
+                            controller.salesData.clear();
+                            controller.itemCount = 10;
+                            controller.startCount = 0;
                             controller.viewSalesOrder();
                           }
                         },
@@ -225,11 +225,11 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                         ),
                         onChanged: (value) {
                           controller.deliveryStatus = value!;
-                          controller.salesData.clear();
-                          controller.itemCount = 10;
-                          controller.startCount = 0;
                           if (controller.deliveryStatus.isNotEmpty &&
                               controller.distributorName.isNotEmpty) {
+                            controller.salesData.clear();
+                            controller.itemCount = 10;
+                            controller.startCount = 0;
                             controller.viewSalesOrder();
                           }
                         },

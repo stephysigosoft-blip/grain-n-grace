@@ -348,6 +348,8 @@ class _TodaysVisitView extends State<TodaysVisitView> {
                                 if (fromMonth.isNotEmpty &&
                                     toMonth.isNotEmpty) {
                                   controller.todaysVisitList.clear();
+                                  controller.itemCount = 10;
+                                  controller.startCount = 0;
                                   controller.viewTodayVisit();
                                 } else {
                                   showToast("Please enter the dates");
