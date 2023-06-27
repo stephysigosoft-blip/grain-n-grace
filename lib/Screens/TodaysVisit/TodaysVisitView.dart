@@ -9,6 +9,7 @@ import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Controllers/ReportController.dart';
+import '../../Model/TodayVisitModel.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
 import '../Pdf Viewer/PdfViewer.dart';
@@ -28,6 +29,53 @@ class _TodaysVisitView extends State<TodaysVisitView> {
   bool loading = true;
 
   String month = '';
+
+  ScrollController scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    scrollController.removeListener(scrollControllerAction);
+    scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    scrollController.addListener(scrollControllerAction);
+    super.initState();
+  }
+
+  scrollControllerAction() async {
+    if (scrollController.position.maxScrollExtent ==
+        scrollController.position.pixels) {
+      Get.find<ReportController>().itemCount =
+          Get.find<ReportController>().itemCount + 10;
+      Get.find<ReportController>().startCount =
+          Get.find<ReportController>().startCount + 10;
+      loadMoreItems();
+    }
+  }
+
+  Future<void> loadMoreItems() async {
+    try {
+      Get.find<ReportController>().loadMore(true);
+      List<TodayVisitData> data =
+          await Get.find<ReportController>().viewTodayVisitAPICall();
+      List<TodayVisitData> newStockList = [];
+      if (data.isNotEmpty) {
+        for (var e in data) {
+          newStockList.add(e);
+        }
+        Get.find<ReportController>().todaysVisitList.addAll(newStockList);
+        Get.find<ReportController>().update();
+      }
+      print(
+          'array length:${Get.find<ReportController>().todaysVisitList.length}');
+      Get.find<ReportController>().loadMore(false);
+    } catch (error) {
+      print(error.toString());
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -297,7 +345,13 @@ class _TodaysVisitView extends State<TodaysVisitView> {
                               height: 35,
                               width: 120,
                               onPressed: () {
-                                controller.viewTodayVisit();
+                                if (fromMonth.isNotEmpty &&
+                                    toMonth.isNotEmpty) {
+                                  controller.todaysVisitList.clear();
+                                  controller.viewTodayVisit();
+                                } else {
+                                  showToast("Please enter the dates");
+                                }
                               },
                               borderRadius: BorderRadius.circular(80),
                               child: Text(Strings.view.toUpperCase(),
@@ -319,6 +373,7 @@ class _TodaysVisitView extends State<TodaysVisitView> {
                           ))
                         : Expanded(
                             child: SingleChildScrollView(
+                              controller: scrollController,
                               child: controller.todaysVisitList.isEmpty
                                   ? Container(
                                       alignment: Alignment.center,

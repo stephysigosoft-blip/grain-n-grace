@@ -50,7 +50,7 @@ class _PdfPreviewPageState extends State<PdfPreviewPage> {
           pw.TableHelper.fromTextArray(
             cellAlignment: pw.Alignment.center,
             context: context,
-            data: widget.dataList.map((e) => e).toList(),
+            data: widget.dataList,
           )
         ];
       },
