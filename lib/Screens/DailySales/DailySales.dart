@@ -155,10 +155,12 @@ class _DailySalesState extends State<DailySales> {
                                 onTap: () async {
                                   controller.fromDate =
                                       await controller.selectMonth(context);
-                                  controller.fromDateController.text =
-                                      DateFormat('dd MMM yyyy').format(
-                                          DateTime.tryParse(
-                                              controller.fromDate)!);
+                                  if (controller.fromDate.isNotEmpty) {
+                                    controller.fromDateController.text =
+                                        DateFormat('dd MMM yyyy').format(
+                                            DateTime.tryParse(
+                                                controller.fromDate)!);
+                                  }
                                 },
                                 validator: (value) {
                                   if (value!.isEmpty) {
@@ -224,10 +226,12 @@ class _DailySalesState extends State<DailySales> {
                                 onTap: () async {
                                   controller.toData =
                                       await controller.selectMonth(context);
-                                  controller.toDateController.text =
-                                      DateFormat('dd MMM yyyy').format(
-                                          DateTime.tryParse(
-                                              controller.toData)!);
+                                  if (controller.toData.isNotEmpty) {
+                                    controller.toDateController.text =
+                                        DateFormat('dd MMM yyyy').format(
+                                            DateTime.tryParse(
+                                                controller.toData)!);
+                                  }
                                 },
                                 validator: (value) {
                                   if (value!.isEmpty) {
