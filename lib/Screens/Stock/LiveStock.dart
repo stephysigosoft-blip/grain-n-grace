@@ -5,7 +5,6 @@ import 'package:sizer/sizer.dart';
 
 import 'package:grain_n_grace/Controllers/SalesOrderController.dart';
 import 'package:grain_n_grace/Resource/Strings.dart';
-import 'package:grain_n_grace/Screens/PrimaryCustomer/Person.dart';
 
 import '../../Controllers/HelperController.dart';
 import '../../Model/LiveStocksModel.dart';
@@ -173,7 +172,12 @@ class _LiveStockState extends State<LiveStock> {
                         ),
                         onChanged: (value) {
                           controller.itemCode = value!;
-                          controller.viewLiveStock();
+                          if (controller.itemCode.isNotEmpty) {
+                            controller.itemCount = 10;
+                            controller.startCount = 0;
+                            controller.liveStockData.clear();
+                            controller.viewLiveStock();
+                          }
                         },
                         selectedItem: controller.itemCode.isEmpty
                             ? null

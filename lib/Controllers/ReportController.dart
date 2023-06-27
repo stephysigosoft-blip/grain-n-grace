@@ -29,21 +29,14 @@ class ReportController extends GetxController {
   viewDailySalesOrder() async {
     try {
       isLoading(true);
-      var token = await getSavedObject("token") ?? "";
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.viewDailySales;
-      Dio dio = Dio();
-      var body = {
-        "filters":
-            '{"customer":"${customer}","from_date":"$fromDate","to_date":"$toData","item_name":"${itemName}"}'
-      };
-      print(body);
-      dio.options.headers["Authorization"] = "$token";
-      var response = await dio.get(url, queryParameters: body);
-      if (response.statusCode == 200) {
-        print(response.data);
-        DailySalesModel data = DailySalesModel.fromJson(response.data);
-        dailySalesList.clear();
-        data.message.map((e) => dailySalesList.add(e)).toList();
+      List<DailySalesData> data = await viewDailySalesAPICall();
+      if (data.isNotEmpty) {
+        List<DailySalesData> dalesList = [];
+        for (var e in data) {
+          dalesList.add(e);
+        }
+        dailySalesList.addAll(dalesList);
+        update();
       }
     } catch (error) {
       if (error is DioError) {
@@ -132,6 +125,27 @@ class ReportController extends GetxController {
     if (response.statusCode == 200) {
       TodaysVisitModel data = TodaysVisitModel.fromJson(response.data);
       return data.message;
+    }
+  }
+
+  viewDailySalesAPICall() async {
+    var token = await getSavedObject("token") ?? "";
+    var url = ApiConfigs.BASE_URL + ApiEndPoints.viewDailySales;
+    Dio dio = Dio();
+    var body = {
+      "filters":
+          '{"customer":"$customer","from_date":"$fromDate","to_date":"$toData","item_name":"$itemName","limit":$itemCount,"start":$startCount}'
+    };
+    // var body = {
+    //   "filters":
+    //       '{"customer":"","from_date":"2022-03-18","to_date":"2022-04-18","item_name":"","limit":$itemCount,"start":$startCount}'
+    // };
+    print(body);
+    dio.options.headers["Authorization"] = "$token";
+    var response = await dio.get(url, queryParameters: body);
+    if (response.statusCode == 200) {
+      DailySalesModel result = DailySalesModel.fromJson(response.data);
+      return result.message;
     }
   }
 }
