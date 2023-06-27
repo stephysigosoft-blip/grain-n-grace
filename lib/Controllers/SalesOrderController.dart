@@ -152,16 +152,13 @@ class SalesOrderController extends GetxController {
   viewLiveStock() async {
     try {
       isLoading(true);
-      var token = await getSavedObject("token") ?? "";
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.liveStock;
-      Dio dio = Dio();
-      dio.options.headers["Authorization"] = "$token";
-      var response = await dio
-          .get(url, queryParameters: {"filters": '{"item_code": "$itemCode"}'});
-      if (response.statusCode == 200) {
-        LiveStocksModel data = LiveStocksModel.fromJson(response.data);
-        liveStockData.clear();
-        data.message.map((e) => liveStockData.add(e)).toList();
+      List<LiveStockData> data = await viewLiveStockAPICall();
+      if (data.isNotEmpty) {
+        List<LiveStockData> newStockList = [];
+        for (var e in data) {
+          newStockList.add(e);
+        }
+        liveStockData.addAll(newStockList);
         update();
       }
     } catch (error) {
@@ -191,7 +188,6 @@ class SalesOrderController extends GetxController {
             '{"customer_name": "$distributorName", "status": "$deliveryStatus","limit":$itemCount,"start":$startCount}'
       };
       dio.options.headers["Authorization"] = "$token";
-      print(url);
       var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
         ViewSalesOrderModel result =
@@ -202,6 +198,34 @@ class SalesOrderController extends GetxController {
       if (error is DioError) {
         DioError e = error;
         print('error on view salesorder:${e.response!.data}');
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response!.data['message']);
+        }
+      }
+      throw Exception(error);
+    }
+  }
+
+  viewLiveStockAPICall() async {
+    try {
+      var token = await getSavedObject("token") ?? "";
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.liveStock;
+      Dio dio = Dio();
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url, queryParameters: {
+        "filters":
+            '{"item_code": "$itemCode","limit":$itemCount,"start":$startCount}'
+      });
+      if (response.statusCode == 200) {
+        LiveStocksModel result = LiveStocksModel.fromJson(response.data);
+        return result.message;
+      }
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print('error on view live stock:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         } else {
