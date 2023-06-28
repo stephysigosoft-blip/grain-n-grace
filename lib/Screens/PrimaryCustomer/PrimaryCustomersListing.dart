@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/get_instance.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/Person.dart';
 import 'package:intl/intl.dart';
@@ -15,6 +16,7 @@ import '../../../Resource/Strings.dart';
 import '../../Configs/ApiConfigs.dart';
 import '../../Controllers/PrimaryCustomerController.dart';
 import '../../Controllers/PrimaryCustomerListingController.dart';
+import '../../Model/ViewPrimaryCustomerModel.dart';
 import '../../Resource/colors.dart';
 
 import '../Notifications/NotificationsListing.dart';
@@ -23,9 +25,62 @@ import '../Widgets/MySeperator.dart';
 import 'EditPrimaryCustomer.dart';
 import 'ExpansionTileCustom.dart';
 
-class PrimaryCustomersListing extends StatelessWidget {
+class PrimaryCustomersListing extends StatefulWidget {
   const PrimaryCustomersListing({Key? key}) : super(key: key);
 
+  @override
+  State<PrimaryCustomersListing> createState() => _PrimaryCustomersListingState();
+}
+
+class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
+  ScrollController scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    scrollController.removeListener(scrollControllerAction);
+    scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    scrollController.addListener(scrollControllerAction);
+    super.initState();
+  }
+
+  scrollControllerAction() async {
+    if (scrollController.position.maxScrollExtent ==
+        scrollController.position.pixels) {
+      // limit = 10;
+      Get.find<PrimaryCustomerListingController>().itemCount =
+          Get.find<PrimaryCustomerListingController>().itemCount + 10;
+      Get.find<PrimaryCustomerListingController>().startCount =
+          Get.find<PrimaryCustomerListingController>().startCount + 10;
+      loadMoreItems();
+      print('end');
+    }
+  }
+
+  Future<void> loadMoreItems() async {
+    try {
+      Get.find<PrimaryCustomerListingController>().loadMore(true);
+      List<Message> data =
+      await Get.find<PrimaryCustomerListingController>().viewPrimaryCustomersAPICall();
+      List<Message> newCustomerList = [];
+      if (data.isNotEmpty) {
+        for (var e in data) {
+          newCustomerList.add(e);
+        }
+        Get.find<PrimaryCustomerListingController>().customerList.addAll(newCustomerList);
+        Get.find<PrimaryCustomerListingController>().update();
+      }
+      print(
+          'array length:${Get.find<PrimaryCustomerListingController>().customerList.length}');
+      Get.find<PrimaryCustomerListingController>().loadMore(false);
+    } catch (error) {
+      print(error.toString());
+    }
+  }
   @override
   Widget build(BuildContext context) {
     return Sizer(builder: (context, orientation, deviceType) {
@@ -75,15 +130,12 @@ class PrimaryCustomersListing extends StatelessWidget {
               child: GetBuilder<PrimaryCustomerListingController>(
                 init: PrimaryCustomerListingController(),
                 initState: (_) {},
+                didChangeDependencies: (state) async {
+                  // await Get.put(HelperContrller()).getCustomerName().then(
+                  //         (value) => state.controller?.customerNameList.addAll(value));
+                },
                 builder: (controller) {
-                  return controller.isLoading.value
-                      ? const Center(
-                          child: CircularProgressIndicator(
-                            color: colorPrimary,
-
-                          ),
-                        )
-                      : Column(
+                  return Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           mainAxisSize: MainAxisSize.min,
@@ -139,9 +191,14 @@ class PrimaryCustomersListing extends StatelessWidget {
                                 ),
                                 onChanged: (value) {
                                   controller.distibutor_name = value!;
-                                  controller.viewPrimaryCustomers();
+
+                                    controller.customerList.clear();
+                                    controller.itemCount = 10;
+                                    controller.startCount = 0;
+                                    controller.viewPrimaryCustomers();
+
                                 },
-                                selectedItem: controller.distributorsData.first,
+                                selectedItem: controller.distributorsData.isNotEmpty?controller.distributorsData.first:"",
                               ),
                             ),
                             Container(
@@ -195,13 +252,24 @@ class PrimaryCustomersListing extends StatelessWidget {
                                 ),
                                 onChanged: (value) {
                                   controller.territory = value!;
+                                  controller.customerList.clear();
+                                  controller.itemCount = 10;
+                                  controller.startCount = 0;
                                   controller.viewPrimaryCustomers();
                                 },
-                                selectedItem: controller.territoryData.first,
+                                selectedItem: controller.territoryData.isNotEmpty?controller.territoryData.first:"",
                               ),
                             ),
+                            Obx(() => controller.isLoading1.value
+                                ? const Expanded(
+                              child: Center(
+                                child: CircularProgressIndicator(),
+                              ),
+                            )
+                                :
                             Expanded(
                               child: SingleChildScrollView(
+                                controller: scrollController,
                                 child: controller.customerList.length == 0
                                     ? Container(
                                         // color: Colors.white,
@@ -282,24 +350,17 @@ class PrimaryCustomersListing extends StatelessWidget {
                                         children: [
                                           ListView.builder(
                                             physics:
-                                                NeverScrollableScrollPhysics(),
+                                            const NeverScrollableScrollPhysics(),
                                             shrinkWrap: true,
                                             itemBuilder:
                                                 (BuildContext context, int i) {
-                                              // List<Images> prescriptions =
-                                              //     previousPrescriptionsList[index].images;
-                                              // if (persons[index].id == "") {
-                                              //   visible = false;
-                                              // } else {
-                                              //   visible = true;
-                                              // }
                                               final DateFormat formatter =
                                                   DateFormat('dd MMM yyy');
                                               // final String bookingDateFormated =
                                               // formatter.format(previousPrescriptionsList[index].createdAt);
                                               return ExpansionTileCustom(
                                                 editClick: (){Get.to(EditPrimaryCustomer(data: controller.customerList[i]))?.
-                                                then((value) => controller.viewPrimaryCustomers());},
+                                                then((value) => controller.viewPrimaryCustomersAPICall());},
                                                   headerBackgroundColor:
                                                       Colors.white,
                                                   iconColor: Colors.black,
@@ -1082,7 +1143,7 @@ class PrimaryCustomersListing extends StatelessWidget {
                                                                             // side: BorderSide(color: colorPrimary),
                                                                           ))),
                                                                       onPressed: () => {Get.to(EditPrimaryCustomer(data: controller.customerList[i]))?.
-                                                                      then((value) => controller.viewPrimaryCustomers())}),
+                                                                      then((value) => controller.viewPrimaryCustomersAPICall())}),
                                                                 ),
                                                               ]),
                                                         ],
@@ -1248,10 +1309,16 @@ class PrimaryCustomersListing extends StatelessWidget {
                                             itemCount:
                                                 controller.customerList.length,
                                           ),
+                                          controller.loadMore.value
+                                              ? const Center(
+                                            child:
+                                            CircularProgressIndicator(),
+                                          )
+                                              : SizedBox()
                                         ],
                                       ),
                               ),
-                            )
+                            ))
                           ],
                         );
                 },
