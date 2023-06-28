@@ -48,7 +48,7 @@ class _PdfPreviewPageState extends State<PdfPreviewPage> {
                     pw.Text(widget.title, textScaleFactor: 2),
                   ])),
           pw.Padding(padding: const pw.EdgeInsets.all(10)),
-          pw.TableHelper.fromTextArray(
+          pw.Table.fromTextArray(
             cellAlignment: pw.Alignment.center,
             context: context,
             data: widget.dataList,

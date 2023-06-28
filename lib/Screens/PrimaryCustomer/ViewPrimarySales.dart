@@ -274,7 +274,7 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                                               ),
                                               Container(
                                                 alignment: Alignment.center,
-                                                child: const Column(
+                                                child: Column(
                                                   children: [
                                                     Text(
                                                       "No Data Found",
