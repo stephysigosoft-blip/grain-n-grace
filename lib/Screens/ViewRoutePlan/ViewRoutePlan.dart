@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Controllers/RouteplanController.dart';
+import 'package:grain_n_grace/Screens/NoDataFound/NoDataFound.dart';
 import 'package:grain_n_grace/Screens/ViewRoutePlan/CustomRoutes.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
@@ -49,7 +50,7 @@ class ViewRRoutePlan extends StatelessWidget {
               actions: [
                 InkWell(
                   onTap: () {
-                    Get.to(NotificationsListing());
+                    Get.to(const NotificationsListing());
                   },
                   child: Container(
                     margin: const EdgeInsets.only(right: 15),
@@ -68,12 +69,14 @@ class ViewRRoutePlan extends StatelessWidget {
                       color: colorPrimary,
                     ),
                   )
-                : ListView.builder(
-                    itemCount:routeplanController
-                              .routeList.length,
-                    itemBuilder: (context, i) {
-                      return route(data: routeplanController.routeList[i],
-                         );
-                    }))));
+                : routeplanController.routeList.isEmpty
+                    ?  const NoDataFount()
+                    : ListView.builder(
+                        itemCount: routeplanController.routeList.length,
+                        itemBuilder: (context, i) {
+                          return route(
+                            data: routeplanController.routeList[i],
+                          );
+                        }))));
   }
 }
