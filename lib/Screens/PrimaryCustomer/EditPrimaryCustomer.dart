@@ -461,12 +461,6 @@ class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
                               borderRadius: BorderRadius.circular(50),
                               border: Border.all(color: colorPrimary)),
                           child: TextButton(
-                              child: const Text(Strings.cancel,
-                                  style: TextStyle(
-                                      fontSize: 14,
-                                      color: colorPrimary,
-                                      fontFamily: 'Poppins-Regular',
-                                      fontWeight: FontWeight.normal)),
                               style: ButtonStyle(
                                   backgroundColor:
                                       MaterialStateProperty.all<Color>(
@@ -483,7 +477,13 @@ class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
                                     borderRadius: BorderRadius.circular(50.0),
                                     // side: BorderSide(color: colorPrimary),
                                   ))),
-                              onPressed: () => {Navigator.pop(context)}),
+                              onPressed: () => {Navigator.pop(context)},
+                              child: const Text(Strings.cancel,
+                                  style: TextStyle(
+                                      fontSize: 14,
+                                      color: colorPrimary,
+                                      fontFamily: 'Poppins-Regular',
+                                      fontWeight: FontWeight.normal))),
                         ),
                       ),
                       const SizedBox(
