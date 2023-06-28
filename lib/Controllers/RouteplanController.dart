@@ -6,8 +6,10 @@ import 'package:grain_n_grace/Utils/Utils.dart';
 
 class RouteplanController extends GetxController {
   RxBool isLoading = false.obs;
-
+   var loadMore = false.obs;
   RouteplanModel? routeplanModel;
+   int itemCount = 10;
+  int startCount = 0;
 
   @override
   void onInit() async {
