@@ -37,13 +37,10 @@ class Home extends StatefulWidget {
   @override
   State<Home> createState() => _HomeState();
 }
-  NetworkController networkController = Get.put(NetworkController());
 
 class _HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) {
-    NetworkController networkController = Get.put(NetworkController());
-
     return Sizer(
       builder: (context, orientation, deviceType) => Scaffold(
           appBar: AppBar(
