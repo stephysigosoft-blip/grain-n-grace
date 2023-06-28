@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:folder_file_saver/folder_file_saver.dart';
 import 'package:flutter/material.dart';
@@ -47,10 +48,10 @@ class _PdfPreviewPageState extends State<PdfPreviewPage> {
                     pw.Text(widget.title, textScaleFactor: 2),
                   ])),
           pw.Padding(padding: const pw.EdgeInsets.all(10)),
-          pw.TableHelper.fromTextArray(
+          pw.Table.fromTextArray(
             cellAlignment: pw.Alignment.center,
             context: context,
-            data: widget.dataList.map((e) => e).toList(),
+            data: widget.dataList,
           )
         ];
       },
@@ -76,8 +77,8 @@ class _PdfPreviewPageState extends State<PdfPreviewPage> {
 
   final Completer<PDFViewController> _controller =
       Completer<PDFViewController>();
-  int? pages = 0;
-  int? currentPage = 0;
+  int totalPage = 0;
+  int currentPage = 0;
   bool isReady = false;
   String errorMessage = '';
 
@@ -107,18 +108,17 @@ class _PdfPreviewPageState extends State<PdfPreviewPage> {
               children: <Widget>[
                 PDFView(
                   filePath: filePath,
-                  enableSwipe: false,
-                  swipeHorizontal: true,
+                  enableSwipe: true,
+                  swipeHorizontal: false,
                   autoSpacing: false,
                   pageFling: true,
                   pageSnap: true,
-                  defaultPage: 0,
+                  defaultPage: currentPage,
                   fitPolicy: FitPolicy.BOTH,
-                  preventLinkNavigation:
-                      false, // if set to true the link is handled in flutter
+                  preventLinkNavigation: false,
                   onRender: (pages) {
                     setState(() {
-                      pages = pages;
+                      totalPage = pages!;
                       isReady = true;
                     });
                   },
@@ -126,7 +126,7 @@ class _PdfPreviewPageState extends State<PdfPreviewPage> {
                     setState(() {
                       errorMessage = error.toString();
                     });
-                    debugPrint(error.toString());
+                    debugPrint('errro onError:${error.toString()}');
                   },
                   onPageError: (page, error) {
                     setState(() {
@@ -143,7 +143,7 @@ class _PdfPreviewPageState extends State<PdfPreviewPage> {
                   onPageChanged: (int? page, int? total) {
                     debugPrint('page change: $page/$total');
                     setState(() {
-                      currentPage = page;
+                      currentPage = page!;
                     });
                   },
                 ),
@@ -171,14 +171,14 @@ class _PdfPreviewPageState extends State<PdfPreviewPage> {
         future: _controller.future,
         builder: (context, AsyncSnapshot<PDFViewController> snapshot) {
           if (snapshot.hasData) {
-            return pages == 0
-                ? const SizedBox()
-                : FloatingActionButton.extended(
-                    label: Text("Go to ${pages! ~/ 2}"),
-                    onPressed: () async {
-                      await snapshot.data!.setPage(pages! ~/ 2);
-                    },
-                  );
+            return FloatingActionButton.extended(
+              label: Text("${currentPage + 1} out of $totalPage pages"),
+              onPressed: () async {
+                if (currentPage < totalPage) {
+                  await snapshot.data!.setPage(currentPage + 1);
+                }
+              },
+            );
           }
 
           return const SizedBox();

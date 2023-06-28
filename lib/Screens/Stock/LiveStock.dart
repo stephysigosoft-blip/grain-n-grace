@@ -5,9 +5,9 @@ import 'package:sizer/sizer.dart';
 
 import 'package:grain_n_grace/Controllers/SalesOrderController.dart';
 import 'package:grain_n_grace/Resource/Strings.dart';
-import 'package:grain_n_grace/Screens/PrimaryCustomer/Person.dart';
 
 import '../../Controllers/HelperController.dart';
+import '../../Model/LiveStocksModel.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
 
@@ -19,21 +19,51 @@ class LiveStock extends StatefulWidget {
 }
 
 class _LiveStockState extends State<LiveStock> {
-  List<Person> persons = [];
-  bool visible = true;
+  ScrollController scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    scrollController.removeListener(scrollControllerAction);
+    scrollController.dispose();
+    super.dispose();
+  }
+
   @override
   void initState() {
+    scrollController.addListener(scrollControllerAction);
     super.initState();
-    persons.add(Person(
-        id: "1",
-        name: "Hari Prasad Chaudhary",
-        phone: "9812122233",
-        address: "Kathmandu, Nepal"));
-    persons.add(Person(
-        id: "2",
-        name: "Krishna Karki",
-        phone: "9812122244",
-        address: "Pokhara, Nepal"));
+  }
+
+  scrollControllerAction() async {
+    if (scrollController.position.maxScrollExtent ==
+        scrollController.position.pixels) {
+      Get.find<SalesOrderController>().itemCount =
+          Get.find<SalesOrderController>().itemCount + 10;
+      Get.find<SalesOrderController>().startCount =
+          Get.find<SalesOrderController>().startCount + 10;
+      loadMoreItems();
+    }
+  }
+
+  Future<void> loadMoreItems() async {
+    try {
+      Get.find<SalesOrderController>().loadMore(true);
+      List<LiveStockData> data =
+          await Get.find<SalesOrderController>().viewLiveStockAPICall();
+      List<LiveStockData> newStockList = [];
+      if (data.isNotEmpty) {
+        for (var e in data) {
+          newStockList.add(e);
+        }
+        Get.find<SalesOrderController>().liveStockData.addAll(newStockList);
+        Get.find<SalesOrderController>().update();
+      }
+      print(
+          'array length:${Get.find<SalesOrderController>().liveStockData.length}');
+      Get.find<SalesOrderController>().loadMore(false);
+    } catch (error) {
+      print(error.toString());
+    }
   }
 
   @override
@@ -142,7 +172,12 @@ class _LiveStockState extends State<LiveStock> {
                         ),
                         onChanged: (value) {
                           controller.itemCode = value!;
-                          controller.viewLiveStock();
+                          if (controller.itemCode.isNotEmpty) {
+                            controller.itemCount = 10;
+                            controller.startCount = 0;
+                            controller.liveStockData.clear();
+                            controller.viewLiveStock();
+                          }
                         },
                         selectedItem: controller.itemCode.isEmpty
                             ? null
@@ -157,6 +192,7 @@ class _LiveStockState extends State<LiveStock> {
                           )
                         : Expanded(
                             child: SingleChildScrollView(
+                              controller: scrollController,
                               child: controller.liveStockData.isEmpty
                                   ? Container(
                                       alignment: Alignment.center,
@@ -230,80 +266,101 @@ class _LiveStockState extends State<LiveStock> {
                                           ),
                                         ],
                                       )))
-                                  : ListView.builder(
-                                      itemCount:
-                                          controller.liveStockData.length,
-                                      shrinkWrap: true,
-                                      physics:
-                                          const NeverScrollableScrollPhysics(),
-                                      itemBuilder: (context, index) {
-                                        var liveStock =
-                                            controller.liveStockData[index];
-                                        return Container(
-                                          margin: const EdgeInsets.all(15),
-                                          child: Card(
-                                            elevation: 2,
-                                            shadowColor: Colors.black,
-                                            color: Colors.white,
-                                            child: SizedBox(
-                                              width: double.infinity,
-                                              height: 150,
-                                              child: Padding(
-                                                padding: const EdgeInsets.only(
-                                                    top: 10.0,
-                                                    bottom: 10,
-                                                    left: 20,
-                                                    right: 10),
-                                                child: Column(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.start,
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    const SizedBox(
-                                                      height: 10,
-                                                    ),
-                                                    Text(
-                                                      liveStock.itemCode,
-                                                      style: const TextStyle(
-                                                          color: colorPrimary,
-                                                          fontSize: 20,
-                                                          fontFamily:
-                                                              'Poppins-Regular',
-                                                          fontWeight:
-                                                              FontWeight.bold),
-                                                    ),
-                                                    const SizedBox(
-                                                      height: 20,
-                                                    ),
-                                                    Text(
-                                                      Strings.balance_stock,
-                                                      style: TextStyle(
-                                                          color: colorPrimary
-                                                              .withOpacity(0.5),
-                                                          fontSize: 12,
-                                                          fontFamily:
-                                                              'Poppins-Regular',
-                                                          fontWeight:
-                                                              FontWeight.bold),
-                                                    ),
-                                                    Text(
-                                                      "${liveStock.count} Kg",
-                                                      style: const TextStyle(
-                                                          color: colorPrimary,
-                                                          fontSize: 20,
-                                                          fontFamily:
-                                                              'Poppins-Regular',
-                                                          fontWeight: FontWeight
-                                                              .normal),
-                                                    ),
-                                                  ],
-                                                ), //Column
-                                              ), //Padding
-                                            ), //SizedBox
-                                          ), //Card
-                                        );
-                                      }),
+                                  : Column(
+                                      children: [
+                                        ListView.builder(
+                                            itemCount:
+                                                controller.liveStockData.length,
+                                            shrinkWrap: true,
+                                            physics:
+                                                const NeverScrollableScrollPhysics(),
+                                            itemBuilder: (context, index) {
+                                              var liveStock = controller
+                                                  .liveStockData[index];
+                                              return Container(
+                                                margin:
+                                                    const EdgeInsets.all(15),
+                                                child: Card(
+                                                  elevation: 2,
+                                                  shadowColor: Colors.black,
+                                                  color: Colors.white,
+                                                  child: SizedBox(
+                                                    width: double.infinity,
+                                                    height: 150,
+                                                    child: Padding(
+                                                      padding:
+                                                          const EdgeInsets.only(
+                                                              top: 10.0,
+                                                              bottom: 10,
+                                                              left: 20,
+                                                              right: 10),
+                                                      child: Column(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .start,
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          const SizedBox(
+                                                            height: 10,
+                                                          ),
+                                                          Text(
+                                                            liveStock.itemCode,
+                                                            style: const TextStyle(
+                                                                color:
+                                                                    colorPrimary,
+                                                                fontSize: 20,
+                                                                fontFamily:
+                                                                    'Poppins-Regular',
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .bold),
+                                                          ),
+                                                          const SizedBox(
+                                                            height: 20,
+                                                          ),
+                                                          Text(
+                                                            Strings
+                                                                .balance_stock,
+                                                            style: TextStyle(
+                                                                color: colorPrimary
+                                                                    .withOpacity(
+                                                                        0.5),
+                                                                fontSize: 12,
+                                                                fontFamily:
+                                                                    'Poppins-Regular',
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .bold),
+                                                          ),
+                                                          Text(
+                                                            "${liveStock.count} Kg",
+                                                            style: const TextStyle(
+                                                                color:
+                                                                    colorPrimary,
+                                                                fontSize: 20,
+                                                                fontFamily:
+                                                                    'Poppins-Regular',
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .normal),
+                                                          ),
+                                                        ],
+                                                      ), //Column
+                                                    ), //Padding
+                                                  ), //SizedBox
+                                                ), //Card
+                                              );
+                                            }),
+                                        controller.loadMore.value
+                                            ? const Center(
+                                                child:
+                                                    CircularProgressIndicator(),
+                                              )
+                                            : SizedBox()
+                                      ],
+                                    ),
                             ),
                           ))
                   ],

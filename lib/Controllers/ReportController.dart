@@ -22,24 +22,21 @@ class ReportController extends GetxController {
   List<String> customerName = <String>[].obs;
   List<String> itemNameList = <String>[].obs;
 
+  int itemCount = 10;
+  int startCount = 0;
+  var loadMore = false.obs;
+
   viewDailySalesOrder() async {
     try {
       isLoading(true);
-      var token = await getSavedObject("token") ?? "";
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.viewDailySales;
-      Dio dio = Dio();
-      var body = {
-        "filters":
-            '{"customer":"${customer}","from_date":"$fromDate","to_date":"$toData","item_name":"${itemName}"}'
-      };
-      print(body);
-      dio.options.headers["Authorization"] = "$token";
-      var response = await dio.get(url, queryParameters: body);
-      if (response.statusCode == 200) {
-        print(response.data);
-        DailySalesModel data = DailySalesModel.fromJson(response.data);
-        dailySalesList.clear();
-        data.message.map((e) => dailySalesList.add(e)).toList();
+      List<DailySalesData> data = await viewDailySalesAPICall();
+      if (data.isNotEmpty) {
+        List<DailySalesData> dalesList = [];
+        for (var e in data) {
+          dalesList.add(e);
+        }
+        dailySalesList.addAll(dalesList);
+        update();
       }
     } catch (error) {
       if (error is DioError) {
@@ -76,18 +73,13 @@ class ReportController extends GetxController {
   viewTodayVisit() async {
     try {
       isLoading(true);
-      update();
-      var token = await getSavedObject("token") ?? "";
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.todayVisit;
-      Dio dio = Dio();
-      var body = {"filters": '{ "from_date":"$fromDate","to_date": "$toData"}'};
-      dio.options.headers["Authorization"] = "$token";
-      var response = await dio.get(url, queryParameters: body);
-      if (response.statusCode == 200) {
-        print(response.data);
-        TodaysVisitModel data = TodaysVisitModel.fromJson(response.data);
-        todaysVisitList.clear();
-        data.message.map((e) => todaysVisitList.add(e)).toList();
+      List<TodayVisitData> data = await viewTodayVisitAPICall();
+      if (data.isNotEmpty) {
+        List<TodayVisitData> todayVisitList = [];
+        for (var e in data) {
+          todayVisitList.add(e);
+        }
+        todaysVisitList.addAll(todayVisitList);
         update();
       }
     } catch (error) {
@@ -112,15 +104,49 @@ class ReportController extends GetxController {
     List<List<String>> dataList = [];
     if (itemList.isNotEmpty) {
       dataList.addAll([title]);
-      List<String> data = [];
       for (var e in itemList) {
-        print(e);
-        data.addAll(getListItems(e));
+        dataList.add(getListItems(e));
       }
-      dataList.addAll([data]);
     }
-    print(dataList.toString());
     return dataList;
+  }
+
+  viewTodayVisitAPICall() async {
+    update();
+    var token = await getSavedObject("token") ?? "";
+    var url = ApiConfigs.BASE_URL + ApiEndPoints.todayVisit;
+    Dio dio = Dio();
+    var body = {
+      "filters":
+          '{ "from_date":"$fromDate","to_date": "$toData","limit":$itemCount,"start":$startCount}'
+    };
+    dio.options.headers["Authorization"] = "$token";
+    var response = await dio.get(url, queryParameters: body);
+    if (response.statusCode == 200) {
+      TodaysVisitModel data = TodaysVisitModel.fromJson(response.data);
+      return data.message;
+    }
+  }
+
+  viewDailySalesAPICall() async {
+    var token = await getSavedObject("token") ?? "";
+    var url = ApiConfigs.BASE_URL + ApiEndPoints.viewDailySales;
+    Dio dio = Dio();
+    var body = {
+      "filters":
+          '{"customer":"$customer","from_date":"$fromDate","to_date":"$toData","item_name":"$itemName","limit":$itemCount,"start":$startCount}'
+    };
+    // var body = {
+    //   "filters":
+    //       '{"customer":"","from_date":"2022-03-18","to_date":"2022-04-18","item_name":"","limit":$itemCount,"start":$startCount}'
+    // };
+    print(body);
+    dio.options.headers["Authorization"] = "$token";
+    var response = await dio.get(url, queryParameters: body);
+    if (response.statusCode == 200) {
+      DailySalesModel result = DailySalesModel.fromJson(response.data);
+      return result.message;
+    }
   }
 }
 
