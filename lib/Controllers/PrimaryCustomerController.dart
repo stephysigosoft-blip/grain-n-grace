@@ -177,7 +177,7 @@ class PrimaryCustomerController extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       print(url);
       Response response =
-          await dio.get(url, queryParameters: {"fields": '["name"]'});
+          await dio.get(url, queryParameters: {"fields": '["name"]', "limit_page_length": "500"});
       DropDownModel requests = DropDownModel.fromJson(response.data);
 
       if (response.statusCode == 200) {

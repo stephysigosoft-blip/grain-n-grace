@@ -1,19 +1,11 @@
 import 'dart:async';
-
 import 'package:connectivity/connectivity.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Screens/NoInternetConnection/NoInternetConnection.dart';
 
-
-class NetworkBinding extends Bindings {
-  @override
-  void dependencies() {
-    Get.lazyPut<NetworkController>(() => NetworkController());
-  }
-}
-
-class NetworkController extends GetxController {
+class NetworkController extends GetxService {
   @override
   void onInit() {
     initConnectivity();
@@ -32,30 +24,37 @@ class NetworkController extends GetxController {
       ConnectivityResult result = await connectivity.checkConnectivity();
       return updateConnectionStatus(result);
     } on PlatformException catch (e) {
-      print(e.toString());
+      debugPrint(e.toString());
     }
   }
 
+  bool backOnline = false;
   updateConnectionStatus(ConnectivityResult result) {
+    ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
     switch (result) {
       case ConnectivityResult.wifi:
         connectionStatus.value = 1;
-        Get.back();
+        if (backOnline) {
+          Get.back();
+          backOnline = false;
+        }
         return;
       case ConnectivityResult.mobile:
         connectionStatus.value = 2;
-        Get.back();
+        if (backOnline) {
+          Get.back();
+          backOnline = false;
+        }
         return;
       case ConnectivityResult.none:
         Get.to(() => const NoInternetConnection());
-        connectionStatus.value = 0;
+        backOnline = true;
         break;
       default:
         Get.to(() => const NoInternetConnection());
+        backOnline = true;
+        connectionStatus.value = 0;
         break;
     }
   }
-
-  @override
-  void onClose() {}
 }
