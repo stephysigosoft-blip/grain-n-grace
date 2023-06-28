@@ -135,121 +135,133 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                             hintText: "Date"),
                       ),
                     ),
-                    Container(
-                      width: double.infinity,
-                      height: 45,
-                      margin:
-                          const EdgeInsets.only(top: 15, left: 15, right: 15),
-                      padding: const EdgeInsets.only(
-                        left: 15,
-                        right: 15,
-                      ),
-                      decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius:
-                              const BorderRadius.all(Radius.circular(80)),
-                          border: Border.all(color: Colors.grey.shade300)),
-                      child: DropdownSearch<String>(
-                        validator: (value) {
-                          if (value!.isEmpty) {
-                            return "Enter distributor name";
-                          }
-                          return null;
-                        },
-                        popupProps: const PopupProps.menu(
-                          showSelectedItems: true,
-                          showSearchBox: true,
-                          // textStyle: TextStyle(
-                          //     color: colorPrimary.withOpacity(0.7),
-                          //     fontSize: 12,
-                          //     fontFamily: 'Poppins-Regular',
-                          //     fontWeight: FontWeight.bold),
-                        ),
-                        items: controller.customerNameList,
-                        dropdownDecoratorProps: const DropDownDecoratorProps(
-                          dropdownSearchDecoration: InputDecoration(
-                            border: InputBorder.none,
-                            hintText: Strings.distributor_name,
-                            floatingLabelBehavior: FloatingLabelBehavior.never,
-                            hintStyle: TextStyle(
-                                color: Colors.black,
-                                fontSize: 14.0,
-                                fontFamily: "Poppins-Regular"),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 15),
+                      child: Column(
+                        children: [
+                          SizedBox(
+                            height: 65,
+                            child: DropdownSearch<String>(
+                              popupProps: const PopupProps.menu(
+                                showSelectedItems: true,
+                                showSearchBox: true,
+                              ),
+                              items: controller.customerNameList,
+                              dropdownDecoratorProps: DropDownDecoratorProps(
+                                dropdownSearchDecoration: InputDecoration(
+                                    fillColor: Colors.white,
+                                    filled: true,
+                                    border: OutlineInputBorder(
+                                        borderRadius: const BorderRadius.all(
+                                            Radius.circular(80)),
+                                        borderSide: BorderSide(
+                                            color: Colors.grey.shade300)),
+                                    focusedBorder: OutlineInputBorder(
+                                        borderRadius: const BorderRadius.all(
+                                            Radius.circular(80)),
+                                        borderSide: BorderSide(
+                                            color: Colors.grey.shade300)),
+                                    errorBorder: OutlineInputBorder(
+                                        borderRadius: const BorderRadius.all(
+                                            Radius.circular(80)),
+                                        borderSide: BorderSide(
+                                            color: Colors.grey.shade300)),
+                                    focusedErrorBorder: OutlineInputBorder(
+                                        borderRadius: const BorderRadius.all(Radius.circular(80)),
+                                        borderSide: BorderSide(color: Colors.grey.shade300)),
+                                    enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                    hintText: Strings.distributor_name,
+                                    floatingLabelBehavior: FloatingLabelBehavior.never,
+                                    hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
+                                    contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
+                              ),
+                              autoValidateMode:
+                                  AutovalidateMode.onUserInteraction,
+                              validator: (value) {
+                                if (value == null) {
+                                  return "Enter distributor name";
+                                }
+                                return null;
+                              },
+                              dropdownButtonProps: DropdownButtonProps(
+                                icon: Image.asset(
+                                  'lib/Assets/Images/upanddownarrow.png',
+                                  height: 14,
+                                  width: 14,
+                                  color: Colors.grey.shade900,
+                                ),
+                              ),
+                              onChanged: (value) {
+                                controller.distributorName = value!;
+                              },
+                              selectedItem: controller.distributorName.isEmpty
+                                  ? null
+                                  : controller.distributorName,
+                            ),
                           ),
-                        ),
-                        dropdownButtonProps: DropdownButtonProps(
-                          icon: Image.asset(
-                            'lib/Assets/Images/upanddownarrow.png',
-                            height: 14,
-                            width: 14,
-                            color: Colors.grey.shade900,
+                          SizedBox(
+                            height: 65,
+                            child: DropdownSearch<String>(
+                              popupProps: const PopupProps.menu(
+                                showSelectedItems: true,
+                                showSearchBox: true,
+                              ),
+                              items: controller.itemCodeList,
+                              dropdownDecoratorProps: DropDownDecoratorProps(
+                                dropdownSearchDecoration: InputDecoration(
+                                    fillColor: Colors.white,
+                                    filled: true,
+                                    border: OutlineInputBorder(
+                                        borderRadius: const BorderRadius.all(
+                                            Radius.circular(80)),
+                                        borderSide: BorderSide(
+                                            color: Colors.grey.shade300)),
+                                    focusedBorder: OutlineInputBorder(
+                                        borderRadius: const BorderRadius.all(
+                                            Radius.circular(80)),
+                                        borderSide: BorderSide(
+                                            color: Colors.grey.shade300)),
+                                    errorBorder: OutlineInputBorder(
+                                        borderRadius: const BorderRadius.all(
+                                            Radius.circular(80)),
+                                        borderSide: BorderSide(
+                                            color: Colors.grey.shade300)),
+                                    focusedErrorBorder: OutlineInputBorder(
+                                        borderRadius: const BorderRadius.all(Radius.circular(80)),
+                                        borderSide: BorderSide(color: Colors.grey.shade300)),
+                                    enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                    hintText: Strings.item_code,
+                                    floatingLabelBehavior: FloatingLabelBehavior.never,
+                                    hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
+                                    contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
+                              ),
+                              autoValidateMode:
+                                  AutovalidateMode.onUserInteraction,
+                              validator: (value) {
+                                if (value == null) {
+                                  return "Enter distributor item code";
+                                }
+                                return null;
+                              },
+                              dropdownButtonProps: DropdownButtonProps(
+                                icon: Image.asset(
+                                  'lib/Assets/Images/upanddownarrow.png',
+                                  height: 14,
+                                  width: 14,
+                                  color: Colors.grey.shade900,
+                                ),
+                              ),
+                              onChanged: (value) {
+                                controller.itemCode = value!;
+                              },
+                              selectedItem: controller.itemCode.isEmpty
+                                  ? null
+                                  : controller.itemCode,
+                            ),
                           ),
-                        ),
-                        onChanged: (value) {
-                          controller.distributorName = value!;
-                        },
-                        selectedItem: Strings.distributor_name,
+                        ],
                       ),
                     ),
-                    Container(
-                      width: double.infinity,
-                      height: 45,
-                      margin:
-                          const EdgeInsets.only(top: 15, left: 15, right: 15),
-                      padding: const EdgeInsets.only(
-                        left: 15,
-                        right: 15,
-                      ),
-                      decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius:
-                              const BorderRadius.all(Radius.circular(80)),
-                          border: Border.all(color: Colors.grey.shade300)),
-                      child: DropdownSearch<String>(
-                        autoValidateMode: AutovalidateMode.onUserInteraction,
-                        validator: (value) {
-                          if (value!.isEmpty) {
-                            return "Enter distributor item code";
-                          }
-                          return null;
-                        },
-                        popupProps: const PopupProps.menu(
-                          showSelectedItems: true,
-                          showSearchBox: true,
-                          // textStyle: TextStyle(
-                          //     color: colorPrimary.withOpacity(0.7),
-                          //     fontSize: 12,
-                          //     fontFamily: 'Poppins-Regular',
-                          //     fontWeight: FontWeight.bold),
-                        ),
-                        items: controller.itemCodeList,
-                        onSaved: controller.dropDownOnSave,
-                        dropdownDecoratorProps: const DropDownDecoratorProps(
-                          dropdownSearchDecoration: InputDecoration(
-                            border: InputBorder.none,
-                            hintText: Strings.item_code,
-                            floatingLabelBehavior: FloatingLabelBehavior.never,
-                            hintStyle: TextStyle(
-                                color: Colors.black,
-                                fontSize: 14.0,
-                                fontFamily: "Poppins-Regular"),
-                          ),
-                        ),
-                        dropdownButtonProps: DropdownButtonProps(
-                          icon: Image.asset(
-                            'lib/Assets/Images/upanddownarrow.png',
-                            height: 14,
-                            width: 14,
-                            color: Colors.grey.shade900,
-                          ),
-                        ),
-                        onChanged: (value) {
-                          controller.itemCode = value!;
-                        },
-                        selectedItem: Strings.itemCode,
-                      ),
-                    ),
-
                     Form(
                       key: itemForm,
                       child: Column(
