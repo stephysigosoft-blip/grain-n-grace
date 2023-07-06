@@ -37,6 +37,8 @@ class EmployeeController extends GetxController {
     todayVisitData.add(data);
     startTime = null;
     endTime = null;
+    secondaryCustomer = "";
+    primaryCustomer = "";
     endTimeController.clear();
     startTimeController.clear();
     update();
@@ -53,7 +55,8 @@ class EmployeeController extends GetxController {
         "route": "$route",
         "single": single.value ? 1 : "0",
         "joint": joint.value ? 1 : "0",
-        "todays_visit": todayVisitData
+        "todays_visit": todayVisitData,
+        "towhom": toWhomController.text
       };
 
       print(body);

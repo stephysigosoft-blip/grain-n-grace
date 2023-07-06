@@ -402,7 +402,7 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                 ),
                                 Padding(
                                   padding: const EdgeInsets.only(
-                                      left: 20, right: 10),
+                                      left: 15, right: 15),
                                   child: TextFormField(
                                     onTap: () async {
                                       controller.startTime =
@@ -465,7 +465,7 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                 ),
                                 Padding(
                                   padding: const EdgeInsets.only(
-                                      left: 20, right: 10),
+                                      left: 15, right: 15),
                                   child: TextFormField(
                                     onTap: () async {
                                       controller.endTime =
