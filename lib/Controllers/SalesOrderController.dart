@@ -81,10 +81,10 @@ class SalesOrderController extends GetxController {
       var body = jsonEncode({
         "delivery_date": "${selectedDate}",
         "customer": "${distributorName}",
-        "secondary_sales_order": "0",
+        "secondary_sales_order":
+            "0", //primary order creation value will be 0 and on secodary order careatin value will be 1
         "items": items,
         "total_taxes_and_charges": "${taxController.text.trim()}",
-        'scheme': "${schemeController.text.trim()}",
         "grand_total": "${finalAmountController.text.trim()}"
       });
       dio.options.headers["Authorization"] = "$token";
