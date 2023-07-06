@@ -9,26 +9,28 @@ class CustomTextField extends StatelessWidget {
   final TextInputType? textInputType;
   final bool isRequired;
   final Color fillColor;
+  final EdgeInsetsGeometry? padding;
   final String? Function(String?)? validator;
   final bool readOnly;
 
-  const CustomTextField({
-    Key? key,
-    this.borderRadius,
-    this.height = 45.0,
-    this.controller,
-    required this.label,
-    this.textInputType = TextInputType.text,
-    this.isRequired = false,
-    this.validator,
-    this.fillColor = Colors.white,
-    this.readOnly = false
-  }) : super(key: key);
+  const CustomTextField(
+      {Key? key,
+      this.borderRadius,
+      this.height = 45.0,
+      this.controller,
+      this.padding = const EdgeInsets.only(left: 15, right: 15, top: 15),
+      required this.label,
+      this.textInputType = TextInputType.text,
+      this.isRequired = false,
+      this.validator,
+      this.fillColor = Colors.white,
+      this.readOnly = false})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: 15, right: 15, top: 15),
+      padding: padding!,
       child: TextFormField(
         readOnly: readOnly,
         textCapitalization: TextCapitalization.words,
@@ -69,7 +71,9 @@ class CustomTextField extends StatelessWidget {
                 BorderSide(color: colorPrimaryDark.withOpacity(0.2), width: 1),
           ),
         ),
-        keyboardType: label.contains("Email")?TextInputType.emailAddress:TextInputType.text,
+        keyboardType: label.contains("Email")
+            ? TextInputType.emailAddress
+            : TextInputType.text,
         controller: controller,
         validator: validator,
         textInputAction: TextInputAction.next,

@@ -6,9 +6,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/get_rx/get_rx.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
-import 'package:grain_n_grace/Model/NewSalesOrderModel.dart';
 import 'package:grain_n_grace/Model/ViewSalesOrderModel.dart';
-import 'package:grain_n_grace/Resource/Strings.dart';
 import 'package:intl/intl.dart';
 
 import '../Configs/ApiConfigs.dart';
@@ -86,6 +84,7 @@ class SalesOrderController extends GetxController {
         "secondary_sales_order": "0",
         "items": items,
         "total_taxes_and_charges": "${taxController.text.trim()}",
+        'scheme': "${schemeController.text.trim()}",
         "grand_total": "${finalAmountController.text.trim()}"
       });
       dio.options.headers["Authorization"] = "$token";
