@@ -95,7 +95,7 @@ class ApiEndPoints {
   static String createSalesOrder = "resource/Sales Order";
   static String viewSalesOrder = "method/primary_sales_order";
   static String viewDailySales = "method/daily_sales";
-  static String createPrimaryCustomer = "resource/Customer";
+  static String createPrimaryCustomer = "method/create_customer";
   static String liveStock = "method/live_stock";
   static String getToken = "method/get_token";
   static String collectionchart = "method/collection_chart";

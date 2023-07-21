@@ -28,15 +28,19 @@ class PrimaryCustomerController extends GetxController {
   TextEditingController companyNameController = TextEditingController();
   TextEditingController taxIdController = TextEditingController();
   TextEditingController gstCategoryController = TextEditingController();
-  TextEditingController addressController = TextEditingController();
   TextEditingController mobileController = TextEditingController();
   TextEditingController emailIdController = TextEditingController();
+  TextEditingController addressController1 = TextEditingController();
+  TextEditingController addressController2 = TextEditingController();
+  TextEditingController city = TextEditingController();
+  TextEditingController gstin = TextEditingController();
   RxBool isLoading = false.obs;
   List<String> territoryData = <String>[].obs;
   List<String> customerGroupData = <String>[].obs;
   List<String> routeData = <String>[].obs;
   List<String> distributorsData = <String>[].obs;
   List<Message> customerList = <Message>[].obs;
+  List<String> stateData = <String>[].obs;
   // CroppedFile? croppedFile;
 
   // XFile? image;
@@ -46,6 +50,7 @@ class PrimaryCustomerController extends GetxController {
   String territory = '';
   String customer_group = '';
   String distibutor_name = '';
+  String state = '';
 
   Message? data;
 
@@ -66,7 +71,11 @@ class PrimaryCustomerController extends GetxController {
       nameController = TextEditingController(text: data?.customerName);
       taxIdController = TextEditingController(text: data?.taxId);
       gstCategoryController = TextEditingController(text: data?.gstCategory);
-      addressController =
+      addressController1 =
+          TextEditingController(text: data?.customerPrimaryAddress);
+      addressController2 =
+          TextEditingController(text: data?.customerPrimaryAddress);
+      city =
           TextEditingController(text: data?.customerPrimaryAddress);
       mobileController = TextEditingController(text: data?.mobileNo);
       emailIdController = TextEditingController(text: data?.emailId);
@@ -75,6 +84,7 @@ class PrimaryCustomerController extends GetxController {
     getTerritoryData();
     getCustomerGroup();
     getRoute();
+    getStates();
   }
 
   createPrimaryCustomerSubmit() async {
@@ -90,8 +100,14 @@ class PrimaryCustomerController extends GetxController {
     // }else  if (gstCategoryController.text.trim().isEmpty) {
     //   showToast("Please enter your gst category");
     // }
-    else if (addressController.text.trim().isEmpty) {
-      showToast("Please enter your primary address and contact details");
+    else if (addressController1.text.trim().isEmpty) {
+      showToast("Please enter your  address line 1");
+    }
+    else if (addressController2.text.trim().isEmpty) {
+      showToast("Please enter your  address line 2");
+    }
+    else if (city.text.trim().isEmpty) {
+      showToast("Please enter your  city");
     } else if (mobileController.text.trim().isEmpty) {
       showToast("Please enter your mobile number");
     } else if (emailIdController.text.length == 0) {
@@ -254,7 +270,7 @@ class PrimaryCustomerController extends GetxController {
 
   createPrimaryCustomerAPI() async {
     try {
-      isLoading(true);
+      isLoading(false);
       update();
       var body = {
         "customer_name": nameController.text.trim().toString(),
@@ -262,13 +278,18 @@ class PrimaryCustomerController extends GetxController {
         "territory": territory.toString(),
         "tax_id": taxIdController.text.trim().toString(),
         "gst_category": gstCategoryController.text.trim().toString(),
-        "primary_address": addressController.text.trim().toString(),
+        "address_line1": addressController1.text.trim().toString(),
+        "address_line2": addressController2.text.trim().toString(),
+        "city": city.text.trim().toString(),
+        "state": state.toString(),
+        "gstin":gstin.text.trim().toString(),
         "email_id": emailIdController.text.trim().toString(),
         "mobile_no": mobileController.text.trim().toString(),
         "route": route.toString(),
-        "upload_photo": profilepic?.path.toString()
+        "upload_photo": profilepic?.path.toString(),
+        "country":"India"
       };
-
+       print(body);
       var token = await getSavedObject("token") ?? "";
       var url = ApiConfigs.BASE_URL + ApiEndPoints.createPrimaryCustomer;
 
@@ -281,8 +302,8 @@ class PrimaryCustomerController extends GetxController {
         }),
         data: body,
       );
-      CreatePrimaryCustomerModel requests =
-          CreatePrimaryCustomerModel.fromJson(response.data);
+      // CreatePrimaryCustomerModel requests =
+      //     CreatePrimaryCustomerModel.fromJson(response.data);
 
       log("data " + response.toString());
       if (response.statusCode == 200) {
@@ -291,7 +312,10 @@ class PrimaryCustomerController extends GetxController {
         territory = Strings.territory;
         gstCategoryController.clear();
         taxIdController.clear();
-        addressController.clear();
+        addressController1.clear();
+        addressController2.clear();
+        city.clear();
+        state = Strings.stateorprovince;
         mobileController.clear();
         emailIdController.clear();
         route = Strings.route;
@@ -331,7 +355,7 @@ class PrimaryCustomerController extends GetxController {
 
   editPrimaryCustomerAPI() async {
     try {
-      isLoading(true);
+      isLoading(false);
       update();
       var body = {
         "customer_name": nameController.text.trim().toString(),
@@ -339,7 +363,11 @@ class PrimaryCustomerController extends GetxController {
         "territory": territory.toString(),
         "tax_id": taxIdController.text.trim().toString(),
         "gst_category": gstCategoryController.text.trim().toString(),
-        "primary_address": addressController.text.trim().toString(),
+        "address_line1": addressController1.text.trim().toString(),
+        "address_line2": addressController2.text.trim().toString(),
+        "city": city,
+        "state": state,
+        "gstin":gstin,
         "email_id": emailIdController.text.trim().toString(),
         "mobile_no": mobileController.text.trim().toString(),
         "route": route.toString(),
@@ -368,7 +396,10 @@ class PrimaryCustomerController extends GetxController {
         territory = Strings.territory;
         gstCategoryController.clear();
         taxIdController.clear();
-        addressController.clear();
+        addressController1.clear();
+        addressController2.clear();
+        city.clear();
+        state = Strings.stateorprovince;
         mobileController.clear();
         emailIdController.clear();
         route = Strings.route;
@@ -393,5 +424,61 @@ class PrimaryCustomerController extends GetxController {
       throw Exception(error);
     }
     return null;
+  }
+
+  void getStates() {
+    stateData = [
+      'Andaman and Nicobar Islands'
+      'Andhra Pradesh',
+      'Arunachal Pradesh',
+      'Assam',
+      'Bihar',
+      'Chandigarh',
+      'Chhattisgarh',
+      'Dadra and Nagar Haveli and Daman and Diu',
+      'Delhi',
+      'Goa',
+      'Gujarat',
+      'Haryana',
+      'Himachal Pradesh',
+      'Jammu and Kashmir',
+      'Jharkhand',
+      'Karnataka',
+      'Kerala',
+      'Ladakh',
+      'Lakshadweep Islands',
+      'Madhya Pradesh',
+      'Maharashtra',
+      'Manipur',
+      'Meghalaya',
+      'Mizoram',
+      'Nagaland',
+      'Odisha',
+      'Other Territory',
+      'Pondicherry',
+      'Punjab',
+      'Rajasthan',
+      'Sikkim',
+      'Tamil Nadu',
+      'Telangana',
+      'Tripura',
+      'Uttar Pradesh',
+      'Uttarakhand',
+      'West Bengal'
+    ];
+
+    if (data != null) {
+      //from edit page
+      for (int i = 0; i < stateData.length; i++) {
+        if (data?.state != null && data?.state == stateData[i]) {
+          state = stateData[i];
+          update();
+        }
+      }
+    }
+    if (data?.route == null) {
+      state = Strings.stateorprovince;
+    }
+    update();
   }
 }

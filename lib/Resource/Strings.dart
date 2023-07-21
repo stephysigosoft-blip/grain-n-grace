@@ -247,4 +247,14 @@ class Strings {
   static const forecastquantity = 'Forecast Quantity';
   static const achievedquantity = 'Achieved Quantity';
   static const salesinvoice = 'Sales Invoice';
+
+  static const String addressline1 =
+      "Address Line 1";
+  static const String addressline2 =
+      "Address Line 2";
+  static const String city =
+      "City/Town";
+  static const String stateorprovince =
+      "State/Province";
+  static const String partygstin = "Party GSTIN";
 }
