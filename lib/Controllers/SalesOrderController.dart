@@ -6,9 +6,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/get_rx/get_rx.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
-import 'package:grain_n_grace/Model/NewSalesOrderModel.dart';
 import 'package:grain_n_grace/Model/ViewSalesOrderModel.dart';
-import 'package:grain_n_grace/Resource/Strings.dart';
 import 'package:intl/intl.dart';
 
 import '../Configs/ApiConfigs.dart';
@@ -83,7 +81,8 @@ class SalesOrderController extends GetxController {
       var body = jsonEncode({
         "delivery_date": "${selectedDate}",
         "customer": "${distributorName}",
-        "secondary_sales_order": "0",
+        "secondary_sales_order":
+            "0", //primary order creation value will be 0 and on secodary order careatin value will be 1
         "items": items,
         "total_taxes_and_charges": "${taxController.text.trim()}",
         "grand_total": "${finalAmountController.text.trim()}"

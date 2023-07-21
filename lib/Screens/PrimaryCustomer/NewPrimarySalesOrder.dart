@@ -135,6 +135,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                             hintText: "Date"),
                       ),
                     ),
+                    SizedBox(height: 10),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 15),
                       child: Column(
@@ -267,6 +268,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                       child: Column(
                         children: [
                           CustomTextField(
+                            padding: const EdgeInsets.only(left: 15, right: 15),
                             controller: controller.itemNameController,
                             label: Strings.item_name,
                             validator: (value) {
