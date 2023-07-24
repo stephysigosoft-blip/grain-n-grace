@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../../Resource/colors.dart';
 
 class CustomTextField extends StatelessWidget {
@@ -12,28 +13,32 @@ class CustomTextField extends StatelessWidget {
   final EdgeInsetsGeometry? padding;
   final String? Function(String?)? validator;
   final bool readOnly;
+  final int length;
 
-  const CustomTextField(
-      {Key? key,
-      this.borderRadius,
-      this.height = 45.0,
-      this.controller,
-      this.padding = const EdgeInsets.only(left: 15, right: 15, top: 15),
-      required this.label,
-      this.textInputType = TextInputType.text,
-      this.isRequired = false,
-      this.validator,
-      this.fillColor = Colors.white,
-      this.readOnly = false})
-      : super(key: key);
+  const CustomTextField({
+    Key? key,
+    this.borderRadius,
+    this.height = 45.0,
+    this.controller,
+    required this.label,
+    this.textInputType = TextInputType.text,
+    this.isRequired = false,
+    this.validator,
+    this.fillColor = Colors.white,
+    this.readOnly = false,
+    this.length=50, this.padding,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: padding!,
       child: TextFormField(
+        inputFormatters: <TextInputFormatter>[
+          LengthLimitingTextInputFormatter(length),
+        ],
         readOnly: readOnly,
-        textCapitalization: TextCapitalization.words,
+        textCapitalization: label=="Email ID"?TextCapitalization.none:TextCapitalization.words,
         style: const TextStyle(color: colorPrimary),
         cursorColor: Colors.black,
         decoration: InputDecoration(
