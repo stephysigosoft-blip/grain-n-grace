@@ -1,11 +1,13 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:fl_chart/fl_chart.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Model/CollectionChartModel.dart';
 import 'package:grain_n_grace/Model/LIneChartModel.dart';
 import 'package:grain_n_grace/Model/PieChartModel.dart';
 import 'package:grain_n_grace/Model/ViewSalesOrderModel.dart';
+import 'package:grain_n_grace/Screens/Home/NavigationDrawer/Cartesian%20Chart.dart';
 
 import '../Configs/ApiConfigs.dart';
 import '../Utils/InternetAvailability.dart';
@@ -23,7 +25,8 @@ class HomeController extends GetxController {
   RxBool mainloading = false.obs;
 
   List<String> customerName = [];
-  List<LineChartModel> lineChartList = [];
+  List<LineChartModel> lineChartList = <LineChartModel>[];
+  // List<FlSpot>flspots = [];
 
   @override
   void onInit() {
@@ -37,14 +40,14 @@ class HomeController extends GetxController {
     mainloading(true);
     await Get.put(HelperContrller()).getCustomerName().then((value) {
       customerName.addAll(value);
-      customerName.insert(0, "All Distributors");
+      // customerName.insert(0, "All Distributors");
     });
     mainloading(false);
     update();
   }
 
   collectionChart(
-      String distributors, String modeofpayment, String month) async {
+      String distributors, String modeofpayment, String year) async {
     try {
       isLoading(true);
       var token = await getSavedObject("token");
@@ -52,7 +55,7 @@ class HomeController extends GetxController {
       Dio dio = Dio();
       var body = {
         'filters':
-            '{"customer_name": "$distributors","mode_of_payment":"$modeofpayment","month":"$month"}'
+            '{"customer_name": "$distributors","mode_of_payment":"$modeofpayment","year":"$year"}'
       };
       var bodys = {'fields': '{"["*"]"}'};
       dio.options.headers["Authorization"] = "$token";
@@ -84,7 +87,7 @@ class HomeController extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.piechart;
       Dio dio = Dio();
       var body = {
-        'filters': '{"customer":"$distributoroutlet","month":"$monthoutlet"}'
+        'filters': '{"customer":"$distributoroutlet","year":"$monthoutlet"}'
       };
       var bodys = {'fields': '{"["*"]"}'};
       dio.options.headers["Authorization"] = "$token";
@@ -109,24 +112,31 @@ class HomeController extends GetxController {
     return null;
   }
 
-  lineChart(String distributorsales, String salesmonth) async {
+  lineChart(String distributorsales, String year) async {
+    print("Base URL : " + ApiConfigs.BASE_URL + ApiEndPoints.linechart);
     try {
       dataloading(true);
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.linechart;
       Dio dio = Dio();
       var body = {
-        'filters': '{"customer_name":"$distributorsales","month":"$salesmonth"}'
+         'filters': '{"customer":"$distributorsales","year":"$year"}'
       };
       var bodys = {'fields': '{"["*"]"}'};
+      print("Body : " + body.toString());
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url,
-          queryParameters:
-              distributorsales == "All Distributors" ? bodys : body);
+          queryParameters: body);
       if (response.statusCode == 200) {
         LineChartModel data = LineChartModel.fromJson(response.data);
+        lineChartList.clear();
         lineChartList.add(data);
-        // print(response.data);
+        // for(int i=0;i<lineChartList.length;i++){
+        //   // double x_value = i+1;
+        //   // double y_value = lineChartList[0].message[i].grandTotal/10000;
+        //   // flspots.add(FlSpot(x_value,y_value));
+        //
+        // }
       }
     } catch (error) {
       if (error is DioError) {

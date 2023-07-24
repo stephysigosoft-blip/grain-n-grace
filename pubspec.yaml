@@ -63,6 +63,8 @@ dependencies:
   get: ^4.6.5
   flutter_time_picker_spinner: ^2.0.0
   image_cropper: ^3.0.1
+  syncfusion_flutter_charts: ^21.1.35
+
 
  
 
