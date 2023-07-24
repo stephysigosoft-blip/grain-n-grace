@@ -6,250 +6,134 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Controllers/RouteplanController.dart';
+import 'package:grain_n_grace/Model/Routeplanmodel.dart';
+import 'package:grain_n_grace/Screens/NoDataFound/NoDataFound.dart';
 import 'package:grain_n_grace/Screens/ViewRoutePlan/CustomRoutes.dart';
+import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
+import 'RoutePlan.dart';
 
-class ViewRRoutePlan extends StatelessWidget {
-   ViewRRoutePlan({Key? key}) : super(key: key);
-  RouteplanController routeplanController=Get.put(RouteplanController());
+class ViewRRoutePlan extends StatefulWidget {
+  ViewRRoutePlan({Key? key}) : super(key: key);
+
+  @override
+  State<ViewRRoutePlan> createState() => _ViewRRoutePlanState();
+}
+
+class _ViewRRoutePlanState extends State<ViewRRoutePlan> {
+  RouteplanController routeplanController = Get.put(RouteplanController());
+
+  ScrollController scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    scrollController.removeListener(scrollControllerAction);
+    scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    scrollController.addListener(scrollControllerAction);
+    super.initState();
+  }
+
+  scrollControllerAction() async {
+    if (scrollController.position.maxScrollExtent ==
+        scrollController.position.pixels) {
+      // limit = 10;
+      Get.find<RouteplanController>().itemCount =
+          Get.find<RouteplanController>().itemCount + 10;
+      Get.find<RouteplanController>().startCount =
+          Get.find<RouteplanController>().startCount + 10;
+      loadMoreItems();
+      print('end');
+    }
+  }
+
+  Future<void> loadMoreItems() async {
+    try {
+      Get.find<RouteplanController>().loadMore(true);
+      List<RoutPlan> data =
+          await Get.find<RouteplanController>().routeplan();
+      List<RoutPlan> newSalesList = [];
+      if (data.isNotEmpty) {
+        for (var e in data) {
+          newSalesList.add(e);
+        }
+        Get.find<RouteplanController>().routeList.addAll(newSalesList);
+        Get.find<RouteplanController>().update();
+      }
+      print(
+          'array length:${Get.find<RouteplanController>().routeList.length}');
+      Get.find<RouteplanController>().loadMore(false);
+    } catch (error) {
+      print(error.toString());
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Sizer(
-      builder: (context, orientation, deviceType) => Scaffold(
-        backgroundColor: bgGray,
-        appBar: AppBar(
-          backgroundColor: colorPrimary,
-          titleSpacing: 0,
-          elevation: 1,
-          centerTitle: false,
-          leading: InkWell(
-            onTap: () {
-             Get.back();
-            },
-            child: const Icon(
-              Icons.arrow_back_ios,
-              color: Colors.white,
-            ),
-          ),
-          title: const Text(
-            Strings.viewRoutPlan,
-            style: TextStyle(
-                color: Colors.white,
-                fontSize: 18,
-                fontFamily: 'Poppins-Regular',
-                fontWeight: FontWeight.bold),
-          ),
-          actions: [
-            InkWell(
-              onTap: () {
-                Get.to(NotificationsListing());
-              },
-              child: Container(
-                margin: const EdgeInsets.only(right: 15),
-                child: Image.asset(
-                  'lib/Assets/Images/bell.png',
-                  width: 25,
-                  height: 25,
+        builder: (context, orientation, deviceType) => Scaffold(
+            backgroundColor: bgGray,
+            appBar: AppBar(
+              backgroundColor: colorPrimary,
+              titleSpacing: 0,
+              elevation: 1,
+              centerTitle: false,
+              leading: InkWell(
+                onTap: () {
+                  Get.back();
+                },
+                child: const Icon(
+                  Icons.arrow_back_ios,
+                  color: Colors.white,
                 ),
               ),
-            )
-          ],
-        ),
-        body: Obx(
-            () => routeplanController.isLoading.value
-                ? Center(
+              title: const Text(
+                Strings.viewRoutPlan,
+                style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontFamily: 'Poppins-Regular',
+                    fontWeight: FontWeight.bold),
+              ),
+              actions: [
+                InkWell(
+                  onTap: () {
+                    Get.to(const NotificationsListing());
+                  },
+                  child: Container(
+                    margin: const EdgeInsets.only(right: 15),
+                    child: Image.asset(
+                      'lib/Assets/Images/bell.png',
+                      width: 25,
+                      height: 25,
+                    ),
+                  ),
+                )
+              ],
+            ),
+            body: Obx(() => routeplanController.isLoading.value
+                ? const Center(
                     child: CircularProgressIndicator(
                       color: colorPrimary,
                     ),
                   )
-                :Container(
-          width: MediaQuery.of(context).size.width,
-          height: MediaQuery.of(context).size.height,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              SizedBox(
-                height: 10,
-              ),
-              Container(
-                height: 335,
-                margin: EdgeInsets.symmetric(horizontal: 15),
-                width: MediaQuery.of(context).size.width,
-                decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(10)),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(
-                      height: 10,
-                    ),
-                    Container(
-                      margin: EdgeInsets.symmetric(horizontal: 10),
-                      child: Row(
-                        children: [
-                          RichText(
-                              text: TextSpan(
-                                  text: "Name Of Associate",
-                                  style: TextStyle(
-                                      fontFamily: "Poppins-Regular",
-                                      color: Colors.grey.shade700,
-                                      fontSize: 13),
-                                  children: [
-                                TextSpan(
-                                  text: "         :",
-                                  style: TextStyle(
-                                      fontFamily: "Poppins-Regular",
-                                      color: Colors.grey.shade700,
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                              ])),
-                          SizedBox(
-                            width: 15,
-                          ),
-                          Text(
-                            "Assosciate A",
-                            style: TextStyle(
-                                fontFamily: "Poppins-Regular",
-                                color: Colors.grey.shade700,
-                                fontSize: 13,
-                                fontWeight: FontWeight.bold),
-                          )
-                        ],
-                      ),
-                    ),
-                    SizedBox(
-                      height: 10,
-                    ),
-                    Container(
-                      margin: EdgeInsets.symmetric(horizontal: 10),
-                      child: Row(
-                        children: [
-                          RichText(
-                              text: TextSpan(
-                                  text: "From Date",
-                                  style: TextStyle(
-                                      fontFamily: "Poppins-Regular",
-                                      color: Colors.grey.shade700,
-                                      fontSize: 13),
-                                  children: [
-                                TextSpan(
-                                  text: "                          :",
-                                  style: TextStyle(
-                                      fontFamily: "Poppins-Regular",
-                                      color: Colors.grey.shade700,
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                              ])),
-                          SizedBox(
-                            width: 15,
-                          ),
-                          Text(
-                            "6 July 2022",
-                            style: TextStyle(
-                                fontFamily: "Poppins-Regular",
-                                color: Colors.grey.shade700,
-                                fontSize: 13,
-                                fontWeight: FontWeight.bold),
-                          )
-                        ],
-                      ),
-                    ),
-                    SizedBox(
-                      height: 10,
-                    ),
-                    Container(
-                      margin: EdgeInsets.symmetric(horizontal: 10),
-                      child: Row(
-                        children: [
-                          RichText(
-                              text: TextSpan(
-                                  text: "To Date",
-                                  style: TextStyle(
-                                      fontFamily: "Poppins-Regular",
-                                      color: Colors.grey.shade700,
-                                      fontSize: 13),
-                                  children: [
-                                TextSpan(
-                                  text: "                               :",
-                                  style: TextStyle(
-                                      fontFamily: "Poppins-Regular",
-                                      color: Colors.grey.shade700,
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                              ])),
-                          SizedBox(
-                            width: 15,
-                          ),
-                          Text(
-                            "11 July 2022",
-                            style: TextStyle(
-                                fontFamily: "Poppins-Regular",
-                                color: Colors.grey.shade700,
-                                fontSize: 13,
-                                fontWeight: FontWeight.bold),
-                          )
-                        ],
-                      ),
-                    ),
-                    SizedBox(
-                      height: 10,
-                    ),
-                    Container(
-                      margin: EdgeInsets.symmetric(horizontal: 10),
-                      child: Row(
-                        children: [
-                          RichText(
-                              text: TextSpan(
-                                  text: "Created Date",
-                                  style: TextStyle(
-                                      fontFamily: "Poppins-Regular",
-                                      color: Colors.grey.shade700,
-                                      fontSize: 13),
-                                  children: [
-                                TextSpan(
-                                  text: "                    :",
-                                  style: TextStyle(
-                                      fontFamily: "Poppins-Regular",
-                                      color: Colors.grey.shade700,
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                              ])),
-                          SizedBox(
-                            width: 15,
-                          ),
-                          Text(
-                            "6 July 2022",
-                            style: TextStyle(
-                                fontFamily: "Poppins-Regular",
-                                color: Colors.grey.shade700,
-                                fontSize: 13,
-                                fontWeight: FontWeight.bold),
-                          )
-                        ],
-                      ),
-                    ),
-                    SizedBox(
-                      height: 20,
-                    ),
-                    CustomRouts()
-                  ],
-                ),
-              )
-            ],
-          ),
-        ),
-      ),
-      )
-    );
+                : routeplanController.routeList.isEmpty
+                    ?  const NoDataFount()
+                    : ListView.builder(
+                      controller: scrollController,
+                        itemCount: routeplanController.routeList.length,
+                        itemBuilder: (context, i) {
+                          return route(
+                            data: routeplanController.routeList[i],
+                          );
+                        }))));
   }
 }

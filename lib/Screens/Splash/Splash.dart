@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Configs/ApiConfigs.dart';
+import 'package:grain_n_grace/Controllers/InternetController.dart';
 import 'package:grain_n_grace/Controllers/LoginController.dart';
 import 'package:grain_n_grace/Screens/Home/Home.dart';
 
@@ -50,6 +51,7 @@ class _SplashState extends State<Splash> {
 
   @override
   Widget build(BuildContext context) {
+    NetworkController networkController=Get.put(NetworkController());
     SystemChrome.setSystemUIOverlayStyle(
         const SystemUiOverlayStyle(statusBarColor: Colors.transparent));
     return Scaffold(

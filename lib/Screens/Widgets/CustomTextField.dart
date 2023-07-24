@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../../Resource/colors.dart';
 
 class CustomTextField extends StatelessWidget {
@@ -9,8 +10,10 @@ class CustomTextField extends StatelessWidget {
   final TextInputType? textInputType;
   final bool isRequired;
   final Color fillColor;
+  final EdgeInsetsGeometry? padding;
   final String? Function(String?)? validator;
   final bool readOnly;
+  final int length;
 
   const CustomTextField({
     Key? key,
@@ -22,16 +25,20 @@ class CustomTextField extends StatelessWidget {
     this.isRequired = false,
     this.validator,
     this.fillColor = Colors.white,
-    this.readOnly = false
+    this.readOnly = false,
+    this.length=50, this.padding,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: 15, right: 15, top: 15),
+      padding: padding!,
       child: TextFormField(
+        inputFormatters: <TextInputFormatter>[
+          LengthLimitingTextInputFormatter(length),
+        ],
         readOnly: readOnly,
-        textCapitalization: TextCapitalization.words,
+        textCapitalization: label=="Email ID"?TextCapitalization.none:TextCapitalization.words,
         style: const TextStyle(color: colorPrimary),
         cursorColor: Colors.black,
         decoration: InputDecoration(
@@ -69,7 +76,9 @@ class CustomTextField extends StatelessWidget {
                 BorderSide(color: colorPrimaryDark.withOpacity(0.2), width: 1),
           ),
         ),
-        keyboardType: label.contains("Email")?TextInputType.emailAddress:TextInputType.text,
+        keyboardType: label.contains("Email")
+            ? TextInputType.emailAddress
+            : TextInputType.text,
         controller: controller,
         validator: validator,
         textInputAction: TextInputAction.next,

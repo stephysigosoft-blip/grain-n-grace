@@ -166,18 +166,14 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                         })
                                   ]),
                                 ),
-                                Container(
+                                SizedBox(
                                   width: 135,
                                   height: 45,
-                                  decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.circular(100),
-                                      border: Border.all(
-                                        color: Colors.grey.shade400,
-                                      )),
                                   child: Padding(
                                     padding: const EdgeInsets.only(left: 15),
                                     child: TextFormField(
+                                      readOnly:
+                                          controller.joint.value ? false : true,
                                       validator: (value) {
                                         if (value!.isEmpty) {
                                           return "Enter a value";
@@ -186,7 +182,42 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                       },
                                       controller: controller.toWhomController,
                                       decoration: InputDecoration(
-                                          border: InputBorder.none,
+                                          contentPadding: EdgeInsets.symmetric(
+                                              vertical: 10, horizontal: 10),
+                                          fillColor: controller.joint.value
+                                              ? Colors.white
+                                              : Colors.grey.shade300,
+                                          filled: true,
+                                          border: OutlineInputBorder(
+                                              borderSide: BorderSide(
+                                                  color: Colors.grey.shade300,
+                                                  width: 1),
+                                              borderRadius:
+                                                  BorderRadius.circular(100)),
+                                          errorBorder: OutlineInputBorder(
+                                              borderSide: BorderSide(
+                                                  color: Colors.grey.shade300,
+                                                  width: 1),
+                                              borderRadius:
+                                                  BorderRadius.circular(100)),
+                                          focusedErrorBorder: OutlineInputBorder(
+                                              borderSide: BorderSide(
+                                                  color: Colors.grey.shade300,
+                                                  width: 1),
+                                              borderRadius:
+                                                  BorderRadius.circular(100)),
+                                          enabledBorder: OutlineInputBorder(
+                                              borderSide: BorderSide(
+                                                  color: Colors.grey.shade300,
+                                                  width: 1),
+                                              borderRadius:
+                                                  BorderRadius.circular(100)),
+                                          focusedBorder: OutlineInputBorder(
+                                              borderSide: BorderSide(
+                                                  color: Colors.grey.shade300,
+                                                  width: 1),
+                                              borderRadius:
+                                                  BorderRadius.circular(100)),
                                           hintText: "With Whom",
                                           hintStyle: TextStyle(
                                             color: Colors.grey.shade900,
@@ -402,7 +433,7 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                 ),
                                 Padding(
                                   padding: const EdgeInsets.only(
-                                      left: 20, right: 10),
+                                      left: 15, right: 15),
                                   child: TextFormField(
                                     onTap: () async {
                                       controller.startTime =
@@ -465,7 +496,7 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                 ),
                                 Padding(
                                   padding: const EdgeInsets.only(
-                                      left: 20, right: 10),
+                                      left: 15, right: 15),
                                   child: TextFormField(
                                     onTap: () async {
                                       controller.endTime =

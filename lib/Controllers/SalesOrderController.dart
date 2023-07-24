@@ -6,9 +6,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/get_rx/get_rx.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
-import 'package:grain_n_grace/Model/NewSalesOrderModel.dart';
 import 'package:grain_n_grace/Model/ViewSalesOrderModel.dart';
-import 'package:grain_n_grace/Resource/Strings.dart';
 import 'package:intl/intl.dart';
 
 import '../Configs/ApiConfigs.dart';
@@ -40,6 +38,11 @@ class SalesOrderController extends GetxController {
   List<String> customerNameList = [];
 
   String itemCode = "";
+
+  int i = 0;
+  int itemCount = 10;
+  int startCount = 0;
+  var loadMore = false.obs;
 
   Future<void> selectDatePicker(BuildContext context) async {
     DateTime? date = await showDatePicker(
@@ -78,7 +81,8 @@ class SalesOrderController extends GetxController {
       var body = jsonEncode({
         "delivery_date": "${selectedDate}",
         "customer": "${distributorName}",
-        "secondary_sales_order": "0",
+        "secondary_sales_order":
+            "0", //primary order creation value will be 0 and on secodary order careatin value will be 1
         "items": items,
         "total_taxes_and_charges": "${taxController.text.trim()}",
         "grand_total": "${finalAmountController.text.trim()}"
@@ -117,42 +121,16 @@ class SalesOrderController extends GetxController {
   viewSalesOrder() async {
     try {
       isLoading(true);
-      var token = await getSavedObject("token") ?? "";
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.viewSalesOrder;
-      Dio dio = Dio();
-      var body = {
-        'filters':
-            '{"customer": "$distributorName", "status": "$deliveryStatus"}'
-      };
-      dio.options.headers["Authorization"] = "$token";
-      var response = await dio.get(url, queryParameters: body);
-      if (response.statusCode == 200) {
-        salesData.clear();
-        int i = 0;
-        List<dynamic> data = response.data['message'];
+      List<SalesData> data = await viewSalesOrderAPICall();
+      if (data.isNotEmpty) {
+        List<SalesData> newSalesList = [];
         for (var e in data) {
-          i += 1;
-          if (i < 5) {
-            print(e);
-            SalesData sales = SalesData(
-                amount: e['basic_amount'].toString(),
-                customer: e['customer'] ?? "",
-                customerName: e['customer_name'] ?? "",
-                itemCode: e['item_code'] ?? "",
-                itemName: e['item_name'] ?? "",
-                name: e['name'] ?? "",
-                qty: e['qty'].toString(),
-                rate: e['rate'].toString(),
-                status: e['status'].toString(),
-                tax: e['tax'].toString(),
-                discount: e['discount_amount'].toString(),
-                finalAmount: e['final_amount'].toString());
-            salesData.add(sales);
-          }
+          newSalesList.add(e);
         }
-        print(i);
+        salesData.addAll(newSalesList);
         update();
       }
+      print('array length:${salesData.length}');
     } catch (error) {
       if (error is DioError) {
         DioError e = error;
@@ -173,16 +151,13 @@ class SalesOrderController extends GetxController {
   viewLiveStock() async {
     try {
       isLoading(true);
-      var token = await getSavedObject("token") ?? "";
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.liveStock;
-      Dio dio = Dio();
-      dio.options.headers["Authorization"] = "$token";
-      var response = await dio
-          .get(url, queryParameters: {"filters": '{"item_code": "$itemCode"}'});
-      if (response.statusCode == 200) {
-        LiveStocksModel data = LiveStocksModel.fromJson(response.data);
-        liveStockData.clear();
-        data.message.map((e) => liveStockData.add(e)).toList();
+      List<LiveStockData> data = await viewLiveStockAPICall();
+      if (data.isNotEmpty) {
+        List<LiveStockData> newStockList = [];
+        for (var e in data) {
+          newStockList.add(e);
+        }
+        liveStockData.addAll(newStockList);
         update();
       }
     } catch (error) {
@@ -200,5 +175,63 @@ class SalesOrderController extends GetxController {
       isLoading(false);
     }
     return null;
+  }
+
+  viewSalesOrderAPICall() async {
+    try {
+      var token = await getSavedObject("token") ?? "";
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.viewSalesOrder;
+      Dio dio = Dio();
+      var body = {
+        'filters':
+            '{"customer_name": "$distributorName", "status": "$deliveryStatus","limit":$itemCount,"start":$startCount}'
+      };
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url, queryParameters: body);
+      if (response.statusCode == 200) {
+        ViewSalesOrderModel result =
+            ViewSalesOrderModel.fromJson(response.data);
+        return result.message;
+      }
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print('error on view salesorder:${e.response!.data}');
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response!.data['message']);
+        }
+      }
+      throw Exception(error);
+    }
+  }
+
+  viewLiveStockAPICall() async {
+    try {
+      var token = await getSavedObject("token") ?? "";
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.liveStock;
+      Dio dio = Dio();
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url, queryParameters: {
+        "filters":
+            '{"item_code": "$itemCode","limit":$itemCount,"start":$startCount}'
+      });
+      if (response.statusCode == 200) {
+        LiveStocksModel result = LiveStocksModel.fromJson(response.data);
+        return result.message;
+      }
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print('error on view live stock:${e.response!.data}');
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response!.data['message']);
+        }
+      }
+      throw Exception(error);
+    }
   }
 }

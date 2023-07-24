@@ -220,10 +220,77 @@ class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
                    controller: controller.gstCategoryController,
                   label: Strings.GSTcategory,
                 ),
-                 CustomTextField(
-                   controller: controller.addressController,
-                  label: Strings.primaryAddressAndContactDetails,
+                CustomTextField(
+                  controller: controller.gstin,
+                  label: Strings.partygstin,
+                  isRequired: false,
+                  length: 15,
+                ),
+                CustomTextField(
+                  controller: controller.addressController1,
+                  label: Strings.addressline1,
                   isRequired: true,
+                ),
+                CustomTextField(
+                  controller: controller.addressController2,
+                  label: Strings.addressline2,
+                  isRequired: true,
+                ),
+                CustomTextField(
+                  controller: controller.city,
+                  label: Strings.city,
+                  isRequired: true,
+                ),
+                Container(
+                  width: double.infinity,
+                  height: 45,
+                  margin: EdgeInsets.only(top: 15, left: 15, right: 15),
+                  padding: EdgeInsets.only(
+                    left: 15,
+                    right: 15,
+                  ),
+                  // margin: EdgeInsets.only(bottom:
+                  // 10),
+                  decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.all(Radius.circular(80)),
+                      border: Border.all(color: Colors.grey.shade300)),
+                  child: DropdownSearch<String>(
+                    popupProps: PopupProps.menu(
+                      showSelectedItems: true,
+                      showSearchBox: true,
+                      // textStyle: TextStyle(
+                      //     color: colorPrimary.withOpacity(0.7),
+                      //     fontSize: 12,
+                      //     fontFamily: 'Poppins-Regular',
+                      //     fontWeight: FontWeight.bold),
+                    ),
+                    items: controller.stateData,
+                    dropdownDecoratorProps: DropDownDecoratorProps(
+                      dropdownSearchDecoration: InputDecoration(
+                        border: InputBorder.none,
+                        hintText: Strings.stateorprovince,
+                        floatingLabelBehavior: FloatingLabelBehavior.never,
+                        hintStyle: const TextStyle(
+                            color: Colors.black,
+                            fontSize: 14.0,
+                            fontFamily: "Poppins-Regular"),
+                      ),
+                    ),
+                    dropdownButtonProps: DropdownButtonProps(
+                      icon: Image.asset(
+                        'lib/Assets/Images/upanddownarrow.png',
+                        height: 14,
+                        width: 14,
+                        color: Colors.grey.shade900,
+                      ),
+                    ),
+                    onChanged: (value){
+                      controller.state =  value!;
+                      // showToast(value);
+                    },
+                    selectedItem: Strings.stateorprovince,
+                  ),
                 ),
                 Container(
                   margin: EdgeInsets.only(top: 15, left: 15, right: 15),
@@ -302,21 +369,7 @@ class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
                                   color: Colors.grey.shade600,
                                   fontFamily: 'Poppins-Regular'),
                               border: InputBorder.none,
-                              // counterText: "",
-                              // enabledBorder: OutlineInputBorder(
-                              //   borderRadius:
-                              //   BorderRadius.all(Radius.circular(20.0)),
-                              //   borderSide: BorderSide(
-                              //       width: 1.0, color: Colors.grey.shade300),
-                              // ),
-                              // border: OutlineInputBorder.n,
-                              // focusedBorder: OutlineInputBorder(
-                              //     borderRadius: BorderRadius.circular(20.0),
-                              //     borderSide: BorderSide(
-                              //         width: 1.0,
-                              //         color: Colors.grey.shade300)),
 
-                              //fillColor: Colors.green
                             ),
                             keyboardType: TextInputType.number,
                             textInputAction: TextInputAction.next,
@@ -461,12 +514,6 @@ class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
                               borderRadius: BorderRadius.circular(50),
                               border: Border.all(color: colorPrimary)),
                           child: TextButton(
-                              child: const Text(Strings.cancel,
-                                  style: TextStyle(
-                                      fontSize: 14,
-                                      color: colorPrimary,
-                                      fontFamily: 'Poppins-Regular',
-                                      fontWeight: FontWeight.normal)),
                               style: ButtonStyle(
                                   backgroundColor:
                                       MaterialStateProperty.all<Color>(
@@ -483,7 +530,13 @@ class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
                                     borderRadius: BorderRadius.circular(50.0),
                                     // side: BorderSide(color: colorPrimary),
                                   ))),
-                              onPressed: () => {Navigator.pop(context)}),
+                              onPressed: () => {Navigator.pop(context)},
+                              child: const Text(Strings.cancel,
+                                  style: TextStyle(
+                                      fontSize: 14,
+                                      color: colorPrimary,
+                                      fontFamily: 'Poppins-Regular',
+                                      fontWeight: FontWeight.normal))),
                         ),
                       ),
                       const SizedBox(

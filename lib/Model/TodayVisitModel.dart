@@ -48,11 +48,11 @@ class TodayVisitData {
   });
 
   factory TodayVisitData.fromJson(Map<String, dynamic> json) => TodayVisitData(
-        name: json["name"],
+        name: json["name"] ?? "No Data",
         date: DateTime.parse(json["date"]),
-        route: json["route"],
-        customer: json["customer"],
-        endcustomer: json["endcustomer"],
+        route: json["route"] ?? "No Data",
+        customer: json["customer"] ?? "No Data",
+        endcustomer: json["endcustomer"] ?? "No Data",
         starttime: DateTime.parse(json["starttime"]),
         endtime: DateTime.parse(json["endtime"]),
       );

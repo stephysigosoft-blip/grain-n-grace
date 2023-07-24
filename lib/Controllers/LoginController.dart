@@ -107,10 +107,6 @@ class LoginController extends GetxController {
         var result = await dio.get(url, queryParameters: body);
         if (result.statusCode == 200) {
           print('api success');
-          // var jsonData = jsonEncode(result.data);
-          // print(jsonData);
-          // print(result.data['message'][0]['token_key']);
-          // await savename('token', 'token 4d201f78c4d7e84:bfd534b2f37345f');
         }
       } else {
         showToast("No internet");
@@ -134,6 +130,11 @@ class LoginController extends GetxController {
       if (network) {
         var result = await dio.get(url);
         if (result.statusCode == 200) {
+          removename('employeeCode');
+          removename('token');
+          removename('fullName');
+          removename('companyname');
+          removename('baseUrl');
           Get.offAll(const Login());
         }
       } else {

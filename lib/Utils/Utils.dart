@@ -21,6 +21,7 @@ savename(String key, value) async {
     throw e;
   }
 }
+
 getSavedObject(String key) async {
   final prefs = await SharedPreferences.getInstance();
   var data = prefs.getString(key);
@@ -41,6 +42,15 @@ bool get isInDebugMode {
   bool inDebugMode = false;
   assert(inDebugMode = true);
   return inDebugMode;
+}
+
+removename(String key) async {
+  try {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(key);
+  } catch (e) {
+    throw e;
+  }
 }
 
 showErrorMessage(error) {
@@ -100,6 +110,6 @@ RichText getRequiredLabel(String fieldName) {
           style: TextStyle(color: Colors.black),
           text: fieldName,
           children: [
-            TextSpan(text: ' *', style: TextStyle(color: Colors.red))
-          ]));
+        TextSpan(text: ' *', style: TextStyle(color: Colors.red))
+      ]));
 }
