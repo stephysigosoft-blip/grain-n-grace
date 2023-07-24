@@ -175,7 +175,8 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                       readOnly:
                                           controller.joint.value ? false : true,
                                       validator: (value) {
-                                        if (value!.isEmpty) {
+                                        if (value!.isEmpty&&
+                                            controller.joint.value) {
                                           return "Enter a value";
                                         }
                                         return null;
