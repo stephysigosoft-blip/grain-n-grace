@@ -278,6 +278,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                               return null;
                             },
                           ),
+                          SizedBox(height: 10),
                           CustomTextField(
                             controller: controller.quantityController,
                             label: Strings.quantity,
@@ -288,6 +289,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                               return null;
                             },
                           ),
+                          SizedBox(height: 10),
                           CustomTextField(
                             controller: controller.rateController,
                             label: Strings.rate,
@@ -298,6 +300,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                               return null;
                             },
                           ),
+                          SizedBox(height: 10),
                           CustomTextField(
                             controller: controller.basicAmountController,
                             label: Strings.basic_amount,
@@ -332,7 +335,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                     fontWeight: FontWeight.normal))),
                       ),
                     ),
-
+                    SizedBox(height: 10),
                     CustomTextField(
                       controller: controller.taxController,
                       label: Strings.tax,
@@ -343,6 +346,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                         return null;
                       },
                     ),
+                    SizedBox(height: 10),
                     CustomTextField(
                       controller: controller.finalAmountController,
                       label: Strings.final_amount,
@@ -353,6 +357,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                         return null;
                       },
                     ),
+                    SizedBox(height: 10),
                     CustomTextField(
                       controller: controller.schemeController,
                       label: Strings.scheme,

@@ -94,15 +94,17 @@ class LoginController extends GetxController {
       if (network) {
         var result = await dio.get(url);
         if (result.statusCode == 200) {
-          Timer(const Duration(seconds: 3), () => Get.offAll(const Home()));
+          // Timer(const Duration(seconds: 3), () => Get.offAll(const Home()));
+          print('user found');
         }
       } else {
         showToast("No internet");
       }
     } catch (error) {
       if (error is DioError) {
-        if (error.response!.statusCode == 403) {
-          Timer(const Duration(seconds: 3),
+        print(error.response.toString());
+        if (error.response == null || error.response?.statusCode == 403) {
+          Timer(const Duration(seconds: 2),
               () => Get.offAll(() => const Login()));
         }
       }

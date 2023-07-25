@@ -13,6 +13,7 @@ class CustomTextField extends StatelessWidget {
   final EdgeInsetsGeometry? padding;
   final String? Function(String?)? validator;
   final bool readOnly;
+  final Function()? onTap;
   final int length;
 
   const CustomTextField({
@@ -26,7 +27,9 @@ class CustomTextField extends StatelessWidget {
     this.validator,
     this.fillColor = Colors.white,
     this.readOnly = false,
-    this.length=50, this.padding,
+    this.length = 50,
+    this.onTap,
+    this.padding = const EdgeInsets.only(left: 15, right: 15),
   }) : super(key: key);
 
   @override
@@ -38,7 +41,9 @@ class CustomTextField extends StatelessWidget {
           LengthLimitingTextInputFormatter(length),
         ],
         readOnly: readOnly,
-        textCapitalization: label=="Email ID"?TextCapitalization.none:TextCapitalization.words,
+        textCapitalization: label == "Email ID"
+            ? TextCapitalization.none
+            : TextCapitalization.words,
         style: const TextStyle(color: colorPrimary),
         cursorColor: Colors.black,
         decoration: InputDecoration(
@@ -76,9 +81,10 @@ class CustomTextField extends StatelessWidget {
                 BorderSide(color: colorPrimaryDark.withOpacity(0.2), width: 1),
           ),
         ),
+        onTap: onTap,
         keyboardType: label.contains("Email")
             ? TextInputType.emailAddress
-            : TextInputType.text,
+            : textInputType,
         controller: controller,
         validator: validator,
         textInputAction: TextInputAction.next,

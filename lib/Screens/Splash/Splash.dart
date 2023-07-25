@@ -18,12 +18,13 @@ class Splash extends StatefulWidget {
 }
 
 class _SplashState extends State<Splash> {
-  // LoginController loginController = Get.put(LoginController());
+  NetworkController networkController = Get.put(NetworkController());
+  LoginController loginController = Get.put(LoginController());
   @override
   void initState() {
     super.initState();
     startTime();
-    // loginController.checkUserStatus();
+    loginController.checkUserStatus();
   }
 
   startTime() async {
@@ -51,7 +52,6 @@ class _SplashState extends State<Splash> {
 
   @override
   Widget build(BuildContext context) {
-    NetworkController networkController=Get.put(NetworkController());
     SystemChrome.setSystemUIOverlayStyle(
         const SystemUiOverlayStyle(statusBarColor: Colors.transparent));
     return Scaffold(
