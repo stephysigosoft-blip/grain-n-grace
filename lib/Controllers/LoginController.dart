@@ -120,7 +120,9 @@ class LoginController extends GetxController {
         var result = await dio.get(url, queryParameters: body);
         if (result.statusCode == 200) {
           await savename('token',
-              'token ${result.data['token_key']}:${result.data['secret_code']}');
+              'token ${result.data['message'][0]['token_key']}:${result.data['message'][0]['secret_code']}');
+
+          print('token${await getSavedObject('token')}');
           print('api success');
         }
       } else {

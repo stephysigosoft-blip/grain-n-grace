@@ -37,11 +37,11 @@ abstract class BaseUrlConfig {
 
 class GrainAndGrace implements BaseUrlConfig {
   @override
-  String get baseUrl => "https://fim.grainngrace.co/api/";
+  String get baseUrl => "https://fimuat.grainngrace.co/api/";
 
   @override
   saveBaseUrl() async {
-    await savename('baseUrl', "https://fim.grainngrace.co/api/");
+    await savename('baseUrl', "https://fimuat.grainngrace.co/api/");
   }
 
   @override
@@ -49,7 +49,7 @@ class GrainAndGrace implements BaseUrlConfig {
 
   @override
   set baseUrl(String baseUrl) {
-    baseUrl = "https://fim.grainngrace.co/api/";
+    baseUrl = "https://fimuat.grainngrace.co/api/";
   }
 
   @override
@@ -111,6 +111,6 @@ class ApiEndPoints {
   static String getRoutes = "resource/Route";
   static String getItem = "resource/Item";
   static String piechart = "method/secondary_sales_invoice";
-  static String linechart = "method/sales_invoice";
+  static String linechart = "method/new_sales_chart";
   static String getSecondaryCustomer = "resource/End Customer";
 }

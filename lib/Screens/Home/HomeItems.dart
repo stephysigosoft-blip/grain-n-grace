@@ -5,10 +5,12 @@ import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/HomeController.dart';
 import 'package:grain_n_grace/Screens/Home/Barchart.dart';
 import 'package:grain_n_grace/Screens/Home/LineChart.dart';
+import 'package:grain_n_grace/Screens/Home/NavigationDrawer/Cartesian%20Chart.dart';
 import 'package:grain_n_grace/Screens/Home/PieChart.dart';
 import 'package:intl/intl.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
+import '../../Utils/Utils.dart';
 
 class HomeItems extends StatefulWidget {
   const HomeItems({Key? key}) : super(key: key);
@@ -29,13 +31,29 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
   String distributorsales = "";
   String salesmonth = "";
 
-  String currentMonth = DateFormat.MMMM().format(DateTime.now());
+  String currentMonth = DateFormat.y().format(DateTime.now());
+
+
+  List<String> list2 = <String>[
+    '2020',
+    '2021',
+    '2022',
+    '2023',
+    '2024',
+    '2025',
+    '2026',
+    '2027',
+    '2028',
+    '2029',
+    '2030',
+  ];
+
 
   @override
   void initState() {
-    homeController.pieChart(distributoroutlet, monthoutlet);
+    // homeController.pieChart(distributoroutlet, monthoutlet);
     homeController.lineChart(distributorsales, salesmonth);
-    homeController.collectionChart(distributors, payment, month);
+    // homeController.collectionChart(distributors, payment, month);
     super.initState();
     tabController = TabController(
       initialIndex: 0,
@@ -46,6 +64,8 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
     tabController.addListener(() {
       _addressControllerListener();
     });
+
+
   }
 
   void _addressControllerListener() {
@@ -66,19 +86,6 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
 
   LineChartBarData? lineChartBarData;
 
-  List<String> list2 = <String>[
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'November',
-    'December',
-  ];
 
   TabController? _controller;
 
@@ -158,7 +165,6 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                               child: Padding(
                                 padding: const EdgeInsets.only(left: 10),
                                 child: DropdownButton(
-                                  // Initial Value
                                   value: distributorsales.isEmpty
                                       ? homeController.customerName[0]
                                       : distributorsales,
@@ -167,9 +173,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                       fontFamily: "Poppins-Regular",
                                       fontSize: 12,
                                       color: Colors.grey.shade800),
-
-                                  // Down Arrow Icon
-                                  icon: Container(
+                                    icon: Container(
                                       margin: EdgeInsets.only(left: 10),
                                       child: const Icon(
                                         Icons.keyboard_arrow_down,
@@ -183,9 +187,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                       child: Text(value),
                                     );
                                   }).toList(),
-                                  // Array list of items
                                   onChanged: (String? value) {
-                                    // This is called when the user selects an item.
                                     setState(() {
                                       distributorsales = value!;
                                     });
@@ -193,8 +195,6 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                         distributorsales, salesmonth);
                                   },
                                   isExpanded: true,
-                                  // After selecting the desired option,it will
-                                  // change button value to selected value
                                 ),
                               ),
                             ),
@@ -257,7 +257,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                         SizedBox(
                           height: 20,
                         ),
-                        LineGraph()
+                        CartesianChart()
                       ],
                     ),
                   ),
