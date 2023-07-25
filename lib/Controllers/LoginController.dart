@@ -2,13 +2,16 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:cookie_jar/cookie_jar.dart';
 import 'package:dio/dio.dart';
+import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:get/route_manager.dart';
 import 'package:grain_n_grace/Screens/Home/Home.dart';
 import 'package:grain_n_grace/Utils/InternetAvailability.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
+import 'package:path_provider/path_provider.dart';
 
 import '../Configs/ApiConfigs.dart';
 import '../Screens/Login/Login.dart';
@@ -16,12 +19,26 @@ import '../Screens/Login/Login.dart';
 class LoginController extends GetxController {
   TextEditingController userNameController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
+  Dio dio = Dio();
 
   @override
   void dispose() {
     passwordController.dispose();
     userNameController.dispose();
     super.dispose();
+  }
+
+  @override
+  void onInit() {
+    addCookiesonRequest();
+    super.onInit();
+  }
+
+  addCookiesonRequest() async {
+    Directory appPath = await getApplicationDocumentsDirectory();
+    var cookieJar = PersistCookieJar(
+        ignoreExpires: true, storage: FileStorage(appPath.path + '/.cookies/'));
+    dio.interceptors.add(CookieManager(cookieJar));
   }
 
   Future<void> loginUser() async {
@@ -45,12 +62,12 @@ class LoginController extends GetxController {
         'usr': userNameController.text.trim(),
         'pwd': passwordController.text.trim(),
       });
-      Dio dio = Dio();
+
       if (network) {
         var result = await dio.post(url, data: formData);
         if (result.statusCode == 200) {
+          await getToken(userNameController.text.trim());
           await savename('fullName', result.data['full_name']);
-          await savename('token', 'token b93a3c6496ca9e6:a7e092cb7bfeb90');
           await savename('employeeCode', userNameController.text.trim());
           userNameController.clear();
           passwordController.clear();
@@ -74,7 +91,6 @@ class LoginController extends GetxController {
     try {
       bool network = await InternetAvailability();
       var url = ApiConfigs.BASE_URL + ApiEndPoints.userStatus;
-      Dio dio = Dio();
       if (network) {
         var result = await dio.get(url);
         if (result.statusCode == 200) {
@@ -93,19 +109,18 @@ class LoginController extends GetxController {
     }
   }
 
-  Future<void> getToken(String email, List<Cookie> cookies) async {
+  Future<void> getToken(
+    String email,
+  ) async {
     try {
       bool network = await InternetAvailability();
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getToken;
-      Dio dio = Dio();
       if (network) {
-        var body = {
-          'filters': {"user": email}
-        };
-        print(body);
-        dio.options.headers['Cookie'] = cookies;
+        var body = {'filters': '{"user": "$email"}'};
         var result = await dio.get(url, queryParameters: body);
         if (result.statusCode == 200) {
+          await savename('token',
+              'token ${result.data['token_key']}:${result.data['secret_code']}');
           print('api success');
         }
       } else {
@@ -114,7 +129,6 @@ class LoginController extends GetxController {
     } catch (error) {
       if (error is DioError) {
         print('getToken dio ${error.response!.data['exception']}');
-        // showToast();
       } else {
         print('getToken ${error.toString()}');
       }
@@ -126,7 +140,6 @@ class LoginController extends GetxController {
     try {
       bool network = await InternetAvailability();
       var url = ApiConfigs.BASE_URL + ApiEndPoints.logout;
-      Dio dio = Dio();
       if (network) {
         var result = await dio.get(url);
         if (result.statusCode == 200) {
