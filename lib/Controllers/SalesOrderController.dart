@@ -49,6 +49,19 @@ class SalesOrderController extends GetxController {
   int startCount = 0;
   var loadMore = false.obs;
 
+  @override
+  void dispose() {
+    dateController.dispose();
+    itemNameController.dispose();
+    quantityController.dispose();
+    rateController.dispose();
+    basicAmountController.dispose();
+    taxController.dispose();
+    finalAmountController.dispose();
+    schemeController.dispose();
+    super.dispose();
+  }
+
   Future<void> selectDatePicker(BuildContext context) async {
     DateTime? date = await showDatePicker(
       context: context,
@@ -66,7 +79,7 @@ class SalesOrderController extends GetxController {
   addItems() {
     Map<String, dynamic> data = {
       "item_code": "$itemCode",
-      "item_name": "${itemNameController.text.trim()}",
+      "item_name": "$itemName",
       "qty": "${quantityController.text.trim()}",
       "rate": "${rateController.text.trim()}",
       "amount": "${basicAmountController.text.trim()}"
@@ -79,6 +92,19 @@ class SalesOrderController extends GetxController {
   }
 
   createSaleOrderAPI() async {
+    showDialog(
+        context: Get.context!,
+        builder: (context) {
+          return Center(
+              child: Container(
+                  decoration: BoxDecoration(
+                      color: Colors.white, shape: BoxShape.circle),
+                  alignment: Alignment.center,
+                  padding: EdgeInsets.all(10),
+                  width: 50,
+                  height: 50,
+                  child: CircularProgressIndicator()));
+        });
     try {
       var token = await getSavedObject("token") ?? "";
       var url = ApiConfigs.BASE_URL + ApiEndPoints.createSalesOrder;
@@ -92,6 +118,7 @@ class SalesOrderController extends GetxController {
         "total_taxes_and_charges": "${taxController.text.trim()}",
         "grand_total": "${finalAmountController.text.trim()}"
       });
+      print(body);
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.post(url, data: body);
       print(response.data);
@@ -113,8 +140,11 @@ class SalesOrderController extends GetxController {
           showToast(e.response?.data['exception'] ?? "Error occured");
         }
       }
+      Get.back();
       print(error.toString());
       throw Exception(error);
+    } finally {
+      Get.back();
     }
     return null;
   }
@@ -241,6 +271,19 @@ class SalesOrderController extends GetxController {
   }
 
   createSecondarySalesOrder() async {
+    showDialog(
+        context: Get.context!,
+        builder: (context) {
+          return Center(
+              child: Container(
+                  decoration: BoxDecoration(
+                      color: Colors.white, shape: BoxShape.circle),
+                  alignment: Alignment.center,
+                  padding: EdgeInsets.all(10),
+                  width: 50,
+                  height: 50,
+                  child: CircularProgressIndicator()));
+        });
     try {
       var token = await getSavedObject("token") ?? "";
       var url = ApiConfigs.BASE_URL + ApiEndPoints.createSalesOrder;
@@ -257,16 +300,16 @@ class SalesOrderController extends GetxController {
       });
       print(body);
       dio.options.headers["Authorization"] = "$token";
-      // var response = await dio.post(url, data: body);
-      // print(response.data);
-      // if (response.statusCode == 200) {
-      //   taxController.clear();
-      //   dateController.clear();
-      //   finalAmountController.clear();
-      //   schemeController.clear();
-      //   // NewSalesOrder requests = NewSalesOrder.fromJson(response.data);
-      //   Get.back();
-      // }
+      var response = await dio.post(url, data: body);
+      print(response.data);
+      if (response.statusCode == 200) {
+        taxController.clear();
+        dateController.clear();
+        finalAmountController.clear();
+        schemeController.clear();
+        // NewSalesOrder requests = NewSalesOrder.fromJson(response.data);
+        Get.back();
+      }
     } catch (error) {
       if (error is DioError) {
         DioError e = error;
@@ -277,8 +320,11 @@ class SalesOrderController extends GetxController {
           showToast(e.response?.data['exception'] ?? "Error occured");
         }
       }
+      Get.back();
       print(error.toString());
       throw Exception(error);
+    } finally {
+      Get.back();
     }
     return null;
   }

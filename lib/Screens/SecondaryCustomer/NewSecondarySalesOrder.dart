@@ -6,6 +6,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Controllers/SalesOrderController.dart';
 import 'package:grain_n_grace/Screens/Widgets/GradientButton.dart';
+import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Controllers/HelperController.dart';
@@ -255,7 +256,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                         showSelectedItems: true,
                                         showSearchBox: true,
                                       ),
-                                      items: controller.customerNameList,
+                                      items: controller.itemCodeList,
                                       dropdownDecoratorProps:
                                           DropDownDecoratorProps(
                                         dropdownSearchDecoration: InputDecoration(
@@ -309,18 +310,71 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                           : controller.itemCode,
                                     )),
                               ),
-                              SizedBox(height: 10),
-                              CustomTextField(
-                                controller: controller.itemNameController,
-                                label: Strings.itemName,
-                                validator: (value) {
-                                  if (value!.isEmpty) {
-                                    return "Enter the name";
-                                  }
-                                  return null;
-                                },
+                              Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 15),
+                                child: SizedBox(
+                                    height: 60,
+                                    child: DropdownSearch<String>(
+                                      popupProps: const PopupProps.menu(
+                                        showSelectedItems: true,
+                                        showSearchBox: true,
+                                      ),
+                                      items: controller.itemNameList,
+                                      dropdownDecoratorProps:
+                                          DropDownDecoratorProps(
+                                        dropdownSearchDecoration: InputDecoration(
+                                            fillColor: Colors.white,
+                                            filled: true,
+                                            border: OutlineInputBorder(
+                                                borderRadius: const BorderRadius.all(
+                                                    Radius.circular(80)),
+                                                borderSide: BorderSide(
+                                                    color:
+                                                        Colors.grey.shade300)),
+                                            focusedBorder: OutlineInputBorder(
+                                                borderRadius: const BorderRadius.all(
+                                                    Radius.circular(80)),
+                                                borderSide: BorderSide(
+                                                    color:
+                                                        Colors.grey.shade300)),
+                                            errorBorder: OutlineInputBorder(
+                                                borderRadius:
+                                                    const BorderRadius.all(
+                                                        Radius.circular(80)),
+                                                borderSide: BorderSide(color: Colors.grey.shade300)),
+                                            focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                            enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                            hintText: Strings.itemName,
+                                            floatingLabelBehavior: FloatingLabelBehavior.never,
+                                            hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
+                                            contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
+                                      ),
+                                      autoValidateMode:
+                                          AutovalidateMode.onUserInteraction,
+                                      validator: (value) {
+                                        if (value == null) {
+                                          return "Enter the ${Strings.itemName}";
+                                        }
+                                        return null;
+                                      },
+                                      dropdownButtonProps: DropdownButtonProps(
+                                        icon: Image.asset(
+                                          'lib/Assets/Images/upanddownarrow.png',
+                                          height: 14,
+                                          width: 14,
+                                          color: Colors.grey.shade900,
+                                        ),
+                                      ),
+                                      onChanged: (value) {
+                                        controller.itemName = value!;
+                                      },
+                                      selectedItem: controller.itemName.isEmpty
+                                          ? null
+                                          : controller.itemName,
+                                    )),
                               ),
-                              SizedBox(height: 15),
+                              SizedBox(height: 10),
                               CustomTextField(
                                 controller: controller.quantityController,
                                 textInputType: TextInputType.number,
@@ -384,6 +438,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                         SizedBox(height: 15),
                         CustomTextField(
                           controller: controller.taxController,
+                          textInputType: TextInputType.number,
                           label: Strings.tax,
                           validator: (value) {
                             if (value!.isEmpty) {
@@ -394,6 +449,8 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                         ),
                         SizedBox(height: 15),
                         CustomTextField(
+                          controller: controller.finalAmountController,
+                          textInputType: TextInputType.number,
                           label: Strings.final_amount,
                           validator: (value) {
                             if (value!.isEmpty) {
@@ -404,6 +461,8 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                         ),
                         SizedBox(height: 15),
                         CustomTextField(
+                          controller: controller.schemeController,
+                          textInputType: TextInputType.number,
                           label: Strings.scheme,
                           validator: (value) {
                             if (value!.isEmpty) {
@@ -463,7 +522,14 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                               Expanded(
                                   child: GradientButton(
                                       onPressed: () {
-                                        if (formKey.currentState!.validate()) {}
+                                        if (formKey.currentState!.validate()) {
+                                          if (controller.items.isNotEmpty) {
+                                            controller
+                                                .createSecondarySalesOrder();
+                                          } else {
+                                            showToast("Please add items");
+                                          }
+                                        }
                                       },
                                       height: 40,
                                       borderRadius: BorderRadius.circular(20),

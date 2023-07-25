@@ -8,6 +8,7 @@ import 'package:sizer/sizer.dart';
 import '../../Controllers/SalesOrderController.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
+import '../../Utils/Utils.dart';
 import '../Notifications/NotificationsListing.dart';
 import '../Widgets/CustomTextField.dart';
 
@@ -72,6 +73,8 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                   (value) => state.controller?.customerNameList.addAll(value));
               Get.put(HelperContrller()).getItemCode().then(
                   (value) => state.controller?.itemCodeList.addAll(value));
+              Get.put(HelperContrller()).getItemName().then(
+                  (value) => state.controller?.itemNameList.addAll(value));
             },
             builder: (controller) {
               return SingleChildScrollView(
@@ -240,7 +243,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                   AutovalidateMode.onUserInteraction,
                               validator: (value) {
                                 if (value == null) {
-                                  return "Enter distributor item code";
+                                  return "Enter the item code";
                                 }
                                 return null;
                               },
@@ -267,21 +270,73 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                       key: itemForm,
                       child: Column(
                         children: [
-                          CustomTextField(
-                            padding: const EdgeInsets.only(left: 15, right: 15),
-                            controller: controller.itemNameController,
-                            label: Strings.item_name,
-                            validator: (value) {
-                              if (value!.isEmpty) {
-                                return "Enter the item name";
-                              }
-                              return null;
-                            },
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 15),
+                            child: SizedBox(
+                                height: 60,
+                                child: DropdownSearch<String>(
+                                  popupProps: const PopupProps.menu(
+                                    showSelectedItems: true,
+                                    showSearchBox: true,
+                                  ),
+                                  items: controller.itemNameList,
+                                  dropdownDecoratorProps:
+                                      DropDownDecoratorProps(
+                                    dropdownSearchDecoration: InputDecoration(
+                                        fillColor: Colors.white,
+                                        filled: true,
+                                        border: OutlineInputBorder(
+                                            borderRadius: const BorderRadius.all(
+                                                Radius.circular(80)),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade300)),
+                                        focusedBorder: OutlineInputBorder(
+                                            borderRadius: const BorderRadius.all(
+                                                Radius.circular(80)),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade300)),
+                                        errorBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                const BorderRadius.all(
+                                                    Radius.circular(80)),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade300)),
+                                        focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                        enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                        hintText: Strings.itemName,
+                                        floatingLabelBehavior: FloatingLabelBehavior.never,
+                                        hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
+                                        contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
+                                  ),
+                                  autoValidateMode:
+                                      AutovalidateMode.onUserInteraction,
+                                  validator: (value) {
+                                    if (value == null) {
+                                      return "Enter the ${Strings.itemName}";
+                                    }
+                                    return null;
+                                  },
+                                  dropdownButtonProps: DropdownButtonProps(
+                                    icon: Image.asset(
+                                      'lib/Assets/Images/upanddownarrow.png',
+                                      height: 14,
+                                      width: 14,
+                                      color: Colors.grey.shade900,
+                                    ),
+                                  ),
+                                  onChanged: (value) {
+                                    controller.itemName = value!;
+                                  },
+                                  selectedItem: controller.itemName.isEmpty
+                                      ? null
+                                      : controller.itemName,
+                                )),
                           ),
                           SizedBox(height: 10),
                           CustomTextField(
                             controller: controller.quantityController,
                             label: Strings.quantity,
+                            textInputType: TextInputType.number,
                             validator: (value) {
                               if (value!.isEmpty) {
                                 return "Enter the qunatity";
@@ -293,6 +348,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                           CustomTextField(
                             controller: controller.rateController,
                             label: Strings.rate,
+                            textInputType: TextInputType.number,
                             validator: (value) {
                               if (value!.isEmpty) {
                                 return "Enter the rate";
@@ -304,6 +360,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                           CustomTextField(
                             controller: controller.basicAmountController,
                             label: Strings.basic_amount,
+                            textInputType: TextInputType.number,
                             validator: (value) {
                               if (value!.isEmpty) {
                                 return "Enter the amount";
@@ -339,6 +396,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                     CustomTextField(
                       controller: controller.taxController,
                       label: Strings.tax,
+                      textInputType: TextInputType.number,
                       validator: (value) {
                         if (value!.isEmpty) {
                           return "Enter the tax";
@@ -350,6 +408,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                     CustomTextField(
                       controller: controller.finalAmountController,
                       label: Strings.final_amount,
+                      textInputType: TextInputType.number,
                       validator: (value) {
                         if (value!.isEmpty) {
                           return "Enter the final amount";
@@ -361,6 +420,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                     CustomTextField(
                       controller: controller.schemeController,
                       label: Strings.scheme,
+                      textInputType: TextInputType.number,
                       validator: (value) {
                         if (value!.isEmpty) {
                           return "Enter the scheme";
@@ -418,7 +478,11 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                               child: GradientButton(
                                   onPressed: () {
                                     if (formKey.currentState!.validate()) {
-                                      controller.createSaleOrderAPI();
+                                      if (controller.items.isNotEmpty) {
+                                        controller.createSaleOrderAPI();
+                                      } else {
+                                        showToast("Please add items");
+                                      }
                                     }
                                   },
                                   height: 40,
