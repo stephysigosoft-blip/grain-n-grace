@@ -113,4 +113,7 @@ class ApiEndPoints {
   static String piechart = "method/secondary_sales_invoice";
   static String linechart = "method/new_sales_chart";
   static String getSecondaryCustomer = "resource/End Customer";
+  static String attendance ="resource/Attendance Request";
+  static String getattendance ="resource/Attendance";
+
 }

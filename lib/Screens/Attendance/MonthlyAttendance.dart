@@ -3,6 +3,7 @@ import 'package:dotted_line/dotted_line.dart';
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/Person.dart';
@@ -10,6 +11,7 @@ import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../../Resource/Strings.dart';
+import '../../Controllers/AttendanceController.dart';
 import '../../Resource/colors.dart';
 
 import '../Notifications/NotificationsListing.dart';
@@ -26,6 +28,7 @@ class MonthlyAttendance extends StatefulWidget {
 }
 
 class _MonthlyAttendanceState extends State<MonthlyAttendance> {
+  AttendanceController attendanceController = Get.put(AttendanceController());
 
   bool visible = true;
   String month_Controller = "Jan 2023";
@@ -94,7 +97,13 @@ class _MonthlyAttendanceState extends State<MonthlyAttendance> {
 
             ],
           ),
-          body: SingleChildScrollView(child: Container(
+          body:Obx(() => attendanceController.isLoading.value
+                ? const Center(
+                    child: CircularProgressIndicator(
+                      color: colorPrimary,
+                    ),
+                  )
+                : SingleChildScrollView(child: Container(
             margin: EdgeInsets.all(15),
             color: bgGray,
             child:Column(
@@ -202,7 +211,9 @@ class _MonthlyAttendanceState extends State<MonthlyAttendance> {
                       GradientButton(
                           height: 45,
                           width: 130,
-                          onPressed: () {
+                          onPressed: ()async {
+                            await attendanceController.getattendence();
+
                             /* Navigator.push(
                       context, MaterialPageRoute(builder: (context) => Home()));*/
                           },
@@ -218,15 +229,15 @@ class _MonthlyAttendanceState extends State<MonthlyAttendance> {
                   ],),
                 SizedBox(height: 10,),
                 ListView.builder(
-                  itemCount: 4,
+                  itemCount: attendanceController.attendlist.length,
                   shrinkWrap: true,
                   physics: BouncingScrollPhysics(),
-                  itemBuilder: (context, index) {
-                    return ItemMonthlySale();
+                  itemBuilder: (context, i) {
+                    return ItemMonthlySale(attendance: attendanceController.attendlist[i].status,);
                   },
                 ),
               ],
-            ),)));
+            ),))));
     });
   }
 }
