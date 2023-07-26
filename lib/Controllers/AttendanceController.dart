@@ -14,9 +14,8 @@ class AttendanceController extends GetxController {
   TextEditingController commentcontroller = TextEditingController();
   DateTime today = DateTime.now();
 
-    RxBool isLoading = false.obs;
-  List<Datum>attendlist = [];
-
+  RxBool isLoading = false.obs;
+  List<Datum> attendlist = [];
 
   Addattendance() async {
     try {
@@ -24,7 +23,7 @@ class AttendanceController extends GetxController {
       var code = await getSavedObject('employeeCode');
       var url = ApiConfigs.BASE_URL + ApiEndPoints.attendance;
       Dio dio = Dio();
-       print("data${code}");
+      print("data${code}");
       var body = jsonEncode({
         "employee": "HRG-00370",
         "from_date": "${today}",
@@ -60,25 +59,25 @@ class AttendanceController extends GetxController {
     return null;
   }
 
-  
-   getattendence() async {
+  getattendence() async {
     try {
       isLoading(true);
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getattendance;
       Dio dio = Dio();
       var body = {
-        "filters":[["attendance_date","between",["2023-03-01" ,"2023-04-01"]]],
-        "fields":["name","attendance_date","status"],
-        "limit_page_length":50,
+        "filters":
+            '[["attendance_date","between",["2023-03-01" ,"2023-04-01"]]]',
+        "fields": '["name", "attendance_date", "status"]',
+        "limit_page_length": 50,
       };
-     print(body);
+      print(body);
       dio.options.headers["Authorization"] = "$token";
-      var response = await dio.get(url,queryParameters: body);
-       print(response.data);
+      var response = await dio.get(url, queryParameters: body);
+      print(response.data);
       if (response.statusCode == 200) {
         AttendanceModel res = AttendanceModel.fromJson(response.data);
-        attendlist=res.data;
+        attendlist = res.data;
       }
       print(response.data);
     } catch (error) {
@@ -94,6 +93,4 @@ class AttendanceController extends GetxController {
     }
     return null;
   }
-
-
 }
