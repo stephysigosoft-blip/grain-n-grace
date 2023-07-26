@@ -3,8 +3,6 @@
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Controllers/SalesOrderController.dart';
 import 'package:grain_n_grace/Model/ViewStockReturnModel.dart';
 import 'package:sizer/sizer.dart';
@@ -174,6 +172,7 @@ class _ViewStockReturnState extends State<ViewStockReturn> {
                           if (controller.customer.isNotEmpty) {
                             controller.itemCount = 10;
                             controller.startCount = 0;
+                            controller.stockReturnList.clear();
                             controller.viewStockReturns();
                           }
                         },
