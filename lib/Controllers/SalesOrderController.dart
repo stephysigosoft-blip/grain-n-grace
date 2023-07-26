@@ -11,6 +11,7 @@ import 'package:intl/intl.dart';
 
 import '../Configs/ApiConfigs.dart';
 import '../Model/LiveStocksModel.dart';
+import '../Model/SecondarySalesOrderModel.dart';
 import '../Utils/Utils.dart';
 
 class SalesOrderController extends GetxController {
@@ -44,6 +45,7 @@ class SalesOrderController extends GetxController {
   String secondaryCustomer = "";
   String customer = "";
 
+  List<SecondarySalesOrder> secondarySalesOrderList = <SecondarySalesOrder>[];
   int i = 0;
   int itemCount = 10;
   int startCount = 0;
@@ -325,6 +327,66 @@ class SalesOrderController extends GetxController {
       throw Exception(error);
     } finally {
       Get.back();
+    }
+    return null;
+  }
+
+  viewSecondarySalesOrderAPICall() async {
+    try {
+      var token = await getSavedObject("token") ?? "";
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.viewSecondarySalesOrder;
+      Dio dio = Dio();
+      var body = {
+        'filters':
+            '{"customer": "GNGS0017","secondary_customer":"ECUST0010","item_name":"Dark Chocolate Flavoured Cake Mix","limit":$itemCount,"start":$startCount}'
+      };
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url, queryParameters: body);
+      if (response.statusCode == 200) {
+        SecondarySalesOrderModel result =
+            SecondarySalesOrderModel.fromJson(response.data);
+        return result.message;
+      }
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print('error on view salesorder:${e.response!.data}');
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response!.data['message']);
+        }
+      }
+      throw Exception(error);
+    }
+  }
+
+  viewSecondarySalesOrder() async {
+    try {
+      isLoading(true);
+      List<SecondarySalesOrder> data = await viewSecondarySalesOrderAPICall();
+      if (data.isNotEmpty) {
+        List<SecondarySalesOrder> newList = [];
+        for (var e in data) {
+          newList.add(e);
+        }
+        secondarySalesOrderList.addAll(newList);
+        update();
+      }
+      print('array length:${secondarySalesOrderList.length}');
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print('error on view salesorder:${e.response!.data}');
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response!.data['message']);
+        }
+      }
+      throw Exception(error);
+    } finally {
+      isLoading(false);
     }
     return null;
   }
