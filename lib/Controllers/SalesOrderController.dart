@@ -12,6 +12,7 @@ import 'package:intl/intl.dart';
 import '../Configs/ApiConfigs.dart';
 import '../Model/LiveStocksModel.dart';
 import '../Model/SecondarySalesOrderModel.dart';
+import '../Model/ViewStockReturnModel.dart';
 import '../Utils/Utils.dart';
 
 class SalesOrderController extends GetxController {
@@ -46,6 +47,8 @@ class SalesOrderController extends GetxController {
   String customer = "";
 
   List<SecondarySalesOrder> secondarySalesOrderList = <SecondarySalesOrder>[];
+  
+  List<StockReturn> stockReturnList = <StockReturn>[];
   int i = 0;
   int itemCount = 10;
   int startCount = 0;
@@ -389,5 +392,64 @@ class SalesOrderController extends GetxController {
       isLoading(false);
     }
     return null;
+  }
+
+  viewStockReturns() async {
+    try {
+      isLoading(true);
+      List<StockReturn> data = await viewStockReturnsAPICall();
+      if (data.isNotEmpty) {
+        List<StockReturn> newStockList = [];
+        for (var e in data) {
+          newStockList.add(e);
+        }
+        stockReturnList.addAll(newStockList);
+        update();
+      }
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print('error on livestock:${e.response!.data}');
+        if (e.response?.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response?.data['message']);
+        }
+      }
+      throw Exception(error);
+    } finally {
+      isLoading(false);
+    }
+    return null;
+  }
+
+  viewStockReturnsAPICall() async {
+    try {
+      var token = await getSavedObject("token") ?? "";
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.viewStockReturn;
+      Dio dio = Dio();
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url, queryParameters: {
+        "filters":
+            '{"customer_name": "$customer","limit":$itemCount,"start":$startCount}'
+      });
+      if (response.statusCode == 200) {
+        print(response.data);
+        ViewStockReturnModel result =
+            ViewStockReturnModel.fromJson(response.data);
+        return result.message;
+      }
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print('error on view live stock:${e.response!.data}');
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response!.data['message']);
+        }
+      }
+      throw Exception(error);
+    }
   }
 }
