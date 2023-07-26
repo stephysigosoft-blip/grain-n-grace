@@ -338,7 +338,7 @@ class SalesOrderController extends GetxController {
       Dio dio = Dio();
       var body = {
         'filters':
-            '{"customer": "GNGS0017","secondary_customer":"ECUST0010","item_name":"Dark Chocolate Flavoured Cake Mix","limit":$itemCount,"start":$startCount}'
+            '{"customer": "$customer","secondary_customer":"$secondaryCustomer","item_name":"$itemName","limit":$itemCount,"start":$startCount}'
       };
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);

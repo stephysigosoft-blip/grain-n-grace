@@ -5,8 +5,6 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Controllers/SalesOrderController.dart';
-import 'package:grain_n_grace/Screens/PrimaryCustomer/Person.dart';
-import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../../Resource/Strings.dart';
@@ -14,37 +12,10 @@ import '../../Controllers/HelperController.dart';
 import '../../Resource/colors.dart';
 
 import '../Notifications/NotificationsListing.dart';
-import '../PrimaryCustomer/ExpansionTileCustom.dart';
-import '../Widgets/GradientButton.dart';
-import '../Widgets/MySeperator.dart';
 import 'SecondarySalesOrderItem.dart';
 
-class ViewSecondarySale extends StatefulWidget {
-  const ViewSecondarySale({Key? key}) : super(key: key);
-
-  @override
-  State<ViewSecondarySale> createState() => _ViewSecondarySaleState();
-}
-
-class _ViewSecondarySaleState extends State<ViewSecondarySale> {
-  List<Person> persons = [];
-  bool visible = true;
-
-  @override
-  void initState() {
-    super.initState();
-
-    persons.add(Person(
-        id: "1",
-        name: "Hari Prasad Chaudhary",
-        phone: "9812122233",
-        address: "Kathmandu, Nepal"));
-    persons.add(Person(
-        id: "2",
-        name: "Krishna Karki",
-        phone: "9812122244",
-        address: "Pokhara, Nepal"));
-  }
+class ViewSecondarySale extends StatelessWidget {
+   ViewSecondarySale({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
