@@ -115,5 +115,6 @@ class ApiEndPoints {
   static String getSecondaryCustomer = "resource/End Customer";
   static String attendance ="resource/Attendance Request";
   static String getattendance ="resource/Attendance";
-
+  static String viewSecondarySalesOrder = "method/new_secondary_sales_order";
+  static String viewStockReturn = "method/stock_return";
 }

@@ -23,8 +23,8 @@ class _SplashState extends State<Splash> {
   @override
   void initState() {
     super.initState();
-    // startTime();
-    loginController.checkUserStatus();
+    startTime();
+    // loginController.checkUserStatus();
   }
 
   startTime() async {

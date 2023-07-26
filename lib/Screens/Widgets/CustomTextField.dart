@@ -29,7 +29,7 @@ class CustomTextField extends StatelessWidget {
     this.readOnly = false,
     this.length = 50,
     this.onTap,
-    this.padding = const EdgeInsets.only(left: 15, right: 15),
+    this.padding = const EdgeInsets.only(left: 15, right: 15, top: 10),
   }) : super(key: key);
 
   @override
