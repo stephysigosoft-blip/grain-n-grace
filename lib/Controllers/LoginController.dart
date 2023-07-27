@@ -79,6 +79,7 @@ class LoginController extends GetxController {
     } catch (error) {
       if (error is DioError) {
         print(error.response!.data);
+        showToast(error.response?.data['message']);
       } else {
         showToast("login${error.toString()}");
       }

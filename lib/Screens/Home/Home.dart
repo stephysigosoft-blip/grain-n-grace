@@ -1,17 +1,9 @@
 // ignore_for_file: prefer_const_constructors
 
-import 'package:dotted_line/dotted_line.dart';
-import 'package:dropdown_search/dropdown_search.dart';
-import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/foundation/key.dart';
-import 'package:flutter/src/widgets/container.dart';
-import 'package:flutter/src/widgets/framework.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Controllers/HomeController.dart';
-import 'package:grain_n_grace/Controllers/InternetController.dart';
 import 'package:grain_n_grace/Screens/Home/NavigationDrawer/ChefItems.dart';
 import 'package:grain_n_grace/Screens/Home/NavigationDrawer/CompetitorItems.dart';
 import 'package:grain_n_grace/Screens/Home/NavigationDrawer/EmployeeItems.dart';
@@ -50,7 +42,7 @@ class _HomeState extends State<Home> {
             centerTitle: false,
             // leading: InkWell(
             //     onTap: () {},
-            //     child: ImageIcon(AssetImage("lib/Assets/Images/menu.png"))),
+            //     child: SvgPicture.asset("lib/Assets/Images/menu.svg"))),
             title: Text(
               Strings.dashboard,
               style: TextStyle(
@@ -139,9 +131,9 @@ class _HomeState extends State<Home> {
                           margin: EdgeInsets.symmetric(horizontal: 15),
                           child: Row(
                             children: [
-                              ImageIcon(
-                                AssetImage("lib/Assets/Images/dashboard.png"),
-                                color: Color(0xff554625),
+                              SvgPicture.asset(
+                                "lib/Assets/Images/SVG/dashboard.svg",
+                                width: 25,
                               ),
                               SizedBox(
                                 width: 15,
@@ -164,12 +156,9 @@ class _HomeState extends State<Home> {
                       GroovinExpansionTile(
                         expandedCrossAxisAlignment: CrossAxisAlignment.start,
                         expandedAlignment: Alignment.topLeft,
-                        leading: ImageIcon(
-                          AssetImage(
-                            "lib/Assets/Images/customer.png",
-                          ),
-                          color: Color(0xff554625),
-                          size: 25,
+                        leading: SvgPicture.asset(
+                          "lib/Assets/Images/SVG/customer.svg",
+                          width: 25,
                         ),
                         title: Transform(
                           transform: Matrix4.translationValues(-17, 0.0, 0.0),
@@ -190,12 +179,9 @@ class _HomeState extends State<Home> {
                         ],
                       ),
                       GroovinExpansionTile(
-                        leading: ImageIcon(
-                          AssetImage(
-                            "lib/Assets/Images/sales.png",
-                          ),
-                          color: Color(0xff554625),
-                          size: 25,
+                        leading: SvgPicture.asset(
+                          "lib/Assets/Images/SVG/sales.svg",
+                          width: 25,
                         ),
                         title: Transform(
                           transform: Matrix4.translationValues(-17, 0.0, 0.0),
@@ -216,12 +202,9 @@ class _HomeState extends State<Home> {
                         ],
                       ),
                       GroovinExpansionTile(
-                        leading: ImageIcon(
-                          AssetImage(
-                            "lib/Assets/Images/employee.png",
-                          ),
-                          color: Color(0xff554625),
-                          size: 25,
+                        leading: SvgPicture.asset(
+                          "lib/Assets/Images/SVG/employee.svg",
+                          width: 25,
                         ),
                         title: Transform(
                           transform: Matrix4.translationValues(-17, 0.0, 0.0),
@@ -242,12 +225,9 @@ class _HomeState extends State<Home> {
                         ],
                       ),
                       GroovinExpansionTile(
-                        leading: ImageIcon(
-                          AssetImage(
-                            "lib/Assets/Images/payment.png",
-                          ),
-                          color: Color(0xff554625),
-                          size: 25,
+                        leading: SvgPicture.asset(
+                          "lib/Assets/Images/SVG/payment.svg",
+                          width: 25,
                         ),
                         title: Transform(
                           transform: Matrix4.translationValues(-17, 0.0, 0.0),
@@ -268,12 +248,9 @@ class _HomeState extends State<Home> {
                         ],
                       ),
                       GroovinExpansionTile(
-                        leading: ImageIcon(
-                          AssetImage(
-                            "lib/Assets/Images/expense.png",
-                          ),
-                          color: Color(0xff554625),
-                          size: 25,
+                        leading: SvgPicture.asset(
+                          "lib/Assets/Images/SVG/expense.svg",
+                          width: 25,
                         ),
                         title: Transform(
                           transform: Matrix4.translationValues(-17, 0.0, 0.0),
@@ -294,12 +271,10 @@ class _HomeState extends State<Home> {
                         ],
                       ),
                       GroovinExpansionTile(
-                        leading: ImageIcon(
-                          AssetImage(
-                            "lib/Assets/Images/reports.png",
-                          ),
+                        leading: SvgPicture.asset(
+                          "lib/Assets/Images/SVG/reports.svg",
+                          width: 25,
                           color: Color(0xff554625),
-                          size: 25,
                         ),
                         title: Transform(
                           transform: Matrix4.translationValues(-17, 0.0, 0.0),
@@ -332,10 +307,9 @@ class _HomeState extends State<Home> {
                           child: Row(
                             // ignore: prefer_const_literals_to_create_immutables
                             children: [
-                              ImageIcon(
-                                AssetImage(
-                                    "lib/Assets/Images/notification.png"),
-                                color: Color(0xff554625),
+                              SvgPicture.asset(
+                                "lib/Assets/Images/SVG/notification.svg",
+                                width: 25,
                               ),
                               SizedBox(
                                 width: 15,
@@ -356,12 +330,9 @@ class _HomeState extends State<Home> {
                         height: 10,
                       ),
                       GroovinExpansionTile(
-                        leading: ImageIcon(
-                          AssetImage(
-                            "lib/Assets/Images/chef.png",
-                          ),
-                          color: Color(0xff554625),
-                          size: 25,
+                        leading: SvgPicture.asset(
+                          "lib/Assets/Images/SVG/chef.svg",
+                          width: 25,
                         ),
                         title: Transform(
                           transform: Matrix4.translationValues(-17, 0.0, 0.0),
@@ -382,12 +353,9 @@ class _HomeState extends State<Home> {
                         ],
                       ),
                       GroovinExpansionTile(
-                        leading: ImageIcon(
-                          AssetImage(
-                            "lib/Assets/Images/competitor.png",
-                          ),
-                          color: Color(0xff554625),
-                          size: 25,
+                        leading: SvgPicture.asset(
+                          "lib/Assets/Images/SVG/competitor.svg",
+                          width: 25,
                         ),
                         title: Transform(
                           transform: Matrix4.translationValues(-17, 0.0, 0.0),
@@ -417,10 +385,10 @@ class _HomeState extends State<Home> {
                         child: Container(
                           margin: EdgeInsets.symmetric(horizontal: 15),
                           child: Row(
-                            children: const [
-                              ImageIcon(
-                                AssetImage("lib/Assets/Images/brochures.png"),
-                                color: Color(0xff554625),
+                            children: [
+                              SvgPicture.asset(
+                                "lib/Assets/Images/SVG/brochures.svg",
+                                width: 25,
                               ),
                               SizedBox(
                                 width: 15,
@@ -441,12 +409,9 @@ class _HomeState extends State<Home> {
                         height: 10,
                       ),
                       GroovinExpansionTile(
-                        leading: ImageIcon(
-                          AssetImage(
-                            "lib/Assets/Images/settings.png",
-                          ),
-                          color: Color(0xff554625),
-                          size: 25,
+                        leading: SvgPicture.asset(
+                          "lib/Assets/Images/SVG/settings.svg",
+                          width: 25,
                         ),
                         title: Transform(
                           transform: Matrix4.translationValues(-17, 0.0, 0.0),

@@ -90,16 +90,16 @@ class PrimaryCustomerController extends GetxController {
   createPrimaryCustomerSubmit() async {
     if (nameController.text.trim().isEmpty) {
       showToast("Please enter your full name");
-    } else if (customer_group == '') {
+    } else if (customer_group == Strings.customer_group) {
       showToast("Please enter your primary customer group");
-    } else if (territory == '') {
+    } else if (territory == Strings.territory) {
       showToast("Please enter your territory");
     }
     // else  if (taxIdController.text.trim().isEmpty) {
     //   showToast("Please enter your tax id");
-    // }else  if (gstCategoryController.text.trim().isEmpty) {
-    //   showToast("Please enter your gst category");
-    // }
+    else  if (gstCategoryController.text.trim().isEmpty) {
+      showToast("Please enter your gst category");
+    }
     else if (addressController1.text.trim().isEmpty) {
       showToast("Please enter your  address line 1");
     }
@@ -108,10 +108,12 @@ class PrimaryCustomerController extends GetxController {
     }
     else if (city.text.trim().isEmpty) {
       showToast("Please enter your  city");
+    }  else if (state==Strings.stateorprovince) {
+      showToast("Please enter your  state/province");
     } else if (mobileController.text.trim().isEmpty) {
       showToast("Please enter your mobile number");
     } else if (emailIdController.text.length == 0) {
-      if (route == '') {
+      if (route == Strings.route) {
         showToast("Please enter your route");
       } else {
         if (data == null) {
@@ -127,7 +129,7 @@ class PrimaryCustomerController extends GetxController {
               r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
           .hasMatch(emailIdController.text.trim().toString())) {
         showToast("Please enter valid email id");
-      } else if (route == '') {
+      } else if (route == Strings.route) {
         showToast("Please enter your route");
       } else {
         if (data == null) {
@@ -269,6 +271,19 @@ class PrimaryCustomerController extends GetxController {
   }
 
   createPrimaryCustomerAPI() async {
+    showDialog(
+        context: Get.context!,
+        builder: (context) {
+          return Center(
+              child: Container(
+                  decoration: BoxDecoration(
+                      color: Colors.white, shape: BoxShape.circle),
+                  alignment: Alignment.center,
+                  padding: EdgeInsets.all(10),
+                  width: 50,
+                  height: 50,
+                  child: CircularProgressIndicator()));
+        });
     try {
       isLoading(false);
       update();
@@ -323,8 +338,10 @@ class PrimaryCustomerController extends GetxController {
         isLoading(false);
         showToast("Primary customer added successfully");
         Get.back();
+        Get.back();
       }
     } catch (error) {
+      Get.back();
       isLoading(false);
       if (error is DioError) {
         DioError e = error;
@@ -338,6 +355,7 @@ class PrimaryCustomerController extends GetxController {
         }
       }
       throw Exception(error);
+
     }
     return null;
   }
@@ -354,6 +372,19 @@ class PrimaryCustomerController extends GetxController {
   }
 
   editPrimaryCustomerAPI() async {
+    showDialog(
+        context: Get.context!,
+        builder: (context) {
+          return Center(
+              child: Container(
+                  decoration: BoxDecoration(
+                      color: Colors.white, shape: BoxShape.circle),
+                  alignment: Alignment.center,
+                  padding: EdgeInsets.all(10),
+                  width: 50,
+                  height: 50,
+                  child: CircularProgressIndicator()));
+        });
     try {
       isLoading(false);
       update();
@@ -386,8 +417,8 @@ class PrimaryCustomerController extends GetxController {
         }),
         data: body,
       );
-      CreatePrimaryCustomerModel requests =
-          CreatePrimaryCustomerModel.fromJson(response.data);
+      // CreatePrimaryCustomerModel requests =
+      //     CreatePrimaryCustomerModel.fromJson(response.data);
 
       log("data " + response.toString());
       if (response.statusCode == 200) {
@@ -407,8 +438,10 @@ class PrimaryCustomerController extends GetxController {
         isLoading(false);
         showToast("Primary customer data updated successfully");
         Get.back();
+        Get.back();
       }
     } catch (error) {
+      Get.back();
       isLoading(false);
       if (error is DioError) {
         DioError e = error;

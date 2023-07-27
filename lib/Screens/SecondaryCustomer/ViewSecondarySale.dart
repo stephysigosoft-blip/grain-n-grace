@@ -9,14 +9,71 @@ import 'package:sizer/sizer.dart';
 
 import '../../../Resource/Strings.dart';
 import '../../Controllers/HelperController.dart';
+import '../../Model/SecondarySalesOrderModel.dart';
 import '../../Resource/colors.dart';
 
 import '../Notifications/NotificationsListing.dart';
 import '../Widgets/NoDataWidget.dart';
 import 'SecondarySalesOrderItem.dart';
 
-class ViewSecondarySale extends StatelessWidget {
+class ViewSecondarySale extends StatefulWidget {
   ViewSecondarySale({Key? key}) : super(key: key);
+
+  @override
+  State<ViewSecondarySale> createState() => _ViewSecondarySaleState();
+}
+
+class _ViewSecondarySaleState extends State<ViewSecondarySale> {
+  ScrollController scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    scrollController.removeListener(scrollControllerAction);
+    scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    scrollController.addListener(scrollControllerAction);
+    super.initState();
+  }
+
+  scrollControllerAction() async {
+    if (scrollController.position.maxScrollExtent ==
+        scrollController.position.pixels) {
+      // limit = 10;
+      Get.find<SalesOrderController>().itemCount =
+          Get.find<SalesOrderController>().itemCount + 10;
+      Get.find<SalesOrderController>().startCount =
+          Get.find<SalesOrderController>().startCount + 10;
+      loadMoreItems();
+      print('end');
+    }
+  }
+
+  Future<void> loadMoreItems() async {
+    try {
+      Get.find<SalesOrderController>().loadMore(true);
+      List<SecondarySalesOrder> data = await Get.find<SalesOrderController>()
+          .viewSecondarySalesOrderAPICall();
+      List<SecondarySalesOrder> newSalesList = [];
+      if (data.isNotEmpty) {
+        for (var e in data) {
+          newSalesList.add(e);
+        }
+        Get.find<SalesOrderController>()
+            .secondarySalesOrderList
+            .addAll(newSalesList);
+        Get.find<SalesOrderController>().update();
+      }
+      print(
+          'array length:${Get.find<SalesOrderController>().secondarySalesOrderList.length}');
+      Get.find<SalesOrderController>().loadMore(false);
+    } catch (error) {
+      print(error.toString());
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -325,6 +382,7 @@ class ViewSecondarySale extends StatelessWidget {
                             )
                           : Expanded(
                               child: SingleChildScrollView(
+                                controller: scrollController,
                                 child: controller
                                         .secondarySalesOrderList.isEmpty
                                     ? NoDataWidget()

@@ -210,7 +210,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                           borderRadius: const BorderRadius.all(Radius.circular(80)),
                                           borderSide: BorderSide(color: Colors.grey.shade300)),
                                       enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
-                                      hintText: Strings.secondaryCustomerName,
+                                      hintText: Strings.secondarycustomers,
                                       floatingLabelBehavior: FloatingLabelBehavior.never,
                                       hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                                       contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
@@ -219,7 +219,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                     AutovalidateMode.onUserInteraction,
                                 validator: (value) {
                                   if (value == null) {
-                                    return "Enter the ${Strings.secondaryCustomerName}";
+                                    return "Enter the ${Strings.secondarycustomers}";
                                   }
                                   return null;
                                 },

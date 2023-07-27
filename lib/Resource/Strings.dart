@@ -106,7 +106,7 @@ class Strings {
   static const String review = "REVIEW";
   static const String submit = "SUBMIT";
 
-  static const String primarycustomers = "Primary Customers";
+  static const String primarycustomers = "Primary Customer";
   static const String distributor_name = "Distributor Name";
   static const String territory = "Territory";
 
@@ -126,7 +126,7 @@ class Strings {
   static const String outStandingAmount = "Outstanding Amount";
   static const String edit = "Edit";
 
-  static const String secondarycustomers = "Secondary Customers";
+  static const String secondarycustomers = "Secondary Customer";
   static const String shop_address = "Shop Address";
   static const String location = "Location";
   static const String dailyAttendance = "Daily Attendance";
@@ -191,7 +191,7 @@ class Strings {
   static const String itemCode = "Item Code";
   static const String itemName = "Item name";
   static const String basicAmount = "Basic Amount";
-  static const String addNewItem = "Add New Item";
+  static const String addNewItem = "ADD NEW ITEM";
   static const String finalAmount = "Final Amount";
   static const String scheme = "Scheme";
   static const String primaryCustomerName = "Primary Customer Name";
