@@ -9,13 +9,27 @@ import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:grain_n_grace/Configs/ApiConfigs.dart';
 import 'package:grain_n_grace/Model/AttendanceModel.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
+import 'package:intl/intl.dart';
 
 class AttendanceController extends GetxController {
   TextEditingController commentcontroller = TextEditingController();
   DateTime today = DateTime.now();
-
   RxBool isLoading = false.obs;
   List<Datum> attendlist = [];
+    List<Datum> dailySalesList = <Datum>[].obs;
+
+
+    downloadPdf(List<dynamic> itemList, {List<String> title = const <String>[]}) {
+    List<List<String>> dataList = [];
+    if (itemList.isNotEmpty) {
+      dataList.addAll([title]);
+      for (var e in itemList) {
+        dataList.add(getListItems(e));
+      }
+    }
+    return dataList;
+  }
+  
 
   Addattendance() async {
     try {
@@ -59,7 +73,7 @@ class AttendanceController extends GetxController {
     return null;
   }
 
-  getattendence() async {
+  getattendence(String month) async {
     try {
       isLoading(true);
       var token = await getSavedObject("token");
@@ -67,14 +81,13 @@ class AttendanceController extends GetxController {
       Dio dio = Dio();
       var body = {
         "filters":
-            '[["attendance_date","between",["2023-03-01" ,"2023-04-01"]]]',
+            '[["attendance_date","between",["${month}" ,"${month}"]]]',
         "fields": '["name", "attendance_date", "status"]',
         "limit_page_length": 50,
       };
-      print(body);
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
-      print(response.data);
+      print(body);
       if (response.statusCode == 200) {
         AttendanceModel res = AttendanceModel.fromJson(response.data);
         attendlist = res.data;
@@ -93,4 +106,26 @@ class AttendanceController extends GetxController {
     }
     return null;
   }
+  List<String> getListItems(data) {
+  List<String> item = [];
+  switch (data.runtimeType) {
+    case Datum:
+      item.add(DateFormat('dd MMM yyyy').format(data.date));
+      item.add(data.route);
+      item.add(data.customer);
+      item.add(data.endcustomer);
+      item.add(DateFormat('hh:mm a').format(data.starttime));
+      item.add(DateFormat('hh:mm a').format(data.starttime));
+      break;
+    case Datum:
+      item.add(data.itemCode);
+      item.add(data.itemName);
+      item.add(data.qty);
+      break;
+  }
+  return item;
 }
+
+
+}
+
