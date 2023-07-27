@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../Configs/ApiConfigs.dart';
+import '../Model/AttendanceModel.dart';
 import '../Model/DailySalesModel.dart';
 import '../Model/TodayVisitModel.dart';
 import '../Utils/Utils.dart';
@@ -13,6 +14,7 @@ class ReportController extends GetxController {
   RxBool isLoading = false.obs;
   List<DailySalesData> dailySalesList = <DailySalesData>[].obs;
   List<TodayVisitData> todaysVisitList = <TodayVisitData>[].obs;
+
   String customer = '';
   String fromDate = "";
   String toData = "";
@@ -187,6 +189,10 @@ List<String> getListItems(data) {
       item.add(data.itemCode);
       item.add(data.itemName);
       item.add(data.qty);
+      break;
+      case Datum:
+      item.add(DateFormat('dd MMM yyyy').format(data.attendanceDate));
+      item.add(data.status);
       break;
   }
   return item;

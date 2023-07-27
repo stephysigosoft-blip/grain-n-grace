@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:grain_n_grace/Controllers/ReportController.dart';
 import 'package:grain_n_grace/Screens/Pdf%20Viewer/PdfViewer.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/Person.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
@@ -30,27 +31,46 @@ class MonthlyAttendance extends StatefulWidget {
 
 class _MonthlyAttendanceState extends State<MonthlyAttendance> {
   AttendanceController attendanceController = Get.put(AttendanceController());
+  ReportController reportController = Get.put(ReportController());
 
   bool visible = true;
-  String month_Controller = "Jan 2023";
+  String month_Controller = DateFormat('yyyy MMM dd').format(DateTime.now());
+  String formattedEndDate = "";
+  String formattedStartDate = "";
+  String startdateformat = "";
+  String enddateformat = "";
+
   bool loading = true;
 
   String month = '';
 
-  Future<void> _selectMonth(BuildContext context) async {
-    final DateTime? d = await showDatePicker(
+  Future<void> _selectDateRange(BuildContext context) async {
+    final DateTime? startDate = await showDatePicker(
       context: context,
       initialDate: DateTime.now().subtract(Duration(days: 1)),
       firstDate: DateTime(1900),
       lastDate: DateTime.now().add(Duration(days: 1000)),
     );
-    if (d != null)
-      setState(() {
-        month = DateFormat('yyyy-MM-dd').format(d);
-        // _dateOfRegistration = new DateFormat.yMMMMd("en_US").format(d);
-        month_Controller = DateFormat('dd MMM yyyy').format(d);
-        print(month);
-      });
+
+    if (startDate != null) {
+      final DateTime? endDate = await showDatePicker(
+        context: context,
+        initialDate: startDate,
+        firstDate: startDate,
+        lastDate: DateTime.now().add(Duration(days: 1000)),
+      );
+
+      if (endDate != null) {
+        setState(() {
+          formattedStartDate = DateFormat('yyyy-MM-dd').format(startDate);
+          formattedEndDate = DateFormat('yyyy-MM-dd').format(endDate);
+          startdateformat = DateFormat('yyyy MMM dd').format(startDate);
+          enddateformat = DateFormat('yyyy MMM dd').format(endDate);
+          print('Start Date: $formattedStartDate');
+          print('End Date: $formattedEndDate');
+        });
+      }
+    }
   }
 
   @override
@@ -121,7 +141,7 @@ class _MonthlyAttendanceState extends State<MonthlyAttendance> {
                       ),
                       InkWell(
                         onTap: () {
-                          _selectMonth(context);
+                          _selectDateRange(context);
                         },
                         child: Container(
                           width: double.infinity,
@@ -150,7 +170,9 @@ class _MonthlyAttendanceState extends State<MonthlyAttendance> {
                                   Padding(
                                     padding: const EdgeInsets.only(left: 15),
                                     child: Text(
-                                      month_Controller,
+                                      formattedEndDate.isEmpty
+                                          ? "${month_Controller}-${month_Controller}"
+                                          : "${startdateformat}-${enddateformat}",
                                       style: TextStyle(
                                           fontFamily: 'Poppins-Regular',
                                           fontSize: 13,
@@ -162,7 +184,7 @@ class _MonthlyAttendanceState extends State<MonthlyAttendance> {
                               ),
                               IconButton(
                                   onPressed: () {
-                                    _selectMonth(context);
+                                    _selectDateRange(context);
                                   },
                                   icon: Icon(
                                     Icons.calendar_today_outlined,
@@ -184,16 +206,15 @@ class _MonthlyAttendanceState extends State<MonthlyAttendance> {
                             margin: EdgeInsets.only(right: 10),
                             child: InkWell(
                               onTap: () async {
-                                  var data = await attendanceController.downloadPdf(
-                                    attendanceController.dailySalesList,
+                                var data = await reportController.downloadPdf(
+                                    attendanceController.attendlist,
                                     title: <String>[
-                                      'Item Code',
-                                      'Item Name',
-                                      'Quantity',
+                                      'Date',
+                                      'Attendance',
                                     ]);
                                 if (data.isNotEmpty) {
                                   Get.to(() => PdfPreviewPage(
-                                        title: "Daily Sales",
+                                        title: "Monthly Attendance",
                                         dataList: data,
                                       ));
                                 } else {
@@ -230,7 +251,8 @@ class _MonthlyAttendanceState extends State<MonthlyAttendance> {
                                 height: 45,
                                 width: 130,
                                 onPressed: () async {
-                                  await attendanceController.getattendence(month);
+                                  await attendanceController
+                                      .getattendence(formattedStartDate,formattedEndDate);
 
                                   /* Navigator.push(
                       context, MaterialPageRoute(builder: (context) => Home()));*/

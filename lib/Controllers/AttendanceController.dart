@@ -16,20 +16,8 @@ class AttendanceController extends GetxController {
   DateTime today = DateTime.now();
   RxBool isLoading = false.obs;
   List<Datum> attendlist = [];
-    List<Datum> dailySalesList = <Datum>[].obs;
 
 
-    downloadPdf(List<dynamic> itemList, {List<String> title = const <String>[]}) {
-    List<List<String>> dataList = [];
-    if (itemList.isNotEmpty) {
-      dataList.addAll([title]);
-      for (var e in itemList) {
-        dataList.add(getListItems(e));
-      }
-    }
-    return dataList;
-  }
-  
 
   Addattendance() async {
     try {
@@ -73,7 +61,7 @@ class AttendanceController extends GetxController {
     return null;
   }
 
-  getattendence(String month) async {
+  getattendence(String startdate, String endDate) async {
     try {
       isLoading(true);
       var token = await getSavedObject("token");
@@ -81,10 +69,16 @@ class AttendanceController extends GetxController {
       Dio dio = Dio();
       var body = {
         "filters":
-            '[["attendance_date","between",["${month}" ,"${month}"]]]',
+            '[["attendance_date","between",["${startdate}" ,"${endDate}"]]]',
         "fields": '["name", "attendance_date", "status"]',
         "limit_page_length": 50,
       };
+      //  var body = {
+      //   "filters":
+      //       '[["attendance_date","between",["2023-03-01" ,"2023-04-01"]]]',
+      //   "fields": '["name", "attendance_date", "status"]',
+      //   "limit_page_length":"50",
+      // };
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
       print(body);
@@ -106,25 +100,6 @@ class AttendanceController extends GetxController {
     }
     return null;
   }
-  List<String> getListItems(data) {
-  List<String> item = [];
-  switch (data.runtimeType) {
-    case Datum:
-      item.add(DateFormat('dd MMM yyyy').format(data.date));
-      item.add(data.route);
-      item.add(data.customer);
-      item.add(data.endcustomer);
-      item.add(DateFormat('hh:mm a').format(data.starttime));
-      item.add(DateFormat('hh:mm a').format(data.starttime));
-      break;
-    case Datum:
-      item.add(data.itemCode);
-      item.add(data.itemName);
-      item.add(data.qty);
-      break;
-  }
-  return item;
-}
 
 
 }
