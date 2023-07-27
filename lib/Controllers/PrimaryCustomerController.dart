@@ -90,9 +90,9 @@ class PrimaryCustomerController extends GetxController {
   createPrimaryCustomerSubmit() async {
     if (nameController.text.trim().isEmpty) {
       showToast("Please enter your full name");
-    } else if (customer_group == Strings.customer_group) {
+    } else if (customer_group == '') {
       showToast("Please enter your primary customer group");
-    } else if (territory == Strings.territory) {
+    } else if (territory == '') {
       showToast("Please enter your territory");
     }
     // else  if (taxIdController.text.trim().isEmpty) {
@@ -108,12 +108,12 @@ class PrimaryCustomerController extends GetxController {
     }
     else if (city.text.trim().isEmpty) {
       showToast("Please enter your  city");
-    }  else if (state==Strings.stateorprovince) {
+    }  else if (state=='') {
       showToast("Please enter your  state/province");
     } else if (mobileController.text.trim().isEmpty) {
       showToast("Please enter your mobile number");
     } else if (emailIdController.text.length == 0) {
-      if (route == Strings.route) {
+      if (route == '') {
         showToast("Please enter your route");
       } else {
         if (data == null) {
@@ -129,7 +129,7 @@ class PrimaryCustomerController extends GetxController {
               r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
           .hasMatch(emailIdController.text.trim().toString())) {
         showToast("Please enter valid email id");
-      } else if (route == Strings.route) {
+      } else if (route == '') {
         showToast("Please enter your route");
       } else {
         if (data == null) {
@@ -171,7 +171,7 @@ class PrimaryCustomerController extends GetxController {
           }
         }
         if (data?.territory == null) {
-          territory = Strings.territory;
+          territory = '';
         }
         isLoading(false);
         update();
@@ -214,7 +214,7 @@ class PrimaryCustomerController extends GetxController {
         }
 
         if (data?.customerGroup == null) {
-          customer_group = Strings.customer_group;
+          customer_group = '';
         }
         isLoading(false);
         update();
@@ -256,7 +256,7 @@ class PrimaryCustomerController extends GetxController {
           }
         }
         if (data?.route == null) {
-          route = Strings.route;
+          route = '';
         }
         isLoading(false);
         update();
@@ -323,17 +323,17 @@ class PrimaryCustomerController extends GetxController {
       log("data " + response.toString());
       if (response.statusCode == 200) {
         nameController.clear();
-        customer_group = Strings.customer_group;
-        territory = Strings.territory;
+        customer_group = '';
+        territory = '';
         gstCategoryController.clear();
         taxIdController.clear();
         addressController1.clear();
         addressController2.clear();
         city.clear();
-        state = Strings.stateorprovince;
+        state = '';
         mobileController.clear();
         emailIdController.clear();
-        route = Strings.route;
+        route = '';
         profilepic = null;
         isLoading(false);
         showToast("Primary customer added successfully");
@@ -396,18 +396,20 @@ class PrimaryCustomerController extends GetxController {
         "gst_category": gstCategoryController.text.trim().toString(),
         "address_line1": addressController1.text.trim().toString(),
         "address_line2": addressController2.text.trim().toString(),
-        "city": city,
-        "state": state,
-        "gstin":gstin,
+        "city": city.text.toString(),
+        "state": state.toString(),
+        "gstin":gstin.text.toString(),
         "email_id": emailIdController.text.trim().toString(),
         "mobile_no": mobileController.text.trim().toString(),
         "route": route.toString(),
-        "upload_photo": profilepic?.path.toString()
+        "upload_photo": profilepic?.path.toString(),
+        "country":"India"
       };
 
+      print("edit data: "+body.toString());
       var token = await getSavedObject("token") ?? "";
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.editPrimaryCustomers;
-
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.editPrimaryCustomers+"/"+data?.name;
+      print(url);
       Dio dio = new Dio();
       dio.options.headers["Authorization"] = "$token";
       Response response = await dio.put(
@@ -423,17 +425,17 @@ class PrimaryCustomerController extends GetxController {
       log("data " + response.toString());
       if (response.statusCode == 200) {
         nameController.clear();
-        customer_group = Strings.customer_group;
-        territory = Strings.territory;
+        customer_group = '';
+        territory = '';
         gstCategoryController.clear();
         taxIdController.clear();
         addressController1.clear();
         addressController2.clear();
         city.clear();
-        state = Strings.stateorprovince;
+        state = '';
         mobileController.clear();
         emailIdController.clear();
-        route = Strings.route;
+        route = '';
         profilepic = null;
         isLoading(false);
         showToast("Primary customer data updated successfully");
@@ -449,8 +451,7 @@ class PrimaryCustomerController extends GetxController {
         if (e.response?.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response?.data['exc_type'] +
-              " " +
+          showToast(
               e.response?.data['exception']);
         }
       }
@@ -510,7 +511,7 @@ class PrimaryCustomerController extends GetxController {
       }
     }
     if (data?.route == null) {
-      state = Strings.stateorprovince;
+      state = '';
     }
     update();
   }
