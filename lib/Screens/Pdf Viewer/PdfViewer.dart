@@ -65,7 +65,7 @@ class _PdfPreviewPageState extends State<PdfPreviewPage> {
     final file = File(dir.path + ('/$name.pdf'));
     file.writeAsBytesSync(await writeOnPdf());
     filePath =
-        "/storage/emulated/0/Documents/grain_n_grace Documents/${name.replaceAll(':', '_')}.pdf";
+        "/storage/emulated/0/Documents/Grain N Grace Documents/${name.replaceAll(':', '_')}.pdf";
     await FolderFileSaver.saveFileIntoCustomDir(
       dirNamed: "Documents",
       filePath: file.path,

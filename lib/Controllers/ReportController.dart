@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 import '../Configs/ApiConfigs.dart';
 import '../Model/DailySalesModel.dart';
@@ -100,15 +101,36 @@ class ReportController extends GetxController {
     return null;
   }
 
-  downloadPdf(List<dynamic> itemList, {List<String> title = const <String>[]}) {
-    List<List<String>> dataList = [];
-    if (itemList.isNotEmpty) {
-      dataList.addAll([title]);
-      for (var e in itemList) {
-        dataList.add(getListItems(e));
+  Future<bool> requestFileStoragePermission() async {
+    PermissionStatus status = await Permission.storage.status;
+    if (status.isDenied) {
+      status = await Permission.storage.request();
+      if (status.isGranted) {
+        return true;
+      } else {
+        return false;
       }
+    } else if (status.isGranted) {
+      return true;
+    } else if (status.isPermanentlyDenied) {
+      openAppSettings();
+      return false;
     }
-    return dataList;
+    return false;
+  }
+
+  downloadPdf(List<dynamic> itemList,
+      {List<String> title = const <String>[]}) async {
+    if (await requestFileStoragePermission()) {
+      List<List<String>> dataList = [];
+      if (itemList.isNotEmpty) {
+        dataList.addAll([title]);
+        for (var e in itemList) {
+          dataList.add(getListItems(e));
+        }
+      }
+      return dataList;
+    }
   }
 
   viewTodayVisitAPICall() async {

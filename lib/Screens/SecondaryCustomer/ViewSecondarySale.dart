@@ -12,10 +12,11 @@ import '../../Controllers/HelperController.dart';
 import '../../Resource/colors.dart';
 
 import '../Notifications/NotificationsListing.dart';
+import '../Widgets/NoDataWidget.dart';
 import 'SecondarySalesOrderItem.dart';
 
 class ViewSecondarySale extends StatelessWidget {
-   ViewSecondarySale({Key? key}) : super(key: key);
+  ViewSecondarySale({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -146,7 +147,7 @@ class ViewSecondarySale extends StatelessWidget {
                             ),
                             onChanged: (value) {
                               controller.customer = value!;
-                               if (controller.itemName.isNotEmpty &&
+                              if (controller.itemName.isNotEmpty &&
                                   controller.secondaryCustomer.isNotEmpty) {
                                 controller.secondarySalesOrderList.clear();
                                 controller.itemCount = 10;
@@ -326,80 +327,7 @@ class ViewSecondarySale extends StatelessWidget {
                               child: SingleChildScrollView(
                                 child: controller
                                         .secondarySalesOrderList.isEmpty
-                                    ? Container(
-                                        alignment: Alignment.center,
-                                        margin: const EdgeInsets.only(
-                                            left: 15, right: 15, top: 50),
-                                        child: SafeArea(
-                                            child: Stack(
-                                          children: <Widget>[
-                                            Column(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.center,
-                                              children: [
-                                                Container(
-                                                  alignment: Alignment.center,
-                                                  margin: const EdgeInsets.only(
-                                                      bottom: 50,
-                                                      // top: 100,
-                                                      left: 40,
-                                                      right: 40),
-                                                  child: Image.asset(
-                                                    "lib/Assets/Images/nodata.png",
-                                                  ),
-                                                ),
-                                                Container(
-                                                  alignment: Alignment.center,
-                                                  child: Column(
-                                                    children: [
-                                                      Text(
-                                                        "No Data Found",
-                                                        style: TextStyle(
-                                                          color: Colors.black,
-                                                          fontSize: 22,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          fontFamily:
-                                                              'Poppins-Regular',
-                                                        ),
-                                                      ),
-                                                      const SizedBox(
-                                                        height: 20,
-                                                      ),
-                                                      Text(
-                                                        "There is no data to show",
-                                                        style: TextStyle(
-                                                            fontFamily:
-                                                                'Poppins-Regular',
-                                                            fontSize: 16,
-                                                            color: Colors.black,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .normal),
-                                                      ),
-                                                      const SizedBox(
-                                                        height: 3,
-                                                      ),
-                                                      Text(
-                                                        "you right now.",
-                                                        style: TextStyle(
-                                                            fontFamily:
-                                                                'Poppins-Regular',
-                                                            fontSize: 16,
-                                                            color: Colors.black,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .normal),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ],
-                                        )))
+                                    ? NoDataWidget()
                                     : Column(
                                         children: [
                                           ListView.builder(
