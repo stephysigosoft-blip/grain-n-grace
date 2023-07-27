@@ -67,7 +67,7 @@ dependencies:
   path_provider: ^2.0.15
   dio_cookie_manager: ^2.0.0
   permission_handler: ^10.4.3
-  flutter_svg: ^2.0.7
+  flutter_svg: any
 
 dev_dependencies:
   flutter_test:
