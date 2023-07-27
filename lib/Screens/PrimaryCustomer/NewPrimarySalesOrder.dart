@@ -102,40 +102,49 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                           controller.selectDatePicker(context);
                         },
                         decoration: InputDecoration(
-                            contentPadding:
-                                const EdgeInsets.symmetric(horizontal: 10),
-                            border: InputBorder.none,
-                            fillColor: Colors.white,
-                            filled: true,
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius:
-                                  const BorderRadius.all(Radius.circular(30.0)),
-                              borderSide: BorderSide(
-                                  color: colorPrimaryDark.withOpacity(0.2),
-                                  width: 1),
-                            ),
-                            errorBorder: OutlineInputBorder(
-                              borderRadius:
-                                  const BorderRadius.all(Radius.circular(30.0)),
-                              borderSide: BorderSide(
-                                  color: colorPrimaryDark.withOpacity(0.2),
-                                  width: 1),
-                            ),
-                            focusedErrorBorder: OutlineInputBorder(
-                              borderRadius:
-                                  const BorderRadius.all(Radius.circular(30.0)),
-                              borderSide: BorderSide(
-                                  color: colorPrimaryDark.withOpacity(0.2),
-                                  width: 1),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius:
-                                  const BorderRadius.all(Radius.circular(30.0)),
-                              borderSide: BorderSide(
-                                  color: colorPrimaryDark.withOpacity(0.2),
-                                  width: 1),
-                            ),
-                            hintText: "Date"),
+                          contentPadding:
+                              const EdgeInsets.symmetric(horizontal: 10),
+                          border: InputBorder.none,
+                          fillColor: Colors.white,
+                          filled: true,
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius:
+                                const BorderRadius.all(Radius.circular(30.0)),
+                            borderSide: BorderSide(
+                                color: colorPrimaryDark.withOpacity(0.2),
+                                width: 1),
+                          ),
+                          errorBorder: OutlineInputBorder(
+                            borderRadius:
+                                const BorderRadius.all(Radius.circular(30.0)),
+                            borderSide: BorderSide(
+                                color: colorPrimaryDark.withOpacity(0.2),
+                                width: 1),
+                          ),
+                          focusedErrorBorder: OutlineInputBorder(
+                            borderRadius:
+                                const BorderRadius.all(Radius.circular(30.0)),
+                            borderSide: BorderSide(
+                                color: colorPrimaryDark.withOpacity(0.2),
+                                width: 1),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius:
+                                const BorderRadius.all(Radius.circular(30.0)),
+                            borderSide: BorderSide(
+                                color: colorPrimaryDark.withOpacity(0.2),
+                                width: 1),
+                          ),
+                          label: RichText(
+                              text: TextSpan(
+                                  style: const TextStyle(color: Colors.black),
+                                  text: "Date",
+                                  children: [
+                                TextSpan(
+                                    text: '*',
+                                    style: const TextStyle(color: Colors.red))
+                              ])),
+                        ),
                       ),
                     ),
                     SizedBox(height: 10),
@@ -231,10 +240,20 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                         borderSide: BorderSide(
                                             color: Colors.grey.shade300)),
                                     focusedErrorBorder: OutlineInputBorder(
-                                        borderRadius: const BorderRadius.all(Radius.circular(80)),
-                                        borderSide: BorderSide(color: Colors.grey.shade300)),
-                                    enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                        borderRadius: const BorderRadius.all(
+                                            Radius.circular(80)),
+                                        borderSide: BorderSide(
+                                            color: Colors.grey.shade300)),
+                                    enabledBorder:
+                                        OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                     hintText: Strings.item_code,
+                                    label: RichText(
+                                        text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.item_code, children: [
+                                      TextSpan(
+                                          text: '*',
+                                          style: const TextStyle(
+                                              color: Colors.red)),
+                                    ])),
                                     floatingLabelBehavior: FloatingLabelBehavior.never,
                                     hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                                     contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
@@ -291,8 +310,9 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                             borderSide: BorderSide(
                                                 color: Colors.grey.shade300)),
                                         focusedBorder: OutlineInputBorder(
-                                            borderRadius: const BorderRadius.all(
-                                                Radius.circular(80)),
+                                            borderRadius:
+                                                const BorderRadius.all(
+                                                    Radius.circular(80)),
                                             borderSide: BorderSide(
                                                 color: Colors.grey.shade300)),
                                         errorBorder: OutlineInputBorder(
@@ -301,9 +321,19 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                     Radius.circular(80)),
                                             borderSide: BorderSide(
                                                 color: Colors.grey.shade300)),
-                                        focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                        focusedErrorBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                const BorderRadius.all(Radius.circular(80)),
+                                            borderSide: BorderSide(color: Colors.grey.shade300)),
                                         enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                         hintText: Strings.itemName,
+                                        label: RichText(
+                                            text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.itemName, children: [
+                                          TextSpan(
+                                              text: '*',
+                                              style: const TextStyle(
+                                                  color: Colors.red)),
+                                        ])),
                                         floatingLabelBehavior: FloatingLabelBehavior.never,
                                         hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                                         contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
@@ -336,6 +366,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                           CustomTextField(
                             controller: controller.quantityController,
                             label: Strings.quantity,
+                            isRequired: true,
                             textInputType: TextInputType.number,
                             validator: (value) {
                               if (value!.isEmpty) {
@@ -467,7 +498,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                       style: TextStyle(
                                           fontSize: 14,
                                           color: colorPrimary,
-                                          fontFamily: 'Poppins-Regular',
+                                          fontFamily: 'Poppins-Bold ',
                                           fontWeight: FontWeight.normal))),
                             ),
                           ),
