@@ -11,6 +11,7 @@ import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../../Resource/Strings.dart';
+import '../../Configs/ApiConfigs.dart';
 import '../../Controllers/SecondaryCustomerListingController.dart';
 import '../../Model/ViewSecondaryCustomerModel.dart';
 import '../../Resource/colors.dart';
@@ -292,7 +293,7 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                               shrinkWrap: true,
                                               itemBuilder:
                                                   (BuildContext context,
-                                                      int index) {
+                                                      int i) {
                                                 // List<Images> prescriptions =
                                                 //     previousPrescriptionsList[index].images;
                                                 // if (persons[index].id == "") {
@@ -370,7 +371,9 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                                   Expanded(
                                                                     flex: 1,
                                                                     child: Text(
-                                                                        "Shop address",
+                                                                        controller
+                                                                            .customerList[i]
+                                                                            .shopAddress.toString(),
                                                                         textAlign:
                                                                             TextAlign
                                                                                 .start,
@@ -434,7 +437,9 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                                   Expanded(
                                                                     flex: 1,
                                                                     child: Text(
-                                                                        "Mobile",
+                                                                        controller
+                                                                            .customerList[i]
+                                                                            .mobileNo.toString(),
                                                                         textAlign:
                                                                             TextAlign
                                                                                 .start,
@@ -453,70 +458,72 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                             SizedBox(
                                                               height: 15,
                                                             ),
-                                                            Container(
-                                                              padding: EdgeInsets
-                                                                  .only(
-                                                                      left: 10,
-                                                                      right: 10,
-                                                                      bottom:
-                                                                          0),
-                                                              child: Row(
-                                                                mainAxisAlignment:
-                                                                    MainAxisAlignment
-                                                                        .spaceBetween,
-                                                                crossAxisAlignment:
-                                                                    CrossAxisAlignment
-                                                                        .start,
-                                                                children: [
-                                                                  Expanded(
-                                                                    flex: 1,
-                                                                    child: Text(
-                                                                        Strings
-                                                                            .location,
-                                                                        style: TextStyle(
-                                                                            color: Colors
-                                                                                .grey.shade600,
-                                                                            fontSize:
-                                                                                13,
-                                                                            fontWeight:
-                                                                                FontWeight.normal,
-                                                                            fontFamily: "Poppins-Regular")),
-                                                                  ),
-                                                                  Text(" : ",
-                                                                      style: TextStyle(
-                                                                          color: Colors
-                                                                              .black,
-                                                                          fontSize:
-                                                                              13,
-                                                                          fontWeight: FontWeight
-                                                                              .normal,
-                                                                          fontFamily:
-                                                                              "Poppins-Regular")),
-                                                                  SizedBox(
-                                                                    width: 5,
-                                                                  ),
-                                                                  Expanded(
-                                                                    flex: 1,
-                                                                    child: Text(
-                                                                        "Location",
-                                                                        textAlign:
-                                                                            TextAlign
-                                                                                .start,
-                                                                        style: TextStyle(
-                                                                            color: Colors
-                                                                                .black,
-                                                                            fontSize:
-                                                                                13,
-                                                                            fontWeight:
-                                                                                FontWeight.bold,
-                                                                            fontFamily: "Poppins-Regular")),
-                                                                  ),
-                                                                ],
-                                                              ),
-                                                            ),
-                                                            SizedBox(
-                                                              height: 15,
-                                                            ),
+                                                            // Container(
+                                                            //   padding: EdgeInsets
+                                                            //       .only(
+                                                            //           left: 10,
+                                                            //           right: 10,
+                                                            //           bottom:
+                                                            //               0),
+                                                            //   child: Row(
+                                                            //     mainAxisAlignment:
+                                                            //         MainAxisAlignment
+                                                            //             .spaceBetween,
+                                                            //     crossAxisAlignment:
+                                                            //         CrossAxisAlignment
+                                                            //             .start,
+                                                            //     children: [
+                                                            //       Expanded(
+                                                            //         flex: 1,
+                                                            //         child: Text(
+                                                            //             Strings
+                                                            //                 .location,
+                                                            //             style: TextStyle(
+                                                            //                 color: Colors
+                                                            //                     .grey.shade600,
+                                                            //                 fontSize:
+                                                            //                     13,
+                                                            //                 fontWeight:
+                                                            //                     FontWeight.normal,
+                                                            //                 fontFamily: "Poppins-Regular")),
+                                                            //       ),
+                                                            //       Text(" : ",
+                                                            //           style: TextStyle(
+                                                            //               color: Colors
+                                                            //                   .black,
+                                                            //               fontSize:
+                                                            //                   13,
+                                                            //               fontWeight: FontWeight
+                                                            //                   .normal,
+                                                            //               fontFamily:
+                                                            //                   "Poppins-Regular")),
+                                                            //       SizedBox(
+                                                            //         width: 5,
+                                                            //       ),
+                                                            //       Expanded(
+                                                            //         flex: 1,
+                                                            //         child: Text(
+                                                            //             controller
+                                                            //                 .customerList[i]
+                                                            //                 .shopAddress.toString(),
+                                                            //             textAlign:
+                                                            //                 TextAlign
+                                                            //                     .start,
+                                                            //             style: TextStyle(
+                                                            //                 color: Colors
+                                                            //                     .black,
+                                                            //                 fontSize:
+                                                            //                     13,
+                                                            //                 fontWeight:
+                                                            //                     FontWeight.bold,
+                                                            //                 fontFamily: "Poppins-Regular")),
+                                                            //       ),
+                                                            //     ],
+                                                            //   ),
+                                                            // ),
+                                                            // SizedBox(
+                                                            //   height: 15,
+                                                            // ),
                                                             Container(
                                                               padding: EdgeInsets
                                                                   .only(
@@ -562,7 +569,9 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                                   Expanded(
                                                                     flex: 1,
                                                                     child: Text(
-                                                                        "Route A",
+                                                                        controller
+                                                                            .customerList[i]
+                                                                            .route.toString(),
                                                                         textAlign:
                                                                             TextAlign
                                                                                 .start,
@@ -635,14 +644,30 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                                   Expanded(
                                                                     flex: 1,
                                                                     child: Align(
-                                                                        alignment: Alignment.topLeft,
-                                                                        child: Image.asset(
-                                                                          'lib/Assets/Images/photo.png',
-                                                                          width:
-                                                                              100,
-                                                                          height:
-                                                                              100,
-                                                                        )),
+                                                                      alignment:
+                                                                      Alignment
+                                                                          .topLeft,
+                                                                      child: controller.customerList[i].uploadPhoto ==
+                                                                          null
+                                                                          ? Image
+                                                                          .asset(
+                                                                        'lib/Assets/Images/photo.png',
+                                                                        width:
+                                                                        100,
+                                                                        height:
+                                                                        100,
+                                                                      )
+                                                                          : Image
+                                                                          .network(
+                                                                        ApiConfigs.BASE_URL.replaceAll("/api/", '') +
+                                                                            controller.customerList[i].uploadPhoto,
+                                                                        height:
+                                                                        100,
+                                                                        width:
+                                                                        100,
+                                                                        // width: 100,
+                                                                      ),
+                                                                    ),
                                                                   ),
                                                                 ],
                                                               ),
@@ -755,7 +780,7 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                               Expanded(
                                                                 flex: 3,
                                                                 child: Text(
-                                                                    "Distributor A",
+                                                                    controller.customerList[i].customer.toString(),
                                                                     textAlign:
                                                                         TextAlign
                                                                             .start,
@@ -824,7 +849,7 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                               Expanded(
                                                                 flex: 3,
                                                                 child: Text(
-                                                                    "Customer A",
+                                                                    controller.customerList[i].endCustomer.toString(),
                                                                     textAlign:
                                                                         TextAlign
                                                                             .start,
@@ -852,6 +877,12 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                               },
                                               itemCount: controller.customerList.length,
                                             ),
+                                            controller.loadMore.value
+                                                ? const Center(
+                                              child:
+                                              CircularProgressIndicator(),
+                                            )
+                                                : SizedBox()
                                           ],
                                         ),
                                 ),
