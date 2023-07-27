@@ -1,0 +1,62 @@
+// To parse this JSON data, do
+//
+//     final viewSecondaryCustomerModel = viewSecondaryCustomerModelFromJson(jsonString);
+
+import 'package:meta/meta.dart';
+import 'dart:convert';
+
+ViewSecondaryCustomerModel viewSecondaryCustomerModelFromJson(String str) => ViewSecondaryCustomerModel.fromJson(json.decode(str));
+
+String viewSecondaryCustomerModelToJson(ViewSecondaryCustomerModel data) => json.encode(data.toJson());
+
+class ViewSecondaryCustomerModel {
+   List<Message> message;
+
+  ViewSecondaryCustomerModel({
+    required this.message,
+  });
+
+  factory ViewSecondaryCustomerModel.fromJson(Map<String, dynamic> json) => ViewSecondaryCustomerModel(
+    message: List<Message>.from(json["message"].map((x) => Message.fromJson(x))),
+  );
+
+  Map<String, dynamic> toJson() => {
+    "message": List<dynamic>.from(message.map((x) => x.toJson())),
+  };
+}
+
+class Message {
+   dynamic customer;
+   dynamic endCustomer;
+   dynamic route;
+   dynamic shopAddress;
+   dynamic mobileNo;
+   dynamic uploadPhoto;
+
+  Message({
+    required this.customer,
+    required this.endCustomer,
+    required this.route,
+    required this.shopAddress,
+    required this.mobileNo,
+    required this.uploadPhoto,
+  });
+
+  factory Message.fromJson(Map<String, dynamic> json) => Message(
+    customer: json["customer"],
+    endCustomer: json["end_customer"],
+    route: json["route"],
+    shopAddress: json["shop_address"],
+    mobileNo: json["mobile_no"],
+    uploadPhoto: json["upload_photo"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "customer": customer,
+    "end_customer": endCustomer,
+    "route": route,
+    "shop_address": shopAddress,
+    "mobile_no": mobileNo,
+    "upload_photo": uploadPhoto,
+  };
+}

@@ -2,11 +2,16 @@ import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/get_instance.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:grain_n_grace/Screens/Widgets/GradientButton.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:sizer/sizer.dart';
 
+import '../../Controllers/HelperController.dart';
+import '../../Controllers/SecondaryCustomerController.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
@@ -65,7 +70,17 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
               )
             ],
           ),
-          body: SingleChildScrollView(
+          body: GetBuilder<SecondaryCustomerController>(
+              init: SecondaryCustomerController(null),
+              initState: (_) {},
+              builder: (controller) {
+                return controller.isLoading.value
+                    ? const Center(
+                  child: CircularProgressIndicator(
+                    color: colorPrimary,
+                  ),
+                )
+                    :SingleChildScrollView(
               child: Container(
             color: bgGray,
             child: Column(
@@ -73,10 +88,12 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
+                SizedBox(height: 20),
                 Container(
                   width: double.infinity,
                   height: 45,
-                  margin: EdgeInsets.only(top: 15, left: 15, right: 15),
+                  margin:
+                  EdgeInsets.only(left: 15, right: 15),
                   padding: EdgeInsets.only(
                     left: 15,
                     right: 15,
@@ -85,8 +102,10 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                   // 10),
                   decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.all(Radius.circular(80)),
-                      border: Border.all(color: Colors.grey.shade300)),
+                      borderRadius: BorderRadius.all(
+                          Radius.circular(80)),
+                      border: Border.all(
+                          color: Colors.grey.shade300)),
                   child: DropdownSearch<String>(
                     popupProps: PopupProps.menu(
                       showSelectedItems: true,
@@ -97,23 +116,23 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                       //     fontFamily: 'Poppins-Regular',
                       //     fontWeight: FontWeight.bold),
                     ),
-                    items: [
-                      "Grain N Grace",
-                      "Grain N Grace1",
-                      "Grain N Grace 3"
-                    ],
-                    dropdownDecoratorProps: DropDownDecoratorProps(
-                      dropdownSearchDecoration: InputDecoration(
+                    items: controller.distributorsData,
+                    dropdownDecoratorProps:
+                    DropDownDecoratorProps(
+                      dropdownSearchDecoration:
+                      InputDecoration(
                         border: InputBorder.none,
-                        hintText: Strings.customerGroup,
-                        floatingLabelBehavior: FloatingLabelBehavior.never,
+                        hintText: Strings.distributorName,
+                        floatingLabelBehavior:
+                        FloatingLabelBehavior.never,
                         hintStyle: const TextStyle(
                             color: Colors.black,
                             fontSize: 14.0,
                             fontFamily: "Poppins-Regular"),
                       ),
                     ),
-                    dropdownButtonProps: DropdownButtonProps(
+                    dropdownButtonProps:
+                    DropdownButtonProps(
                       icon: Image.asset(
                         'lib/Assets/Images/upanddownarrow.png',
                         height: 14,
@@ -121,15 +140,21 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                         color: Colors.grey.shade900,
                       ),
                     ),
-                    onChanged: print,
+                    onChanged: (value) {
+                      controller.distributor_name = value!;
+                    },
                     selectedItem: Strings.distributorName,
                   ),
                 ),
-                const CustomTextField(
+                SizedBox(height: 10),
+                 CustomTextField(
+                  controller: controller.nameController,
                   label: Strings.customerName,
                   isRequired: true,
                 ),
-                const CustomTextField(
+                SizedBox(height: 10),
+                 CustomTextField(
+                   controller: controller.shopAddressController,
                   label: Strings.shopAddress,
                   isRequired: true,
                 ),
@@ -166,10 +191,10 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                             fontSize: 14.0,
                             fontFamily: "Poppins-Regular"),
                         hint: Text(
-                          '+252 ',
+                          '+91 ',
                           style: TextStyle(color: Colors.black),
                         ),
-                        items: ['+91 ', '+971 '].map((String value) {
+                        items: ['+91 '].map((String value) {
                           return DropdownMenuItem<String>(
                             value: value,
                             child: Text(value),
@@ -196,7 +221,7 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                               FilteringTextInputFormatter.digitsOnly
                             ],
                             decoration: InputDecoration(
-                              contentPadding: const EdgeInsets.only(bottom: 12),
+                              contentPadding: const EdgeInsets.only(bottom: 16),
                               // hintText: Strings.mobile,
                               fillColor: Colors.transparent,
                               floatingLabelBehavior:
@@ -227,6 +252,7 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                             ),
                             keyboardType: TextInputType.number,
                             textInputAction: TextInputAction.next,
+                            controller: controller.mobileController,
                           ),
                         ),
                       ),
@@ -257,11 +283,7 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                       //     fontFamily: 'Poppins-Regular',
                       //     fontWeight: FontWeight.bold),
                     ),
-                    items: [
-                      "Grain N Grace",
-                      "Grain N Grace1",
-                      "Grain N Grace 3"
-                    ],
+                    items: controller.routeData,
                     dropdownDecoratorProps: DropDownDecoratorProps(
                       dropdownSearchDecoration: InputDecoration(
                         border: InputBorder.none,
@@ -281,54 +303,80 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                         color: Colors.grey.shade900,
                       ),
                     ),
-                    onChanged: print,
+                    onChanged: (value) {
+                      controller.route = value!;
+                    },
                     selectedItem: Strings.route,
                   ),
                 ),
 
-                Container(
-                  width: double.infinity,
-                  margin: EdgeInsets.only(top: 2.h, left: 15, right: 15),
-                  padding: const EdgeInsets.only(
-                      left: 10, right: 10, top: 10, bottom: 10),
-                  // margin: EdgeInsets.only(bottom: 10),
-                  decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.all(Radius.circular(10)),
-                      border:
-                          Border.all(color: colorPrimaryDark.withOpacity(0.2))),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Image.asset(
-                        "lib/Assets/Images/addPhoto.png",
-                        height: 100,
-                        width: 100,
-                        fit: BoxFit.fill,
-                      ),
-                      SizedBox(
-                        width: 10,
-                      ),
-                      Expanded(
-                          child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
+                InkWell(
+                    onTap: () {
+                      showDialouge(context);
+                    },
+                    child: Container(
+                      width: double.infinity,
+                      margin: EdgeInsets.only(
+                          top: 2.h, left: 15, right: 15),
+                      padding: const EdgeInsets.only(
+                          left: 10,
+                          right: 10,
+                          top: 10,
+                          bottom: 10),
+                      // margin: EdgeInsets.only(bottom: 10),
+                      decoration: BoxDecoration(
+                          color: Colors.white,
+                          // ignore: prefer_const_constructors
+                          borderRadius: BorderRadius.all(
+                              Radius.circular(10)),
+                          border: Border.all(
+                              color: colorPrimaryDark
+                                  .withOpacity(0.2))),
+                      child: Row(
+                        mainAxisAlignment:
+                        MainAxisAlignment.start,
+                        crossAxisAlignment:
+                        CrossAxisAlignment.center,
                         children: [
-                          Text(
-                            Strings.uploadPhoto,
-                            style: TextStyle(
-                                color: colorPrimaryDark,
-                                fontSize: 15,
-                                fontFamily: 'Poppins-Regular',
-                                fontWeight: FontWeight.normal),
+                          controller.profilepic == null
+                              ? Image.asset(
+                            "lib/Assets/Images/addPhoto.png",
+                            height: 100,
+                            width: 100,
+                            fit: BoxFit.fill,
+                          )
+                              : Image.file(
+                            controller.profilepic!,
+                            height: 100,
+                            width: 100,
+                            // width: 100,
                           ),
+                          SizedBox(
+                            width: 10,
+                          ),
+                          Expanded(
+                              child: Column(
+                                mainAxisAlignment:
+                                MainAxisAlignment.center,
+                                crossAxisAlignment:
+                                CrossAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    Strings.uploadPhoto,
+                                    style: TextStyle(
+                                        color: colorPrimaryDark,
+                                        fontSize: 15,
+                                        fontFamily:
+                                        'Poppins-Regular',
+                                        fontWeight:
+                                        FontWeight.normal),
+                                  ),
+                                ],
+                              ))
                         ],
-                      ))
-                    ],
-                  ),
-                ),
+                      ),
+                    )),
 
                 const SizedBox(
                   height: 50,
@@ -379,8 +427,7 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                       Expanded(
                           child: GradientButton(
                               onPressed: () {
-                                // Navigator.push(
-                                //     context, MaterialPageRoute(builder: (context) => TrackDelivery()));
+                               controller.createSecondaryCustomerSubmit();
                               },
                               height: 40,
                               borderRadius: BorderRadius.circular(20),
@@ -398,7 +445,70 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                 // ),
               ],
             ),
-          )));
-    });
+          ));
+    }));
+  });
+}
+
+  //show popup dialog
+  void showDialouge(BuildContext context) {
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return GetBuilder<SecondaryCustomerController>(
+              builder: (controller) => AlertDialog(
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8)),
+                title: Text('Please choose media to select',
+                    style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 14,
+                        fontFamily: 'Poppins-Regular',
+                        fontWeight: FontWeight.bold)),
+                content: Container(
+                  height: MediaQuery.of(context).size.height / 6,
+                  child: Column(
+                    children: [
+                      ElevatedButton(
+                        //if user click this button, user can upload image from gallery
+                        onPressed: () {
+                          Navigator.pop(context);
+                          controller.getImage(ImageSource.gallery);
+                        },
+                        child: Row(
+                          children: [
+                            Icon(Icons.image),
+                            Text('  From Gallery',
+                                style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 12,
+                                    fontFamily: 'Poppins-Regular',
+                                    fontWeight: FontWeight.bold)),
+                          ],
+                        ),
+                      ),
+                      ElevatedButton(
+                        //if user click this button. user can upload image from camera
+                        onPressed: () {
+                          Navigator.pop(context);
+                          controller.getImage(ImageSource.camera);
+                        },
+                        child: Row(
+                          children: [
+                            Icon(Icons.camera),
+                            Text('  From Camera',
+                                style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 12,
+                                    fontFamily: 'Poppins-Regular',
+                                    fontWeight: FontWeight.bold)),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ));
+        });
   }
 }
