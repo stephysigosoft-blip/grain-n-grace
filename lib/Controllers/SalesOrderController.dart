@@ -47,7 +47,7 @@ class SalesOrderController extends GetxController {
   String customer = "";
 
   List<SecondarySalesOrder> secondarySalesOrderList = <SecondarySalesOrder>[];
-  
+
   List<StockReturn> stockReturnList = <StockReturn>[];
   int i = 0;
   int itemCount = 10;
@@ -334,7 +334,7 @@ class SalesOrderController extends GetxController {
     return null;
   }
 
-  viewSecondarySalesOrderAPICall() async {
+  Future<List<SecondarySalesOrder>> viewSecondarySalesOrderAPICall() async {
     try {
       var token = await getSavedObject("token") ?? "";
       var url = ApiConfigs.BASE_URL + ApiEndPoints.viewSecondarySalesOrder;
@@ -343,6 +343,10 @@ class SalesOrderController extends GetxController {
         'filters':
             '{"customer": "$customer","secondary_customer":"$secondaryCustomer","item_name":"$itemName","limit":$itemCount,"start":$startCount}'
       };
+      //  var body = {
+      //   'filters':
+      //       '{"customer": "GNGS0017","secondary_customer":"ECUST0010","item_name":"Dark Chocolate Flavoured Cake Mix","limit":3,"start":0}'
+      // };
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
@@ -362,6 +366,7 @@ class SalesOrderController extends GetxController {
       }
       throw Exception(error);
     }
+    return <SecondarySalesOrder>[];
   }
 
   viewSecondarySalesOrder() async {

@@ -9,13 +9,15 @@ import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:grain_n_grace/Configs/ApiConfigs.dart';
 import 'package:grain_n_grace/Model/AttendanceModel.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
+import 'package:intl/intl.dart';
 
 class AttendanceController extends GetxController {
   TextEditingController commentcontroller = TextEditingController();
   DateTime today = DateTime.now();
-
   RxBool isLoading = false.obs;
   List<Datum> attendlist = [];
+
+
 
   Addattendance() async {
     try {
@@ -59,7 +61,7 @@ class AttendanceController extends GetxController {
     return null;
   }
 
-  getattendence() async {
+  getattendence(String startdate, String endDate) async {
     try {
       isLoading(true);
       var token = await getSavedObject("token");
@@ -67,14 +69,19 @@ class AttendanceController extends GetxController {
       Dio dio = Dio();
       var body = {
         "filters":
-            '[["attendance_date","between",["2023-03-01" ,"2023-04-01"]]]',
+            '[["attendance_date","between",["${startdate}" ,"${endDate}"]]]',
         "fields": '["name", "attendance_date", "status"]',
         "limit_page_length": 50,
       };
-      print(body);
+      //  var body = {
+      //   "filters":
+      //       '[["attendance_date","between",["2023-03-01" ,"2023-04-01"]]]',
+      //   "fields": '["name", "attendance_date", "status"]',
+      //   "limit_page_length":"50",
+      // };
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
-      print(response.data);
+      print(body);
       if (response.statusCode == 200) {
         AttendanceModel res = AttendanceModel.fromJson(response.data);
         attendlist = res.data;
@@ -93,4 +100,7 @@ class AttendanceController extends GetxController {
     }
     return null;
   }
+
+
 }
+

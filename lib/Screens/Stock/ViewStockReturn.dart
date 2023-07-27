@@ -33,7 +33,6 @@ class _ViewStockReturnState extends State<ViewStockReturn> {
   scrollControllerAction() async {
     if (scrollController.position.maxScrollExtent ==
         scrollController.position.pixels) {
-      // limit = 10;
       Get.find<SalesOrderController>().itemCount =
           Get.find<SalesOrderController>().itemCount + 10;
       Get.find<SalesOrderController>().startCount =

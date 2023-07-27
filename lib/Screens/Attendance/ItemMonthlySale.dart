@@ -4,8 +4,9 @@ import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../../Utils/GeneralDateFormat.dart';
 class ItemMonthlySale extends StatelessWidget {
-  final String attendance;
-  ItemMonthlySale({Key? key, required this.attendance}) : super(key: key);
+  final String status;
+  final String date;
+  ItemMonthlySale({Key? key, required this.status, required this.date,}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +54,7 @@ class ItemMonthlySale extends StatelessWidget {
                         Expanded(
                           flex: 1,
                           child: Text(
-                              "01 Jul 2022",
+                             date,
                               textAlign: TextAlign.start,
                               style: TextStyle(
                                   color: Colors.black,
@@ -94,7 +95,7 @@ class ItemMonthlySale extends StatelessWidget {
                         Expanded(
                           flex: 1,
                           child: Text(
-                              "Present",
+                              status,
                               textAlign: TextAlign.start,
                               style: TextStyle(
                                   color: Colors.black,
