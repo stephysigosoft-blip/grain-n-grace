@@ -181,7 +181,7 @@ List<String> getListItems(data) {
       item.add(data.customer);
       item.add(data.endcustomer);
       item.add(DateFormat('hh:mm a').format(data.starttime));
-      item.add(DateFormat('hh:mm a').format(data.starttime));
+      item.add(DateFormat('hh:mm a').format(data.endtime));
       break;
     case DailySalesData:
       item.add(data.itemCode);
