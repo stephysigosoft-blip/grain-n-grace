@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/get_instance.dart';
 import 'package:grain_n_grace/Controllers/HomeController.dart';
 import 'package:grain_n_grace/Model/LIneChartModel.dart';
+import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
 class CartesianChart extends StatefulWidget {
@@ -16,32 +18,41 @@ class _CartesianChartState extends State<CartesianChart> {
   @override
   Widget build(BuildContext context) {
     HomeController homeController = Get.put(HomeController());
-    return Scaffold(
-      body: Center(
-        child: SfCartesianChart(
-            primaryXAxis: CategoryAxis(),
-            series: <ChartSeries>[
-              // Initialize line series
-              LineSeries<LineChartModel, String>(
-                  enableTooltip: true,
-                  dataSource: homeController.lineChartList,
+    return
+      GetBuilder<HomeController>(
+          builder: (homeController) =>
+              Container(
+                  width: MediaQuery
+                      .of(context)
+                      .size
+                      .width,
+                  height: 90,
+                  child: SfCartesianChart(
+                      primaryXAxis: CategoryAxis(),
+                      series: <ChartSeries>[
+                        // Initialize line series
+                        LineSeries<Message, String>(
+                            dataSource: homeController.salesChartList,
+                            /*dataSource: [
                     // Bind data source
-                    // ChartData('Jan', 35),
-                    // ChartData('Feb', 28),
-                    // ChartData('Mar', 34),
-                    // ChartData('Apr', 32),
-                    // ChartData('May', 40)
-                  // ],
-                  xValueMapper: (LineChartModel data, _) => data.message[0].month,
-                  yValueMapper: (LineChartModel data, _) => data.message[0].grandTotal
+                    ChartData('Jan', 35),
+                    ChartData('Feb', 28),
+                    ChartData('Mar', 34),
+                    ChartData('Apr', 32),
+                    ChartData('May', 40)
+                   ],*/
+                            xValueMapper: (Message data, _) => data.month,
+                            yValueMapper: (Message data, _) => data.grandTotal
+                          /* xValueMapper: (ChartData data, _) => data.x,
+                  yValueMapper: (ChartData data, _) => data.y*/
+                        )
+                      ]
+                  )
               )
-            ]
-        )
-        ),
-    );
+      );
+  }
 
   }
-}
 class ChartData {
   ChartData(this.x, this.y);
   final String x;

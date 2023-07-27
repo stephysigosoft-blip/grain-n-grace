@@ -110,7 +110,7 @@ class ApiEndPoints {
   static String createTodayVisit = "resource/Todays Visit";
   static String getRoutes = "resource/Route";
   static String getItem = "resource/Item";
-  static String piechart = "method/secondary_sales_invoice";
+  static String piechart = "method/new_outlet_chart_secondary_sales_order";
   static String linechart = "method/new_sales_chart";
   static String getSecondaryCustomer = "resource/End Customer";
 }
