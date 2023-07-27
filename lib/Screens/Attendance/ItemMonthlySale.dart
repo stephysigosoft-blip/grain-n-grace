@@ -4,7 +4,8 @@ import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../../Utils/GeneralDateFormat.dart';
 class ItemMonthlySale extends StatelessWidget {
-  ItemMonthlySale({Key? key}) : super(key: key);
+  final String attendance;
+  ItemMonthlySale({Key? key, required this.attendance}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

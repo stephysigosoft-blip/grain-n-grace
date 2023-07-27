@@ -405,7 +405,7 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                                 borderSide: BorderSide(color: Colors.grey.shade300)),
                                             focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                             enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
-                                            hintText: Strings.secondaryCustomerName,
+                                            hintText: Strings.secondarycustomers,
                                             floatingLabelBehavior: FloatingLabelBehavior.never,
                                             hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                                             contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),

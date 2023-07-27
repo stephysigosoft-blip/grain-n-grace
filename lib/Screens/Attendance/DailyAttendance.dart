@@ -7,7 +7,12 @@ import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/get_instance.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:grain_n_grace/Controllers/AttendanceController.dart';
+import 'package:grain_n_grace/Controllers/HomeController.dart';
+import 'package:grain_n_grace/Utils/Utils.dart';
+import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:sizer/sizer.dart';
 
@@ -21,15 +26,17 @@ class DailyAttendance extends StatefulWidget {
 }
 
 class _DailyAttendanceState extends State<DailyAttendance> {
-  bool checkbox1 = false;
+  AttendanceController attendanceController = Get.put(AttendanceController());
+  bool checkbox1 = true;
   bool checkbox11 = false;
+  String first_half = "";
+  String second_half = "";
   void _onDaySelected(DateTime day, DateTime focusedDay) {
     setState(() {
-      today = day;
+      attendanceController.today = day;
     });
   }
 
-  DateTime today = DateTime.now();
   @override
   Widget build(BuildContext context) {
     return Sizer(
@@ -59,7 +66,7 @@ class _DailyAttendanceState extends State<DailyAttendance> {
                 actions: [
                   InkWell(
                     onTap: () {
-                     Get.to(NotificationsListing());
+                      Get.to(NotificationsListing());
                     },
                     child: Container(
                       margin: EdgeInsets.only(right: 15),
@@ -113,12 +120,12 @@ class _DailyAttendanceState extends State<DailyAttendance> {
                                     left: 40, top: 10, right: 40, bottom: 10),
                                 formatButtonVisible: false,
                                 titleCentered: true),
-                            focusedDay: today,
+                            focusedDay: attendanceController.today,
                             firstDay: DateTime.utc(2015, 10, 16),
                             lastDay: DateTime.utc(2030, 3, 14),
                             onDaySelected: _onDaySelected,
                             selectedDayPredicate: (day) =>
-                                isSameDay(day, today),
+                                isSameDay(day, attendanceController.today),
                           ),
                         ),
                       ),
@@ -139,7 +146,7 @@ class _DailyAttendanceState extends State<DailyAttendance> {
                                   fontWeight: FontWeight.bold),
                             ),
                             Text(
-                              "6 July 2022, 10:00AM",
+                              "${DateFormat('dd MMM yyyy').format(attendanceController.today)}",
                               style: TextStyle(
                                 fontFamily: 'Poppins-Regular',
                                 fontSize: 12,
@@ -177,6 +184,7 @@ class _DailyAttendanceState extends State<DailyAttendance> {
                                     //value may be true or false
                                     setState(() {
                                       checkbox1 = !checkbox1;
+                                      second_half = "10:00 AM";
                                     });
                                   },
                                 ),
@@ -202,6 +210,7 @@ class _DailyAttendanceState extends State<DailyAttendance> {
                                     //value may be true or false
                                     setState(() {
                                       checkbox11 = !checkbox11;
+                                      second_half = "01:00 PM";
                                     });
                                   },
                                 ),
@@ -230,6 +239,7 @@ class _DailyAttendanceState extends State<DailyAttendance> {
                         child: Padding(
                           padding: const EdgeInsets.only(left: 15),
                           child: TextField(
+                            controller: attendanceController.commentcontroller,
                             decoration: InputDecoration(
                               hintText: "Comments",
                               hintStyle: TextStyle(
@@ -242,21 +252,31 @@ class _DailyAttendanceState extends State<DailyAttendance> {
                       SizedBox(
                         height: 40,
                       ),
-                      Container(
-                        margin: EdgeInsets.symmetric(horizontal: 30),
-                        height: 40,
-                        width: MediaQuery.of(context).size.width,
-                        decoration: BoxDecoration(
-                            color: Color(0xff554625),
-                            borderRadius: BorderRadius.circular(20)),
-                        child: Center(
-                          child: Text(
-                            "START DAY",
-                            style: TextStyle(
-                                fontFamily: "Poppins-Regular",
-                                fontSize: 14,
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold),
+                      InkWell(
+                        onTap: () async {
+                          if (attendanceController
+                              .commentcontroller.text.isEmpty) {
+                                showToast("Please enter Comment");
+                          } else {
+                            await attendanceController.Addattendance();
+                          }
+                        },
+                        child: Container(
+                          margin: EdgeInsets.symmetric(horizontal: 30),
+                          height: 40,
+                          width: MediaQuery.of(context).size.width,
+                          decoration: BoxDecoration(
+                              color: Color(0xff554625),
+                              borderRadius: BorderRadius.circular(20)),
+                          child: Center(
+                            child: Text(
+                              "START DAY",
+                              style: TextStyle(
+                                  fontFamily: "Poppins-Regular",
+                                  fontSize: 14,
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold),
+                            ),
                           ),
                         ),
                       )
