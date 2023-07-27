@@ -92,10 +92,7 @@ class _LoginState extends State<Login> {
                 Container(
                   width: double.infinity,
                   margin: EdgeInsets.only(top: 1.h, left: 15, right: 15),
-                  padding: const EdgeInsets.only(
-                    left: 15,
-                    right: 15,
-                  ),
+                  padding: EdgeInsets.only(right: 15),
                   decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: const BorderRadius.all(Radius.circular(80)),
@@ -168,7 +165,7 @@ class _LoginState extends State<Login> {
                                   color: colorPrimary,
                                   fontFamily: 'Poppins-Regular'),
                               contentPadding:
-                                  const EdgeInsets.only(left: 10.0, right: 10),
+                                  const EdgeInsets.symmetric(horizontal: 20),
                               border: InputBorder.none,
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(80),
@@ -205,7 +202,7 @@ class _LoginState extends State<Login> {
                             ],
                             decoration: InputDecoration(
                               contentPadding:
-                                  const EdgeInsets.only(left: 10.0, right: 10),
+                                  const EdgeInsets.symmetric(horizontal: 20),
                               labelText: Strings.paswd,
                               fillColor: Colors.white,
                               border: InputBorder.none,
