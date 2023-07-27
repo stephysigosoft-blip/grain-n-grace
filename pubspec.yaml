@@ -66,6 +66,7 @@ dependencies:
   cookie_jar: ^3.0.1
   path_provider: ^2.0.15
   dio_cookie_manager: ^2.0.0
+  permission_handler: ^10.4.3
 
 dev_dependencies:
   flutter_test:

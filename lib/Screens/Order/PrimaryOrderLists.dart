@@ -16,6 +16,7 @@ import '../Notifications/NotificationsListing.dart';
 import '../PrimaryCustomer/ExpansionTileCustom.dart';
 import '../Widgets/GradientButton.dart';
 import '../Widgets/MySeperator.dart';
+import '../Widgets/NoDataWidget.dart';
 import 'OrderExpansionTile.dart';
 
 class PrimaryOrderLists extends StatefulWidget {
@@ -283,72 +284,7 @@ class _PrimaryOrderListsState extends State<PrimaryOrderLists> {
                 Expanded(
                   child: SingleChildScrollView(
                     child: persons.isEmpty
-                        ? Container(
-                            color: Colors.white,
-                            alignment: Alignment.center,
-                            margin: const EdgeInsets.only(
-                                left: 15, right: 15, top: 100),
-                            child: SafeArea(
-                                child: Stack(
-                              children: <Widget>[
-                                Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    Container(
-                                      alignment: Alignment.center,
-                                      margin: const EdgeInsets.only(
-                                          bottom: 50,
-                                          // top: 100,
-                                          left: 40,
-                                          right: 40),
-                                      child: Image.asset(
-                                        "lib/Assets/Images/nodata.png",
-                                      ),
-                                    ),
-                                    Container(
-                                      alignment: Alignment.center,
-                                      child: Column(
-                                        // ignore: prefer_const_literals_to_create_immutables
-                                        children: [
-                                          Text(
-                                            "No Data Found",
-                                            style: TextStyle(
-                                              color: Colors.black,
-                                              fontSize: 22,
-                                              fontWeight: FontWeight.bold,
-                                              fontFamily: 'Poppins-Regular',
-                                            ),
-                                          ),
-                                          const SizedBox(
-                                            height: 20,
-                                          ),
-                                          Text(
-                                            "There is no data to show",
-                                            style: TextStyle(
-                                                fontFamily: 'Poppins-Regular',
-                                                fontSize: 16,
-                                                color: Colors.black,
-                                                fontWeight: FontWeight.normal),
-                                          ),
-                                          const SizedBox(
-                                            height: 3,
-                                          ),
-                                          Text(
-                                            "you right now.",
-                                            style: TextStyle(
-                                                fontFamily: 'Poppins-Regular',
-                                                fontSize: 16,
-                                                color: Colors.black,
-                                                fontWeight: FontWeight.normal),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            )))
+                        ? NoDataWidget()
                         : Column(
                             children: [
                               ListView.builder(

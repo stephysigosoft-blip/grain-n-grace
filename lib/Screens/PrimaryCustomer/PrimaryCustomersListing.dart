@@ -22,6 +22,7 @@ import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
 import '../Widgets/GradientButton.dart';
 import '../Widgets/MySeperator.dart';
+import '../Widgets/NoDataWidget.dart';
 import 'EditPrimaryCustomer.dart';
 import 'ExpansionTileCustom.dart';
 
@@ -29,7 +30,8 @@ class PrimaryCustomersListing extends StatefulWidget {
   const PrimaryCustomersListing({Key? key}) : super(key: key);
 
   @override
-  State<PrimaryCustomersListing> createState() => _PrimaryCustomersListingState();
+  State<PrimaryCustomersListing> createState() =>
+      _PrimaryCustomersListingState();
 }
 
 class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
@@ -64,14 +66,16 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
   Future<void> loadMoreItems() async {
     try {
       Get.find<PrimaryCustomerListingController>().loadMore(true);
-      List<Message> data =
-      await Get.find<PrimaryCustomerListingController>().viewPrimaryCustomersAPICall();
+      List<Message> data = await Get.find<PrimaryCustomerListingController>()
+          .viewPrimaryCustomersAPICall();
       List<Message> newCustomerList = [];
       if (data.isNotEmpty) {
         for (var e in data) {
           newCustomerList.add(e);
         }
-        Get.find<PrimaryCustomerListingController>().customerList.addAll(newCustomerList);
+        Get.find<PrimaryCustomerListingController>()
+            .customerList
+            .addAll(newCustomerList);
         Get.find<PrimaryCustomerListingController>().update();
       }
       print(
@@ -81,6 +85,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
       print(error.toString());
     }
   }
+
   @override
   Widget build(BuildContext context) {
     return Sizer(builder: (context, orientation, deviceType) {
@@ -125,7 +130,6 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
             ],
           ),
           body: Container(
-
               color: bgGray,
               child: GetBuilder<PrimaryCustomerListingController>(
                 init: PrimaryCustomerListingController(),
@@ -136,221 +140,143 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                 },
                 builder: (controller) {
                   return Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Container(
-                              width: double.infinity,
-                              height: 65,
-                              margin: EdgeInsets.only(
-                                  top: 2.h, left: 15, right: 15),
-                              padding: EdgeInsets.only(
-                                left: 15,
-                                right: 15,
-                              ),
-                              // margin: EdgeInsets.only(bottom:
-                              // 10),
-                              decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(80)),
-                                  border:
-                                      Border.all(color: Colors.grey.shade300)),
-                              child: DropdownSearch<String>(
-                                popupProps: PopupProps.menu(
-                                  showSelectedItems: true,
-                                  showSearchBox: true,
-                                  // textStyle: TextStyle(
-                                  //     color: colorPrimary.withOpacity(0.5),
-                                  //     fontSize: 12,
-                                  //     fontFamily: 'Poppins-Regular',
-                                  //     fontWeight: FontWeight.bold),
-                                ),
-                                items: controller.distributorsData,
-                                dropdownDecoratorProps: DropDownDecoratorProps(
-                                  dropdownSearchDecoration: InputDecoration(
-                                    border: InputBorder.none,
-                                    label: Text(
-                                      Strings.distributor_name,
-                                      style: TextStyle(
-                                          color: colorPrimary.withOpacity(0.5),
-                                          fontSize: 12,
-                                          fontFamily: 'Poppins-Regular',
-                                          fontWeight: FontWeight.bold),
-                                    ),
-                                  ),
-                                ),
-                                dropdownButtonProps: DropdownButtonProps(
-                                  icon: Image.asset(
-                                    'lib/Assets/Images/upanddownarrow.png',
-                                    height: 14,
-                                    width: 14,
-                                    color: Colors.grey.shade900,
-                                  ),
-                                ),
-                                onChanged: (value) {
-                                  controller.distibutor_name = value!;
-
-                                    controller.customerList.clear();
-                                    controller.itemCount = 10;
-                                    controller.startCount = 0;
-                                    controller.viewPrimaryCustomers();
-
-                                },
-                                selectedItem: controller.distributorsData.isNotEmpty?controller.distributorsData.first:"",
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: double.infinity,
+                        height: 65,
+                        margin: EdgeInsets.only(top: 2.h, left: 15, right: 15),
+                        padding: EdgeInsets.only(
+                          left: 15,
+                          right: 15,
+                        ),
+                        // margin: EdgeInsets.only(bottom:
+                        // 10),
+                        decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.all(Radius.circular(80)),
+                            border: Border.all(color: Colors.grey.shade300)),
+                        child: DropdownSearch<String>(
+                          popupProps: PopupProps.menu(
+                            showSelectedItems: true,
+                            showSearchBox: true,
+                            // textStyle: TextStyle(
+                            //     color: colorPrimary.withOpacity(0.5),
+                            //     fontSize: 12,
+                            //     fontFamily: 'Poppins-Regular',
+                            //     fontWeight: FontWeight.bold),
+                          ),
+                          items: controller.distributorsData,
+                          dropdownDecoratorProps: DropDownDecoratorProps(
+                            dropdownSearchDecoration: InputDecoration(
+                              border: InputBorder.none,
+                              label: Text(
+                                Strings.distributor_name,
+                                style: TextStyle(
+                                    color: colorPrimary.withOpacity(0.5),
+                                    fontSize: 12,
+                                    fontFamily: 'Poppins-Regular',
+                                    fontWeight: FontWeight.bold),
                               ),
                             ),
-                            Container(
-                              width: double.infinity,
-                              height: 65,
-                              margin: EdgeInsets.only(
-                                  top: 1.h, left: 15, right: 15),
-                              padding: EdgeInsets.only(
-                                left: 15,
-                                right: 15,
-                              ),
-                              // margin: EdgeInsets.only(bottom:
-                              // 10),
-                              decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(80)),
-                                  border:
-                                      Border.all(color: Colors.grey.shade300)),
-                              child: DropdownSearch<String>(
-                                popupProps: PopupProps.menu(
-                                  showSelectedItems: true,
-                                  showSearchBox: true,
-                                  // textStyle: TextStyle(
-                                  //     color: colorPrimary.withOpacity(0.5),
-                                  //     fontSize: 12,
-                                  //     fontFamily: 'Poppins-Regular',
-                                  //     fontWeight: FontWeight.bold),
-                                ),
-                                items: controller.territoryData,
-                                dropdownDecoratorProps: DropDownDecoratorProps(
-                                  dropdownSearchDecoration: InputDecoration(
-                                    border: InputBorder.none,
-                                    label: Text(
-                                      Strings.territory,
-                                      style: TextStyle(
-                                          color: colorPrimary.withOpacity(0.5),
-                                          fontSize: 12,
-                                          fontFamily: 'Poppins-Regular',
-                                          fontWeight: FontWeight.bold),
-                                    ),
-                                  ),
-                                ),
-                                dropdownButtonProps: DropdownButtonProps(
-                                  icon: Image.asset(
-                                    'lib/Assets/Images/upanddownarrow.png',
-                                    height: 14,
-                                    width: 14,
-                                    color: Colors.grey.shade900,
-                                  ),
-                                ),
-                                onChanged: (value) {
-                                  controller.territory = value!;
-                                  controller.customerList.clear();
-                                  controller.itemCount = 10;
-                                  controller.startCount = 0;
-                                  controller.viewPrimaryCustomers();
-                                },
-                                selectedItem: controller.territoryData.isNotEmpty?controller.territoryData.first:"",
+                          ),
+                          dropdownButtonProps: DropdownButtonProps(
+                            icon: Image.asset(
+                              'lib/Assets/Images/upanddownarrow.png',
+                              height: 14,
+                              width: 14,
+                              color: Colors.grey.shade900,
+                            ),
+                          ),
+                          onChanged: (value) {
+                            controller.distibutor_name = value!;
+
+                            controller.customerList.clear();
+                            controller.itemCount = 10;
+                            controller.startCount = 0;
+                            controller.viewPrimaryCustomers();
+                          },
+                          selectedItem: controller.distributorsData.isNotEmpty
+                              ? controller.distributorsData.first
+                              : "",
+                        ),
+                      ),
+                      Container(
+                        width: double.infinity,
+                        height: 65,
+                        margin: EdgeInsets.only(top: 1.h, left: 15, right: 15),
+                        padding: EdgeInsets.only(
+                          left: 15,
+                          right: 15,
+                        ),
+                        // margin: EdgeInsets.only(bottom:
+                        // 10),
+                        decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.all(Radius.circular(80)),
+                            border: Border.all(color: Colors.grey.shade300)),
+                        child: DropdownSearch<String>(
+                          popupProps: PopupProps.menu(
+                            showSelectedItems: true,
+                            showSearchBox: true,
+                            // textStyle: TextStyle(
+                            //     color: colorPrimary.withOpacity(0.5),
+                            //     fontSize: 12,
+                            //     fontFamily: 'Poppins-Regular',
+                            //     fontWeight: FontWeight.bold),
+                          ),
+                          items: controller.territoryData,
+                          dropdownDecoratorProps: DropDownDecoratorProps(
+                            dropdownSearchDecoration: InputDecoration(
+                              border: InputBorder.none,
+                              label: Text(
+                                Strings.territory,
+                                style: TextStyle(
+                                    color: colorPrimary.withOpacity(0.5),
+                                    fontSize: 12,
+                                    fontFamily: 'Poppins-Regular',
+                                    fontWeight: FontWeight.bold),
                               ),
                             ),
-                            Obx(() => controller.isLoading1.value
-                                ? const Expanded(
+                          ),
+                          dropdownButtonProps: DropdownButtonProps(
+                            icon: Image.asset(
+                              'lib/Assets/Images/upanddownarrow.png',
+                              height: 14,
+                              width: 14,
+                              color: Colors.grey.shade900,
+                            ),
+                          ),
+                          onChanged: (value) {
+                            controller.territory = value!;
+                            controller.customerList.clear();
+                            controller.itemCount = 10;
+                            controller.startCount = 0;
+                            controller.viewPrimaryCustomers();
+                          },
+                          selectedItem: controller.territoryData.isNotEmpty
+                              ? controller.territoryData.first
+                              : "",
+                        ),
+                      ),
+                      Obx(() => controller.isLoading1.value
+                          ? const Expanded(
                               child: Center(
                                 child: CircularProgressIndicator(),
                               ),
                             )
-                                :
-                            Expanded(
+                          : Expanded(
                               child: SingleChildScrollView(
                                 controller: scrollController,
                                 child: controller.customerList.length == 0
-                                    ? Container(
-                                        // color: Colors.white,
-                                        alignment: Alignment.center,
-                                        margin: const EdgeInsets.only(
-                                            left: 15, right: 15, top: 100),
-                                        child: SafeArea(
-                                            child: Stack(
-                                          children: <Widget>[
-                                            Column(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.center,
-                                              children: [
-                                                Container(
-                                                  alignment: Alignment.center,
-                                                  margin: const EdgeInsets.only(
-                                                      bottom: 50,
-                                                      // top: 100,
-                                                      left: 40,
-                                                      right: 40),
-                                                  child: Image.asset(
-                                                    "lib/Assets/Images/nodata.png",
-                                                  ),
-                                                ),
-                                                Container(
-                                                  alignment: Alignment.center,
-                                                  child: Column(
-                                                    children: [
-                                                      Text(
-                                                        "No Data Found",
-                                                        style: TextStyle(
-                                                          color: Colors.black,
-                                                          fontSize: 22,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          fontFamily:
-                                                              'Poppins-Regular',
-                                                        ),
-                                                      ),
-                                                      const SizedBox(
-                                                        height: 20,
-                                                      ),
-                                                      Text(
-                                                        "There is no data to show",
-                                                        style: TextStyle(
-                                                            fontFamily:
-                                                                'Poppins-Regular',
-                                                            fontSize: 16,
-                                                            color: Colors.black,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .normal),
-                                                      ),
-                                                      const SizedBox(
-                                                        height: 3,
-                                                      ),
-                                                      Text(
-                                                        "you right now.",
-                                                        style: TextStyle(
-                                                            fontFamily:
-                                                                'Poppins-Regular',
-                                                            fontSize: 16,
-                                                            color: Colors.black,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .normal),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ],
-                                        )))
+                                    ? NoDataWidget()
                                     : Column(
                                         children: [
                                           ListView.builder(
                                             physics:
-                                            const NeverScrollableScrollPhysics(),
+                                                const NeverScrollableScrollPhysics(),
                                             shrinkWrap: true,
                                             itemBuilder:
                                                 (BuildContext context, int i) {
@@ -359,8 +285,14 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                               // final String bookingDateFormated =
                                               // formatter.format(previousPrescriptionsList[index].createdAt);
                                               return ExpansionTileCustom(
-                                                editClick: (){Get.to(EditPrimaryCustomer(data: controller.customerList[i]))?.
-                                                then((value) => controller.viewPrimaryCustomersAPICall());},
+                                                  editClick: () {
+                                                    Get.to(EditPrimaryCustomer(
+                                                            data: controller
+                                                                    .customerList[
+                                                                i]))
+                                                        ?.then((value) => controller
+                                                            .viewPrimaryCustomersAPICall());
+                                                  },
                                                   headerBackgroundColor:
                                                       Colors.white,
                                                   iconColor: Colors.black,
@@ -804,17 +736,17 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                           ),
                                                           Container(
                                                             padding:
-                                                            EdgeInsets.only(
-                                                                left: 10,
-                                                                right: 10,
-                                                                bottom: 0),
+                                                                EdgeInsets.only(
+                                                                    left: 10,
+                                                                    right: 10,
+                                                                    bottom: 0),
                                                             child: Row(
                                                               mainAxisAlignment:
-                                                              MainAxisAlignment
-                                                                  .spaceBetween,
+                                                                  MainAxisAlignment
+                                                                      .spaceBetween,
                                                               crossAxisAlignment:
-                                                              CrossAxisAlignment
-                                                                  .start,
+                                                                  CrossAxisAlignment
+                                                                      .start,
                                                               children: [
                                                                 Expanded(
                                                                   flex: 1,
@@ -826,23 +758,23 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                                               .grey
                                                                               .shade600,
                                                                           fontSize:
-                                                                          13,
+                                                                              13,
                                                                           fontWeight: FontWeight
                                                                               .normal,
                                                                           fontFamily:
-                                                                          "Poppins-Regular")),
+                                                                              "Poppins-Regular")),
                                                                 ),
                                                                 Text(" : ",
                                                                     style: TextStyle(
                                                                         color: Colors
                                                                             .black,
                                                                         fontSize:
-                                                                        13,
+                                                                            13,
                                                                         fontWeight:
-                                                                        FontWeight
-                                                                            .normal,
+                                                                            FontWeight
+                                                                                .normal,
                                                                         fontFamily:
-                                                                        "Poppins-Regular")),
+                                                                            "Poppins-Regular")),
                                                                 SizedBox(
                                                                   width: 5,
                                                                 ),
@@ -851,21 +783,21 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                                   child: Text(
                                                                       controller
                                                                           .customerList[
-                                                                      i]
+                                                                              i]
                                                                           .customerPrimaryAddress
                                                                           .toString(),
                                                                       textAlign:
-                                                                      TextAlign
-                                                                          .start,
+                                                                          TextAlign
+                                                                              .start,
                                                                       style: TextStyle(
                                                                           color: Colors
                                                                               .black,
                                                                           fontSize:
-                                                                          13,
+                                                                              13,
                                                                           fontWeight: FontWeight
                                                                               .bold,
                                                                           fontFamily:
-                                                                          "Poppins-Regular")),
+                                                                              "Poppins-Regular")),
                                                                 ),
                                                               ],
                                                             ),
@@ -875,17 +807,17 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                           ),
                                                           Container(
                                                             padding:
-                                                            EdgeInsets.only(
-                                                                left: 10,
-                                                                right: 10,
-                                                                bottom: 0),
+                                                                EdgeInsets.only(
+                                                                    left: 10,
+                                                                    right: 10,
+                                                                    bottom: 0),
                                                             child: Row(
                                                               mainAxisAlignment:
-                                                              MainAxisAlignment
-                                                                  .spaceBetween,
+                                                                  MainAxisAlignment
+                                                                      .spaceBetween,
                                                               crossAxisAlignment:
-                                                              CrossAxisAlignment
-                                                                  .start,
+                                                                  CrossAxisAlignment
+                                                                      .start,
                                                               children: [
                                                                 Expanded(
                                                                   flex: 1,
@@ -897,23 +829,23 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                                               .grey
                                                                               .shade600,
                                                                           fontSize:
-                                                                          13,
+                                                                              13,
                                                                           fontWeight: FontWeight
                                                                               .normal,
                                                                           fontFamily:
-                                                                          "Poppins-Regular")),
+                                                                              "Poppins-Regular")),
                                                                 ),
                                                                 Text(" : ",
                                                                     style: TextStyle(
                                                                         color: Colors
                                                                             .black,
                                                                         fontSize:
-                                                                        13,
+                                                                            13,
                                                                         fontWeight:
-                                                                        FontWeight
-                                                                            .normal,
+                                                                            FontWeight
+                                                                                .normal,
                                                                         fontFamily:
-                                                                        "Poppins-Regular")),
+                                                                            "Poppins-Regular")),
                                                                 SizedBox(
                                                                   width: 5,
                                                                 ),
@@ -922,21 +854,21 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                                   child: Text(
                                                                       controller
                                                                           .customerList[
-                                                                      i]
+                                                                              i]
                                                                           .customerPrimaryAddress
                                                                           .toString(),
                                                                       textAlign:
-                                                                      TextAlign
-                                                                          .start,
+                                                                          TextAlign
+                                                                              .start,
                                                                       style: TextStyle(
                                                                           color: Colors
                                                                               .black,
                                                                           fontSize:
-                                                                          13,
+                                                                              13,
                                                                           fontWeight: FontWeight
                                                                               .bold,
                                                                           fontFamily:
-                                                                          "Poppins-Regular")),
+                                                                              "Poppins-Regular")),
                                                                 ),
                                                               ],
                                                             ),
@@ -946,17 +878,17 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                           ),
                                                           Container(
                                                             padding:
-                                                            EdgeInsets.only(
-                                                                left: 10,
-                                                                right: 10,
-                                                                bottom: 0),
+                                                                EdgeInsets.only(
+                                                                    left: 10,
+                                                                    right: 10,
+                                                                    bottom: 0),
                                                             child: Row(
                                                               mainAxisAlignment:
-                                                              MainAxisAlignment
-                                                                  .spaceBetween,
+                                                                  MainAxisAlignment
+                                                                      .spaceBetween,
                                                               crossAxisAlignment:
-                                                              CrossAxisAlignment
-                                                                  .start,
+                                                                  CrossAxisAlignment
+                                                                      .start,
                                                               children: [
                                                                 Expanded(
                                                                   flex: 1,
@@ -968,23 +900,23 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                                               .grey
                                                                               .shade600,
                                                                           fontSize:
-                                                                          13,
+                                                                              13,
                                                                           fontWeight: FontWeight
                                                                               .normal,
                                                                           fontFamily:
-                                                                          "Poppins-Regular")),
+                                                                              "Poppins-Regular")),
                                                                 ),
                                                                 Text(" : ",
                                                                     style: TextStyle(
                                                                         color: Colors
                                                                             .black,
                                                                         fontSize:
-                                                                        13,
+                                                                            13,
                                                                         fontWeight:
-                                                                        FontWeight
-                                                                            .normal,
+                                                                            FontWeight
+                                                                                .normal,
                                                                         fontFamily:
-                                                                        "Poppins-Regular")),
+                                                                            "Poppins-Regular")),
                                                                 SizedBox(
                                                                   width: 5,
                                                                 ),
@@ -993,21 +925,21 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                                   child: Text(
                                                                       controller
                                                                           .customerList[
-                                                                      i]
+                                                                              i]
                                                                           .customerPrimaryAddress
                                                                           .toString(),
                                                                       textAlign:
-                                                                      TextAlign
-                                                                          .start,
+                                                                          TextAlign
+                                                                              .start,
                                                                       style: TextStyle(
                                                                           color: Colors
                                                                               .black,
                                                                           fontSize:
-                                                                          13,
+                                                                              13,
                                                                           fontWeight: FontWeight
                                                                               .bold,
                                                                           fontFamily:
-                                                                          "Poppins-Regular")),
+                                                                              "Poppins-Regular")),
                                                                 ),
                                                               ],
                                                             ),
@@ -1287,22 +1219,29 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                                 Expanded(
                                                                   flex: 1,
                                                                   child: Align(
-                                                                      alignment:
-                                                                          Alignment
-                                                                              .topLeft,
-                                                                      child: controller.customerList[i].image==null?Image
-                                                                          .asset(
-                                                                        'lib/Assets/Images/photo.png',
-                                                                        width:
-                                                                            100,
-                                                                        height:
-                                                                            100,
-                                                                      ): Image.network(
-                                                                        ApiConfigs.BASE_URL.replaceAll("/api/", '')+controller.customerList[i].image,
-                                                                        height: 100,
-                                                                        width: 100,
-                                                                        // width: 100,
-                                                                      ),
+                                                                    alignment:
+                                                                        Alignment
+                                                                            .topLeft,
+                                                                    child: controller.customerList[i].image ==
+                                                                            null
+                                                                        ? Image
+                                                                            .asset(
+                                                                            'lib/Assets/Images/photo.png',
+                                                                            width:
+                                                                                100,
+                                                                            height:
+                                                                                100,
+                                                                          )
+                                                                        : Image
+                                                                            .network(
+                                                                            ApiConfigs.BASE_URL.replaceAll("/api/", '') +
+                                                                                controller.customerList[i].image,
+                                                                            height:
+                                                                                100,
+                                                                            width:
+                                                                                100,
+                                                                            // width: 100,
+                                                                          ),
                                                                   ),
                                                                 ),
                                                               ],
@@ -1355,8 +1294,10 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                                                 BorderRadius.circular(30.0),
                                                                             // side: BorderSide(color: colorPrimary),
                                                                           ))),
-                                                                      onPressed: () => {Get.to(EditPrimaryCustomer(data: controller.customerList[i]))?.
-                                                                      then((value) => controller.viewPrimaryCustomersAPICall())}),
+                                                                      onPressed: () => {
+                                                                            Get.to(EditPrimaryCustomer(data: controller.customerList[i]))?.then((value) =>
+                                                                                controller.viewPrimaryCustomersAPICall())
+                                                                          }),
                                                                 ),
                                                               ]),
                                                         ],
@@ -1524,16 +1465,16 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                           ),
                                           controller.loadMore.value
                                               ? const Center(
-                                            child:
-                                            CircularProgressIndicator(),
-                                          )
+                                                  child:
+                                                      CircularProgressIndicator(),
+                                                )
                                               : SizedBox()
                                         ],
                                       ),
                               ),
                             ))
-                          ],
-                        );
+                    ],
+                  );
                 },
               )));
     });
