@@ -4,6 +4,7 @@ import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/HelperController.dart';
+import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
@@ -175,7 +176,7 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                       readOnly:
                                           controller.joint.value ? false : true,
                                       validator: (value) {
-                                        if (value!.isEmpty&&
+                                        if (value!.isEmpty &&
                                             controller.joint.value) {
                                           return "Enter a value";
                                         }
@@ -234,48 +235,46 @@ class _TodaysVisitState extends State<TodaysVisit> {
                           SizedBox(
                             height: 10,
                           ),
-                          Container(
-                            width: double.infinity,
-                            height: 45,
-                            margin:
-                                EdgeInsets.only(top: 10, left: 15, right: 15),
-                            padding: EdgeInsets.only(
-                              left: 15,
-                              right: 15,
-                            ),
-                            // margin: EdgeInsets.only(bottom:
-                            // 10),
-                            decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius:
-                                    BorderRadius.all(Radius.circular(80)),
-                                border:
-                                    Border.all(color: Colors.grey.shade300)),
-                            child: DropdownSearch<String>(
-                                autoValidateMode:
-                                    AutovalidateMode.onUserInteraction,
-                                popupProps: PopupProps.menu(
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 15),
+                            child: SizedBox(
+                              height: 65,
+                              child: DropdownSearch<String>(
+                                popupProps: const PopupProps.menu(
                                   showSelectedItems: true,
                                   showSearchBox: true,
-                                  // textStyle: TextStyle(
-                                  //     color: colorPrimary.withOpacity(0.7),
-                                  //     fontSize: 12,
-                                  //     fontFamily: 'Poppins-Regular',
-                                  //     fontWeight: FontWeight.bold),
                                 ),
                                 items: controller.routeList,
                                 dropdownDecoratorProps: DropDownDecoratorProps(
                                   dropdownSearchDecoration: InputDecoration(
-                                    border: InputBorder.none,
-                                    hintText: Strings.customerGroup,
-                                    floatingLabelBehavior:
-                                        FloatingLabelBehavior.never,
-                                    hintStyle: const TextStyle(
-                                        color: Colors.black,
-                                        fontSize: 14.0,
-                                        fontFamily: "Poppins-Regular"),
-                                  ),
+                                      fillColor: Colors.white,
+                                      filled: true,
+                                      border: OutlineInputBorder(
+                                          borderRadius: const BorderRadius.all(
+                                              Radius.circular(80)),
+                                          borderSide: BorderSide(
+                                              color: Colors.grey.shade300)),
+                                      focusedBorder: OutlineInputBorder(
+                                          borderRadius: const BorderRadius.all(
+                                              Radius.circular(80)),
+                                          borderSide: BorderSide(
+                                              color: Colors.grey.shade300)),
+                                      errorBorder: OutlineInputBorder(
+                                          borderRadius: const BorderRadius.all(
+                                              Radius.circular(80)),
+                                          borderSide: BorderSide(
+                                              color: Colors.grey.shade300)),
+                                      focusedErrorBorder: OutlineInputBorder(
+                                          borderRadius: const BorderRadius.all(Radius.circular(80)),
+                                          borderSide: BorderSide(color: Colors.grey.shade300)),
+                                      enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                      hintText: Strings.route,
+                                      floatingLabelBehavior: FloatingLabelBehavior.never,
+                                      hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
+                                      contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                                 ),
+                                autoValidateMode:
+                                    AutovalidateMode.onUserInteraction,
                                 dropdownButtonProps: DropdownButtonProps(
                                   icon: Image.asset(
                                     'lib/Assets/Images/upanddownarrow.png',
@@ -288,145 +287,153 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                   controller.route = value!;
                                 },
                                 validator: (value) {
-                                  if (value!.isEmpty) {
+                                  if (value == null) {
                                     return "Select a route";
                                   }
                                   return null;
                                 },
-                                selectedItem: "Route",
-                                onSaved: controller.onDropDownSave),
+                                selectedItem: controller.route.isEmpty
+                                    ? null
+                                    : controller.route,
+                              ),
+                            ),
                           ),
+                          SizedBox(height: 5),
                           Form(
                             key: visitKey,
                             child: Column(
                               children: [
-                                Container(
-                                  width: double.infinity,
-                                  height: 45,
-                                  margin: EdgeInsets.only(
-                                      top: 10, left: 15, right: 15),
-                                  padding: EdgeInsets.only(
-                                    left: 15,
-                                    right: 15,
-                                  ),
-                                  // margin: EdgeInsets.only(bottom:
-                                  // 10),
-                                  decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius:
-                                          BorderRadius.all(Radius.circular(80)),
-                                      border: Border.all(
-                                          color: Colors.grey.shade300)),
-                                  child: DropdownSearch<String>(
-                                    popupProps: PopupProps.menu(
-                                      showSelectedItems: true,
-                                      showSearchBox: true,
-                                      // textStyle: TextStyle(
-                                      //     color: colorPrimary.withOpacity(0.7),
-                                      //     fontSize: 12,
-                                      //     fontFamily: 'Poppins-Regular',
-                                      //     fontWeight: FontWeight.bold),
-                                    ),
-                                    items: controller.distributorList,
-                                    dropdownDecoratorProps:
-                                        DropDownDecoratorProps(
-                                      dropdownSearchDecoration: InputDecoration(
-                                        border: InputBorder.none,
-                                        hintText: Strings.customerGroup,
-                                        floatingLabelBehavior:
-                                            FloatingLabelBehavior.never,
-                                        hintStyle: const TextStyle(
-                                            color: Colors.black,
-                                            fontSize: 14.0,
-                                            fontFamily: "Poppins-Regular"),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 15),
+                                  child: SizedBox(
+                                    height: 65,
+                                    child: DropdownSearch<String>(
+                                      popupProps: const PopupProps.menu(
+                                        showSelectedItems: true,
+                                        showSearchBox: true,
                                       ),
-                                    ),
-                                    dropdownButtonProps: DropdownButtonProps(
-                                      icon: Image.asset(
-                                        'lib/Assets/Images/upanddownarrow.png',
-                                        height: 14,
-                                        width: 14,
-                                        color: Colors.grey.shade900,
+                                      items: controller.distributorList,
+                                      dropdownDecoratorProps:
+                                          DropDownDecoratorProps(
+                                        dropdownSearchDecoration: InputDecoration(
+                                            fillColor: Colors.white,
+                                            filled: true,
+                                            border: OutlineInputBorder(
+                                                borderRadius: const BorderRadius.all(
+                                                    Radius.circular(80)),
+                                                borderSide: BorderSide(
+                                                    color:
+                                                        Colors.grey.shade300)),
+                                            focusedBorder: OutlineInputBorder(
+                                                borderRadius: const BorderRadius.all(
+                                                    Radius.circular(80)),
+                                                borderSide: BorderSide(
+                                                    color:
+                                                        Colors.grey.shade300)),
+                                            errorBorder: OutlineInputBorder(
+                                                borderRadius:
+                                                    const BorderRadius.all(
+                                                        Radius.circular(80)),
+                                                borderSide: BorderSide(color: Colors.grey.shade300)),
+                                            focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                            enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                            hintText: Strings.primarycustomers,
+                                            floatingLabelBehavior: FloatingLabelBehavior.never,
+                                            hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
+                                            contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                                       ),
+                                      autoValidateMode:
+                                          AutovalidateMode.onUserInteraction,
+                                      dropdownButtonProps: DropdownButtonProps(
+                                        icon: Image.asset(
+                                          'lib/Assets/Images/upanddownarrow.png',
+                                          height: 14,
+                                          width: 14,
+                                          color: Colors.grey.shade900,
+                                        ),
+                                      ),
+                                      onChanged: (String? value) {
+                                        controller.primaryCustomer = value!;
+                                      },
+                                      validator: (value) {
+                                        if (value == null) {
+                                          return "Select Primary customer";
+                                        }
+                                        return null;
+                                      },
+                                      selectedItem:
+                                          controller.primaryCustomer.isEmpty
+                                              ? null
+                                              : controller.primaryCustomer,
                                     ),
-                                    onChanged: (String? value) {
-                                      controller.primaryCustomer = value!;
-                                    },
-                                    validator: (value) {
-                                      if (value!.isEmpty) {
-                                        return "Select Primary customer";
-                                      }
-                                      return null;
-                                    },
-                                    onSaved: controller.onDropDownSave,
-                                    selectedItem:
-                                        controller.primaryCustomer.isEmpty
-                                            ? "Primary Customer"
-                                            : controller.primaryCustomer,
                                   ),
                                 ),
-                                Container(
-                                  width: double.infinity,
-                                  height: 45,
-                                  margin: EdgeInsets.only(
-                                      top: 10, left: 15, right: 15),
-                                  padding: EdgeInsets.only(
-                                    left: 15,
-                                    right: 15,
-                                  ),
-                                  // margin: EdgeInsets.only(bottom:
-                                  // 10),
-                                  decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius:
-                                          BorderRadius.all(Radius.circular(80)),
-                                      border: Border.all(
-                                          color: Colors.grey.shade300)),
-                                  child: DropdownSearch<String>(
-                                    popupProps: PopupProps.menu(
-                                      showSelectedItems: true,
-                                      showSearchBox: true,
-                                      // textStyle: TextStyle(
-                                      //     color: colorPrimary.withOpacity(0.7),
-                                      //     fontSize: 12,
-                                      //     fontFamily: 'Poppins-Regular',
-                                      //     fontWeight: FontWeight.bold),
-                                    ),
-                                    items: controller.secondaryCustomerList,
-                                    validator: (value) {
-                                      if (value!.isEmpty) {
-                                        return "Select secondary customer";
-                                      }
-                                      return null;
-                                    },
-                                    dropdownDecoratorProps:
-                                        DropDownDecoratorProps(
-                                      dropdownSearchDecoration: InputDecoration(
-                                        border: InputBorder.none,
-                                        hintText: Strings.customerGroup,
-                                        floatingLabelBehavior:
-                                            FloatingLabelBehavior.never,
-                                        hintStyle: const TextStyle(
-                                            color: Colors.black,
-                                            fontSize: 14.0,
-                                            fontFamily: "Poppins-Regular"),
+                                SizedBox(height: 5),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 15),
+                                  child: SizedBox(
+                                    height: 65,
+                                    child: DropdownSearch<String>(
+                                      popupProps: const PopupProps.menu(
+                                        showSelectedItems: true,
+                                        showSearchBox: true,
                                       ),
-                                    ),
-                                    dropdownButtonProps: DropdownButtonProps(
-                                      icon: Image.asset(
-                                        'lib/Assets/Images/upanddownarrow.png',
-                                        height: 14,
-                                        width: 14,
-                                        color: Colors.grey.shade900,
+                                      items: controller.secondaryCustomerList,
+                                      dropdownDecoratorProps:
+                                          DropDownDecoratorProps(
+                                        dropdownSearchDecoration: InputDecoration(
+                                            fillColor: Colors.white,
+                                            filled: true,
+                                            border: OutlineInputBorder(
+                                                borderRadius: const BorderRadius.all(
+                                                    Radius.circular(80)),
+                                                borderSide: BorderSide(
+                                                    color:
+                                                        Colors.grey.shade300)),
+                                            focusedBorder: OutlineInputBorder(
+                                                borderRadius: const BorderRadius.all(
+                                                    Radius.circular(80)),
+                                                borderSide: BorderSide(
+                                                    color:
+                                                        Colors.grey.shade300)),
+                                            errorBorder: OutlineInputBorder(
+                                                borderRadius:
+                                                    const BorderRadius.all(
+                                                        Radius.circular(80)),
+                                                borderSide: BorderSide(color: Colors.grey.shade300)),
+                                            focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                            enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                            hintText: Strings.secondarycustomers,
+                                            floatingLabelBehavior: FloatingLabelBehavior.never,
+                                            hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
+                                            contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                                       ),
+                                      autoValidateMode:
+                                          AutovalidateMode.onUserInteraction,
+                                      validator: (value) {
+                                        if (value == null) {
+                                          return "Select secondary customer";
+                                        }
+                                        return null;
+                                      },
+                                      dropdownButtonProps: DropdownButtonProps(
+                                        icon: Image.asset(
+                                          'lib/Assets/Images/upanddownarrow.png',
+                                          height: 14,
+                                          width: 14,
+                                          color: Colors.grey.shade900,
+                                        ),
+                                      ),
+                                      onChanged: (String? value) {
+                                        controller.secondaryCustomer = value!;
+                                      },
+                                      selectedItem:
+                                          controller.secondaryCustomer.isEmpty
+                                              ? null
+                                              : controller.secondaryCustomer,
                                     ),
-                                    onChanged: (String? value) {
-                                      controller.secondaryCustomer = value!;
-                                    },
-                                    selectedItem:
-                                        controller.secondaryCustomer.isEmpty
-                                            ? "Secondary customer"
-                                            : controller.secondaryCustomer,
                                   ),
                                 ),
                                 SizedBox(
@@ -646,7 +653,13 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                 InkWell(
                                     onTap: () {
                                       if (formKey.currentState!.validate()) {
-                                        controller.createTodayVisit();
+                                        if (controller
+                                            .todayVisitData.isNotEmpty) {
+                                          controller.createTodayVisit();
+                                        } else {
+                                          visitKey.currentState!.validate();
+                                          showToast('Please add a visit');
+                                        }
                                       }
                                     },
                                     overlayColor:

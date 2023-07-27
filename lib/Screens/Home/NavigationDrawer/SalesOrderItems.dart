@@ -86,7 +86,7 @@ class SalesOderItems extends StatelessWidget {
         ),
         InkWell(
           onTap: (() {
-            Get.to(const ViewSecondarySale());
+            Get.to( ViewSecondarySale());
           }),
           child: Row(
             children: [

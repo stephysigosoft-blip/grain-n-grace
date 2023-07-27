@@ -52,6 +52,8 @@ class _LoginState extends State<Login> {
         initState: (_) {},
         builder: (loginController) {
           return SingleChildScrollView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+            // physics: NeverScrollableScrollPhysics(),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -92,52 +94,71 @@ class _LoginState extends State<Login> {
                 Container(
                   width: double.infinity,
                   margin: EdgeInsets.only(top: 1.h, left: 15, right: 15),
-                  padding: const EdgeInsets.only(
-                    left: 15,
-                    right: 15,
-                  ),
+                  padding: EdgeInsets.only(right: 15, bottom: 5),
                   decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: const BorderRadius.all(Radius.circular(80)),
                       border: Border.all(color: Colors.grey.shade300)),
-                  child: DropdownButtonHideUnderline(
-                      child: ButtonTheme(
-                    alignedDropdown: true,
-                    child: DropdownButton<BaseUrl>(
-                      isExpanded: false,
-                      icon: Image.asset('lib/Assets/Images/upanddownarrow.png',
-                          height: 13.0, color: Colors.grey.shade600),
-                      iconSize: 24,
-                      hint: const Text(
-                        "Company Name",
-                        style: TextStyle(
-                            fontSize: 14,
-                            color: colorPrimary,
-                            fontFamily: 'Poppins-Regular'),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(left: 15, top: 10),
+                        child: FittedBox(
+                          fit: BoxFit.fitWidth,
+                          child: Text(
+                            "Company Name",
+                            style: TextStyle(
+                                inherit: false,
+                                fontSize: 10,
+                                color: colorPrimary,
+                                fontFamily: 'Poppins-Regular'),
+                          ),
+                        ),
                       ),
-                      value: url,
-                      style: const TextStyle(
-                          fontSize: 14,
-                          color: colorPrimary,
-                          fontFamily: "Poppins-Regular"),
-                      items: [BaseUrl.grainAndGrace, BaseUrl.matrixIndia]
-                          .map((BaseUrl value) {
-                        return DropdownMenuItem<BaseUrl>(
-                          value: value,
-                          child: Text(value.name),
-                        );
-                      }).toList(),
-                      onChanged: (BaseUrl? newValue) async {
-                        url = newValue;
-                        BaseUrlConfig config = BaseUrlConfig(newValue!);
-                        config.saveBaseUrl();
-                        ApiConfigs.BASE_URL = config.baseUrl;
-                        print(config.companyName);
-                        await savename("companyname", config.companyName);
-                        setState(() {});
-                      },
-                    ),
-                  )),
+                      SizedBox(
+                        height: 30,
+                        width: double.infinity,
+                        child: DropdownButtonHideUnderline(
+                            child: ButtonTheme(
+                          alignedDropdown: true,
+                          padding: EdgeInsets.zero,
+                          child: DropdownButton<BaseUrl>(
+                            isExpanded: false,
+                            icon: Padding(
+                              padding: EdgeInsets.only(bottom: 15),
+                              child: Image.asset(
+                                  'lib/Assets/Images/upanddownarrow.png',
+                                  height: 13.0,
+                                  color: Colors.grey.shade600),
+                            ),
+                            iconSize: 24,
+                            value: url,
+                            style: const TextStyle(
+                                fontSize: 14,
+                                color: colorPrimary,
+                                fontFamily: "Poppins-Regular"),
+                            items: [BaseUrl.grainAndGrace, BaseUrl.matrixIndia]
+                                .map((BaseUrl value) {
+                              return DropdownMenuItem<BaseUrl>(
+                                value: value,
+                                child: Text(BaseUrlConfig(value).companyName),
+                              );
+                            }).toList(),
+                            onChanged: (BaseUrl? newValue) async {
+                              url = newValue;
+                              BaseUrlConfig config = BaseUrlConfig(newValue!);
+                              config.saveBaseUrl();
+                              ApiConfigs.BASE_URL = config.baseUrl;
+                              print(config.companyName);
+                              await savename("companyname", config.companyName);
+                              setState(() {});
+                            },
+                          ),
+                        )),
+                      ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 15),
                 Padding(
@@ -168,7 +189,7 @@ class _LoginState extends State<Login> {
                                   color: colorPrimary,
                                   fontFamily: 'Poppins-Regular'),
                               contentPadding:
-                                  const EdgeInsets.only(left: 10.0, right: 10),
+                                  const EdgeInsets.symmetric(horizontal: 20),
                               border: InputBorder.none,
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(80),
@@ -205,7 +226,7 @@ class _LoginState extends State<Login> {
                             ],
                             decoration: InputDecoration(
                               contentPadding:
-                                  const EdgeInsets.only(left: 10.0, right: 10),
+                                  const EdgeInsets.symmetric(horizontal: 20),
                               labelText: Strings.paswd,
                               fillColor: Colors.white,
                               border: InputBorder.none,
