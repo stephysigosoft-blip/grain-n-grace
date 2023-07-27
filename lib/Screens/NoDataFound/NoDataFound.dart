@@ -17,21 +17,6 @@ class NoDataFount extends StatelessWidget {
   Widget build(BuildContext context) {
     return Sizer(
       builder: (context, orientation, deviceType) => Scaffold(
-        appBar: AppBar(
-          backgroundColor: bgGray,
-          titleSpacing: 0,
-          elevation: 0,
-          centerTitle: false,
-          leading: InkWell(
-            onTap: () {
-              Navigator.of(context).pop(true);
-            },
-            child: const Icon(
-              Icons.arrow_back_ios,
-              color: Color(0xff554625),
-            ),
-          ),
-        ),
         backgroundColor: bgGray,
         body: Container(
           width: MediaQuery.of(context).size.width,
@@ -53,7 +38,7 @@ class NoDataFount extends StatelessWidget {
                 height: 40,
               ),
               Text(
-                Strings.nodata1,
+                "No Result Found",
                 style: TextStyle(
                     fontFamily: "Poppins-Regular",
                     fontWeight: FontWeight.w900,
@@ -63,7 +48,7 @@ class NoDataFount extends StatelessWidget {
                 height: 10,
               ),
               Text(
-                "There is no data to show you right now.",
+                "There is no result to show you right now.",
                 textAlign: TextAlign.center,
                 style: TextStyle(
                     fontFamily: "Poppins-Regular",

@@ -4,12 +4,13 @@ import 'package:dio/dio.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Model/CollectionChartModel.dart';
-import 'package:grain_n_grace/Model/LIneChartModel.dart';
-import 'package:grain_n_grace/Model/PieChartModel.dart';
 import 'package:grain_n_grace/Model/ViewSalesOrderModel.dart';
 import 'package:grain_n_grace/Screens/Home/NavigationDrawer/Cartesian%20Chart.dart';
+import 'package:intl/intl.dart';
 
 import '../Configs/ApiConfigs.dart';
+import '../Model/LIneChartModel.dart';
+import '../Model/PieChartModel.dart';
 import '../Utils/InternetAvailability.dart';
 import '../Utils/Utils.dart';
 import 'HelperController.dart';
@@ -25,8 +26,8 @@ class HomeController extends GetxController {
   RxBool mainloading = false.obs;
 
   List<String> customerName = [];
-  List<LineChartModel> lineChartList = <LineChartModel>[];
-  // List<FlSpot>flspots = [];
+  RxList<Message>salesChartList = <Message>[].obs;
+  Map<String,double> outletChartList = {};
 
   @override
   void onInit() {
@@ -43,6 +44,9 @@ class HomeController extends GetxController {
       // customerName.insert(0, "All Distributors");
     });
     mainloading(false);
+    String currentYear = DateFormat.y().format(DateTime.now());
+    lineChart(customerName[72], currentYear);
+    // pieChart("ECUST0002", "2023");
     update();
   }
 
@@ -80,23 +84,27 @@ class HomeController extends GetxController {
     return null;
   }
 
-  pieChart(String distributoroutlet, String monthoutlet) async {
+  pieChart(String distributoroutlet, String year) async {
     try {
       loading(true);
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.piechart;
       Dio dio = Dio();
       var body = {
-        'filters': '{"customer":"$distributoroutlet","year":"$monthoutlet"}'
+        'filters': '{"secondary_customer":"$distributoroutlet","year":"$year"}'
       };
-      var bodys = {'fields': '{"["*"]"}'};
+      // var bodys = {'fields': '{"["*"]"}'};
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url,
-          queryParameters:
-              distributoroutlet == "All Distributors" ? bodys : body);
+          queryParameters: body);
       if (response.statusCode == 200) {
         PiechartModel data = PiechartModel.fromJson(response.data);
         print(response.data);
+        outletChartList.clear();
+        data.message.forEach((element) {
+          outletChartList = {element.month: element.grand_total.toDouble()};
+          update();
+        });
       }
     } catch (error) {
       if (error is DioError) {
@@ -120,24 +128,23 @@ class HomeController extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.linechart;
       Dio dio = Dio();
       var body = {
-         'filters': '{"customer":"$distributorsales","year":"$year"}'
+         'filters': '{"customer_name":"$distributorsales","year":"$year"}'
       };
-      var bodys = {'fields': '{"["*"]"}'};
       print("Body : " + body.toString());
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url,
           queryParameters: body);
       if (response.statusCode == 200) {
         LineChartModel data = LineChartModel.fromJson(response.data);
-        lineChartList.clear();
-        lineChartList.add(data);
-        // for(int i=0;i<lineChartList.length;i++){
-        //   // double x_value = i+1;
-        //   // double y_value = lineChartList[0].message[i].grandTotal/10000;
-        //   // flspots.add(FlSpot(x_value,y_value));
-        //
-        // }
+        print("Resposne ..." + response.data.toString());
+        salesChartList.clear();
+        data.message.forEach((element) {salesChartList.add(element);});
+        salesChartList.refresh();
+        update();
+        print("Sales Chart List Size : " + data.message.length.toString());
       }
+
+
     } catch (error) {
       if (error is DioError) {
         DioError e = error;

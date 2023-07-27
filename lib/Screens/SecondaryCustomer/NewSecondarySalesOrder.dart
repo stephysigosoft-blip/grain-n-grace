@@ -207,19 +207,10 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                           borderSide: BorderSide(
                                               color: Colors.grey.shade300)),
                                       focusedErrorBorder: OutlineInputBorder(
-                                          borderRadius: const BorderRadius.all(
-                                              Radius.circular(80)),
-                                          borderSide: BorderSide(
-                                              color: Colors.grey.shade300)),
+                                          borderRadius: const BorderRadius.all(Radius.circular(80)),
+                                          borderSide: BorderSide(color: Colors.grey.shade300)),
                                       enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                       hintText: Strings.secondarycustomers,
-                                      label: RichText(
-                                          text: TextSpan(text: Strings.secondarycustomers, style: TextStyle(color: Colors.black), children: [
-                                        TextSpan(
-                                          text: ' *',
-                                          style: TextStyle(color: Colors.red),
-                                        )
-                                      ])),
                                       floatingLabelBehavior: FloatingLabelBehavior.never,
                                       hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                                       contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
@@ -268,41 +259,32 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                       items: controller.itemCodeList,
                                       dropdownDecoratorProps:
                                           DropDownDecoratorProps(
-                                        dropdownSearchDecoration:
-                                            InputDecoration(
-                                                fillColor: Colors.white,
-                                                filled: true,
-                                                border: OutlineInputBorder(
-                                                    borderRadius: const BorderRadius.all(
+                                        dropdownSearchDecoration: InputDecoration(
+                                            fillColor: Colors.white,
+                                            filled: true,
+                                            border: OutlineInputBorder(
+                                                borderRadius: const BorderRadius.all(
+                                                    Radius.circular(80)),
+                                                borderSide: BorderSide(
+                                                    color:
+                                                        Colors.grey.shade300)),
+                                            focusedBorder: OutlineInputBorder(
+                                                borderRadius: const BorderRadius.all(
+                                                    Radius.circular(80)),
+                                                borderSide: BorderSide(
+                                                    color:
+                                                        Colors.grey.shade300)),
+                                            errorBorder: OutlineInputBorder(
+                                                borderRadius:
+                                                    const BorderRadius.all(
                                                         Radius.circular(80)),
-                                                    borderSide: BorderSide(
-                                                        color: Colors
-                                                            .grey.shade300)),
-                                                focusedBorder: OutlineInputBorder(
-                                                    borderRadius: const BorderRadius.all(
-                                                        Radius.circular(80)),
-                                                    borderSide: BorderSide(
-                                                        color: Colors
-                                                            .grey.shade300)),
-                                                errorBorder: OutlineInputBorder(
-                                                    borderRadius: const BorderRadius.all(
-                                                        Radius.circular(80)),
-                                                    borderSide: BorderSide(
-                                                        color: Colors.grey.shade300)),
-                                                focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
-                                                enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
-                                                hintText: Strings.itemCode,
-                                                label: RichText(
-                                                    text: TextSpan(text: Strings.itemCode, style: TextStyle(color: Colors.black), children: [
-                                                  TextSpan(
-                                                    text: ' *',
-                                                    style: TextStyle(
-                                                        color: Colors.red),
-                                                  )
-                                                ])),
-                                                floatingLabelBehavior: FloatingLabelBehavior.never,
-                                                hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
-                                                contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
+                                                borderSide: BorderSide(color: Colors.grey.shade300)),
+                                            focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                            enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                            hintText: Strings.itemCode,
+                                            floatingLabelBehavior: FloatingLabelBehavior.never,
+                                            hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
+                                            contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                                       ),
                                       autoValidateMode:
                                           AutovalidateMode.onUserInteraction,
