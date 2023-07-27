@@ -71,7 +71,7 @@ class SecondaryCustomerController extends GetxController {
       showToast("Please enter shop address");
     } else if (mobileController.text.trim().isEmpty) {
       showToast("Please enter your mobile number");
-    } else if (route == '') {
+    } else if (route == Strings.route) {
         showToast("Please enter your route");
       } else {
         if (data == null) {
@@ -211,8 +211,7 @@ class SecondaryCustomerController extends GetxController {
         if (e.response?.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response?.data['exc_type'] +
-              " " +
+          showToast(
               e.response?.data['exception']);
         }
       }

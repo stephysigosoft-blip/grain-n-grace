@@ -271,6 +271,19 @@ class PrimaryCustomerController extends GetxController {
   }
 
   createPrimaryCustomerAPI() async {
+    showDialog(
+        context: Get.context!,
+        builder: (context) {
+          return Center(
+              child: Container(
+                  decoration: BoxDecoration(
+                      color: Colors.white, shape: BoxShape.circle),
+                  alignment: Alignment.center,
+                  padding: EdgeInsets.all(10),
+                  width: 50,
+                  height: 50,
+                  child: CircularProgressIndicator()));
+        });
     try {
       isLoading(false);
       update();
@@ -325,8 +338,10 @@ class PrimaryCustomerController extends GetxController {
         isLoading(false);
         showToast("Primary customer added successfully");
         Get.back();
+        Get.back();
       }
     } catch (error) {
+      Get.back();
       isLoading(false);
       if (error is DioError) {
         DioError e = error;
@@ -340,6 +355,7 @@ class PrimaryCustomerController extends GetxController {
         }
       }
       throw Exception(error);
+
     }
     return null;
   }
@@ -356,6 +372,19 @@ class PrimaryCustomerController extends GetxController {
   }
 
   editPrimaryCustomerAPI() async {
+    showDialog(
+        context: Get.context!,
+        builder: (context) {
+          return Center(
+              child: Container(
+                  decoration: BoxDecoration(
+                      color: Colors.white, shape: BoxShape.circle),
+                  alignment: Alignment.center,
+                  padding: EdgeInsets.all(10),
+                  width: 50,
+                  height: 50,
+                  child: CircularProgressIndicator()));
+        });
     try {
       isLoading(false);
       update();
@@ -409,8 +438,10 @@ class PrimaryCustomerController extends GetxController {
         isLoading(false);
         showToast("Primary customer data updated successfully");
         Get.back();
+        Get.back();
       }
     } catch (error) {
+      Get.back();
       isLoading(false);
       if (error is DioError) {
         DioError e = error;
