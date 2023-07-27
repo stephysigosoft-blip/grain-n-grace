@@ -121,7 +121,7 @@ class _LoginState extends State<Login> {
                           .map((BaseUrl value) {
                         return DropdownMenuItem<BaseUrl>(
                           value: value,
-                          child: Text(value.name),
+                          child: Text(BaseUrlConfig(value).companyName),
                         );
                       }).toList(),
                       onChanged: (BaseUrl? newValue) async {
