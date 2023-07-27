@@ -27,35 +27,45 @@ class SecondaryCustomerListingController extends GetxController {
     getDistributors();
   }
 
-  Future<void> getDistributors() async {
+  Future<List<String>> getDistributors() async {
+    List<String> customerList = [];
     try {
-      isLoading(true);
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getDistributors;
-      Dio dio = new Dio();
+      Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
-      print(url);
-      Response response = await dio.get(url, queryParameters: {
-        "fields": '["customer_name"]',
-        "limit_page_length": "500"
-      });
-      DistributorModel requests = DistributorModel.fromJson(response.data);
-
+      var response = await dio.get(url,
+          queryParameters: {"fields": '["name"]', "limit_page_length": "500"});
+      print(response.data);
+      List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
-        for (int i = 0; i < requests.data.length; i++) {
-          distributorsData.add(requests.data.elementAt(i).customerName);
-        }
+        customerList.clear();
+        jsonData.map((e) => customerList.add(e['name'])).toList();
+        distributorsData = customerList;
         distibutor_name = distributorsData.first;
-        viewSecondaryCustomersAPICall();
-      } else {
+        // if (data != null) {
+        //   //from edit page
+        //   for (int i = 0; i < distributorsData.length; i++) {
+        //     if (data?.distributorsData != null && data?.distributorsData == routeData[i]) {
+        //       distributor_name = distributorsData[i];
+        //       update();
+        //     }
+        //   }
+        // }
+        // if (data?.distributorsData == null) {
+        //   distributor_name = Strings.distributorName;
+        // }
         isLoading(false);
+        update();
+        viewSecondaryCustomers();
       }
-      // return requests;
+      return customerList;
     } catch (error) {
-      isLoading(false);
       showErrorMessage(error);
+      rethrow;
     }
   }
+
 
 
   viewSecondaryCustomersAPICall() async {
@@ -63,7 +73,7 @@ class SecondaryCustomerListingController extends GetxController {
       isLoading(true);
       // customerList.clear();
       var token = await getSavedObject("token") ?? "";
-      print(distibutor_name);
+      print("ds name"+distibutor_name);
       var url = ApiConfigs.BASE_URL + ApiEndPoints.viewSeondaryCustomer;
       Dio dio = Dio();
       var body = {
@@ -86,6 +96,7 @@ class SecondaryCustomerListingController extends GetxController {
         // }
         isLoading(false);
         update();
+
       }
     } catch (error) {
       if (error is DioError) {
