@@ -369,9 +369,9 @@ class _LeaveState extends State<Leave> {
                                                 'Employee Name',
                                                 'Leave Type',
                                                 'From Date',
-                                                'To Date'
-                                                    'Status'
-                                                    'Total leave days'
+                                                'To Date',
+                                                    'Status',
+                                                    'Total leave days',
                                               ]);
                                           if (data.isNotEmpty) {
                                             Get.to(() => PdfPreviewPage(

@@ -11,6 +11,8 @@ import '../Model/LeaveApplicationModel.dart';
 
 class LeaveController extends GetxController {
   RxBool isLoading = false.obs;
+    RxBool isLoadings = false.obs;
+
   List<Message> leavelist = [];
   List<Datum> leaveapplicationlist = [];
 
