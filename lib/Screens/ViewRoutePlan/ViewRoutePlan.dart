@@ -9,6 +9,7 @@ import 'package:grain_n_grace/Controllers/RouteplanController.dart';
 import 'package:grain_n_grace/Model/Routeplanmodel.dart';
 import 'package:grain_n_grace/Screens/NoDataFound/NoDataFound.dart';
 import 'package:grain_n_grace/Screens/ViewRoutePlan/CustomRoutes.dart';
+import 'package:grain_n_grace/Screens/Widgets/NoDataWidget.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
@@ -58,8 +59,7 @@ class _ViewRRoutePlanState extends State<ViewRRoutePlan> {
   Future<void> loadMoreItems() async {
     try {
       Get.find<RouteplanController>().loadMore(true);
-      List<RoutPlan> data =
-          await Get.find<RouteplanController>().routeplan();
+      List<RoutPlan> data = await Get.find<RouteplanController>().routeplan();
       List<RoutPlan> newSalesList = [];
       if (data.isNotEmpty) {
         for (var e in data) {
@@ -68,8 +68,7 @@ class _ViewRRoutePlanState extends State<ViewRRoutePlan> {
         Get.find<RouteplanController>().routeList.addAll(newSalesList);
         Get.find<RouteplanController>().update();
       }
-      print(
-          'array length:${Get.find<RouteplanController>().routeList.length}');
+      print('array length:${Get.find<RouteplanController>().routeList.length}');
       Get.find<RouteplanController>().loadMore(false);
     } catch (error) {
       print(error.toString());
@@ -126,9 +125,9 @@ class _ViewRRoutePlanState extends State<ViewRRoutePlan> {
                     ),
                   )
                 : routeplanController.routeList.isEmpty
-                    ?  const NoDataFount()
+                    ? NoDataWidget()
                     : ListView.builder(
-                      controller: scrollController,
+                        controller: scrollController,
                         itemCount: routeplanController.routeList.length,
                         itemBuilder: (context, i) {
                           return route(

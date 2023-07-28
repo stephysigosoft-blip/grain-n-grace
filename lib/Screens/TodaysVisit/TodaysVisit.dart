@@ -653,13 +653,7 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                 InkWell(
                                     onTap: () {
                                       if (formKey.currentState!.validate()) {
-                                        if (controller
-                                            .todayVisitData.isNotEmpty) {
-                                          controller.createTodayVisit();
-                                        } else {
-                                          visitKey.currentState!.validate();
-                                          showToast('Please add a visit');
-                                        }
+                                        controller.createTodayVisit();
                                       }
                                     },
                                     overlayColor:
