@@ -3,8 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
+import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:grain_n_grace/Controllers/LeaveController.dart';
+import 'package:grain_n_grace/Screens/Widgets/NoDataWidget.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Resource/Strings.dart';
@@ -20,6 +23,7 @@ class ViewLeaveApplication extends StatefulWidget {
 }
 
 class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
+  LeaveController leaveController = Get.put(LeaveController());
   @override
   Widget build(BuildContext context) {
     return Sizer(
@@ -32,7 +36,7 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
           centerTitle: false,
           leading: InkWell(
             onTap: () {
-             Get.back();
+              Get.back();
             },
             child: const Icon(
               Icons.arrow_back_ios,
@@ -133,7 +137,9 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       InkWell(
-                          onTap: (() {}),
+                          onTap: (()async {
+                           await leaveController.getLeaveApplication();
+                          }),
                           overlayColor: MaterialStateProperty.all(Colors.grey),
                           child: Container(
                             width: 115,
@@ -157,15 +163,37 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
                 SizedBox(
                   height: 10,
                 ),
-                CustomDetails(colour: 0xffBCFFCB, status: "APPROVED"),
-                SizedBox(
-                  height: 10,
-                ),
-                CustomDetails(colour: 0xffFFBCBC, status: "REJECTED"),
-                SizedBox(
-                  height: 10,
-                ),
-                CustomDetails(colour: 0xffBCFFCB, status: "APPROVED"),
+                leaveController.leaveapplicationlist.isEmpty
+                    ? NoDataWidget()
+                    :Obx(
+      () => leaveController.isLoading.value
+          ? const Center(
+              child: CircularProgressIndicator(
+                color: colorPrimary,
+              ),
+            )
+          : ListView.builder(
+                        itemCount: leaveController.leaveapplicationlist.length,
+                        shrinkWrap: true,
+                        physics: NeverScrollableScrollPhysics(),
+                        itemBuilder: (context, i) {
+                          return CustomDetails(
+                            fromdate: leaveController
+                                .leaveapplicationlist[i].fromDate,
+                            leavetype: leaveController
+                                .leaveapplicationlist[i].leaveType,
+                            reason: leaveController
+                                .leaveapplicationlist[i].description
+                                .toString(),
+                            todate:
+                                leaveController.leaveapplicationlist[i].toDate,
+                            totalleave: leaveController
+                                .leaveapplicationlist[i].totalLeaveDays
+                                .toString(), status:leaveController
+                                .leaveapplicationlist[i].status ,
+                          );
+                        }),
+                    ),
               ],
             ),
           ),

@@ -183,7 +183,13 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                         borderRadius: const BorderRadius.all(Radius.circular(80)),
                                         borderSide: BorderSide(color: Colors.grey.shade300)),
                                     enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
-                                    hintText: Strings.distributor_name,
+                                    hintText: Strings.distributor_name,label: RichText(
+                                        text: TextSpan(style: const TextStyle(color: Colors.black), text:  Strings.distributor_name, children: [
+                                      TextSpan(
+                                          text: '*',
+                                          style: const TextStyle(
+                                              color: Colors.red)),
+                                    ])),
                                     floatingLabelBehavior: FloatingLabelBehavior.never,
                                     hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                                     contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),

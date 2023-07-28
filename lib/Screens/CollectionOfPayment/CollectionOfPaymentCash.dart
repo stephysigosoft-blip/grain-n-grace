@@ -104,6 +104,9 @@ class _CollectionOfPaymentCashState extends State<CollectionOfPaymentCash> {
           ),
         ),
       ),
+      SizedBox(
+        height: 10,
+      ),
       Container(
         margin: EdgeInsets.symmetric(horizontal: 15),
         width: MediaQuery.of(context).size.width,

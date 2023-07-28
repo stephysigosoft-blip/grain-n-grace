@@ -1,14 +1,15 @@
 // ignore_for_file: prefer_const_constructors
 
 import 'package:flutter/material.dart';
+import 'package:grain_n_grace/Model/ViewExpenseReimbursementModel.dart';
 
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../../Utils/GeneralDateFormat.dart';
 
 class ItemExpense extends StatelessWidget {
-  ItemExpense({Key? key}) : super(key: key);
-
+  ItemExpense({Key? key,required this.data}) : super(key: key);
+  Message data;
   @override
   Widget build(BuildContext context) {
     return InkWell(
@@ -52,7 +53,7 @@ class ItemExpense extends StatelessWidget {
                         ),
                         Expanded(
                           flex: 1,
-                          child: Text("July 2022",
+                          child: Text(getFormattedDate(data.postingDate.toString()),
                               textAlign: TextAlign.start,
                               style: TextStyle(
                                   color: Colors.black,
@@ -92,7 +93,7 @@ class ItemExpense extends StatelessWidget {
                         ),
                         Expanded(
                           flex: 1,
-                          child: Text("₹1000",
+                          child: Text("₹"+data.grandTotal.toString(),
                               textAlign: TextAlign.start,
                               style: TextStyle(
                                   color: Colors.black,
@@ -138,7 +139,7 @@ class ItemExpense extends StatelessWidget {
                                   // ),
                                   borderRadius:
                                       BorderRadius.all(Radius.circular(20))),
-                              child: Text(Strings.approved.toUpperCase(),
+                              child: Text(data.approvalStatus.toString().toUpperCase(),
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                       color: Colors.black,
