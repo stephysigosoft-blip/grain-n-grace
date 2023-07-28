@@ -9,14 +9,14 @@ PiechartModel piechartModelFromJson(String str) => PiechartModel.fromJson(json.d
 String piechartModelToJson(PiechartModel data) => json.encode(data.toJson());
 
 class PiechartModel {
-    List<Message> message;
+    List<Pie> message;
 
     PiechartModel({
         required this.message,
     });
 
     factory PiechartModel.fromJson(Map<String, dynamic> json) => PiechartModel(
-        message: List<Message>.from(json["message"].map((x) => Message.fromJson(x))),
+        message: List<Pie>.from(json["message"].map((x) => Pie.fromJson(x))),
     );
 
     Map<String, dynamic> toJson() => {
@@ -24,18 +24,31 @@ class PiechartModel {
     };
 }
 
-class Message {
-    int total;
+class Pie {
+    double grand_total;
+    int year;
+    String secondary_customer;
+    String month;
 
-    Message({
-        required this.total,
+    Pie({
+        required this.grand_total,
+        required this.year,
+        required this.secondary_customer,
+        required this.month
     });
 
-    factory Message.fromJson(Map<String, dynamic> json) => Message(
-        total: json["total"],
+    factory Pie.fromJson(Map<String, dynamic> json) => Pie(
+        grand_total: json["grand_total"],
+        year: json["year"],
+        secondary_customer:  json["secondary_customer"],
+        month: json["month"]
     );
 
     Map<String, dynamic> toJson() => {
-        "total": total,
+        "grand_total": grand_total,
+        "year": year,
+        "secondary_customer": secondary_customer,
+        "month": month
+
     };
 }

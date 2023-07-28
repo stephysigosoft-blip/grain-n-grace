@@ -11,57 +11,51 @@ class EntryTabController extends GetxController
   late TabController controller;
   final List<Tab> myTabs = <Tab>[
     Tab(
-      child: Expanded(
-        child: Container(
-          height: 35,
-          decoration: BoxDecoration(
-            border: Border.all(color: colorPrimary),
-            borderRadius: BorderRadius.circular(100),
-          ),
-          child: Center(
-            child: Text(
-              "Last 1 Month",
-              style: TextStyle(
-                fontFamily: "Poppins-Regular",
-              ),
+      child: Container(
+        height: 35,
+        decoration: BoxDecoration(
+          border: Border.all(color: colorPrimary),
+          borderRadius: BorderRadius.circular(100),
+        ),
+        child: Center(
+          child: Text(
+            "Last 1 Month",
+            style: TextStyle(
+              fontFamily: "Poppins-Regular",
             ),
           ),
         ),
       ),
     ),
     Tab(
-      child: Expanded(
-        child: Container(
-          height: 35,
-          decoration: BoxDecoration(
-            border: Border.all(color: colorPrimary),
-            borderRadius: BorderRadius.circular(100),
-          ),
-          child: Center(
-            child: Text(
-              "Last 3 Months",
-              style: TextStyle(
-                fontFamily: "Poppins-Regular",
-              ),
+      child: Container(
+        height: 35,
+        decoration: BoxDecoration(
+          border: Border.all(color: colorPrimary),
+          borderRadius: BorderRadius.circular(100),
+        ),
+        child: Center(
+          child: Text(
+            "Last 3 Months",
+            style: TextStyle(
+              fontFamily: "Poppins-Regular",
             ),
           ),
         ),
       ),
     ),
     Tab(
-      child: Expanded(
-        child: Container(
-          height: 35,
-          decoration: BoxDecoration(
-            border: Border.all(color: colorPrimary),
-            borderRadius: BorderRadius.circular(100),
-          ),
-          child: Center(
-            child: Text(
-              "Last 1 Year",
-              style: TextStyle(
-                fontFamily: "Poppins-Regular",
-              ),
+      child: Container(
+        height: 35,
+        decoration: BoxDecoration(
+          border: Border.all(color: colorPrimary),
+          borderRadius: BorderRadius.circular(100),
+        ),
+        child: Center(
+          child: Text(
+            "Last 1 Year",
+            style: TextStyle(
+              fontFamily: "Poppins-Regular",
             ),
           ),
         ),

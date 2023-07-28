@@ -52,7 +52,6 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
   @override
   void initState() {
     // homeController.pieChart(distributoroutlet, monthoutlet);
-    homeController.lineChart(distributorsales, salesmonth);
     // homeController.collectionChart(distributors, payment, month);
     super.initState();
     tabController = TabController(
@@ -64,9 +63,11 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
     tabController.addListener(() {
       _addressControllerListener();
     });
-
+    salesmonth = DateFormat.y().format(DateTime.now());
 
   }
+
+
 
   void _addressControllerListener() {
     if (tabController.index == 0) {
@@ -166,7 +167,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                 padding: const EdgeInsets.only(left: 10),
                                 child: DropdownButton(
                                   value: distributorsales.isEmpty
-                                      ? homeController.customerName[0]
+                                      ? homeController.customerName[72]
                                       : distributorsales,
                                   style: TextStyle(
                                       overflow: TextOverflow.ellipsis,
@@ -257,7 +258,9 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                         SizedBox(
                           height: 20,
                         ),
-                        CartesianChart()
+                       GetBuilder<HomeController>(
+                         builder: (value) => CartesianChart(),
+                       )
                       ],
                     ),
                   ),

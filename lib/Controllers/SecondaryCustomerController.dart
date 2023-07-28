@@ -37,7 +37,7 @@ class SecondaryCustomerController extends GetxController {
   final ImagePicker picker = ImagePicker();
   String route = '';
   String distributor_name = '';
-  String distibutor_name = '';
+  // String distibutor_name = '';
 
   Message? data;
 
@@ -64,14 +64,16 @@ class SecondaryCustomerController extends GetxController {
   }
 
   createSecondaryCustomerSubmit() async {
-    if (nameController.text.trim().isEmpty) {
+    if (distributor_name=='') {
+      showToast("Please enter your distributor name");
+    }else if (nameController.text.trim().isEmpty) {
       showToast("Please enter your full name");
     }
     else if (shopAddressController.text.trim().isEmpty) {
       showToast("Please enter shop address");
     } else if (mobileController.text.trim().isEmpty) {
       showToast("Please enter your mobile number");
-    } else if (route == Strings.route) {
+    } else if (route == '') {
         showToast("Please enter your route");
       } else {
         if (data == null) {
@@ -151,7 +153,7 @@ class SecondaryCustomerController extends GetxController {
           }
         }
         if (data?.route == null) {
-          route = Strings.route;
+          route = '';
         }
         isLoading(false);
         update();
@@ -207,10 +209,10 @@ class SecondaryCustomerController extends GetxController {
 
       log("data " + response.toString());
       if (response.statusCode == 200) {
+        distributor_name = '';
         nameController.clear();
         mobileController.clear();
-        route = Strings.route;
-        distributor_name = Strings.distributorName;
+        route = '';
         profilepic = null;
         isLoading(false);
         showToast("Secondary customer added successfully");
@@ -267,7 +269,7 @@ class SecondaryCustomerController extends GetxController {
       };
 
       var token = await getSavedObject("token") ?? "";
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.editPrimaryCustomers;
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.editPrimaryCustomers+"/"+data?.name;
 
       Dio dio = new Dio();
       dio.options.headers["Authorization"] = "$token";
@@ -285,8 +287,8 @@ class SecondaryCustomerController extends GetxController {
       if (response.statusCode == 200) {
         nameController.clear();
         mobileController.clear();
-        route = Strings.route;
-        distributor_name = Strings.distributorName;
+        route = '';
+        distributor_name = '';
         profilepic = null;
         isLoading(false);
         showToast("Secondary customer data updated successfully");

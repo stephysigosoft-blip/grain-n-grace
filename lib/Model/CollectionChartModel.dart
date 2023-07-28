@@ -9,14 +9,14 @@ CollectionchartModel collectionchartModelFromJson(String str) => Collectionchart
 String collectionchartModelToJson(CollectionchartModel data) => json.encode(data.toJson());
 
 class CollectionchartModel {
-    List<Message> message;
+    List<Collection> message;
 
     CollectionchartModel({
         required this.message,
     });
 
     factory CollectionchartModel.fromJson(Map<String, dynamic> json) => CollectionchartModel(
-        message: List<Message>.from(json["message"].map((x) => Message.fromJson(x))),
+        message: List<Collection>.from(json["message"].map((x) => Collection.fromJson(x))),
     );
 
     Map<String, dynamic> toJson() => {
@@ -24,7 +24,7 @@ class CollectionchartModel {
     };
 }
 
-class Message {
+class Collection {
     String customer;
     String customerName;
     DateTime postingDate;
@@ -32,7 +32,7 @@ class Message {
     String mode;
     String month;
 
-    Message({
+    Collection({
         required this.customer,
         required this.customerName,
         required this.postingDate,
@@ -41,7 +41,7 @@ class Message {
         required this.month,
     });
 
-    factory Message.fromJson(Map<String, dynamic> json) => Message(
+    factory Collection.fromJson(Map<String, dynamic> json) => Collection(
         customer: json["customer"]??"",
         customerName: json["customer_name"]??"",
         postingDate: DateTime.parse(json["posting_date"]),
