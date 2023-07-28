@@ -25,11 +25,14 @@ class PieCharts extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return  Scaffold(
-      body: GetBuilder<HomeController>(
-        builder: (homeController) => PieChart(
+      body:
+      GetBuilder<HomeController>(
+        builder: (homeController) =>
+        homeController.outletChartList.length>0 ?
+            PieChart(
       chartType: ChartType.disc,
       colorList: colorList,
-      dataMap: dataMap,
+      dataMap: homeController.outletChartList,
       chartRadius: MediaQuery.of(context).size.width / 1.1,
       legendOptions: LegendOptions(
           legendPosition: LegendPosition.right,
@@ -41,7 +44,13 @@ class PieCharts extends StatelessWidget {
         showChartValues: false,
         showChartValuesInPercentage: false,
       ),
-    )),
+    ) : Container(
+          child: Center(
+            child: Text("Nothing to show",
+              style: TextStyle(color: Colors.black,
+                  fontWeight: FontWeight.bold),),
+          )
+        ))
     );
   }
 }
