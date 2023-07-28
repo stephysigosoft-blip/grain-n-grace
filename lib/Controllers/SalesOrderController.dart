@@ -148,9 +148,7 @@ class SalesOrderController extends GetxController {
       Get.back();
       print(error.toString());
       throw Exception(error);
-    } finally {
-      Get.back();
-    }
+    } finally {}
     return null;
   }
 
