@@ -10,7 +10,10 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Controllers/LeaveController.dart';
+import 'package:grain_n_grace/Controllers/ReportController.dart';
+import 'package:grain_n_grace/Screens/Pdf%20Viewer/PdfViewer.dart';
 import 'package:grain_n_grace/Screens/Widgets/NoDataWidget.dart';
+import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
@@ -35,6 +38,8 @@ class _LeaveState extends State<Leave> {
   @override
   Widget build(BuildContext context) {
     LeaveController leaveController = Get.put(LeaveController());
+    ReportController reportController = Get.put(ReportController());
+
     return Sizer(
         builder: (context, orientation, deviceType) => Scaffold(
               appBar: AppBar(
@@ -256,7 +261,8 @@ class _LeaveState extends State<Leave> {
                                   ),
                                 ),
                                 Padding(
-                                  padding: const EdgeInsets.only(top: 8,left: 11,right: 11),
+                                  padding: const EdgeInsets.only(
+                                      top: 8, left: 11, right: 11),
                                   child: SizedBox(
                                     height: 80,
                                     child: DropdownSearch<String>(
@@ -277,7 +283,8 @@ class _LeaveState extends State<Leave> {
                                       ],
                                       dropdownDecoratorProps:
                                           DropDownDecoratorProps(
-                                        dropdownSearchDecoration: InputDecoration(
+                                        dropdownSearchDecoration:
+                                            InputDecoration(
                                           fillColor: Colors.white,
                                           filled: true,
                                           border: OutlineInputBorder(
@@ -298,12 +305,14 @@ class _LeaveState extends State<Leave> {
                                                       Radius.circular(80)),
                                               borderSide: BorderSide(
                                                   color: Colors.grey.shade300)),
-                                          focusedErrorBorder: OutlineInputBorder(
-                                              borderRadius:
-                                                  const BorderRadius.all(
-                                                      Radius.circular(80)),
-                                              borderSide: BorderSide(
-                                                  color: Colors.grey.shade300)),
+                                          focusedErrorBorder:
+                                              OutlineInputBorder(
+                                                  borderRadius:
+                                                      const BorderRadius.all(
+                                                          Radius.circular(80)),
+                                                  borderSide: BorderSide(
+                                                      color: Colors
+                                                          .grey.shade300)),
                                           enabledBorder: OutlineInputBorder(
                                               borderRadius:
                                                   const BorderRadius.all(
@@ -313,12 +322,12 @@ class _LeaveState extends State<Leave> {
                                           label: Text(
                                             "Leave Type",
                                             style: TextStyle(
-                                                color:
-                                                    colorPrimary.withOpacity(0.5),
+                                                color: colorPrimary
+                                                    .withOpacity(0.5),
                                                 fontSize: 12,
                                                 fontFamily: 'Poppins-Regular',
                                                 fontWeight: FontWeight.bold),
-                                         ),
+                                          ),
                                         ),
                                       ),
                                       autoValidateMode:
@@ -342,7 +351,6 @@ class _LeaveState extends State<Leave> {
                                     ),
                                   ),
                                 ),
-                                
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.end,
                                   crossAxisAlignment: CrossAxisAlignment.end,
@@ -351,7 +359,29 @@ class _LeaveState extends State<Leave> {
                                       alignment: Alignment.topRight,
                                       margin: EdgeInsets.only(right: 10),
                                       child: InkWell(
-                                        onTap: () {},
+                                        onTap: () async {
+                                          var data = await reportController
+                                              .downloadPdf(
+                                                  leaveController.leavelist,
+                                                  title: <String>[
+                                                'Series',
+                                                'Employee ID',
+                                                'Employee Name',
+                                                'Leave Type',
+                                                'From Date',
+                                                'To Date'
+                                                    'Status'
+                                                    'Total leave days'
+                                              ]);
+                                          if (data.isNotEmpty) {
+                                            Get.to(() => PdfPreviewPage(
+                                                  title: "Leaves",
+                                                  dataList: data,
+                                                ));
+                                          } else {
+                                            showToast(Strings.pdferror);
+                                          }
+                                        },
                                         overlayColor: MaterialStateProperty.all(
                                             Colors.grey),
                                         child: Container(
@@ -383,10 +413,10 @@ class _LeaveState extends State<Leave> {
                                       child: GradientButton(
                                           height: 35,
                                           width: 120,
-                                          onPressed: () {
+                                          onPressed: () async {
                                             if (formKey.currentState!
                                                 .validate()) {
-                                              leaveController.getLeave();
+                                              await leaveController.getLeave();
                                             }
                                           },
                                           borderRadius:
@@ -912,10 +942,13 @@ class _LeaveState extends State<Leave> {
                                                         ),
                                                         Expanded(
                                                           flex: 3,
-                                                          child: Text(leaveController
+                                                          child: Text(
+                                                              leaveController
                                                                   .leavelist[i]
                                                                   .name,
-                                                                overflow: TextOverflow.ellipsis,
+                                                              overflow:
+                                                                  TextOverflow
+                                                                      .ellipsis,
                                                               textAlign:
                                                                   TextAlign
                                                                       .start,

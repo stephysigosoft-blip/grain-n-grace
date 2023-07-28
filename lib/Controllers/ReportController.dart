@@ -7,6 +7,7 @@ import 'package:permission_handler/permission_handler.dart';
 import '../Configs/ApiConfigs.dart';
 import '../Model/AttendanceModel.dart';
 import '../Model/DailySalesModel.dart';
+import '../Model/LeaveReportModel.dart';
 import '../Model/TodayVisitModel.dart';
 import '../Utils/Utils.dart';
 
@@ -190,9 +191,19 @@ List<String> getListItems(data) {
       item.add(data.itemName);
       item.add(data.qty);
       break;
-      case Datum:
+    case Datum:
       item.add(DateFormat('dd MMM yyyy').format(data.attendanceDate));
       item.add(data.status);
+      break;
+    case Message:
+      item.add(data.name);
+      item.add(data.employeeid);
+      item.add(data.employeename);
+      item.add(data.leavetype);
+      item.add(data.fromdate);
+      item.add(data.todate);
+      item.add(data.status);
+      item.add(data.totalleavedays);
       break;
   }
   return item;

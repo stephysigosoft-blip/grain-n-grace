@@ -120,5 +120,6 @@ class ApiEndPoints {
   static String viewSecondarySalesOrder = "method/new_secondary_sales_order";
   static String viewStockReturn = "method/stock_return";
   static String leavereport = "method/leave_report";
+ static String leaveapplication = "resource/Leave Application";
 
 }
