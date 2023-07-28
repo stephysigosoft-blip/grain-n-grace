@@ -26,6 +26,7 @@ class HomeController extends GetxController {
   RxBool mainloading = false.obs;
 
   List<String> customerName = [];
+  List<String>secondaryCustomerName = [];
   RxList<Message>salesChartList = <Message>[].obs;
   Map<String,double> outletChartList = {};
 
@@ -33,6 +34,7 @@ class HomeController extends GetxController {
   void onInit() {
     getSavedObject('fullName').then((value) => userName.value = value);
     assignName();
+    assignSecondaryName();
     update();
     super.onInit();
   }
@@ -48,6 +50,15 @@ class HomeController extends GetxController {
     lineChart(customerName[72], currentYear);
     // pieChart("ECUST0002", "2023");
     update();
+  }
+
+  assignSecondaryName() async{
+    await Get.put(HelperContrller()).getSecondaryCustomer().then((value) {
+      secondaryCustomerName.addAll(value);
+    });
+    String currentYear = DateFormat.y().format(DateTime.now());
+    pieChart(secondaryCustomerName[19], currentYear);
+
   }
 
   collectionChart(
@@ -93,18 +104,26 @@ class HomeController extends GetxController {
       var body = {
         'filters': '{"secondary_customer":"$distributoroutlet","year":"$year"}'
       };
+      print("filter : " + body.toString());
       // var bodys = {'fields': '{"["*"]"}'};
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url,
           queryParameters: body);
+      print("Respsone Status" + response.data.toString());
       if (response.statusCode == 200) {
-        PiechartModel data = PiechartModel.fromJson(response.data);
-        print(response.data);
-        outletChartList.clear();
-        data.message.forEach((element) {
-          outletChartList = {element.month: element.grand_total.toDouble()};
-          update();
-        });
+          PiechartModel data = PiechartModel.fromJson(response.data);
+          print(response.data);
+          // if (data.message[0].total!=null) {
+          outletChartList.clear();
+          data.message.forEach((element) {
+            outletChartList.addAll({
+              if(element.month!=null && element.grandTotal!=null)
+              element.month! : element.grandTotal!
+            });
+            print("Outlet Chart List Size...."+ outletChartList.length.toString());
+            update();
+          });
+        // }
       }
     } catch (error) {
       if (error is DioError) {

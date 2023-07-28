@@ -2,6 +2,7 @@ import 'package:dotted_line/dotted_line.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:grain_n_grace/Controllers/HelperController.dart';
 import 'package:grain_n_grace/Controllers/HomeController.dart';
 import 'package:grain_n_grace/Screens/Home/Barchart.dart';
 import 'package:grain_n_grace/Screens/Home/LineChart.dart';
@@ -21,6 +22,7 @@ class HomeItems extends StatefulWidget {
 
 class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
   HomeController homeController = Get.put(HomeController());
+  HelperContrller helperContrller = Get.put(HelperContrller());
   late TabController tabController;
   String value = "";
   String distributors = "";
@@ -544,7 +546,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                   child: DropdownButton(
                                     // Initial Value
                                     value: distributoroutlet.isEmpty
-                                        ? homeController.customerName[0]
+                                        ? homeController.secondaryCustomerName[19]??""
                                         : distributoroutlet,
                                     style: TextStyle( 
                                        overflow: TextOverflow.ellipsis,
@@ -559,7 +561,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                           Icons.keyboard_arrow_down,
                                           size: 20,
                                         )),
-                                    items: homeController.customerName
+                                    items: homeController.secondaryCustomerName
                                         .map<DropdownMenuItem<String>>(
                                             (String value6) {
                                       return DropdownMenuItem<String>(

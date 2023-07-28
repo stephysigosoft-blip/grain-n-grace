@@ -25,30 +25,33 @@ class PiechartModel {
 }
 
 class Pie {
-    double grand_total;
-    int year;
-    String secondary_customer;
-    String month;
+    double? grandTotal;
+    int? year;
+    String? secondaryCustomer;
+    String? month;
+    double? total;
 
     Pie({
-        required this.grand_total,
-        required this.year,
-        required this.secondary_customer,
-        required this.month
+        this.grandTotal,
+        this.year,
+        this.secondaryCustomer,
+        this.month,
+        this.total,
     });
 
     factory Pie.fromJson(Map<String, dynamic> json) => Pie(
-        grand_total: json["grand_total"],
+        grandTotal: json["grand_total"]?.toDouble(),
         year: json["year"],
-        secondary_customer:  json["secondary_customer"],
-        month: json["month"]
+        secondaryCustomer: json["secondary_customer"],
+        month: json["month"],
+        total: json["total"]?.toDouble(),
     );
 
     Map<String, dynamic> toJson() => {
-        "grand_total": grand_total,
+        "grand_total": grandTotal,
         "year": year,
-        "secondary_customer": secondary_customer,
-        "month": month
-
+        "secondary_customer": secondaryCustomer,
+        "month": month,
+        "total": total,
     };
 }
