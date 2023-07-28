@@ -5,18 +5,24 @@ import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/get_instance.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/Person.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../../Resource/Strings.dart';
+import '../../Controllers/ExpenseReimbursementController.dart';
+import '../../Model/ViewExpenseReimbursementModel.dart';
 import '../../Resource/colors.dart';
 
 import '../Notifications/NotificationsListing.dart';
 import '../PrimaryCustomer/ExpansionTileCustom.dart';
 import '../Widgets/GradientButton.dart';
 import '../Widgets/MySeperator.dart';
+import '../Widgets/NoDataWidget.dart';
 import 'ItemExpense.dart';
 
 class ViewExpenseReimbursement extends StatefulWidget {
@@ -29,12 +35,12 @@ class ViewExpenseReimbursement extends StatefulWidget {
 
 class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
   bool visible = true;
-  String month_Controller = "Jan 2023";
+  String from_date_Controller = 'Choose date';
+  String to_date_Controller = 'Choose date';
   bool loading = true;
+  ExpenseReimbursementController expenseReimbursementController = Get.put(ExpenseReimbursementController());
 
-  String month = '';
-
-  Future<void> _selectMonth(BuildContext context) async {
+  Future<void> _selectFromDate(BuildContext context) async {
     final DateTime? d = await showDatePicker(
       context: context,
       initialDate: DateTime.now().subtract(Duration(days: 1)),
@@ -43,17 +49,80 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
     );
     if (d != null)
       setState(() {
-        month = DateFormat('yyyy-MM').format(d);
+        expenseReimbursementController.from_date = DateFormat('yyyy-MM-dd').format(d);
         // _dateOfRegistration = new DateFormat.yMMMMd("en_US").format(d);
-        month_Controller = DateFormat('MMM yyyy').format(d);
-        print(month);
+        from_date_Controller = DateFormat('dd MMM yyyy').format(d);
+        print(expenseReimbursementController.from_date);
       });
+  }
+
+  Future<void> _selectToDate(BuildContext context) async {
+    final DateTime? d = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now().subtract(Duration(days: 1)),
+      firstDate: DateTime(1900),
+      lastDate: DateTime.now().add(Duration(days: 1000)),
+    );
+    if (d != null)
+      setState(() {
+        expenseReimbursementController.to_date = DateFormat('yyyy-MM-dd').format(d);
+        // _dateOfRegistration = new DateFormat.yMMMMd("en_US").format(d);
+        to_date_Controller = DateFormat('dd MMM yyyy').format(d);
+        print(expenseReimbursementController.to_date);
+      });
+  }
+
+  ScrollController scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    scrollController.removeListener(scrollControllerAction);
+    scrollController.dispose();
+    super.dispose();
   }
 
   @override
   void initState() {
+    scrollController.addListener(scrollControllerAction);
     super.initState();
   }
+
+  scrollControllerAction() async {
+    if (scrollController.position.maxScrollExtent ==
+        scrollController.position.pixels) {
+      // limit = 10;
+      Get.find<ExpenseReimbursementController>().itemCount =
+          Get.find<ExpenseReimbursementController>().itemCount + 10;
+      Get.find<ExpenseReimbursementController>().startCount =
+          Get.find<ExpenseReimbursementController>().startCount + 10;
+      loadMoreItems();
+      print('end');
+    }
+  }
+
+  Future<void> loadMoreItems() async {
+    try {
+      Get.find<ExpenseReimbursementController>().loadMore(true);
+      List<Message> data = await Get.find<ExpenseReimbursementController>()
+          .viewExpenseAPICall();
+      List<Message> newCustomerList = [];
+      if (data.isNotEmpty) {
+        for (var e in data) {
+          newCustomerList.add(e);
+        }
+        Get.find<ExpenseReimbursementController>()
+            .expenseList
+            .addAll(newCustomerList);
+        Get.find<ExpenseReimbursementController>().update();
+      }
+      print(
+          'array length:${Get.find<ExpenseReimbursementController>().expenseList.length}');
+      Get.find<ExpenseReimbursementController>().loadMore(false);
+    } catch (error) {
+      print(error.toString());
+    }
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -98,105 +167,195 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
               )
             ],
           ),
-          body: SingleChildScrollView(
-              child: Container(
-            margin: EdgeInsets.all(15),
-            color: bgGray,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                SizedBox(
-                  height: 10,
-                ),
-                InkWell(
-                  onTap: () {
-                    _selectMonth(context);
-                  },
-                  child: Container(
-                    width: double.infinity,
-                    height: 45,
-                    decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(100),
-                        border: Border.all(color: Colors.grey.shade400)),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(left: 15),
-                              child: Text(
-                                Strings.month,
-                                style: TextStyle(
-                                    color: Colors.grey.shade600,
-                                    fontFamily: 'Poppins-Regular',
-                                    fontSize: 12),
-                              ),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.only(left: 15),
-                              child: Text(
-                                month_Controller,
-                                style: TextStyle(
-                                    fontFamily: 'Poppins-Regular',
-                                    fontSize: 13,
-                                    color: Colors.grey.shade800,
-                                    fontWeight: FontWeight.bold),
-                              ),
-                            ),
-                          ],
-                        ),
-                        IconButton(
-                            onPressed: () {
-                              _selectMonth(context);
+          body: GetBuilder<ExpenseReimbursementController>(
+              init: ExpenseReimbursementController(),
+              initState: (_) {},
+              didChangeDependencies: (state) async {},
+              builder: (controller) {
+                return Container(
+                    margin: EdgeInsets.all(15),
+                    color: bgGray,
+                    child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          SizedBox(
+                            height: 10,
+                          ),
+                          InkWell(
+                            onTap: () {
+                              _selectFromDate(context);
                             },
-                            icon: Icon(
-                              Icons.calendar_today_outlined,
-                              color: Colors.grey.shade700,
-                            ))
-                      ],
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  height: 10,
-                ),
-                Align(
-                  alignment: Alignment.topRight,
-                  child: GradientButton(
-                      height: 45,
-                      width: 130,
-                      onPressed: () {
-                        /* Navigator.push(
-                      context, MaterialPageRoute(builder: (context) => Home()));*/
-                      },
-                      borderRadius: BorderRadius.circular(80),
-                      child: Text(Strings.view.toUpperCase(),
-                          style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 13,
-                              fontFamily: 'Poppins-Regular',
-                              fontWeight: FontWeight.w600))),
-                ),
-                SizedBox(
-                  height: 10,
-                ),
-                ListView.builder(
-                  itemCount: 4,
-                  shrinkWrap: true,
-                  physics: BouncingScrollPhysics(),
-                  itemBuilder: (context, index) {
-                    return ItemExpense();
-                  },
-                ),
-              ],
-            ),
-          )));
+                            child: Container(
+                              width: double.infinity,
+                              height: 45,
+                              decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(100),
+                                  border:
+                                      Border.all(color: Colors.grey.shade400)),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Column(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Padding(
+                                        padding:
+                                            const EdgeInsets.only(left: 15),
+                                        child: Text(
+                                          Strings.fromdate,
+                                          style: TextStyle(
+                                              color: Colors.grey.shade600,
+                                              fontFamily: 'Poppins-Regular',
+                                              fontSize: 12),
+                                        ),
+                                      ),
+                                      Padding(
+                                        padding:
+                                            const EdgeInsets.only(left: 15),
+                                        child: Text(
+                                          from_date_Controller,
+                                          style: TextStyle(
+                                              fontFamily: 'Poppins-Regular',
+                                              fontSize: 13,
+                                              color: Colors.grey.shade800,
+                                              fontWeight: FontWeight.bold),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  IconButton(
+                                      onPressed: () {
+                                        _selectFromDate(context);
+                                      },
+                                      icon: Icon(
+                                        Icons.calendar_today_outlined,
+                                        color: Colors.grey.shade700,
+                                      ))
+                                ],
+                              ),
+                            ),
+                          ),
+                          SizedBox(
+                            height: 10,
+                          ),
+                          InkWell(
+                            onTap: () {
+                              _selectToDate(context);
+                            },
+                            child: Container(
+                              width: double.infinity,
+                              height: 45,
+                              decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(100),
+                                  border:
+                                      Border.all(color: Colors.grey.shade400)),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Column(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Padding(
+                                        padding:
+                                            const EdgeInsets.only(left: 15),
+                                        child: Text(
+                                          Strings.todate,
+                                          style: TextStyle(
+                                              color: Colors.grey.shade600,
+                                              fontFamily: 'Poppins-Regular',
+                                              fontSize: 12),
+                                        ),
+                                      ),
+                                      Padding(
+                                        padding:
+                                            const EdgeInsets.only(left: 15),
+                                        child: Text(
+                                          to_date_Controller,
+                                          style: TextStyle(
+                                              fontFamily: 'Poppins-Regular',
+                                              fontSize: 13,
+                                              color: Colors.grey.shade800,
+                                              fontWeight: FontWeight.bold),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  IconButton(
+                                      onPressed: () {
+                                        _selectToDate(context);
+                                      },
+                                      icon: Icon(
+                                        Icons.calendar_today_outlined,
+                                        color: Colors.grey.shade700,
+                                      ))
+                                ],
+                              ),
+                            ),
+                          ),
+                          SizedBox(
+                            height: 10,
+                          ),
+                          Align(
+                            alignment: Alignment.topRight,
+                            child: GradientButton(
+                                height: 45,
+                                width: 130,
+                                onPressed: () {
+                                  controller.expenseList.clear();
+                                 controller.Submit();
+                                },
+                                borderRadius: BorderRadius.circular(80),
+                                child: Text(Strings.view.toUpperCase(),
+                                    style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 13,
+                                        fontFamily: 'Poppins-Regular',
+                                        fontWeight: FontWeight.w600))),
+                          ),
+                          SizedBox(
+                            height: 10,
+                          ),
+                          Obx(() => controller.isLoading1.value
+                              ? const Expanded(
+                                  child: Center(
+                                    child: CircularProgressIndicator(),
+                                  ),
+                                )
+                              : Expanded(
+                                  child: SingleChildScrollView(
+                                      controller: scrollController,
+                                      child: controller.expenseList.length == 0
+                                          ? NoDataWidget()
+                                          : Column(children: [
+                                              ListView.builder(
+                                                itemCount: controller
+                                                    .expenseList.length,
+                                                shrinkWrap: true,
+                                                physics:
+                                                    BouncingScrollPhysics(),
+                                                itemBuilder: (context, i) {
+                                                  return ItemExpense(data: controller.expenseList[i],);
+                                                },
+                                              ),
+                                              controller.loadMore.value
+                                                  ? const Center(
+                                                      child:
+                                                          CircularProgressIndicator(),
+                                                    )
+                                                  : SizedBox()
+                                            ]))))
+                        ]));
+              }));
     });
   }
 }
