@@ -71,7 +71,7 @@ class SalesOrderController extends GetxController {
     DateTime? date = await showDatePicker(
       context: context,
       initialDate: DateTime.now(),
-      firstDate: DateTime.now().subtract(const Duration(days: 0)),
+      firstDate: DateTime(2000),
       lastDate: DateTime(2100),
     );
     if (date != null) {
