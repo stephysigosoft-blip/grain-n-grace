@@ -102,22 +102,28 @@ class _LoginState extends State<Login> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Padding(
-                        padding: const EdgeInsets.only(left: 15, top: 10),
-                        child: FittedBox(
-                          fit: BoxFit.fitWidth,
-                          child: Text(
-                            "Company Name",
-                            style: TextStyle(
-                                inherit: false,
-                                fontSize: 10,
-                                color: colorPrimary,
-                                fontFamily: 'Poppins-Regular'),
-                          ),
-                        ),
-                      ),
+                      url == null
+                          ? SizedBox()
+                          : Opacity(
+                              opacity: url == null ? 0 : 1,
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.only(left: 15, top: 10),
+                                child: FittedBox(
+                                  fit: BoxFit.fitWidth,
+                                  child: Text(
+                                    "Company Name",
+                                    style: TextStyle(
+                                        inherit: false,
+                                        fontSize: 10,
+                                        color: colorPrimary,
+                                        fontFamily: 'Poppins-Regular'),
+                                  ),
+                                ),
+                              ),
+                            ),
                       SizedBox(
-                        height: 30,
+                        height: url == null ? 45 : 30,
                         width: double.infinity,
                         child: DropdownButtonHideUnderline(
                             child: ButtonTheme(
@@ -125,14 +131,18 @@ class _LoginState extends State<Login> {
                           padding: EdgeInsets.zero,
                           child: DropdownButton<BaseUrl>(
                             isExpanded: false,
-                            icon: Padding(
-                              padding: EdgeInsets.only(bottom: 15),
-                              child: Image.asset(
-                                  'lib/Assets/Images/upanddownarrow.png',
-                                  height: 13.0,
-                                  color: Colors.grey.shade600),
-                            ),
+                            icon: Image.asset(
+                                'lib/Assets/Images/upanddownarrow.png',
+                                height: 13.0,
+                                color: Colors.grey.shade600),
                             iconSize: 24,
+                            hint: Text(
+                              "Company Name",
+                              style: const TextStyle(
+                                  fontSize: 14,
+                                  color: colorPrimary,
+                                  fontFamily: "Poppins-Regular"),
+                            ),
                             value: url,
                             style: const TextStyle(
                                 fontSize: 14,
