@@ -6,10 +6,12 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/get_rx/get_rx.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
+import 'package:grain_n_grace/Controllers/HelperController.dart';
 import 'package:grain_n_grace/Model/ViewSalesOrderModel.dart';
 import 'package:intl/intl.dart';
 
 import '../Configs/ApiConfigs.dart';
+import '../Model/DailyConsolidationModel.dart';
 import '../Model/LiveStocksModel.dart';
 import '../Model/SecondarySalesOrderModel.dart';
 import '../Model/ViewStockReturnModel.dart';
@@ -40,6 +42,7 @@ class SalesOrderController extends GetxController {
   List<String> itemNameList = [];
   List<String> customerNameList = [];
   List<String> secondaryCustomerNameList = [];
+  List<Customer> customerIdAndName = [];
 
   String itemCode = "";
   String itemName = "";
@@ -49,6 +52,9 @@ class SalesOrderController extends GetxController {
   List<SecondarySalesOrder> secondarySalesOrderList = <SecondarySalesOrder>[];
 
   List<StockReturn> stockReturnList = <StockReturn>[];
+
+  List<DailyConsolidationData> dailyConsolidationList =
+      <DailyConsolidationData>[];
   int i = 0;
   int itemCount = 10;
   int startCount = 0;
@@ -163,11 +169,7 @@ class SalesOrderController extends GetxController {
       isLoading(true);
       List<SalesData> data = await viewSalesOrderAPICall();
       if (data.isNotEmpty) {
-        List<SalesData> newSalesList = [];
-        for (var e in data) {
-          newSalesList.add(e);
-        }
-        salesData.addAll(newSalesList);
+        salesData.addAll(data);
         update();
       }
       print('array length:${salesData.length}');
@@ -193,11 +195,7 @@ class SalesOrderController extends GetxController {
       isLoading(true);
       List<LiveStockData> data = await viewLiveStockAPICall();
       if (data.isNotEmpty) {
-        List<LiveStockData> newStockList = [];
-        for (var e in data) {
-          newStockList.add(e);
-        }
-        liveStockData.addAll(newStockList);
+        liveStockData.addAll(data);
         update();
       }
     } catch (error) {
@@ -404,11 +402,7 @@ class SalesOrderController extends GetxController {
       isLoading(true);
       List<StockReturn> data = await viewStockReturnsAPICall();
       if (data.isNotEmpty) {
-        List<StockReturn> newStockList = [];
-        for (var e in data) {
-          newStockList.add(e);
-        }
-        stockReturnList.addAll(newStockList);
+        stockReturnList.addAll(data);
         update();
       }
     } catch (error) {
@@ -456,5 +450,60 @@ class SalesOrderController extends GetxController {
       }
       throw Exception(error);
     }
+  }
+
+  viewDailyConsolidationAPICall() async {
+    try {
+      var token = await getSavedObject("token") ?? "";
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.viewDailyConsolidation;
+      Dio dio = Dio();
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url, queryParameters: {
+        "filters":
+            '{"customer":"GNGE0004","limit":$itemCount,"start":$startCount}'
+      });
+      if (response.statusCode == 200) {
+        print(response.data);
+        DailyConsolidationModel result =
+            DailyConsolidationModel.fromJson(response.data);
+        return result.message;
+      }
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print('error on view live stock:${e.response!.data}');
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response!.data['message']);
+        }
+      }
+      throw Exception(error);
+    }
+  }
+
+  viewDailyConsolidation() async {
+    try {
+      isLoading(true);
+      List<DailyConsolidationData> data = await viewDailyConsolidationAPICall();
+      if (data.isNotEmpty) {
+        dailyConsolidationList.addAll(data);
+        update();
+      }
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print('error on livestock:${e.response!.data}');
+        if (e.response?.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response?.data['message']);
+        }
+      }
+      throw Exception(error);
+    } finally {
+      isLoading(false);
+    }
+    return null;
   }
 }

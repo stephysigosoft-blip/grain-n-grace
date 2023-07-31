@@ -63,14 +63,10 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
       Get.find<SecondaryCustomerListingController>().loadMore(true);
       List<Message> data = await Get.find<SecondaryCustomerListingController>()
           .viewSecondaryCustomersAPICall();
-      List<Message> newCustomerList = [];
       if (data.isNotEmpty) {
-        for (var e in data) {
-          newCustomerList.add(e);
-        }
         Get.find<SecondaryCustomerListingController>()
             .customerList
-            .addAll(newCustomerList);
+            .addAll(data);
         Get.find<SecondaryCustomerListingController>().update();
       }
       print(

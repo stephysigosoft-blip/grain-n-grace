@@ -115,12 +115,12 @@ class ApiEndPoints {
   static String getSecondaryCustomer = "resource/End Customer";
   static String createSecondaryCustomer = "resource/End Customer";
   static String viewSeondaryCustomer = "method/end_customer";
-  static String attendance ="resource/Attendance Request";
-  static String getattendance ="resource/Attendance";
+  static String attendance = "resource/Attendance Request";
+  static String getattendance = "resource/Attendance";
   static String viewSecondarySalesOrder = "method/new_secondary_sales_order";
   static String viewStockReturn = "method/stock_return";
   static String viewExpense = "method/expense_view";
   static String leavereport = "method/leave_report";
- static String leaveapplication = "resource/Leave Application";
-
+  static String leaveapplication = "resource/Leave Application";
+  static String viewDailyConsolidation = "method/view_daily_consolidation";
 }
