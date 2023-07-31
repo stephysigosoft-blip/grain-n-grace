@@ -1,13 +1,13 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:grain_n_grace/Model/LeaveReportModel.dart';
 import 'package:intl/intl.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../Configs/ApiConfigs.dart';
 import '../Model/AttendanceModel.dart';
 import '../Model/DailySalesModel.dart';
-import '../Model/LeaveReportModel.dart';
 import '../Model/TodayVisitModel.dart';
 import '../Utils/Utils.dart';
 
@@ -197,13 +197,13 @@ List<String> getListItems(data) {
       break;
     case Message:
       item.add(data.name);
-      item.add(data.employeeid);
-      item.add(data.employeename);
-      item.add(data.leavetype);
-      item.add(data.fromdate);
-      item.add(data.todate);
+      item.add(data.employeeId);
+      item.add(data.employeeName);
+      item.add(data.leaveType);
+      item.add(DateFormat('dd MMM yyyy').format(data.fromDate));
+      item.add(DateFormat('dd MMM yyyy').format(data.toDate));
       item.add(data.status);
-      item.add(data.totalleavedays);
+      item.add(data.totalLeaveDays.toString());
       break;
   }
   return item;
