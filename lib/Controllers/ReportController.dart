@@ -7,7 +7,6 @@ import 'package:intl/intl.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../Configs/ApiConfigs.dart';
-import '../Model/AttendanceModel.dart';
 import '../Model/DailySalesModel.dart';
 import '../Model/TodayVisitModel.dart';
 import '../Utils/Utils.dart';
@@ -189,7 +188,7 @@ List<String> getListItems(data) {
       item.add(data.itemName);
       item.add(data.qty);
       break;
-    case Datum:
+    case Message:
       item.add(DateFormat('dd MMM yyyy').format(data.attendanceDate));
       item.add(data.status);
       break;
