@@ -713,7 +713,11 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                                       controller
                                                                           .customerList[
                                                                               i]
-                                                                          .customerPrimaryAddress
+                                                                          .address_line1
+                                                                          .toString()=="null"?"":controller
+                                                                          .customerList[
+                                                                      i]
+                                                                          .address_line1
                                                                           .toString(),
                                                                       textAlign:
                                                                           TextAlign
@@ -784,7 +788,11 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                                       controller
                                                                           .customerList[
                                                                               i]
-                                                                          .customerPrimaryAddress
+                                                                          .address_line2
+                                                                          .toString()=="null"?"":controller
+                                                                          .customerList[
+                                                                      i]
+                                                                          .address_line2
                                                                           .toString(),
                                                                       textAlign:
                                                                           TextAlign
@@ -855,7 +863,11 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                                       controller
                                                                           .customerList[
                                                                               i]
-                                                                          .customerPrimaryAddress
+                                                                          .city
+                                                                          .toString()=="null"?"":controller
+                                                                          .customerList[
+                                                                      i]
+                                                                          .city
                                                                           .toString(),
                                                                       textAlign:
                                                                           TextAlign
@@ -926,7 +938,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                                       controller
                                                                           .customerList[
                                                                               i]
-                                                                          .customerPrimaryAddress
+                                                                          .state
                                                                           .toString(),
                                                                       textAlign:
                                                                           TextAlign
