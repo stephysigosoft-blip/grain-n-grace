@@ -87,7 +87,7 @@ class PrimaryCustomerController extends GetxController {
     getStates();
   }
 
-  createPrimaryCustomerSubmit() async {
+  createOrEditPrimaryCustomerSubmit() async {
     if (nameController.text.trim().isEmpty) {
       showToast("Please enter your full name");
     } else if (customer_group == '') {

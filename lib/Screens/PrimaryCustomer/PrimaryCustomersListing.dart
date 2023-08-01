@@ -291,7 +291,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                                     .customerList[
                                                                 i]))
                                                         ?.then((value) => controller
-                                                            .viewPrimaryCustomersAPICall());
+                                                            .viewPrimaryCustomers());
                                                   },
                                                   headerBackgroundColor:
                                                       Colors.white,
@@ -1308,7 +1308,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                                           ))),
                                                                       onPressed: () => {
                                                                             Get.to(EditPrimaryCustomer(data: controller.customerList[i]))?.then((value) =>
-                                                                                controller.viewPrimaryCustomersAPICall())
+                                                                                controller.viewPrimaryCustomers())
                                                                           }),
                                                                 ),
                                                               ]),

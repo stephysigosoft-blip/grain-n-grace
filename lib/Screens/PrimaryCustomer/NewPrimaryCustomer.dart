@@ -676,7 +676,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                                                     if (formKey.currentState!
                                                         .validate()) {
                                                       controller
-                                                          .createPrimaryCustomerSubmit();
+                                                          .createOrEditPrimaryCustomerSubmit();
                                                     }
                                                   },
                                                   height: 40,

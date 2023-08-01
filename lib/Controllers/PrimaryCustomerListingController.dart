@@ -108,17 +108,18 @@ class PrimaryCustomerListingController extends GetxController {
       // };
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
-      print(response.data);
+      print("JII"+body.toString());
       if (response.statusCode == 200) {
         ViewPrimaryCustomerModel result =
             ViewPrimaryCustomerModel.fromJson(response.data);
         // customerList = result.message;
-        return result.message;
+        print("JII"+response.data.toString());
         // for(int i =40;i<41;i++){
         //   customerList.add(requests.message[i]);
         // }
         isLoading(false);
-        update();
+        // update();
+        return result.message;
       }
     } catch (error) {
       if (error is DioError) {
@@ -137,6 +138,9 @@ class PrimaryCustomerListingController extends GetxController {
     return null;
   }
   viewPrimaryCustomers() async {
+    customerList.clear();
+    itemCount = 10;
+    startCount = 0;
     try {
       isLoading1(true);
       List<Message> data = await viewPrimaryCustomersAPICall();
@@ -146,13 +150,14 @@ class PrimaryCustomerListingController extends GetxController {
           newSalesList.add(e);
         }
         customerList.addAll(newSalesList);
-        update();
+
       }
-      print('array length:${customerList.length}');
+      update();
+      print('array lengths:${customerList.length}');
     } catch (error) {
       if (error is DioError) {
         DioError e = error;
-        print('error on view salesorder:${e.response!.data}');
+        print('error on view customer:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         } else {
