@@ -5,7 +5,6 @@ import '../Configs/ApiConfigs.dart';
 import '../Utils/Utils.dart';
 
 class HelperContrller extends GetxController {
-
   Future<List<String>> getDistributors() async {
     List<String> distributorList = [];
     try {
@@ -142,22 +141,59 @@ class HelperContrller extends GetxController {
   Future<List<String>> getSecondaryCustomerName() async {
     List<String> customerList = [];
     try {
-   var token = await getSavedObject("token");
-    var url = ApiConfigs.BASE_URL + ApiEndPoints.getSecondaryCustomer;
-     Dio dio = Dio();
-     dio.options.headers["Authorization"] = "$token";
-    var response = await dio.get(url,
-        queryParameters: {"fields": '["end_customer"]', "limit_page_length": "500"});
-        print(response.data);
-        List<dynamic> jsonData = response.data['data'];
-    if (response.statusCode == 200) {
-    customerList.clear();
-    jsonData.map((e) => customerList.add(e['end_customer'])).toList();
-    }
-    return customerList;
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.getSecondaryCustomer;
+      Dio dio = Dio();
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url, queryParameters: {
+        "fields": '["end_customer"]',
+        "limit_page_length": "500"
+      });
+      print(response.data);
+      List<dynamic> jsonData = response.data['data'];
+      if (response.statusCode == 200) {
+        customerList.clear();
+        jsonData.map((e) => customerList.add(e['end_customer'])).toList();
+      }
+      return customerList;
     } catch (error) {
-     showErrorMessage(error);
-    rethrow;
-     }
-     }
+      showErrorMessage(error);
+      rethrow;
+    }
+  }
+
+  Future<List<Customer>> customerIdAndName() async {
+    List<Customer> customerList = [];
+    try {
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.getDistributors;
+      print(url);
+      Dio dio = Dio();
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url, queryParameters: {
+        "fields": '["name","customer_name"]',
+        "limit_page_length": "500"
+      });
+      print(url);
+      List<dynamic> jsonData = response.data['data'];
+      if (response.statusCode == 200) {
+        customerList.clear();
+        jsonData
+            .map((e) => customerList.add(Customer(
+                customerId: e['name'], customerName: e['customer_name'])))
+            .toList();
+      }
+      return customerList;
+    } catch (error) {
+      showErrorMessage(error);
+      rethrow;
+    }
+  }
+}
+
+class Customer {
+  final String customerId;
+  final String customerName;
+
+  Customer({required this.customerId, required this.customerName});
 }

@@ -17,7 +17,7 @@ class Strings {
   static const String Internetxerox = "Internet/xerox";
 
   static const String couriersothers = "Couriers/Others";
-  static const String da = "Da";
+  static const String da = "DA";
   static const String designation = "Designation";
   static const String notifications = "Notifications";
   static const String kilometer = "Kilometer";

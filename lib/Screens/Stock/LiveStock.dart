@@ -51,12 +51,8 @@ class _LiveStockState extends State<LiveStock> {
       Get.find<SalesOrderController>().loadMore(true);
       List<LiveStockData> data =
           await Get.find<SalesOrderController>().viewLiveStockAPICall();
-      List<LiveStockData> newStockList = [];
       if (data.isNotEmpty) {
-        for (var e in data) {
-          newStockList.add(e);
-        }
-        Get.find<SalesOrderController>().liveStockData.addAll(newStockList);
+        Get.find<SalesOrderController>().liveStockData.addAll(data);
         Get.find<SalesOrderController>().update();
       }
       print(

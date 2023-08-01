@@ -57,14 +57,8 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
       Get.find<SalesOrderController>().loadMore(true);
       List<SecondarySalesOrder> data = await Get.find<SalesOrderController>()
           .viewSecondarySalesOrderAPICall();
-      List<SecondarySalesOrder> newSalesList = [];
       if (data.isNotEmpty) {
-        for (var e in data) {
-          newSalesList.add(e);
-        }
-        Get.find<SalesOrderController>()
-            .secondarySalesOrderList
-            .addAll(newSalesList);
+        Get.find<SalesOrderController>().secondarySalesOrderList.addAll(data);
         Get.find<SalesOrderController>().update();
       }
       print(

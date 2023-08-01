@@ -60,12 +60,8 @@ class _DailySalesState extends State<DailySales> {
       Get.find<ReportController>().loadMore(true);
       List<DailySalesData> data =
           await Get.find<ReportController>().viewDailySalesAPICall();
-      List<DailySalesData> salesList = [];
       if (data.isNotEmpty) {
-        for (var e in data) {
-          salesList.add(e);
-        }
-        Get.find<ReportController>().dailySalesList.addAll(salesList);
+        Get.find<ReportController>().dailySalesList.addAll(data);
         Get.find<ReportController>().update();
       }
       print(
