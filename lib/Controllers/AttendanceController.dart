@@ -15,9 +15,11 @@ class AttendanceController extends GetxController {
   TextEditingController commentcontroller = TextEditingController();
   DateTime today = DateTime.now();
   RxBool isLoading = false.obs;
-  List<Datum> attendlist = [];
+  List<Message> attendlist = [];
+  DateTime? startdateformat;
 
 
+  
 
   Addattendance() async {
     try {
@@ -61,7 +63,7 @@ class AttendanceController extends GetxController {
     return null;
   }
 
-  getattendence(String startdate, String endDate) async {
+  getattendence() async {
     try {
       isLoading(true);
       var token = await getSavedObject("token");
@@ -69,22 +71,18 @@ class AttendanceController extends GetxController {
       Dio dio = Dio();
       var body = {
         "filters":
-            '[["attendance_date","between",["${startdate}" ,"${endDate}"]]]',
-        "fields": '["name", "attendance_date", "status"]',
-        "limit_page_length": 50,
+            '{"month":"${DateFormat("MMMM").format(startdateformat!)}","year":"${DateFormat("yyyy").format(startdateformat!)}"}'
+        //     '[["attendance_date","between",["${startdate}" ,"${endDate}"]]]',
+        // "fields": '["name", "attendance_date", "status"]',
+        // "limit_page_length": 50,
       };
-      //  var body = {
-      //   "filters":
-      //       '[["attendance_date","between",["2023-03-01" ,"2023-04-01"]]]',
-      //   "fields": '["name", "attendance_date", "status"]',
-      //   "limit_page_length":"50",
-      // };
+      print(body);
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
       print(body);
       if (response.statusCode == 200) {
         AttendanceModel res = AttendanceModel.fromJson(response.data);
-        attendlist = res.data;
+        attendlist = res.message;
       }
       print(response.data);
     } catch (error) {
@@ -100,7 +98,4 @@ class AttendanceController extends GetxController {
     }
     return null;
   }
-
-
 }
-
