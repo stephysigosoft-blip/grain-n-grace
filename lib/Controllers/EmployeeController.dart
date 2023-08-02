@@ -7,12 +7,13 @@ import 'package:intl/intl.dart';
 
 import '../Configs/ApiConfigs.dart';
 import '../Utils/Utils.dart';
+import 'HelperController.dart';
 
 class EmployeeController extends GetxController {
   RxBool isLoading = false.obs;
   List<Map<String, dynamic>> todayVisitData = [];
 
-  RxBool single = false.obs;
+  RxBool single = true.obs;
   RxBool joint = false.obs;
   TextEditingController startTimeController = TextEditingController();
   TextEditingController endTimeController = TextEditingController();
@@ -26,6 +27,9 @@ class EmployeeController extends GetxController {
   List<String> distributorList = [];
   List<String> secondaryCustomerList = [];
   List<String> routeList = [];
+
+  List<Customer> customerIdAndName = [];
+  List<Customer> secondaryCustomerIdAndName = [];
   @override
   void dispose() {
     endTimeController.dispose();

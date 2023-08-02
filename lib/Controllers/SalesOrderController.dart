@@ -29,7 +29,7 @@ class SalesOrderController extends GetxController {
   TextEditingController taxController = TextEditingController();
   TextEditingController finalAmountController = TextEditingController();
   TextEditingController schemeController = TextEditingController();
-  List<Map<String, dynamic>> items = [];
+  List<Map<String, dynamic>> orderitems = [];
   RxBool isLoading = false.obs;
 
   String distributorName = "";
@@ -43,12 +43,12 @@ class SalesOrderController extends GetxController {
   List<String> customerNameList = [];
   List<String> secondaryCustomerNameList = [];
   List<Customer> customerIdAndName = [];
+  List<Customer> secondaryCustomerIdAndName = [];
 
-  String itemCode = "";
-  String itemName = "";
+  String? itemCode;
+  String? itemName;
   String secondaryCustomer = "";
   String customer = "";
-
   List<SecondarySalesOrder> secondarySalesOrderList = <SecondarySalesOrder>[];
 
   List<StockReturn> stockReturnList = <StockReturn>[];
@@ -95,11 +95,14 @@ class SalesOrderController extends GetxController {
       "rate": "${rateController.text.trim()}",
       "amount": "${basicAmountController.text.trim()}"
     };
-    items.add(data);
+    orderitems.add(data);
+    itemCode = null;
+    itemName = null;
     itemNameController.clear();
     quantityController.clear();
     rateController.clear();
     basicAmountController.clear();
+    update();
   }
 
   createSaleOrderAPI() async {
@@ -125,7 +128,7 @@ class SalesOrderController extends GetxController {
         "customer": "${distributorName}",
         "secondary_sales_order":
             "0", //primary order creation value will be 0 and on secodary order careatin value will be 1
-        "items": items,
+        "items": orderitems,
         "total_taxes_and_charges": "${taxController.text.trim()}",
         "grand_total": "${finalAmountController.text.trim()}"
       });
@@ -139,6 +142,8 @@ class SalesOrderController extends GetxController {
         finalAmountController.clear();
         schemeController.clear();
         // NewSalesOrder requests = NewSalesOrder.fromJson(response.data);
+        print(response.data);
+        showToast("Primary sales order added");
         Get.back();
       }
     } catch (error) {
@@ -297,7 +302,7 @@ class SalesOrderController extends GetxController {
         'secondary_customer': "${secondaryCustomer}",
         "secondary_sales_order":
             "1", //primary order creation value will be 0 and on secodary order careatin value will be 1
-        "items": items,
+        "items": orderitems,
         "total_taxes_and_charges": "${taxController.text.trim()}",
         "base_grand_total": "${finalAmountController.text.trim()}"
       });

@@ -237,7 +237,7 @@ class CustomDetails extends StatelessWidget {
                             color: Colors.grey.shade600),
                         children: [
                           TextSpan(
-                              text: "                              : ",
+                              text: "                             : ",
                               style: TextStyle(fontWeight: FontWeight.bold))
                         ]),
                   ),
@@ -246,7 +246,7 @@ class CustomDetails extends StatelessWidget {
                     height: 30,
                     decoration: BoxDecoration(
                         color:
-                            status == "Approved" ? Colors.amber : Colors.blue,
+                            status == "Approved" ? Color(0xffBCFFCB) : Color(0xffFFBCBC),
                         borderRadius: BorderRadius.circular(100)),
                     child: Center(
                         child: Text(status,

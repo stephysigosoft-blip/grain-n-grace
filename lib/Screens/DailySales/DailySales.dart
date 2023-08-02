@@ -120,7 +120,7 @@ class _DailySalesState extends State<DailySales> {
           initState: (_) {},
           didChangeDependencies: (state) async {
             await Get.put(HelperContrller())
-                .getDistributors()
+                .getCustomerName()
                 .then((value) => state.controller?.customerName.addAll(value));
             await Get.put(HelperContrller())
                 .getItemName()
