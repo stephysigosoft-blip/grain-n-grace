@@ -22,6 +22,8 @@ class NewPrimarySalesOrder extends StatefulWidget {
 class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
   final formKey = GlobalKey<FormState>();
   final itemForm = GlobalKey<FormState>();
+
+  Customer? customer;
   @override
   Widget build(BuildContext context) {
     return Sizer(builder: (context, orientation, deviceType) {
@@ -69,12 +71,14 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
             init: SalesOrderController(),
             initState: (_) {},
             didChangeDependencies: (state) {
-              Get.put(HelperContrller()).getDistributors().then(
-                  (value) => state.controller?.customerNameList.addAll(value));
+              // Get.put(HelperContrller()).getDistributors().then(
+              //     (value) => state.controller?.customerNameList.addAll(value));
               Get.put(HelperContrller()).getItemCode().then(
                   (value) => state.controller?.itemCodeList.addAll(value));
               Get.put(HelperContrller()).getItemName().then(
                   (value) => state.controller?.itemNameList.addAll(value));
+              Get.put(HelperContrller()).customerIdAndName().then(
+                  (value) => state.controller?.customerIdAndName.addAll(value));
             },
             builder: (controller) {
               return SingleChildScrollView(
@@ -152,14 +156,87 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                       padding: const EdgeInsets.symmetric(horizontal: 15),
                       child: Column(
                         children: [
+                          // SizedBox(
+                          //   height: 65,
+                          //   child: DropdownSearch<String>(
+                          //     popupProps: const PopupProps.menu(
+                          //       showSelectedItems: true,
+                          //       showSearchBox: true,
+                          //     ),
+                          //     items: controller.customerNameList,
+                          //     dropdownDecoratorProps: DropDownDecoratorProps(
+                          //       dropdownSearchDecoration: InputDecoration(
+                          //           fillColor: Colors.white,
+                          //           filled: true,
+                          //           border: OutlineInputBorder(
+                          //               borderRadius: const BorderRadius.all(
+                          //                   Radius.circular(80)),
+                          //               borderSide: BorderSide(
+                          //                   color: Colors.grey.shade300)),
+                          //           focusedBorder: OutlineInputBorder(
+                          //               borderRadius: const BorderRadius.all(
+                          //                   Radius.circular(80)),
+                          //               borderSide: BorderSide(
+                          //                   color: Colors.grey.shade300)),
+                          //           errorBorder: OutlineInputBorder(
+                          //               borderRadius: const BorderRadius.all(
+                          //                   Radius.circular(80)),
+                          //               borderSide: BorderSide(
+                          //                   color: Colors.grey.shade300)),
+                          //           focusedErrorBorder: OutlineInputBorder(
+                          //               borderRadius: const BorderRadius.all(
+                          //                   Radius.circular(80)),
+                          //               borderSide: BorderSide(
+                          //                   color: Colors.grey.shade300)),
+                          //           enabledBorder:
+                          //               OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                          //           hintText: Strings.distributor_name,
+                          //           label: RichText(
+                          //               text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.distributor_name, children: [
+                          //             TextSpan(
+                          //                 text: '*',
+                          //                 style: const TextStyle(
+                          //                     color: Colors.red)),
+                          //           ])),
+                          //           floatingLabelBehavior: FloatingLabelBehavior.never,
+                          //           hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
+                          //           contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
+                          //     ),
+                          //     autoValidateMode:
+                          //         AutovalidateMode.onUserInteraction,
+                          //     validator: (value) {
+                          //       if (value == null) {
+                          //         return "Enter distributor name";
+                          //       }
+                          //       return null;
+                          //     },
+                          //     dropdownButtonProps: DropdownButtonProps(
+                          //       icon: Image.asset(
+                          //         'lib/Assets/Images/upanddownarrow.png',
+                          //         height: 14,
+                          //         width: 14,
+                          //         color: Colors.grey.shade900,
+                          //       ),
+                          //     ),
+                          //     onChanged: (value) {
+                          //       controller.distributorName = value!;
+                          //     },
+                          //     selectedItem: controller.distributorName.isEmpty
+                          //         ? null
+                          //         : controller.distributorName,
+                          //   ),
+                          // ),
                           SizedBox(
-                            height: 65,
-                            child: DropdownSearch<String>(
-                              popupProps: const PopupProps.menu(
-                                showSelectedItems: true,
+                            height: 60,
+                            child: DropdownSearch<Customer>(
+                              popupProps: PopupProps.menu(
+                                showSelectedItems: false,
                                 showSearchBox: true,
+                                searchDelay: Duration(microseconds: 500),
                               ),
-                              items: controller.customerNameList,
+                              itemAsString: (Customer customer) =>
+                                  customer.customerName,
+                              items: controller.customerIdAndName,
                               dropdownDecoratorProps: DropDownDecoratorProps(
                                 dropdownSearchDecoration: InputDecoration(
                                     fillColor: Colors.white,
@@ -180,28 +257,24 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                         borderSide: BorderSide(
                                             color: Colors.grey.shade300)),
                                     focusedErrorBorder: OutlineInputBorder(
-                                        borderRadius: const BorderRadius.all(Radius.circular(80)),
-                                        borderSide: BorderSide(color: Colors.grey.shade300)),
-                                    enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
-                                    hintText: Strings.distributor_name,label: RichText(
-                                        text: TextSpan(style: const TextStyle(color: Colors.black), text:  Strings.distributor_name, children: [
+                                        borderRadius: const BorderRadius.all(
+                                            Radius.circular(80)),
+                                        borderSide: BorderSide(
+                                            color: Colors.grey.shade300)),
+                                    enabledBorder:
+                                        OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                    hintText: Strings.distributor_name,
+                                    label: RichText(
+                                        text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.distributor_name, children: [
                                       TextSpan(
                                           text: '*',
                                           style: const TextStyle(
                                               color: Colors.red)),
                                     ])),
-                                    floatingLabelBehavior: FloatingLabelBehavior.never,
-                                    hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                                     contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                               ),
                               autoValidateMode:
                                   AutovalidateMode.onUserInteraction,
-                              validator: (value) {
-                                if (value == null) {
-                                  return "Enter distributor name";
-                                }
-                                return null;
-                              },
                               dropdownButtonProps: DropdownButtonProps(
                                 icon: Image.asset(
                                   'lib/Assets/Images/upanddownarrow.png',
@@ -210,19 +283,27 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                   color: Colors.grey.shade900,
                                 ),
                               ),
-                              onChanged: (value) {
-                                controller.distributorName = value!;
+                              validator: (value) {
+                                if (value == null) {
+                                  return "Enter distributor name";
+                                }
+                                return null;
                               },
-                              selectedItem: controller.distributorName.isEmpty
-                                  ? null
-                                  : controller.distributorName,
+                              onChanged: (Customer? value) {
+                                controller.distributorName = value!.customerId;
+                                customer = value;
+                                print(controller.distributorName);
+                              },
+                              selectedItem: customer,
                             ),
                           ),
+                          SizedBox(height: 5),
                           SizedBox(
-                            height: 65,
+                            height: 60,
                             child: DropdownSearch<String>(
                               popupProps: const PopupProps.menu(
-                                showSelectedItems: true,
+                                showSelectedItems: false,
+                                searchDelay: Duration(microseconds: 500),
                                 showSearchBox: true,
                               ),
                               items: controller.itemCodeList,
@@ -260,8 +341,6 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                           style: const TextStyle(
                                               color: Colors.red)),
                                     ])),
-                                    floatingLabelBehavior: FloatingLabelBehavior.never,
-                                    hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                                     contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                               ),
                               autoValidateMode:
@@ -291,6 +370,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                         ],
                       ),
                     ),
+                    SizedBox(height: 5),
                     Form(
                       key: itemForm,
                       child: Column(
@@ -302,6 +382,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                 child: DropdownSearch<String>(
                                   popupProps: const PopupProps.menu(
                                     showSelectedItems: true,
+                                    searchDelay: Duration(microseconds: 500),
                                     showSearchBox: true,
                                   ),
                                   items: controller.itemNameList,
@@ -340,8 +421,6 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                               style: const TextStyle(
                                                   color: Colors.red)),
                                         ])),
-                                        floatingLabelBehavior: FloatingLabelBehavior.never,
-                                        hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                                         contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                                   ),
                                   autoValidateMode:
@@ -368,7 +447,6 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                       : controller.itemName,
                                 )),
                           ),
-                          SizedBox(height: 10),
                           CustomTextField(
                             controller: controller.quantityController,
                             label: Strings.quantity,
@@ -381,7 +459,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                               return null;
                             },
                           ),
-                          SizedBox(height: 10),
+                          SizedBox(height: 5),
                           CustomTextField(
                             controller: controller.rateController,
                             label: Strings.rate,
@@ -393,7 +471,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                               return null;
                             },
                           ),
-                          SizedBox(height: 10),
+                          SizedBox(height: 5),
                           CustomTextField(
                             controller: controller.basicAmountController,
                             label: Strings.basic_amount,
@@ -429,7 +507,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                     fontWeight: FontWeight.normal))),
                       ),
                     ),
-                    SizedBox(height: 10),
+                    SizedBox(height: 5),
                     CustomTextField(
                       controller: controller.taxController,
                       label: Strings.tax,
@@ -441,7 +519,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                         return null;
                       },
                     ),
-                    SizedBox(height: 10),
+                    SizedBox(height: 5),
                     CustomTextField(
                       controller: controller.finalAmountController,
                       label: Strings.final_amount,
@@ -453,7 +531,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                         return null;
                       },
                     ),
-                    SizedBox(height: 10),
+                    SizedBox(height: 5),
                     CustomTextField(
                       controller: controller.schemeController,
                       label: Strings.scheme,

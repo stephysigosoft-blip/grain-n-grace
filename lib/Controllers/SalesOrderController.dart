@@ -139,6 +139,8 @@ class SalesOrderController extends GetxController {
         finalAmountController.clear();
         schemeController.clear();
         // NewSalesOrder requests = NewSalesOrder.fromJson(response.data);
+        print(response.data);
+        showToast("Primary sales order added");
         Get.back();
       }
     } catch (error) {
