@@ -26,6 +26,7 @@ class ViewSecondaryCustomerModel {
 }
 
 class Message {
+  dynamic name;
    dynamic customer;
    dynamic endCustomer;
    dynamic route;
@@ -34,6 +35,7 @@ class Message {
    dynamic uploadPhoto;
 
   Message({
+    required this.name,
     required this.customer,
     required this.endCustomer,
     required this.route,
@@ -43,6 +45,7 @@ class Message {
   });
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
+    name:json["name"],
     customer: json["customer"],
     endCustomer: json["end_customer"],
     route: json["route"],
@@ -52,6 +55,7 @@ class Message {
   );
 
   Map<String, dynamic> toJson() => {
+    "name": name,
     "customer": customer,
     "end_customer": endCustomer,
     "route": route,

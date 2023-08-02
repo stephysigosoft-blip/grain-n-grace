@@ -124,4 +124,5 @@ class ApiEndPoints {
   static String leaveapplication = "resource/Leave Application";
   static String leavetype = "resource/Leave Type";
   static String viewDailyConsolidation = "method/view_daily_consolidation";
+  static String uploadFile = "method/upload_file";
 }

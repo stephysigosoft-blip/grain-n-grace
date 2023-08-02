@@ -18,7 +18,7 @@ import '../Model/CreatePrimaryCustomerModel.dart';
 import '../Model/DistributorModel.dart';
 import '../Model/TerritoryModel.dart';
 
-import '../Model/ViewPrimaryCustomerModel.dart';
+import '../Model/ViewSecondaryCustomerModel.dart';
 import '../Resource/Strings.dart';
 import '../Resource/colors.dart';
 import '../Utils/Utils.dart';
@@ -40,8 +40,9 @@ class SecondaryCustomerController extends GetxController {
   final ImagePicker picker = ImagePicker();
   String route = '';
   String distributor_name = '';
+  String distributor_code = '';
   // String distibutor_name = '';
-
+  Customer? customers;
   Message? data;
 
   SecondaryCustomerController(this.data);
@@ -58,15 +59,15 @@ class SecondaryCustomerController extends GetxController {
     // TODO: implement onInit
     super.onInit();
     if (data != null) {
-      nameController = TextEditingController(text: data?.customerName);
-      shopAddressController = TextEditingController(text: data?.taxId);
+      nameController = TextEditingController(text: data?.endCustomer);
+      shopAddressController = TextEditingController(text: data?.shopAddress);
       mobileController = TextEditingController(text: data?.mobileNo);
     }
     getDistributors();
     getRoute();
   }
 
-  createSecondaryCustomerSubmit() async {
+  createOrEditSecondaryCustomerSubmit() async {
     if (distributor_name=='') {
       showToast("Please enter your distributor name");
     }else if (nameController.text.trim().isEmpty) {
@@ -111,20 +112,23 @@ class SecondaryCustomerController extends GetxController {
             customerId: e['name'], customerName: e['customer_name'])))
             .toList();
         customerIdAndName = customerList;
+        customers = customerIdAndName.first;
         distributor_name = customerIdAndName.first.customerName;
+        distributor_code = customerIdAndName.first.customerId;
         // distributorsData = customerList;
-        // if (data != null) {
-        //   //from edit page
-        //   for (int i = 0; i < distributorsData.length; i++) {
-        //     if (data?.distributorsData != null && data?.distributorsData == routeData[i]) {
-        //       distributor_name = distributorsData[i];
-        //       update();
-        //     }
-        //   }
-        // }
-        // if (data?.distributorsData == null) {
-        //   distributor_name = Strings.distributorName;
-        // }
+        if (data != null) {
+          //from edit page
+          for (int i = 0; i < customerList.length; i++) {
+            if (data?.customer != null && data?.customer == customerList[i].customerName) {
+              distributor_name = customerList[i].customerName;
+              customers = customerList[i];
+              update();
+            }
+          }
+        }
+        if (data?.customer == null) {
+          distributor_name = '';
+        }
         isLoading(false);
         update();
       }
@@ -220,6 +224,7 @@ class SecondaryCustomerController extends GetxController {
       log("data " + response.toString());
       if (response.statusCode == 200) {
         distributor_name = '';
+        distributor_code = '';
         nameController.clear();
         mobileController.clear();
         route = '';
@@ -279,8 +284,8 @@ class SecondaryCustomerController extends GetxController {
       };
 
       var token = await getSavedObject("token") ?? "";
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.editPrimaryCustomers+"/"+data?.name;
-
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.editPrimaryCustomers+"/"+data!.name.toString();
+      print(url);
       Dio dio = new Dio();
       dio.options.headers["Authorization"] = "$token";
       Response response = await dio.put(
@@ -299,6 +304,7 @@ class SecondaryCustomerController extends GetxController {
         mobileController.clear();
         route = '';
         distributor_name = '';
+        distributor_code = '';
         profilepic = null;
         isLoading(false);
         showToast("Secondary customer data updated successfully");

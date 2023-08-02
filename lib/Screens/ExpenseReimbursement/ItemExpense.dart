@@ -135,7 +135,7 @@ class ItemExpense extends StatelessWidget {
                               padding: EdgeInsets.only(top: 5, bottom: 5),
                               decoration: BoxDecoration(
                                   // border: Border.all(
-                                  color: lightgreen,
+                                  color: data.approvalStatus.toString().toUpperCase()=="APPROVED"?lightgreen:lightred,
                                   // ),
                                   borderRadius:
                                       BorderRadius.all(Radius.circular(20))),
