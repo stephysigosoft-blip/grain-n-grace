@@ -22,6 +22,7 @@ import '../Model/ViewPrimaryCustomerModel.dart';
 import '../Resource/Strings.dart';
 import '../Resource/colors.dart';
 import '../Utils/Utils.dart';
+import 'HelperController.dart';
 
 class SecondaryCustomerController extends GetxController {
   TextEditingController nameController = TextEditingController();
@@ -30,6 +31,8 @@ class SecondaryCustomerController extends GetxController {
   RxBool isLoading = false.obs;
   List<String> routeData = <String>[].obs;
   List<String> distributorsData = <String>[].obs;
+  List<Customer> customerIdAndName = [];
+  String customer = "";
   // CroppedFile? croppedFile;
 
   // XFile? image;
@@ -88,21 +91,28 @@ class SecondaryCustomerController extends GetxController {
   }
 
 
-  Future<List<String>> getDistributors() async {
-    List<String> customerList = [];
+  Future<List<Customer>> getDistributors() async {
+    List<Customer> customerList = [];
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getDistributors;
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
-      var response = await dio.get(url,
-          queryParameters: {"fields": '["name"]', "limit_page_length": "500"});
+      var response = await dio.get(url, queryParameters: {
+        "fields": '["name","customer_name"]',
+        "limit_page_length": "10000"
+      });
       print(response.data);
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
         customerList.clear();
-        jsonData.map((e) => customerList.add(e['name'])).toList();
-        distributorsData = customerList;
+        jsonData
+            .map((e) => customerList.add(Customer(
+            customerId: e['name'], customerName: e['customer_name'])))
+            .toList();
+        customerIdAndName = customerList;
+        distributor_name = customerIdAndName.first.customerName;
+        // distributorsData = customerList;
         // if (data != null) {
         //   //from edit page
         //   for (int i = 0; i < distributorsData.length; i++) {

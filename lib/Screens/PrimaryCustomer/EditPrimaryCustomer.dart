@@ -638,7 +638,7 @@ class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
                       Expanded(
                           child: GradientButton(
                               onPressed: () {
-                              controller.createPrimaryCustomerSubmit();
+                              controller.createOrEditPrimaryCustomerSubmit();
                               },
                               height: 40,
                               borderRadius: BorderRadius.circular(20),
