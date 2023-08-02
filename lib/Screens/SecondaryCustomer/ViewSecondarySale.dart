@@ -198,7 +198,7 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                             ),
                             onChanged: (value) {
                               controller.customer = value!;
-                              if (controller.itemName.isNotEmpty &&
+                              if (controller.itemName!=null &&
                                   controller.secondaryCustomer.isNotEmpty) {
                                 controller.secondarySalesOrderList.clear();
                                 controller.itemCount = 10;
@@ -277,7 +277,7 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                             onChanged: (value) {
                               controller.secondaryCustomer = value!;
                               if (controller.customer.isNotEmpty &&
-                                  controller.itemName.isNotEmpty) {
+                                  controller.itemName != null) {
                                 controller.secondarySalesOrderList.clear();
                                 controller.itemCount = 10;
                                 controller.startCount = 0;
@@ -342,8 +342,7 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                                   hintStyle: TextStyle(color: colorPrimary.withOpacity(.5), fontSize: 14.0, fontWeight: FontWeight.bold, fontFamily: "Poppins-Regular"),
                                   contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                             ),
-                            autoValidateMode:
-                                AutovalidateMode.onUserInteraction,
+                           
                             dropdownButtonProps: DropdownButtonProps(
                               icon: Image.asset(
                                 'lib/Assets/Images/upanddownarrow.png',
@@ -362,9 +361,7 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                                 controller.viewSecondarySalesOrder();
                               }
                             },
-                            selectedItem: controller.itemName.isEmpty
-                                ? null
-                                : controller.itemName,
+                            selectedItem: controller.itemName??  Strings.itemName,
                           ),
                         ),
                       ),

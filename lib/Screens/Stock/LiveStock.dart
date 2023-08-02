@@ -169,16 +169,15 @@ class _LiveStockState extends State<LiveStock> {
                         ),
                         onChanged: (value) {
                           controller.itemCode = value!;
-                          if (controller.itemCode.isNotEmpty) {
+                          if (controller.itemCode!.isNotEmpty) {
                             controller.itemCount = 10;
                             controller.startCount = 0;
                             controller.liveStockData.clear();
                             controller.viewLiveStock();
                           }
                         },
-                        selectedItem: controller.itemCode.isEmpty
-                            ? null
-                            : controller.itemCode,
+                        selectedItem:
+                            controller.itemCode ?? Strings.itemname_code,
                       ),
                     ),
                     Obx(() => controller.isLoading.value
