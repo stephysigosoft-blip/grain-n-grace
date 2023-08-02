@@ -9,14 +9,14 @@ AttendanceModel attendanceModelFromJson(String str) => AttendanceModel.fromJson(
 String attendanceModelToJson(AttendanceModel data) => json.encode(data.toJson());
 
 class AttendanceModel {
-    List<Message> message;
+    List<Datum> message;
 
     AttendanceModel({
         required this.message,
     });
 
     factory AttendanceModel.fromJson(Map<String, dynamic> json) => AttendanceModel(
-        message: List<Message>.from(json["message"].map((x) => Message.fromJson(x))),
+        message: List<Datum>.from(json["message"].map((x) => Datum.fromJson(x))),
     );
 
     Map<String, dynamic> toJson() => {
@@ -24,7 +24,7 @@ class AttendanceModel {
     };
 }
 
-class Message {
+class Datum {
     String name;
     String employeeId;
     String employeeName;
@@ -33,7 +33,7 @@ class Message {
     String status;
     String month;
 
-    Message({
+    Datum({
         required this.name,
         required this.employeeId,
         required this.employeeName,
@@ -43,7 +43,7 @@ class Message {
         required this.month,
     });
 
-    factory Message.fromJson(Map<String, dynamic> json) => Message(
+    factory Datum.fromJson(Map<String, dynamic> json) => Datum(
         name: json["name"],
         employeeId: json["employee_id"],
         employeeName: json["employee_name"],

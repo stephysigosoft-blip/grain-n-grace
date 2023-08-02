@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:grain_n_grace/Configs/ApiConfigs.dart';
@@ -14,13 +16,12 @@ import 'package:intl/intl.dart';
 import '../Model/LeaveApplicationModel.dart';
 
 class LeaveController extends GetxController {
-
-
   @override
   void onInit() {
-  getLeavereason();
+    getLeavereason();
     super.onInit();
   }
+
   RxBool isLoading = false.obs;
   RxBool isLoadings = false.obs;
 
@@ -31,6 +32,8 @@ class LeaveController extends GetxController {
   String fromDate = "";
   String toData = "";
   String leavetype = "";
+
+  RxBool dayleave = false.obs;
 
   TextEditingController fromDateController = TextEditingController();
   TextEditingController toDateController = TextEditingController();
@@ -63,8 +66,9 @@ class LeaveController extends GetxController {
       Dio dio = Dio();
       var body = {
         "filters":
-            '{"from_date":"2023-04-03","to_date":"2023-04-08","leave_type":"${leavetype}"}',
+            '{"from_date":"${fromDateController.text}","to_date":"${toDateController.text}","leave_type":"${leavetype}"}',
       };
+      print(body);
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(
         url,
@@ -136,14 +140,18 @@ class LeaveController extends GetxController {
         "leave_type": "${leavetype}",
         "from_date": "${dateinput.text}",
         "to_date": "${dateinput1.text}",
-        "half_day":0,
-        "reason":"${leavereason.text}",
-        "leave_balance":"${leavebalance.text}",
+        "half_day": '${dayleave.value ? 1 : "0"}',
+        "reason": "${leavereason.text}",
+        "leave_balance": "${leavebalance.text}",
       });
       print(body);
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.post(url, data: body);
       print(response.data);
+      if (response.statusCode == 200) {
+        Get.back();
+        showToast("Leave Added Successfully");
+      }
     } catch (error) {
       if (error is DioError) {
         DioError e = error;

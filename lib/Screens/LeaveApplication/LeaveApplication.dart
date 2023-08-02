@@ -29,7 +29,6 @@ class LeaveApplication extends StatefulWidget {
 final formKey = GlobalKey<FormState>();
 
 class _LeaveApplicationState extends State<LeaveApplication> {
-  bool checkbox1 = false;
   @override
   Widget build(BuildContext context) {
     return Sizer(
@@ -464,13 +463,10 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                     children: [
                                       Checkbox(
                                         activeColor: Colors.amber,
-                                        value: checkbox1,
+                                        value: controller.dayleave.value,
                                         onChanged: (value) {
-                                          //value may be true or false
-                                          setState(() {
-                                            checkbox1 = !checkbox1;
-                                            print(checkbox1);
-                                          });
+                                            controller.dayleave.value = value!;
+                                       controller.update();
                                         },
                                       ),
                                       Text(
@@ -485,8 +481,7 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                     padding: const EdgeInsets.all(8.0),
                                     child: TextFormField(
                                       controller: controller.leavereason,
-                                      style:
-                                          const TextStyle(color: colorPrimary),
+                                      style: const TextStyle(color: colorPrimary),
                                       cursorColor: Colors.black,
                                       decoration: InputDecoration(
                                         fillColor: Colors.white,

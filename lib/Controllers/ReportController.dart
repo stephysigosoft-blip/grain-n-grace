@@ -2,6 +2,7 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:grain_n_grace/Model/AttendanceModel.dart';
 import 'package:grain_n_grace/Model/LeaveReportModel.dart';
 import 'package:intl/intl.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -188,7 +189,7 @@ List<String> getListItems(data) {
       item.add(data.itemName);
       item.add(data.qty);
       break;
-    case Message:
+    case Datum:
       item.add(DateFormat('dd MMM yyyy').format(data.attendanceDate));
       item.add(data.status);
       break;

@@ -121,7 +121,7 @@ class _LeaveState extends State<Leave> {
                                                     controller
                                                         .fromDateController
                                                         .text = DateFormat(
-                                                            'dd MMM yyyy')
+                                                            'yyyy-MM-dd')
                                                         .format(DateTime
                                                             .tryParse(controller
                                                                 .fromDate)!);
@@ -201,7 +201,7 @@ class _LeaveState extends State<Leave> {
                                                       .toData.isNotEmpty) {
                                                     controller.toDateController
                                                         .text = DateFormat(
-                                                            'dd MMM yyyy')
+                                                            'yyyy-MM-dd')
                                                         .format(
                                                             DateTime.tryParse(
                                                                 controller
