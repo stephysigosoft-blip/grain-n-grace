@@ -330,8 +330,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                       onChanged: (value) {
                                         controller.itemCode = value!;
                                       },
-                                      selectedItem: controller.itemCode ??
-                                          Strings.itemCode,
+                                      selectedItem: controller.itemCode,
                                     )),
                               ),
                               Padding(
@@ -399,8 +398,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                       onChanged: (value) {
                                         controller.itemName = value!;
                                       },
-                                      selectedItem: controller.itemName ??
-                                          Strings.itemName,
+                                      selectedItem: controller.itemName,
                                     )),
                               ),
                               SizedBox(height: 10),
@@ -552,7 +550,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                   child: GradientButton(
                                       onPressed: () {
                                         if (formKey.currentState!.validate()) {
-                                          if (controller.items.isNotEmpty) {
+                                          if (controller.orderitems.isNotEmpty) {
                                             controller
                                                 .createSecondarySalesOrder();
                                           } else {

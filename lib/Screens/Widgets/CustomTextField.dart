@@ -34,6 +34,7 @@ class CustomTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print('$label $readOnly');
     return Padding(
       padding: padding!,
       child: TextFormField(
@@ -48,15 +49,19 @@ class CustomTextField extends StatelessWidget {
         cursorColor: Colors.black,
         decoration: InputDecoration(
           contentPadding: const EdgeInsets.all(10),
-          label: RichText(
-              text: TextSpan(
-                  style: const TextStyle(color: Colors.black),
-                  text: label,
-                  children: [
-                TextSpan(
-                    text: isRequired ? ' *' : "",
-                    style: const TextStyle(color: Colors.red))
-              ])),
+          label: readOnly
+              ? null
+              : RichText(
+                  text: TextSpan(
+                      style: const TextStyle(color: Colors.black),
+                      text: label,
+                      children: [
+                      TextSpan(
+                          text: isRequired ? ' *' : "",
+                          style: const TextStyle(color: Colors.red))
+                    ])),
+          hintText: readOnly ? label : null,
+          hintStyle: TextStyle(color: Colors.black, fontSize: 13),
           fillColor: fillColor,
           filled: true,
           border: InputBorder.none,
