@@ -60,12 +60,12 @@ class _ViewRRoutePlanState extends State<ViewRRoutePlan> {
     try {
       Get.find<RouteplanController>().loadMore(true);
       List<RoutPlan> data = await Get.find<RouteplanController>().routeplan();
-      List<RoutPlan> newSalesList = [];
+      List<RoutPlan> routeList = [];
       if (data.isNotEmpty) {
         for (var e in data) {
-          newSalesList.add(e);
+          routeList.add(e);
         }
-        Get.find<RouteplanController>().routeList.addAll(newSalesList);
+        Get.find<RouteplanController>().routeList.addAll(routeList);
         Get.find<RouteplanController>().update();
       }
       print('array length:${Get.find<RouteplanController>().routeList.length}');
