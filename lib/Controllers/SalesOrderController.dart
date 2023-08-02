@@ -43,12 +43,12 @@ class SalesOrderController extends GetxController {
   List<String> customerNameList = [];
   List<String> secondaryCustomerNameList = [];
   List<Customer> customerIdAndName = [];
+  List<Customer> secondaryCustomerIdAndName = [];
 
-  String itemCode = "";
-  String itemName = "";
+  String? itemCode;
+  String? itemName;
   String secondaryCustomer = "";
   String customer = "";
-
   List<SecondarySalesOrder> secondarySalesOrderList = <SecondarySalesOrder>[];
 
   List<StockReturn> stockReturnList = <StockReturn>[];
@@ -96,10 +96,13 @@ class SalesOrderController extends GetxController {
       "amount": "${basicAmountController.text.trim()}"
     };
     items.add(data);
+    itemCode = null;
+    itemName = null;
     itemNameController.clear();
     quantityController.clear();
     rateController.clear();
     basicAmountController.clear();
+    update();
   }
 
   createSaleOrderAPI() async {

@@ -227,7 +227,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                           //   ),
                           // ),
                           SizedBox(
-                            height: 60,
+                            height: 65,
                             child: DropdownSearch<Customer>(
                               popupProps: PopupProps.menu(
                                 showSelectedItems: false,
@@ -299,7 +299,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                           ),
                           SizedBox(height: 5),
                           SizedBox(
-                            height: 60,
+                            height: 65,
                             child: DropdownSearch<String>(
                               popupProps: const PopupProps.menu(
                                 showSelectedItems: false,
@@ -343,8 +343,6 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                     ])),
                                     contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                               ),
-                              autoValidateMode:
-                                  AutovalidateMode.onUserInteraction,
                               validator: (value) {
                                 if (value == null) {
                                   return "Enter the item code";
@@ -362,9 +360,8 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                               onChanged: (value) {
                                 controller.itemCode = value!;
                               },
-                              selectedItem: controller.itemCode.isEmpty
-                                  ? null
-                                  : controller.itemCode,
+                              selectedItem:
+                                  controller.itemCode ?? Strings.item_code,
                             ),
                           ),
                         ],
@@ -378,74 +375,69 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 15),
                             child: SizedBox(
-                                height: 60,
+                                height: 65,
                                 child: DropdownSearch<String>(
-                                  popupProps: const PopupProps.menu(
-                                    showSelectedItems: true,
-                                    searchDelay: Duration(microseconds: 500),
-                                    showSearchBox: true,
-                                  ),
-                                  items: controller.itemNameList,
-                                  dropdownDecoratorProps:
-                                      DropDownDecoratorProps(
-                                    dropdownSearchDecoration: InputDecoration(
-                                        fillColor: Colors.white,
-                                        filled: true,
-                                        border: OutlineInputBorder(
-                                            borderRadius: const BorderRadius.all(
-                                                Radius.circular(80)),
-                                            borderSide: BorderSide(
-                                                color: Colors.grey.shade300)),
-                                        focusedBorder: OutlineInputBorder(
-                                            borderRadius:
-                                                const BorderRadius.all(
-                                                    Radius.circular(80)),
-                                            borderSide: BorderSide(
-                                                color: Colors.grey.shade300)),
-                                        errorBorder: OutlineInputBorder(
-                                            borderRadius:
-                                                const BorderRadius.all(
-                                                    Radius.circular(80)),
-                                            borderSide: BorderSide(
-                                                color: Colors.grey.shade300)),
-                                        focusedErrorBorder: OutlineInputBorder(
-                                            borderRadius:
-                                                const BorderRadius.all(Radius.circular(80)),
-                                            borderSide: BorderSide(color: Colors.grey.shade300)),
-                                        enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
-                                        hintText: Strings.itemName,
-                                        label: RichText(
-                                            text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.itemName, children: [
-                                          TextSpan(
-                                              text: '*',
-                                              style: const TextStyle(
-                                                  color: Colors.red)),
-                                        ])),
-                                        contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
-                                  ),
-                                  autoValidateMode:
-                                      AutovalidateMode.onUserInteraction,
-                                  validator: (value) {
-                                    if (value == null) {
-                                      return "Enter the ${Strings.itemName}";
-                                    }
-                                    return null;
-                                  },
-                                  dropdownButtonProps: DropdownButtonProps(
-                                    icon: Image.asset(
-                                      'lib/Assets/Images/upanddownarrow.png',
-                                      height: 14,
-                                      width: 14,
-                                      color: Colors.grey.shade900,
+                                    popupProps: const PopupProps.menu(
+                                      showSelectedItems: true,
+                                      searchDelay: Duration(microseconds: 500),
+                                      showSearchBox: true,
                                     ),
-                                  ),
-                                  onChanged: (value) {
-                                    controller.itemName = value!;
-                                  },
-                                  selectedItem: controller.itemName.isEmpty
-                                      ? null
-                                      : controller.itemName,
-                                )),
+                                    items: controller.itemNameList,
+                                    dropdownDecoratorProps:
+                                        DropDownDecoratorProps(
+                                      dropdownSearchDecoration: InputDecoration(
+                                          fillColor: Colors.white,
+                                          filled: true,
+                                          border: OutlineInputBorder(
+                                              borderRadius: const BorderRadius.all(
+                                                  Radius.circular(80)),
+                                              borderSide: BorderSide(
+                                                  color: Colors.grey.shade300)),
+                                          focusedBorder: OutlineInputBorder(
+                                              borderRadius: const BorderRadius.all(
+                                                  Radius.circular(80)),
+                                              borderSide: BorderSide(
+                                                  color: Colors.grey.shade300)),
+                                          errorBorder: OutlineInputBorder(
+                                              borderRadius:
+                                                  const BorderRadius.all(
+                                                      Radius.circular(80)),
+                                              borderSide: BorderSide(
+                                                  color: Colors.grey.shade300)),
+                                          focusedErrorBorder: OutlineInputBorder(
+                                              borderRadius:
+                                                  const BorderRadius.all(Radius.circular(80)),
+                                              borderSide: BorderSide(color: Colors.grey.shade300)),
+                                          enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                          hintText: Strings.itemName,
+                                          label: RichText(
+                                              text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.itemName, children: [
+                                            TextSpan(
+                                                text: '*',
+                                                style: const TextStyle(
+                                                    color: Colors.red)),
+                                          ])),
+                                          contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
+                                    ),
+                                    validator: (value) {
+                                      if (value == null) {
+                                        return "Enter the ${Strings.itemName}";
+                                      }
+                                      return null;
+                                    },
+                                    dropdownButtonProps: DropdownButtonProps(
+                                      icon: Image.asset(
+                                        'lib/Assets/Images/upanddownarrow.png',
+                                        height: 14,
+                                        width: 14,
+                                        color: Colors.grey.shade900,
+                                      ),
+                                    ),
+                                    onChanged: (value) {
+                                      controller.itemName = value!;
+                                    },
+                                    selectedItem: controller.itemName ??
+                                        Strings.itemName)),
                           ),
                           CustomTextField(
                             controller: controller.quantityController,
