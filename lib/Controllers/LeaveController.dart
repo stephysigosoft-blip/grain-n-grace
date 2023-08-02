@@ -38,6 +38,7 @@ class LeaveController extends GetxController {
   TextEditingController dateinput = TextEditingController();
   TextEditingController dateinput1 = TextEditingController();
   TextEditingController leavereason = TextEditingController();
+  TextEditingController leavebalance = TextEditingController();
 
   Future<String> selectMonth(BuildContext context) async {
     DateTime? date = await showDatePicker(
@@ -132,12 +133,12 @@ class LeaveController extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.leaveapplication;
       Dio dio = Dio();
       var body = jsonEncode({
-        "employee": "HRG-00370",
+        "leave_type": "${leavetype}",
         "from_date": "${dateinput.text}",
         "to_date": "${dateinput1.text}",
-        "first_half": 0,
-        "second_half": 0,
-        "explanation": "${leavereason.text}"
+        "half_day":0,
+        "reason":"${leavereason.text}",
+        "leave_balance":"${leavebalance.text}",
       });
       print(body);
       dio.options.headers["Authorization"] = "$token";
