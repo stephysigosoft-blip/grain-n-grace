@@ -89,72 +89,147 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 SizedBox(height: 20),
-                Padding(
-                  padding: const EdgeInsets.only(top: 15,left: 10,right: 10),
-                  child: SizedBox(
-                      height: 60,
-                      child: DropdownSearch<String>(
-                        popupProps: const PopupProps.menu(
-                          showSelectedItems: true,
-                          showSearchBox: true,
-                        ),
-                        items: controller.distributorsData,
-                        dropdownDecoratorProps: DropDownDecoratorProps(
-                          dropdownSearchDecoration: InputDecoration(
-                              fillColor: Colors.white,
-                              filled: true,
-                              border: OutlineInputBorder(
-                                  borderRadius: const BorderRadius.all(
-                                      Radius.circular(80)),
-                                  borderSide: BorderSide(
-                                      color: Colors.grey.shade300)),
-                              focusedBorder: OutlineInputBorder(
-                                  borderRadius: const BorderRadius.all(
-                                      Radius.circular(80)),
-                                  borderSide: BorderSide(
-                                      color: Colors.grey.shade300)),
-                              errorBorder: OutlineInputBorder(
-                                  borderRadius: const BorderRadius.all(
-                                      Radius.circular(80)),
-                                  borderSide: BorderSide(
-                                      color: Colors.grey.shade300)),
-                              focusedErrorBorder: OutlineInputBorder(
-                                  borderRadius: const BorderRadius.all(
-                                      Radius.circular(80)),
-                                  borderSide: BorderSide(
-                                      color: Colors.grey.shade300)),
-                              enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
-                              hintText: Strings.distributor_name,
-                              label: RichText(
-                                  text: TextSpan(text: Strings.distributor_name, style: TextStyle(color: Colors.black), children: [
-                                    TextSpan(
-                                      text: ' *',
-                                      style: TextStyle(color: Colors.red),
-                                    )
-                                  ])),
-                              floatingLabelBehavior: FloatingLabelBehavior.never,
-                              hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
-                              contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
-                        ),
-                        autoValidateMode:
-                        AutovalidateMode.onUserInteraction,
+                // Padding(
+                //   padding: const EdgeInsets.only(top: 15,left: 10,right: 10),
+                //   child: SizedBox(
+                //       height: 60,
+                //       child: DropdownSearch<String>(
+                //         popupProps: const PopupProps.menu(
+                //           showSelectedItems: true,
+                //           showSearchBox: true,
+                //         ),
+                //         items: controller.distributorsData,
+                //         dropdownDecoratorProps: DropDownDecoratorProps(
+                //           dropdownSearchDecoration: InputDecoration(
+                //               fillColor: Colors.white,
+                //               filled: true,
+                //               border: OutlineInputBorder(
+                //                   borderRadius: const BorderRadius.all(
+                //                       Radius.circular(80)),
+                //                   borderSide: BorderSide(
+                //                       color: Colors.grey.shade300)),
+                //               focusedBorder: OutlineInputBorder(
+                //                   borderRadius: const BorderRadius.all(
+                //                       Radius.circular(80)),
+                //                   borderSide: BorderSide(
+                //                       color: Colors.grey.shade300)),
+                //               errorBorder: OutlineInputBorder(
+                //                   borderRadius: const BorderRadius.all(
+                //                       Radius.circular(80)),
+                //                   borderSide: BorderSide(
+                //                       color: Colors.grey.shade300)),
+                //               focusedErrorBorder: OutlineInputBorder(
+                //                   borderRadius: const BorderRadius.all(
+                //                       Radius.circular(80)),
+                //                   borderSide: BorderSide(
+                //                       color: Colors.grey.shade300)),
+                //               enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                //               hintText: Strings.distributor_name,
+                //               label: RichText(
+                //                   text: TextSpan(text: Strings.distributor_name, style: TextStyle(color: Colors.black), children: [
+                //                     TextSpan(
+                //                       text: ' *',
+                //                       style: TextStyle(color: Colors.red),
+                //                     )
+                //                   ])),
+                //               floatingLabelBehavior: FloatingLabelBehavior.never,
+                //               hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
+                //               contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
+                //         ),
+                //         autoValidateMode:
+                //         AutovalidateMode.onUserInteraction,
+                //
+                //         dropdownButtonProps: DropdownButtonProps(
+                //           icon: Image.asset(
+                //             'lib/Assets/Images/upanddownarrow.png',
+                //             height: 14,
+                //             width: 14,
+                //             color: Colors.grey.shade900,
+                //           ),
+                //         ),
+                //         onChanged: (value) {
+                //           controller.distributor_name = value!;
+                //         },
+                //         selectedItem:
+                //         controller.distributor_name.isEmpty
+                //             ? null
+                //             : controller.distributor_name,
+                //       )),
+                // ),
 
-                        dropdownButtonProps: DropdownButtonProps(
-                          icon: Image.asset(
-                            'lib/Assets/Images/upanddownarrow.png',
-                            height: 14,
-                            width: 14,
-                            color: Colors.grey.shade900,
-                          ),
-                        ),
-                        onChanged: (value) {
-                          controller.distributor_name = value!;
-                        },
-                        selectedItem:
-                        controller.distributor_name.isEmpty
-                            ? null
-                            : controller.distributor_name,
-                      )),
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 15),
+                  height: 65,
+                  child: DropdownSearch<Customer>(
+                    popupProps: PopupProps.menu(
+                      showSelectedItems: false,
+                      showSearchBox: true,
+                    ),
+                    itemAsString: (Customer customer) =>
+                    customer.customerName,
+                    items: controller.customerIdAndName,
+                    dropdownDecoratorProps: DropDownDecoratorProps(
+                      dropdownSearchDecoration: InputDecoration(
+                        fillColor: Colors.white,
+                        filled: true,
+                        border: OutlineInputBorder(
+                            borderRadius: const BorderRadius.all(
+                                Radius.circular(80)),
+                            borderSide:
+                            BorderSide(color: Colors.grey.shade300)),
+                        focusedBorder: OutlineInputBorder(
+                            borderRadius: const BorderRadius.all(
+                                Radius.circular(80)),
+                            borderSide:
+                            BorderSide(color: Colors.grey.shade300)),
+                        errorBorder: OutlineInputBorder(
+                            borderRadius: const BorderRadius.all(
+                                Radius.circular(80)),
+                            borderSide:
+                            BorderSide(color: Colors.grey.shade300)),
+                        focusedErrorBorder: OutlineInputBorder(
+                            borderRadius: const BorderRadius.all(
+                                Radius.circular(80)),
+                            borderSide:
+                            BorderSide(color: Colors.grey.shade300)),
+                        enabledBorder: OutlineInputBorder(
+                            borderRadius: const BorderRadius.all(
+                                Radius.circular(80)),
+                            borderSide:
+                            BorderSide(color: Colors.grey.shade300)),
+                        label: RichText(
+                                            text: TextSpan(text: Strings.distributor_name, style: TextStyle(color: Colors.black), children: [
+                                              TextSpan(
+                                                text: ' *',
+                                                style: TextStyle(color: Colors.red),
+                                              )
+                                            ])),
+                        // label: Text(
+                        //   Strings.distributor_name,
+                        //   style: TextStyle(
+                        //       color: colorPrimary.withOpacity(0.5),
+                        //       fontSize: 12,
+                        //       fontFamily: 'Poppins-Regular',
+                        //       fontWeight: FontWeight.bold),
+                        // ),
+                      ),
+                    ),
+                    dropdownButtonProps: DropdownButtonProps(
+                      icon: Image.asset(
+                        'lib/Assets/Images/upanddownarrow.png',
+                        height: 14,
+                        width: 14,
+                        color: Colors.grey.shade900,
+                      ),
+                    ),
+                    onChanged: (Customer? value) {
+                      controller.customer = value!.customerId;
+                      // customer = value;
+                      controller.distributor_name = value.customerName;
+                      print(controller.customer);
+                    },
+                    selectedItem: controller.customerIdAndName.isNotEmpty?controller.customerIdAndName.first:null,
+                  ),
                 ),
                  CustomTextField(
                   controller: controller.nameController,

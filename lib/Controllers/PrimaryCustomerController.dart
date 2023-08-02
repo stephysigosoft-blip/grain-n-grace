@@ -72,11 +72,11 @@ class PrimaryCustomerController extends GetxController {
       taxIdController = TextEditingController(text: data?.taxId);
       gstCategoryController = TextEditingController(text: data?.gstCategory);
       addressController1 =
-          TextEditingController(text: data?.customerPrimaryAddress);
+          TextEditingController(text: data?.address_line1);
       addressController2 =
-          TextEditingController(text: data?.customerPrimaryAddress);
+          TextEditingController(text: data?.address_line2);
       city =
-          TextEditingController(text: data?.customerPrimaryAddress);
+          TextEditingController(text: data?.city);
       mobileController = TextEditingController(text: data?.mobileNo);
       emailIdController = TextEditingController(text: data?.emailId);
     }
@@ -87,7 +87,7 @@ class PrimaryCustomerController extends GetxController {
     getStates();
   }
 
-  createPrimaryCustomerSubmit() async {
+  createOrEditPrimaryCustomerSubmit() async {
     if (nameController.text.trim().isEmpty) {
       showToast("Please enter your full name");
     } else if (customer_group == '') {
@@ -153,7 +153,7 @@ class PrimaryCustomerController extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       print(url);
       Response response = await dio.get(url,
-          queryParameters: {"fields": '["name"]', "limit_page_length": "500"});
+          queryParameters: {"fields": '["name"]', "limit_page_length": "10000"});
       DropDownModel requests = DropDownModel.fromJson(response.data);
 
       if (response.statusCode == 200) {
@@ -195,7 +195,7 @@ class PrimaryCustomerController extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       print(url);
       Response response =
-          await dio.get(url, queryParameters: {"fields": '["name"]', "limit_page_length": "500"});
+          await dio.get(url, queryParameters: {"fields": '["name"]', "limit_page_length": "10000"});
       DropDownModel requests = DropDownModel.fromJson(response.data);
 
       if (response.statusCode == 200) {

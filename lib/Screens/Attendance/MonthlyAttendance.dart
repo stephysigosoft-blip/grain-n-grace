@@ -8,8 +8,10 @@ import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Controllers/ReportController.dart';
 import 'package:grain_n_grace/Screens/Pdf%20Viewer/PdfViewer.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/Person.dart';
+import 'package:grain_n_grace/Screens/Widgets/NoDataWidget.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:intl/intl.dart';
+import 'package:month_picker_dialog/month_picker_dialog.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../../Resource/Strings.dart';
@@ -34,48 +36,24 @@ class _MonthlyAttendanceState extends State<MonthlyAttendance> {
   ReportController reportController = Get.put(ReportController());
 
   bool visible = true;
-  String month_Controller = DateFormat('yyyy MMM dd').format(DateTime.now());
+  DateTime? month_Controller = DateTime.now();
   String formattedEndDate = "";
   String formattedStartDate = "";
-  String startdateformat = "";
   String enddateformat = "";
-
   bool loading = true;
-
-  String month = '';
+  DateTime? startdateformat;
 
   Future<void> _selectDateRange(BuildContext context) async {
-    final DateTime? startDate = await showDatePicker(
+    await showMonthPicker(
       context: context,
-      initialDate: DateTime.now().subtract(Duration(days: 1)),
-      firstDate: DateTime(1900),
-      lastDate: DateTime.now().add(Duration(days: 1000)),
-    );
-
-    if (startDate != null) {
-      final DateTime? endDate = await showDatePicker(
-        context: context,
-        initialDate: startDate,
-        firstDate: startDate,
-        lastDate: DateTime.now().add(Duration(days: 1000)),
-      );
-
-      if (endDate != null) {
+      initialDate: DateTime.now(),
+    ).then((date) {
+      if (date != null) {
         setState(() {
-          formattedStartDate = DateFormat('yyyy-MM-dd').format(startDate);
-          formattedEndDate = DateFormat('yyyy-MM-dd').format(endDate);
-          startdateformat = DateFormat('yyyy MMM dd').format(startDate);
-          enddateformat = DateFormat('yyyy MMM dd').format(endDate);
-          print('Start Date: $formattedStartDate');
-          print('End Date: $formattedEndDate');
+          startdateformat = date;
         });
       }
-    }
-  }
-
-  @override
-  void initState() {
-    super.initState();
+    });
   }
 
   @override
@@ -170,9 +148,11 @@ class _MonthlyAttendanceState extends State<MonthlyAttendance> {
                                   Padding(
                                     padding: const EdgeInsets.only(left: 15),
                                     child: Text(
-                                      formattedEndDate.isEmpty
-                                          ? "${month_Controller}-${month_Controller}"
-                                          : "${startdateformat}-${enddateformat}",
+                                      startdateformat == null
+                                          ? DateFormat("MMMM yyyy")
+                                              .format(month_Controller!)
+                                          : DateFormat("MMMM yyyy")
+                                              .format(startdateformat!),
                                       style: TextStyle(
                                           fontFamily: 'Poppins-Regular',
                                           fontSize: 13,
@@ -251,8 +231,10 @@ class _MonthlyAttendanceState extends State<MonthlyAttendance> {
                                 height: 45,
                                 width: 130,
                                 onPressed: () async {
-                                  await attendanceController
-                                      .getattendence(formattedStartDate,formattedEndDate);
+                                  await attendanceController.getattendence(
+                                      startdateformat == null
+                                          ? month_Controller
+                                          : startdateformat);
 
                                   /* Navigator.push(
                       context, MaterialPageRoute(builder: (context) => Home()));*/
@@ -270,19 +252,22 @@ class _MonthlyAttendanceState extends State<MonthlyAttendance> {
                       SizedBox(
                         height: 10,
                       ),
-                      ListView.builder(
-                        itemCount: attendanceController.attendlist.length,
-                        shrinkWrap: true,
-                        physics: BouncingScrollPhysics(),
-                        itemBuilder: (context, i) {
-                          return ItemMonthlySale(
-                              status: attendanceController.attendlist[i].status,
-                              date: DateFormat('dd MMM yyyy').format(
-                                attendanceController
-                                    .attendlist[i].attendanceDate,
-                              ));
-                        },
-                      ),
+                      attendanceController.attendlist.isEmpty
+                          ? NoDataWidget()
+                          : ListView.builder(
+                              itemCount: attendanceController.attendlist.length,
+                              shrinkWrap: true,
+                              physics: BouncingScrollPhysics(),
+                              itemBuilder: (context, i) {
+                                return ItemMonthlySale(
+                                    status: attendanceController
+                                        .attendlist[i].status,
+                                    date: DateFormat('dd MMM yyyy').format(
+                                      attendanceController
+                                          .attendlist[i].attendanceDate,
+                                    ));
+                              },
+                            ),
                     ],
                   ),
                 ))));
