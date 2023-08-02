@@ -63,7 +63,7 @@ class AttendanceController extends GetxController {
     return null;
   }
 
-  getattendence() async {
+  getattendence(DateTime? month) async {
     try {
       isLoading(true);
       var token = await getSavedObject("token");
@@ -71,7 +71,7 @@ class AttendanceController extends GetxController {
       Dio dio = Dio();
       var body = {
         "filters":
-            '{"month":"${DateFormat("MMMM").format(startdateformat!)}","year":"${DateFormat("yyyy").format(startdateformat!)}"}'
+            '{"month":"${DateFormat("MMMM").format(month!)}","year":"${DateFormat("yyyy").format(month)}"}'
         //     '[["attendance_date","between",["${startdate}" ,"${endDate}"]]]',
         // "fields": '["name", "attendance_date", "status"]',
         // "limit_page_length": 50,

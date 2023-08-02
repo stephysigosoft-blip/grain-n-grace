@@ -340,7 +340,7 @@ class _LeaveState extends State<Leave> {
                                               .onUserInteraction,
                                           validator: (value) {
                                             if (value == null) {
-                                              return "Please select a item Name";
+                                              return "Please select a Leave Type";
                                             }
                                             return null;
                                           },
