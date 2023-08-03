@@ -118,7 +118,17 @@ class PrimaryCustomerController extends GetxController {
       if (route == '') {
         showToast("Please enter your route");
       } else {
-        fileUpload();
+        if(profilepic==null){
+          if (data == null) {
+            //from new primary customer
+            createPrimaryCustomerAPI();
+          } else {
+            //edit customer
+            editPrimaryCustomerAPI();
+          }
+        }else {
+          fileUpload();
+        }
       }
     } else {
       if (!RegExp(
@@ -128,7 +138,17 @@ class PrimaryCustomerController extends GetxController {
       } else if (route == '') {
         showToast("Please enter your route");
       } else {
-        fileUpload();
+        if(profilepic==null){
+          if (data == null) {
+            //from new primary customer
+            createPrimaryCustomerAPI();
+          } else {
+            //edit customer
+            editPrimaryCustomerAPI();
+          }
+        }else {
+          fileUpload();
+        }
       }
     }
   }
@@ -171,7 +191,8 @@ class PrimaryCustomerController extends GetxController {
       if (response.statusCode == 200) {
         filemodel.FileModel requests = filemodel.FileModel.fromJson(response.data);
         image_url = requests.message.fileUrl.toString();
-        print(image_url);
+        print(image_url.toString());
+        Get.back();
         if (data == null) {
           //from new primary customer
           createPrimaryCustomerAPI();
@@ -329,19 +350,19 @@ class PrimaryCustomerController extends GetxController {
   }
 
   createPrimaryCustomerAPI() async {
-    // showDialog(
-    //     context: Get.context!,
-    //     builder: (context) {
-    //       return Center(
-    //           child: Container(
-    //               decoration: BoxDecoration(
-    //                   color: Colors.white, shape: BoxShape.circle),
-    //               alignment: Alignment.center,
-    //               padding: EdgeInsets.all(10),
-    //               width: 50,
-    //               height: 50,
-    //               child: CircularProgressIndicator()));
-    //     });
+    showDialog(
+        context: Get.context!,
+        builder: (context) {
+          return Center(
+              child: Container(
+                  decoration: BoxDecoration(
+                      color: Colors.white, shape: BoxShape.circle),
+                  alignment: Alignment.center,
+                  padding: EdgeInsets.all(10),
+                  width: 50,
+                  height: 50,
+                  child: CircularProgressIndicator()));
+        });
     try {
       isLoading(false);
       update();
@@ -359,7 +380,7 @@ class PrimaryCustomerController extends GetxController {
         "email_id": emailIdController.text.trim().toString(),
         "mobile_no": mobileController.text.trim().toString(),
         "route": route.toString(),
-        "upload_photo": image_url,
+        "upload_photo": image_url.toString(),
         "country":"India"
       };
        print(body);
@@ -429,19 +450,19 @@ class PrimaryCustomerController extends GetxController {
   }
 
   editPrimaryCustomerAPI() async {
-    // showDialog(
-    //     context: Get.context!,
-    //     builder: (context) {
-    //       return Center(
-    //           child: Container(
-    //               decoration: BoxDecoration(
-    //                   color: Colors.white, shape: BoxShape.circle),
-    //               alignment: Alignment.center,
-    //               padding: EdgeInsets.all(10),
-    //               width: 50,
-    //               height: 50,
-    //               child: CircularProgressIndicator()));
-    //     });
+    showDialog(
+        context: Get.context!,
+        builder: (context) {
+          return Center(
+              child: Container(
+                  decoration: BoxDecoration(
+                      color: Colors.white, shape: BoxShape.circle),
+                  alignment: Alignment.center,
+                  padding: EdgeInsets.all(10),
+                  width: 50,
+                  height: 50,
+                  child: CircularProgressIndicator()));
+        });
     try {
       isLoading(false);
       update();
@@ -459,7 +480,7 @@ class PrimaryCustomerController extends GetxController {
         "email_id": emailIdController.text.trim().toString(),
         "mobile_no": mobileController.text.trim().toString(),
         "route": route.toString(),
-        "upload_photo": image_url,
+        "upload_photo": image_url.toString(),
         "country":"India"
       };
 
