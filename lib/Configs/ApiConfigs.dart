@@ -125,4 +125,6 @@ class ApiEndPoints {
   static String leavetype = "resource/Leave Type";
   static String viewDailyConsolidation = "method/view_daily_consolidation";
   static String uploadFile = "method/upload_file";
+  static String getModes = "resource/Expense Claim Type";
+  static String createExpenseReimbursement = "resource/Expense Claim";
 }

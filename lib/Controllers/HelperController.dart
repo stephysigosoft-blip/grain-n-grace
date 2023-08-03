@@ -102,7 +102,7 @@ class HelperContrller extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
         "fields": '["customer_name"]',
-        "limit_page_length": "500"
+        "limit_page_length": "10000"
       });
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
@@ -212,6 +212,28 @@ class HelperContrller extends GetxController {
             .toList();
       }
       return customerList;
+    } catch (error) {
+      showErrorMessage(error);
+      rethrow;
+    }
+  }
+
+  Future<List<String>> getModes() async {
+    List<String> modesList = [];
+    try {
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.getModes;
+      Dio dio = Dio();
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url, queryParameters: {
+        "limit_page_length": "500"
+      });
+      List<dynamic> jsonData = response.data['data'];
+      if (response.statusCode == 200) {
+        modesList.clear();
+        jsonData.map((e) => modesList.add(e['name'])).toList();
+      }
+      return modesList;
     } catch (error) {
       showErrorMessage(error);
       rethrow;
