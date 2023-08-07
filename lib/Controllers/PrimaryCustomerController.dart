@@ -467,6 +467,7 @@ class PrimaryCustomerController extends GetxController {
       isLoading(false);
       update();
       var body = {
+        "name": data?.name,
         "customer_name": nameController.text.trim().toString(),
         "customer_group": customer_group.toString(),
         "territory": territory.toString(),
@@ -483,10 +484,10 @@ class PrimaryCustomerController extends GetxController {
         "upload_photo": image_url.toString(),
         "country":"India"
       };
-
       print("edit data: "+body.toString());
       var token = await getSavedObject("token") ?? "";
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.editPrimaryCustomers+"/"+data?.name;
+      // var url = ApiConfigs.BASE_URL + ApiEndPoints.editPrimaryCustomers+"/"+data?.name;
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.editPrimaryCustomers;
       print(url);
       Dio dio = new Dio();
       dio.options.headers["Authorization"] = "$token";

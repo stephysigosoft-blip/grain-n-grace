@@ -358,7 +358,7 @@ class SecondaryCustomerController extends GetxController {
       };
 
       var token = await getSavedObject("token") ?? "";
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.editPrimaryCustomers+"/"+data!.name.toString();
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.editSecondaryCustomers+"/"+data!.name.toString();
       print(url);
       Dio dio = new Dio();
       dio.options.headers["Authorization"] = "$token";
