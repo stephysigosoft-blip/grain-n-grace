@@ -60,6 +60,9 @@ class SalesOrderController extends GetxController {
   int startCount = 0;
   var loadMore = false.obs;
 
+  List<ItemData> itemNameType = [];
+  List<ItemData> itemCodeType = [];
+
   @override
   void dispose() {
     dateController.dispose();
@@ -143,7 +146,7 @@ class SalesOrderController extends GetxController {
         schemeController.clear();
         // NewSalesOrder requests = NewSalesOrder.fromJson(response.data);
         print(response.data);
-        showToast("Primary sales order added");
+        showToast("Primary sales order created");
         Get.back();
       }
     } catch (error) {
@@ -258,9 +261,10 @@ class SalesOrderController extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
         "filters":
-            '{"item_code": "$itemCode","limit":$itemCount,"start":$startCount}'
+            '{"item_name": "$itemName","limit":$itemCount,"start":$startCount}'
       });
       if (response.statusCode == 200) {
+        print(response.data);
         LiveStocksModel result = LiveStocksModel.fromJson(response.data);
         return result.message;
       }
@@ -311,10 +315,12 @@ class SalesOrderController extends GetxController {
       var response = await dio.post(url, data: body);
       print(response.data);
       if (response.statusCode == 200) {
+        print(response.data);
         taxController.clear();
         dateController.clear();
         finalAmountController.clear();
         schemeController.clear();
+        showToast("Secondary sales order created");
         // NewSalesOrder requests = NewSalesOrder.fromJson(response.data);
         Get.back();
       }

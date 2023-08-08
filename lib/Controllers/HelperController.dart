@@ -218,6 +218,34 @@ class HelperContrller extends GetxController {
     }
   }
 
+  Future<List<ItemData>> itemNameAndCode() async {
+    List<ItemData> items = [];
+    try {
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.getItem;
+      print(url);
+      Dio dio = Dio();
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url, queryParameters: {
+        "fields": '["item_code","item_name"]',
+        "limit_page_length": "10000"
+      });
+      print(url);
+      List<dynamic> jsonData = response.data['data'];
+      if (response.statusCode == 200) {
+        items.clear();
+        jsonData
+            .map((e) => items.add(
+                ItemData(itemCode: e['item_code'], itemName: e['item_name'])))
+            .toList();
+      }
+      return items;
+    } catch (error) {
+      showErrorMessage(error);
+      rethrow;
+    }
+  }
+
   Future<List<String>> getModes() async {
     List<String> modesList = [];
     try {
@@ -225,9 +253,8 @@ class HelperContrller extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getModes;
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
-      var response = await dio.get(url, queryParameters: {
-        "limit_page_length": "500"
-      });
+      var response =
+          await dio.get(url, queryParameters: {"limit_page_length": "500"});
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
         modesList.clear();
@@ -246,4 +273,13 @@ class Customer {
   final String customerName;
 
   Customer({required this.customerId, required this.customerName});
+}
+
+class ItemData {
+  final String itemName;
+  final String itemCode;
+  ItemData({
+    required this.itemName,
+    required this.itemCode,
+  });
 }

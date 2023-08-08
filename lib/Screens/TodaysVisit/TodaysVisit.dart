@@ -92,227 +92,171 @@ class _TodaysVisitState extends State<TodaysVisit> {
                     .then((value) => state
                         .controller?.secondaryCustomerIdAndName
                         .addAll(value));
+                state.controller?.update();
               },
               builder: (controller) {
-                return SizedBox(
-                  width: MediaQuery.of(context).size.width,
-                  height: MediaQuery.of(context).size.height,
-                  child: SingleChildScrollView(
-                    child: Form(
-                      key: formKey,
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          SizedBox(
-                            height: 15,
-                          ),
-                          Container(
-                            margin: EdgeInsets.symmetric(horizontal: 15),
-                            width: MediaQuery.of(context).size.width,
-                            decoration: BoxDecoration(
-                                color: Color(0xffD9D9D9),
-                                borderRadius: BorderRadius.circular(100),
-                                border: Border.all(
-                                  color: Colors.grey.shade400,
-                                )),
-                            child: Padding(
-                              padding: const EdgeInsets.only(left: 20),
-                              child: TextFormField(
-                                readOnly: true,
-                                initialValue: DateFormat('dd MMM yyyy')
-                                    .format(DateTime.now()),
-                                decoration: InputDecoration(
-                                    border: InputBorder.none,
-                                    hintText: "Today’s Date",
-                                    hintStyle: TextStyle(
-                                      fontFamily: "Poppins-Regular",
-                                      fontSize: 14,
-                                    )),
-                              ),
-                            ),
-                          ),
-                          SizedBox(
-                            height: 10,
-                          ),
-                          Container(
-                            margin: EdgeInsets.only(
-                                left: 35, right: 10, top: 0, bottom: 0),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceAround,
+                return controller.secondaryCustomerIdAndName.isEmpty ||
+                        controller.routeList.isEmpty ||
+                        controller.customerIdAndName.isEmpty
+                    ? Center(
+                        child: CircularProgressIndicator(),
+                      )
+                    : SizedBox(
+                        width: MediaQuery.of(context).size.width,
+                        height: MediaQuery.of(context).size.height,
+                        child: SingleChildScrollView(
+                          child: Form(
+                            key: formKey,
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
                               children: [
-                                Expanded(
-                                  child: Row(children: [
-                                    Text(
-                                      "Single",
-                                      style: TextStyle(
-                                        fontFamily: "Poppins-Regular",
-                                        fontSize: 14,
-                                      ),
-                                    ),
-                                    Checkbox(
-                                        value: controller.single.value,
-                                        onChanged: (value) {
-                                          controller.single.value = value!;
-                                          controller.update();
-                                        })
-                                  ]),
-                                ),
-                                Expanded(
-                                  child: Row(children: [
-                                    Text(
-                                      "Joint",
-                                      style: TextStyle(
-                                        fontFamily: "Poppins-Regular",
-                                        fontSize: 14,
-                                      ),
-                                    ),
-                                    Checkbox(
-                                        value: controller.joint.value,
-                                        onChanged: (value) {
-                                          controller.joint.value = value!;
-                                          controller.update();
-                                        })
-                                  ]),
-                                ),
                                 SizedBox(
-                                  width: 165,
+                                  height: 15,
+                                ),
+                                Container(
+                                  margin: EdgeInsets.symmetric(horizontal: 15),
+                                  width: MediaQuery.of(context).size.width,
+                                  decoration: BoxDecoration(
+                                      color: Color(0xffD9D9D9),
+                                      borderRadius: BorderRadius.circular(100),
+                                      border: Border.all(
+                                        color: Colors.grey.shade400,
+                                      )),
                                   child: Padding(
-                                    padding: const EdgeInsets.only(left: 15),
+                                    padding: const EdgeInsets.only(left: 20),
                                     child: TextFormField(
-                                      readOnly:
-                                          controller.joint.value ? false : true,
-                                      validator: (value) {
-                                        if (value!.isEmpty &&
-                                            controller.joint.value) {
-                                          return "Enter a value";
-                                        }
-                                        return null;
-                                      },
-                                      controller: controller.toWhomController,
+                                      readOnly: true,
+                                      initialValue: DateFormat('dd MMM yyyy')
+                                          .format(DateTime.now()),
                                       decoration: InputDecoration(
-                                          contentPadding: EdgeInsets.symmetric(
-                                              vertical: 10, horizontal: 10),
-                                          fillColor: controller.joint.value
-                                              ? Colors.white
-                                              : Colors.grey.shade300,
-                                          filled: true,
-                                          border: OutlineInputBorder(
-                                              borderSide: BorderSide(
-                                                  color: Colors.grey.shade300,
-                                                  width: 1),
-                                              borderRadius:
-                                                  BorderRadius.circular(100)),
-                                          errorBorder: OutlineInputBorder(
-                                              borderSide: BorderSide(
-                                                  color: Colors.grey.shade300,
-                                                  width: 1),
-                                              borderRadius:
-                                                  BorderRadius.circular(100)),
-                                          focusedErrorBorder: OutlineInputBorder(
-                                              borderSide: BorderSide(
-                                                  color: Colors.grey.shade300,
-                                                  width: 1),
-                                              borderRadius:
-                                                  BorderRadius.circular(100)),
-                                          enabledBorder: OutlineInputBorder(
-                                              borderSide: BorderSide(
-                                                  color: Colors.grey.shade300,
-                                                  width: 1),
-                                              borderRadius:
-                                                  BorderRadius.circular(100)),
-                                          focusedBorder: OutlineInputBorder(
-                                              borderSide: BorderSide(
-                                                  color: Colors.grey.shade300,
-                                                  width: 1),
-                                              borderRadius:
-                                                  BorderRadius.circular(100)),
-                                          hintText: "With Whom",
+                                          border: InputBorder.none,
+                                          hintText: "Today’s Date",
                                           hintStyle: TextStyle(
-                                            color: Colors.grey.shade900,
                                             fontFamily: "Poppins-Regular",
                                             fontSize: 14,
                                           )),
                                     ),
                                   ),
                                 ),
-                              ],
-                            ),
-                          ),
-                          SizedBox(
-                            height: 10,
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 15),
-                            child: DropdownSearch<String>(
-                              popupProps: const PopupProps.menu(
-                                showSearchBox: true,
-                              ),
-                              items: controller.routeList,
-                              dropdownDecoratorProps: DropDownDecoratorProps(
-                                dropdownSearchDecoration: InputDecoration(
-                                    fillColor: Colors.white,
-                                    filled: true,
-                                    border: OutlineInputBorder(
-                                        borderRadius: const BorderRadius.all(
-                                            Radius.circular(80)),
-                                        borderSide: BorderSide(
-                                            color: Colors.grey.shade300)),
-                                    focusedBorder: OutlineInputBorder(
-                                        borderRadius: const BorderRadius.all(
-                                            Radius.circular(80)),
-                                        borderSide: BorderSide(
-                                            color: Colors.grey.shade300)),
-                                    errorBorder: OutlineInputBorder(
-                                        borderRadius: const BorderRadius.all(
-                                            Radius.circular(80)),
-                                        borderSide: BorderSide(
-                                            color: Colors.grey.shade300)),
-                                    focusedErrorBorder: OutlineInputBorder(
-                                        borderRadius: const BorderRadius.all(Radius.circular(80)),
-                                        borderSide: BorderSide(color: Colors.grey.shade300)),
-                                    enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
-                                    hintText: Strings.route,
-                                    floatingLabelBehavior: FloatingLabelBehavior.never,
-                                    hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
-                                    contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
-                              ),
-                              dropdownButtonProps: DropdownButtonProps(
-                                icon: Image.asset(
-                                  'lib/Assets/Images/upanddownarrow.png',
-                                  height: 14,
-                                  width: 14,
-                                  color: Colors.grey.shade900,
+                                SizedBox(
+                                  height: 10,
                                 ),
-                              ),
-                              onChanged: (String? value) {
-                                controller.route = value!;
-                              },
-                              validator: (value) {
-                                if (value == null) {
-                                  return "Select a route";
-                                }
-                                return null;
-                              },
-                              selectedItem: controller.route.isEmpty
-                                  ? null
-                                  : controller.route,
-                            ),
-                          ),
-                          SizedBox(height: 10),
-                          Form(
-                            key: visitKey,
-                            child: Column(
-                              children: [
+                                Container(
+                                  margin: EdgeInsets.only(
+                                      left: 35, right: 10, top: 0, bottom: 0),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceAround,
+                                    children: [
+                                      Expanded(
+                                        child: Row(children: [
+                                          Text(
+                                            "Single",
+                                            style: TextStyle(
+                                              fontFamily: "Poppins-Regular",
+                                              fontSize: 14,
+                                            ),
+                                          ),
+                                          Checkbox(
+                                              value: controller.single.value,
+                                              onChanged: (value) {
+                                                controller.single.value =
+                                                    value!;
+                                                controller.update();
+                                              })
+                                        ]),
+                                      ),
+                                      Expanded(
+                                        child: Row(children: [
+                                          Text(
+                                            "Joint",
+                                            style: TextStyle(
+                                              fontFamily: "Poppins-Regular",
+                                              fontSize: 14,
+                                            ),
+                                          ),
+                                          Checkbox(
+                                              value: controller.joint.value,
+                                              onChanged: (value) {
+                                                controller.joint.value = value!;
+                                                controller.update();
+                                              })
+                                        ]),
+                                      ),
+                                      SizedBox(
+                                        width: 165,
+                                        child: Padding(
+                                          padding:
+                                              const EdgeInsets.only(left: 15),
+                                          child: TextFormField(
+                                            readOnly: controller.joint.value
+                                                ? false
+                                                : true,
+                                            validator: (value) {
+                                              if (value!.isEmpty &&
+                                                  controller.joint.value) {
+                                                return "Enter a value";
+                                              }
+                                              return null;
+                                            },
+                                            controller:
+                                                controller.toWhomController,
+                                            decoration: InputDecoration(
+                                                contentPadding:
+                                                    EdgeInsets.symmetric(
+                                                        vertical: 10,
+                                                        horizontal: 10),
+                                                fillColor: controller.joint.value
+                                                    ? Colors.white
+                                                    : Colors.grey.shade300,
+                                                filled: true,
+                                                border: OutlineInputBorder(
+                                                    borderSide: BorderSide(
+                                                        color: Colors
+                                                            .grey.shade300,
+                                                        width: 1),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            100)),
+                                                errorBorder: OutlineInputBorder(
+                                                    borderSide: BorderSide(
+                                                        color: Colors
+                                                            .grey.shade300,
+                                                        width: 1),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            100)),
+                                                focusedErrorBorder: OutlineInputBorder(
+                                                    borderSide: BorderSide(
+                                                        color: Colors
+                                                            .grey.shade300,
+                                                        width: 1),
+                                                    borderRadius: BorderRadius.circular(100)),
+                                                enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: Colors.grey.shade300, width: 1), borderRadius: BorderRadius.circular(100)),
+                                                focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: Colors.grey.shade300, width: 1), borderRadius: BorderRadius.circular(100)),
+                                                hintText: "With Whom",
+                                                hintStyle: TextStyle(
+                                                  color: Colors.grey.shade900,
+                                                  fontFamily: "Poppins-Regular",
+                                                  fontSize: 14,
+                                                )),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
                                 Padding(
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 15),
-                                  child: DropdownSearch<Customer>(
+                                  child: DropdownSearch<String>(
                                     popupProps: const PopupProps.menu(
                                       showSearchBox: true,
                                     ),
-                                    itemAsString: (Customer item) =>
-                                        item.customerName,
-                                    items: controller.customerIdAndName,
+                                    items: controller.routeList,
                                     dropdownDecoratorProps:
                                         DropDownDecoratorProps(
                                       dropdownSearchDecoration: InputDecoration(
@@ -336,7 +280,7 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                                   color: Colors.grey.shade300)),
                                           focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                           enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
-                                          hintText: Strings.primarycustomers,
+                                          hintText: Strings.route,
                                           floatingLabelBehavior: FloatingLabelBehavior.never,
                                           hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                                           contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
@@ -349,336 +293,421 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                         color: Colors.grey.shade900,
                                       ),
                                     ),
-                                    onChanged: (Customer? value) {
-                                      controller.primaryCustomer =
-                                          value?.customerId ?? "";
-                                      customer = value;
-                                      print(controller.primaryCustomer);
+                                    onChanged: (String? value) {
+                                      controller.route = value!;
                                     },
                                     validator: (value) {
                                       if (value == null) {
-                                        return "Select Primary customer";
+                                        return "Select a route";
                                       }
                                       return null;
                                     },
-                                    selectedItem: customer,
+                                    selectedItem: controller.route.isEmpty
+                                        ? null
+                                        : controller.route,
                                   ),
                                 ),
                                 SizedBox(height: 10),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 15),
-                                  child: DropdownSearch<Customer>(
-                                    popupProps: const PopupProps.menu(
-                                      showSearchBox: true,
-                                    ),
-                                    itemAsString: (Customer item) =>
-                                        item.customerName,
-                                    items:
-                                        controller.secondaryCustomerIdAndName,
-                                    dropdownDecoratorProps:
-                                        DropDownDecoratorProps(
-                                      dropdownSearchDecoration: InputDecoration(
-                                          fillColor: Colors.white,
-                                          filled: true,
-                                          border: OutlineInputBorder(
-                                              borderRadius: const BorderRadius.all(
-                                                  Radius.circular(80)),
-                                              borderSide: BorderSide(
-                                                  color: Colors.grey.shade300)),
-                                          focusedBorder: OutlineInputBorder(
-                                              borderRadius: const BorderRadius.all(
-                                                  Radius.circular(80)),
-                                              borderSide: BorderSide(
-                                                  color: Colors.grey.shade300)),
-                                          errorBorder: OutlineInputBorder(
+                                Form(
+                                  key: visitKey,
+                                  child: Column(
+                                    children: [
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 15),
+                                        child: DropdownSearch<Customer>(
+                                          popupProps: const PopupProps.menu(
+                                            showSearchBox: true,
+                                          ),
+                                          itemAsString: (Customer item) =>
+                                              item.customerName,
+                                          items: controller.customerIdAndName,
+                                          dropdownDecoratorProps:
+                                              DropDownDecoratorProps(
+                                            dropdownSearchDecoration: InputDecoration(
+                                                fillColor: Colors.white,
+                                                filled: true,
+                                                border: OutlineInputBorder(
+                                                    borderRadius: const BorderRadius.all(
+                                                        Radius.circular(80)),
+                                                    borderSide: BorderSide(
+                                                        color: Colors
+                                                            .grey.shade300)),
+                                                focusedBorder: OutlineInputBorder(
+                                                    borderRadius: const BorderRadius.all(
+                                                        Radius.circular(80)),
+                                                    borderSide: BorderSide(
+                                                        color: Colors
+                                                            .grey.shade300)),
+                                                errorBorder: OutlineInputBorder(
+                                                    borderRadius:
+                                                        const BorderRadius.all(Radius.circular(80)),
+                                                    borderSide: BorderSide(color: Colors.grey.shade300)),
+                                                focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                                enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                                hintText: Strings.primarycustomers,
+                                                floatingLabelBehavior: FloatingLabelBehavior.never,
+                                                hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
+                                                contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
+                                          ),
+                                          dropdownButtonProps:
+                                              DropdownButtonProps(
+                                            icon: Image.asset(
+                                              'lib/Assets/Images/upanddownarrow.png',
+                                              height: 14,
+                                              width: 14,
+                                              color: Colors.grey.shade900,
+                                            ),
+                                          ),
+                                          onChanged: (Customer? value) {
+                                            controller.primaryCustomer =
+                                                value?.customerId ?? "";
+                                            customer = value;
+                                            print(controller.primaryCustomer);
+                                          },
+                                          validator: (value) {
+                                            if (value == null) {
+                                              return "Select Primary customer";
+                                            }
+                                            return null;
+                                          },
+                                          selectedItem: customer,
+                                        ),
+                                      ),
+                                      SizedBox(height: 10),
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 15),
+                                        child: DropdownSearch<Customer>(
+                                          popupProps: const PopupProps.menu(
+                                            showSearchBox: true,
+                                          ),
+                                          itemAsString: (Customer item) =>
+                                              item.customerName,
+                                          items: controller
+                                              .secondaryCustomerIdAndName,
+                                          dropdownDecoratorProps:
+                                              DropDownDecoratorProps(
+                                            dropdownSearchDecoration: InputDecoration(
+                                                fillColor: Colors.white,
+                                                filled: true,
+                                                border: OutlineInputBorder(
+                                                    borderRadius: const BorderRadius.all(
+                                                        Radius.circular(80)),
+                                                    borderSide: BorderSide(
+                                                        color: Colors
+                                                            .grey.shade300)),
+                                                focusedBorder: OutlineInputBorder(
+                                                    borderRadius: const BorderRadius.all(
+                                                        Radius.circular(80)),
+                                                    borderSide: BorderSide(
+                                                        color: Colors
+                                                            .grey.shade300)),
+                                                errorBorder: OutlineInputBorder(
+                                                    borderRadius:
+                                                        const BorderRadius.all(Radius.circular(80)),
+                                                    borderSide: BorderSide(color: Colors.grey.shade300)),
+                                                focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                                enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                                hintText: Strings.secondarycustomers,
+                                                floatingLabelBehavior: FloatingLabelBehavior.never,
+                                                hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
+                                                contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
+                                          ),
+                                          validator: (value) {
+                                            if (value == null) {
+                                              return "Select secondary customer";
+                                            }
+                                            return null;
+                                          },
+                                          dropdownButtonProps:
+                                              DropdownButtonProps(
+                                            icon: Image.asset(
+                                              'lib/Assets/Images/upanddownarrow.png',
+                                              height: 14,
+                                              width: 14,
+                                              color: Colors.grey.shade900,
+                                            ),
+                                          ),
+                                          onChanged: (Customer? value) {
+                                            controller.secondaryCustomer =
+                                                value?.customerId ?? "";
+                                            secondaryCustomer = value;
+                                            print(controller.secondaryCustomer);
+                                          },
+                                          selectedItem: secondaryCustomer,
+                                        ),
+                                      ),
+                                      SizedBox(
+                                        height: 10,
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                            left: 15, right: 15),
+                                        child: TextFormField(
+                                          onTap: () async {
+                                            controller.startTime =
+                                                await controller
+                                                    .selectTime(context);
+                                            controller
+                                                    .startTimeController.text =
+                                                controller.startTime!
+                                                    .format(context);
+                                          },
+                                          validator: (value) {
+                                            if (value!.isEmpty) {
+                                              return "Select start time";
+                                            }
+                                            return null;
+                                          },
+                                          readOnly: true,
+                                          controller:
+                                              controller.startTimeController,
+                                          decoration: InputDecoration(
+                                              fillColor: Colors.white,
+                                              filled: true,
+                                              focusedBorder: OutlineInputBorder(
+                                                  borderSide: BorderSide(
+                                                      color:
+                                                          Colors.grey.shade300,
+                                                      width: 1),
+                                                  borderRadius: BorderRadius.circular(
+                                                      100)),
+                                              errorBorder: OutlineInputBorder(
+                                                  borderSide: BorderSide(
+                                                      color:
+                                                          Colors.grey.shade300,
+                                                      width: 1),
+                                                  borderRadius: BorderRadius.circular(
+                                                      100)),
+                                              focusedErrorBorder: OutlineInputBorder(
+                                                  borderSide: BorderSide(
+                                                      color:
+                                                          Colors.grey.shade300,
+                                                      width: 1),
+                                                  borderRadius: BorderRadius.circular(
+                                                      100)),
+                                              enabledBorder: OutlineInputBorder(
+                                                  borderSide: BorderSide(
+                                                      color:
+                                                          Colors.grey.shade300,
+                                                      width: 1),
+                                                  borderRadius: BorderRadius.circular(
+                                                      100)),
+                                              contentPadding: EdgeInsets.symmetric(
+                                                  vertical: 10, horizontal: 15),
+                                              hintStyle: TextStyle(color: Colors.grey.shade800, fontSize: 14),
+                                              hintText: "Start Time",
+                                              border: InputBorder.none,
+                                              suffixIcon: ImageIcon(
+                                                AssetImage(
+                                                  "lib/Assets/Images/clock.png",
+                                                ),
+                                                color: Colors.grey.shade900,
+                                              )),
+                                        ),
+                                      ),
+                                      SizedBox(
+                                        height: 10,
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                            left: 15, right: 15),
+                                        child: TextFormField(
+                                          onTap: () async {
+                                            controller.endTime =
+                                                await controller
+                                                    .selectTime(context);
+                                            controller.endTimeController.text =
+                                                controller.endTime!
+                                                    .format(context);
+                                          },
+                                          readOnly: true,
+                                          controller:
+                                              controller.endTimeController,
+                                          validator: (value) {
+                                            if (value!.isEmpty) {
+                                              return "Select End time";
+                                            }
+                                            return null;
+                                          },
+                                          decoration: InputDecoration(
+                                              fillColor: Colors.white,
+                                              filled: true,
+                                              hintText: "End Time",
+                                              focusedBorder: OutlineInputBorder(
+                                                  borderSide: BorderSide(
+                                                      color:
+                                                          Colors.grey.shade300,
+                                                      width: 1),
+                                                  borderRadius: BorderRadius.circular(
+                                                      100)),
+                                              errorBorder: OutlineInputBorder(
+                                                  borderSide: BorderSide(
+                                                      color:
+                                                          Colors.grey.shade300,
+                                                      width: 1),
+                                                  borderRadius: BorderRadius.circular(
+                                                      100)),
+                                              focusedErrorBorder: OutlineInputBorder(
+                                                  borderSide: BorderSide(
+                                                      color:
+                                                          Colors.grey.shade300,
+                                                      width: 1),
+                                                  borderRadius: BorderRadius.circular(
+                                                      100)),
+                                              enabledBorder: OutlineInputBorder(
+                                                  borderSide: BorderSide(
+                                                      color:
+                                                          Colors.grey.shade300,
+                                                      width: 1),
+                                                  borderRadius: BorderRadius.circular(
+                                                      100)),
+                                              contentPadding: EdgeInsets.symmetric(
+                                                  vertical: 10, horizontal: 15),
+                                              hintStyle: TextStyle(color: Colors.grey.shade800, fontSize: 14),
+                                              border: InputBorder.none,
+                                              suffixIcon: ImageIcon(
+                                                AssetImage(
+                                                  "lib/Assets/Images/clock.png",
+                                                ),
+                                                color: Colors.grey.shade900,
+                                              )),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                Container(
+                                  margin: EdgeInsets.symmetric(horizontal: 15),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.end,
+                                    children: [
+                                      InkWell(
+                                          onTap: () {
+                                            if (visitKey.currentState!
+                                                .validate()) {
+                                              Map<String, dynamic> data = {
+                                                "customer":
+                                                    controller.primaryCustomer,
+                                                "end_customer": controller
+                                                    .secondaryCustomer,
+                                                "start_time": DateFormat(
+                                                        "yyyy-MM-dd hh:mm:ss")
+                                                    .format(DateTime.parse(
+                                                        '${DateFormat('yyyy-MM-dd').format(DateTime.now())} ${controller.startTime!.hour < 10 ? "0${controller.startTime!.hour}" : controller.startTime!.hour}:${controller.startTime!.minute < 10 ? "0${controller.startTime!.minute}" : controller.startTime!.minute}:10.141024')),
+                                                "end_time": DateFormat(
+                                                        "yyyy-MM-dd hh:mm:ss")
+                                                    .format(DateTime.parse(
+                                                        '${DateFormat('yyyy-MM-dd').format(DateTime.now())} ${controller.endTime!.hour < 10 ? "0${controller.endTime!.hour}" : controller.endTime!.hour}:${controller.endTime!.minute < 10 ? "0${controller.endTime!.minute}" : controller.endTime!.minute}:10.141024'))
+                                              };
+                                              controller
+                                                  .addDataToTodaysVisitList(
+                                                      data);
+                                              customer = null;
+                                              secondaryCustomer = null;
+                                              setState(() {});
+                                              print(customer?.customerName);
+                                            }
+                                          },
+                                          overlayColor:
+                                              MaterialStateProperty.all(
+                                                  Colors.grey),
+                                          child: Container(
+                                            width: 175,
+                                            height: 40,
+                                            decoration: BoxDecoration(
                                               borderRadius:
-                                                  const BorderRadius.all(
-                                                      Radius.circular(80)),
-                                              borderSide: BorderSide(
-                                                  color: Colors.grey.shade300)),
-                                          focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
-                                          enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
-                                          hintText: Strings.secondarycustomers,
-                                          floatingLabelBehavior: FloatingLabelBehavior.never,
-                                          hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
-                                          contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
-                                    ),
-                                    validator: (value) {
-                                      if (value == null) {
-                                        return "Select secondary customer";
-                                      }
-                                      return null;
-                                    },
-                                    dropdownButtonProps: DropdownButtonProps(
-                                      icon: Image.asset(
-                                        'lib/Assets/Images/upanddownarrow.png',
-                                        height: 14,
-                                        width: 14,
-                                        color: Colors.grey.shade900,
-                                      ),
-                                    ),
-                                    onChanged: (Customer? value) {
-                                      controller.secondaryCustomer =
-                                          value?.customerId ?? "";
-                                      secondaryCustomer = value;
-                                      print(controller.secondaryCustomer);
-                                    },
-                                    selectedItem: secondaryCustomer ??
-                                        dummysecondaryCustomer,
+                                                  BorderRadius.circular(100),
+                                              color: Color(0xff554625),
+                                            ),
+                                            child: Center(
+                                                child: Text(
+                                              "ADD NEW VISIT",
+                                              style: TextStyle(
+                                                  fontFamily: "Poppins-Regular",
+                                                  color: Colors.white,
+                                                  fontWeight: FontWeight.bold),
+                                            )),
+                                          ))
+                                    ],
                                   ),
                                 ),
                                 SizedBox(
-                                  height: 10,
+                                  height: 40,
                                 ),
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      left: 15, right: 15),
-                                  child: TextFormField(
-                                    onTap: () async {
-                                      controller.startTime =
-                                          await controller.selectTime(context);
-                                      controller.startTimeController.text =
-                                          controller.startTime!.format(context);
-                                    },
-                                    validator: (value) {
-                                      if (value!.isEmpty) {
-                                        return "Select start time";
-                                      }
-                                      return null;
-                                    },
-                                    readOnly: true,
-                                    controller: controller.startTimeController,
-                                    decoration: InputDecoration(
-                                        fillColor: Colors.white,
-                                        filled: true,
-                                        focusedBorder: OutlineInputBorder(
-                                            borderSide: BorderSide(
-                                                color: Colors.grey.shade300,
-                                                width: 1),
-                                            borderRadius:
-                                                BorderRadius.circular(100)),
-                                        errorBorder: OutlineInputBorder(
-                                            borderSide: BorderSide(
-                                                color: Colors.grey.shade300,
-                                                width: 1),
-                                            borderRadius:
-                                                BorderRadius.circular(100)),
-                                        focusedErrorBorder: OutlineInputBorder(
-                                            borderSide: BorderSide(
-                                                color: Colors.grey.shade300,
-                                                width: 1),
-                                            borderRadius:
-                                                BorderRadius.circular(100)),
-                                        enabledBorder: OutlineInputBorder(
-                                            borderSide: BorderSide(
-                                                color: Colors.grey.shade300,
-                                                width: 1),
-                                            borderRadius:
-                                                BorderRadius.circular(100)),
-                                        contentPadding: EdgeInsets.symmetric(
-                                            vertical: 10, horizontal: 15),
-                                        hintStyle: TextStyle(
-                                            color: Colors.grey.shade800,
-                                            fontSize: 14),
-                                        hintText: "Start Time",
-                                        border: InputBorder.none,
-                                        suffixIcon: ImageIcon(
-                                          AssetImage(
-                                            "lib/Assets/Images/clock.png",
-                                          ),
-                                          color: Colors.grey.shade900,
-                                        )),
-                                  ),
-                                ),
-                                SizedBox(
-                                  height: 10,
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      left: 15, right: 15),
-                                  child: TextFormField(
-                                    onTap: () async {
-                                      controller.endTime =
-                                          await controller.selectTime(context);
-                                      controller.endTimeController.text =
-                                          controller.endTime!.format(context);
-                                    },
-                                    readOnly: true,
-                                    controller: controller.endTimeController,
-                                    validator: (value) {
-                                      if (value!.isEmpty) {
-                                        return "Select End time";
-                                      }
-                                      return null;
-                                    },
-                                    decoration: InputDecoration(
-                                        fillColor: Colors.white,
-                                        filled: true,
-                                        hintText: "End Time",
-                                        focusedBorder: OutlineInputBorder(
-                                            borderSide: BorderSide(
-                                                color: Colors.grey.shade300,
-                                                width: 1),
-                                            borderRadius:
-                                                BorderRadius.circular(100)),
-                                        errorBorder: OutlineInputBorder(
-                                            borderSide: BorderSide(
-                                                color: Colors.grey.shade300,
-                                                width: 1),
-                                            borderRadius:
-                                                BorderRadius.circular(100)),
-                                        focusedErrorBorder: OutlineInputBorder(
-                                            borderSide: BorderSide(
-                                                color: Colors.grey.shade300,
-                                                width: 1),
-                                            borderRadius:
-                                                BorderRadius.circular(100)),
-                                        enabledBorder: OutlineInputBorder(
-                                            borderSide: BorderSide(
-                                                color: Colors.grey.shade300,
-                                                width: 1),
-                                            borderRadius:
-                                                BorderRadius.circular(100)),
-                                        contentPadding: EdgeInsets.symmetric(
-                                            vertical: 10, horizontal: 15),
-                                        hintStyle: TextStyle(
-                                            color: Colors.grey.shade800,
-                                            fontSize: 14),
-                                        border: InputBorder.none,
-                                        suffixIcon: ImageIcon(
-                                          AssetImage(
-                                            "lib/Assets/Images/clock.png",
-                                          ),
-                                          color: Colors.grey.shade900,
-                                        )),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          SizedBox(
-                            height: 10,
-                          ),
-                          Container(
-                            margin: EdgeInsets.symmetric(horizontal: 15),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.end,
-                              children: [
-                                InkWell(
-                                    onTap: () {
-                                      if (visitKey.currentState!.validate()) {
-                                        Map<String, dynamic> data = {
-                                          "customer":
-                                              controller.primaryCustomer,
-                                          "end_customer":
-                                              controller.secondaryCustomer,
-                                          "start_time": DateFormat(
-                                                  "yyyy-MM-dd hh:mm:ss")
-                                              .format(DateTime.parse(
-                                                  '${DateFormat('yyyy-MM-dd').format(DateTime.now())} ${controller.startTime!.hour < 10 ? "0${controller.startTime!.hour}" : controller.startTime!.hour}:${controller.startTime!.minute < 10 ? "0${controller.startTime!.minute}" : controller.startTime!.minute}:10.141024')),
-                                          "end_time": DateFormat(
-                                                  "yyyy-MM-dd hh:mm:ss")
-                                              .format(DateTime.parse(
-                                                  '${DateFormat('yyyy-MM-dd').format(DateTime.now())} ${controller.endTime!.hour < 10 ? "0${controller.endTime!.hour}" : controller.endTime!.hour}:${controller.endTime!.minute < 10 ? "0${controller.endTime!.minute}" : controller.endTime!.minute}:10.141024'))
-                                        };
-                                        controller
-                                            .addDataToTodaysVisitList(data);
-                                        customer = null;
-                                        secondaryCustomer = null;
-                                        setState(() {});
-                                        print(customer?.customerName);
-                                      }
-                                    },
-                                    overlayColor:
-                                        MaterialStateProperty.all(Colors.grey),
-                                    child: Container(
-                                      width: 175,
-                                      height: 40,
-                                      decoration: BoxDecoration(
-                                        borderRadius:
-                                            BorderRadius.circular(100),
-                                        color: Color(0xff554625),
-                                      ),
-                                      child: Center(
-                                          child: Text(
-                                        "ADD NEW VISIT",
-                                        style: TextStyle(
-                                            fontFamily: "Poppins-Regular",
+                                Container(
+                                  margin: EdgeInsets.symmetric(horizontal: 15),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      InkWell(
+                                        onTap: () {
+                                          Get.back();
+                                        },
+                                        overlayColor: MaterialStateProperty.all(
+                                            Colors.grey),
+                                        child: Container(
+                                          width: 175,
+                                          height: 45,
+                                          decoration: BoxDecoration(
                                             color: Colors.white,
-                                            fontWeight: FontWeight.bold),
-                                      )),
-                                    ))
-                              ],
-                            ),
-                          ),
-                          SizedBox(
-                            height: 40,
-                          ),
-                          Container(
-                            margin: EdgeInsets.symmetric(horizontal: 15),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                InkWell(
-                                  onTap: () {
-                                    Get.back();
-                                  },
-                                  overlayColor:
-                                      MaterialStateProperty.all(Colors.grey),
-                                  child: Container(
-                                    width: 175,
-                                    height: 45,
-                                    decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.circular(100),
-                                      border: Border.all(
-                                          color: Color(0xff554625), width: 2),
-                                    ),
-                                    child: Center(
-                                      child: Text(
-                                        "CANCEL",
-                                        style: TextStyle(
-                                            fontFamily: "Poppins-Regular",
-                                            color: Color(0xff554625),
-                                            fontWeight: FontWeight.bold),
+                                            borderRadius:
+                                                BorderRadius.circular(100),
+                                            border: Border.all(
+                                                color: Color(0xff554625),
+                                                width: 2),
+                                          ),
+                                          child: Center(
+                                            child: Text(
+                                              "CANCEL",
+                                              style: TextStyle(
+                                                  fontFamily: "Poppins-Regular",
+                                                  color: Color(0xff554625),
+                                                  fontWeight: FontWeight.bold),
+                                            ),
+                                          ),
+                                        ),
                                       ),
-                                    ),
+                                      InkWell(
+                                          onTap: () {
+                                            if (formKey.currentState!
+                                                .validate()) {
+                                              controller.createTodayVisit();
+                                            }
+                                          },
+                                          overlayColor:
+                                              MaterialStateProperty.all(
+                                                  Colors.grey),
+                                          child: Container(
+                                            width: 175,
+                                            height: 45,
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(100),
+                                              color: Color(0xff554625),
+                                            ),
+                                            child: Center(
+                                                child: Text(
+                                              "SUBMIT",
+                                              style: TextStyle(
+                                                  fontFamily: "Poppins-Regular",
+                                                  color: Colors.white,
+                                                  fontWeight: FontWeight.bold),
+                                            )),
+                                          ))
+                                    ],
                                   ),
-                                ),
-                                InkWell(
-                                    onTap: () {
-                                      if (formKey.currentState!.validate()) {
-                                        controller.createTodayVisit();
-                                      }
-                                    },
-                                    overlayColor:
-                                        MaterialStateProperty.all(Colors.grey),
-                                    child: Container(
-                                      width: 175,
-                                      height: 45,
-                                      decoration: BoxDecoration(
-                                        borderRadius:
-                                            BorderRadius.circular(100),
-                                        color: Color(0xff554625),
-                                      ),
-                                      child: Center(
-                                          child: Text(
-                                        "SUBMIT",
-                                        style: TextStyle(
-                                            fontFamily: "Poppins-Regular",
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.bold),
-                                      )),
-                                    ))
+                                )
                               ],
                             ),
-                          )
-                        ],
-                      ),
-                    ),
-                  ),
-                );
+                          ),
+                        ),
+                      );
               },
             )));
   }
