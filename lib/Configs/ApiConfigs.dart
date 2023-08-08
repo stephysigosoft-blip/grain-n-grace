@@ -129,4 +129,5 @@ class ApiEndPoints {
   static String uploadFile = "method/upload_file";
   static String getModes = "resource/Expense Claim Type";
   static String createExpenseReimbursement = "resource/Expense Claim";
+  static String stockReturns = "resource/Sales Invoice";
 }

@@ -68,14 +68,14 @@ class DailyConsolidatinoItem extends StatelessWidget {
                   Container(
                       child: RichText(
                           text: TextSpan(
-                              text: Strings.customerName,
+                              text: Strings.secondarycustomers,
                               style: TextStyle(
                                   fontSize: 12,
                                   fontFamily: "Poppins-Regular",
                                   color: Colors.grey[600]),
                               children: [
                         TextSpan(
-                            text: "                 :",
+                            text: "        :",
                             style: TextStyle(
                                 color: Colors.black,
                                 fontWeight: FontWeight.bold))
@@ -84,7 +84,7 @@ class DailyConsolidatinoItem extends StatelessWidget {
                     width: 20,
                   ),
                   Text(
-                    data.customerName,
+                    data.endCustomer,
                     style: TextStyle(
                       fontSize: 12,
                       fontFamily: 'Poppins-Regular',
