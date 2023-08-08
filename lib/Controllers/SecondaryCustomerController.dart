@@ -18,11 +18,12 @@ import '../Model/CreatePrimaryCustomerModel.dart';
 import '../Model/DistributorModel.dart';
 import '../Model/TerritoryModel.dart';
 
-import '../Model/ViewPrimaryCustomerModel.dart';
+import '../Model/ViewSecondaryCustomerModel.dart';
 import '../Resource/Strings.dart';
 import '../Resource/colors.dart';
 import '../Utils/Utils.dart';
 import 'HelperController.dart';
+import '../Model/FileModel.dart' as filemodel;
 
 class SecondaryCustomerController extends GetxController {
   TextEditingController nameController = TextEditingController();
@@ -40,10 +41,11 @@ class SecondaryCustomerController extends GetxController {
   final ImagePicker picker = ImagePicker();
   String route = '';
   String distributor_name = '';
+  String distributor_code = '';
   // String distibutor_name = '';
-
+  Customer? customers;
   Message? data;
-
+  String image_url = '';
   SecondaryCustomerController(this.data);
 
   //we can upload image from camera or from gallery based on parameter
@@ -58,15 +60,15 @@ class SecondaryCustomerController extends GetxController {
     // TODO: implement onInit
     super.onInit();
     if (data != null) {
-      nameController = TextEditingController(text: data?.customerName);
-      shopAddressController = TextEditingController(text: data?.taxId);
+      nameController = TextEditingController(text: data?.endCustomer);
+      shopAddressController = TextEditingController(text: data?.shopAddress);
       mobileController = TextEditingController(text: data?.mobileNo);
     }
     getDistributors();
     getRoute();
   }
 
-  createSecondaryCustomerSubmit() async {
+  createOrEditSecondaryCustomerSubmit() async {
     if (distributor_name=='') {
       showToast("Please enter your distributor name");
     }else if (nameController.text.trim().isEmpty) {
@@ -79,6 +81,7 @@ class SecondaryCustomerController extends GetxController {
     } else if (route == '') {
         showToast("Please enter your route");
       } else {
+      if(profilepic==null){
         if (data == null) {
           //from new primary customer
           createSecondaryCustomerAPI();
@@ -86,11 +89,83 @@ class SecondaryCustomerController extends GetxController {
           //edit customer
           editSecondaryCustomerAPI();
         }
+      }else {
+        fileUpload();
+      }
+
       }
 
   }
 
+  Future<void> fileUpload() async {
+    showDialog(
+        context: Get.context!,
+        builder: (context) {
+          return Center(
+              child: Container(
+                  decoration: BoxDecoration(
+                      color: Colors.white, shape: BoxShape.circle),
+                  alignment: Alignment.center,
+                  padding: EdgeInsets.all(10),
+                  width: 50,
+                  height: 50,
+                  child: CircularProgressIndicator()));
+        });
+    try {
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.uploadFile;
+      Dio dio = new Dio();
+      dio.options.headers["Authorization"] = "$token";
+      print(url);
 
+      String fileName = profilepic!.path.split('/').last.toString();
+      FormData formData = FormData.fromMap({
+        "file":
+        await MultipartFile.fromFile(profilepic!.path.toString(), filename:fileName),
+      });
+
+      Response response = await dio.post(
+        url,
+        options: Options(headers: {
+          HttpHeaders.contentTypeHeader: "application/json",
+        }),
+        data: formData,
+      );
+      // print(response.toString());
+      if (response.statusCode == 200) {
+        filemodel.FileModel requests = filemodel.FileModel.fromJson(response.data);
+        image_url = requests.message.fileUrl.toString();
+        print(image_url.toString());
+        Get.back();
+        if (data == null) {
+          //from new primary customer
+          createSecondaryCustomerAPI();
+        } else {
+          //edit customer
+          editSecondaryCustomerAPI();
+        }
+        isLoading(false);
+        update();
+      } else {
+        isLoading(false);
+      }
+      // return requests;
+    } catch (error) {
+      Get.back();
+      isLoading(false);
+      if (error is DioError) {
+        DioError e = error;
+        print(e.response?.data);
+        if (e.response?.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(
+              e.response?.data['exception']);
+        }
+      }
+      throw Exception(error);
+    }
+  }
   Future<List<Customer>> getDistributors() async {
     List<Customer> customerList = [];
     try {
@@ -111,20 +186,23 @@ class SecondaryCustomerController extends GetxController {
             customerId: e['name'], customerName: e['customer_name'])))
             .toList();
         customerIdAndName = customerList;
+        customers = customerIdAndName.first;
         distributor_name = customerIdAndName.first.customerName;
+        distributor_code = customerIdAndName.first.customerId;
         // distributorsData = customerList;
-        // if (data != null) {
-        //   //from edit page
-        //   for (int i = 0; i < distributorsData.length; i++) {
-        //     if (data?.distributorsData != null && data?.distributorsData == routeData[i]) {
-        //       distributor_name = distributorsData[i];
-        //       update();
-        //     }
-        //   }
-        // }
-        // if (data?.distributorsData == null) {
-        //   distributor_name = Strings.distributorName;
-        // }
+        if (data != null) {
+          //from edit page
+          for (int i = 0; i < customerList.length; i++) {
+            if (data?.customer != null && data?.customer == customerList[i].customerName) {
+              distributor_name = customerList[i].customerName;
+              customers = customerList[i];
+              update();
+            }
+          }
+        }
+        if (data?.customer == null) {
+          distributor_name = '';
+        }
         isLoading(false);
         update();
       }
@@ -199,7 +277,7 @@ class SecondaryCustomerController extends GetxController {
         "mobile": mobileController.text.trim().toString(),
         "route": route.toString(),
         "shop_address":shopAddressController.text.trim().toString(),
-        "upload_photo": profilepic?.path.toString(),
+        "upload_photo": image_url.toString(),
       };
       print(body);
       var token = await getSavedObject("token") ?? "";
@@ -220,6 +298,7 @@ class SecondaryCustomerController extends GetxController {
       log("data " + response.toString());
       if (response.statusCode == 200) {
         distributor_name = '';
+        distributor_code = '';
         nameController.clear();
         mobileController.clear();
         route = '';
@@ -275,12 +354,12 @@ class SecondaryCustomerController extends GetxController {
         "mobile_no": mobileController.text.trim().toString(),
         "route": route.toString(),
         "shop_address":shopAddressController.text.trim().toString(),
-        "upload_photo": profilepic?.path.toString(),
+        "upload_photo": image_url.toString(),
       };
 
       var token = await getSavedObject("token") ?? "";
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.editPrimaryCustomers+"/"+data?.name;
-
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.editSecondaryCustomers+"/"+data!.name.toString();
+      print(url);
       Dio dio = new Dio();
       dio.options.headers["Authorization"] = "$token";
       Response response = await dio.put(
@@ -299,6 +378,7 @@ class SecondaryCustomerController extends GetxController {
         mobileController.clear();
         route = '';
         distributor_name = '';
+        distributor_code = '';
         profilepic = null;
         isLoading(false);
         showToast("Secondary customer data updated successfully");

@@ -8,6 +8,7 @@ class RouteplanController extends GetxController {
   RxBool isLoading = false.obs;
    var loadMore = false.obs;
   RouteplanModel? routeplanModel;
+  
    int itemCount = 10;
   int startCount = 0;
 

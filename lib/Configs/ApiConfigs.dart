@@ -104,7 +104,8 @@ class ApiEndPoints {
   static String getRoute = "resource/Route";
   static String todayVisit = "method/today_visit";
   static String routeplan = "method/route_plan";
-  static String editPrimaryCustomers = "resource/Customer";
+  // static String editPrimaryCustomers = "resource/Customer";
+  static String editPrimaryCustomers = "method/edit_customer";
   static String getDistributors = "resource/Customer";
   static String viewPrimaryCustomer = "method/primary_customer";
   static String createTodayVisit = "resource/Todays Visit";
@@ -114,6 +115,7 @@ class ApiEndPoints {
   static String linechart = "method/new_sales_chart";
   static String getSecondaryCustomer = "resource/End Customer";
   static String createSecondaryCustomer = "resource/End Customer";
+  static String editSecondaryCustomers = "resource/End Customer";
   static String viewSeondaryCustomer = "method/end_customer";
   static String attendance = "resource/Attendance Request";
   static String getattendance = "method/monthly_attendance";
@@ -124,4 +126,7 @@ class ApiEndPoints {
   static String leaveapplication = "resource/Leave Application";
   static String leavetype = "resource/Leave Type";
   static String viewDailyConsolidation = "method/view_daily_consolidation";
+  static String uploadFile = "method/upload_file";
+  static String getModes = "resource/Expense Claim Type";
+  static String createExpenseReimbursement = "resource/Expense Claim";
 }

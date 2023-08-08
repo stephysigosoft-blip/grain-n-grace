@@ -1,6 +1,12 @@
+import 'dart:developer';
+import 'dart:io';
+
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:get/state_manager.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../Configs/ApiConfigs.dart';
 import '../Model/DistributorModel.dart';
@@ -21,10 +27,62 @@ class ExpenseReimbursementController extends GetxController {
 
   String from_date = '';
   String to_date = '';
+
+  String route = '';
+  String mode = '';
+  String distributor_name = '';
+  List<String> routeList = [];
+  List<String> distributorList = [];
+  List<String> modesList = [];
+
+
+  TextEditingController fromPlacenameController = TextEditingController();
+  TextEditingController toPlacenameController = TextEditingController();
+  TextEditingController kilometerController = TextEditingController();
+  TextEditingController fareController = TextEditingController();
+  TextEditingController dAController = TextEditingController();
+  TextEditingController hotelBillController = TextEditingController();
+  TextEditingController internetController = TextEditingController();
+  TextEditingController courierController = TextEditingController();
+
+  File? attachment = null;
+  final ImagePicker picker = ImagePicker();
   void onInit() {
     // TODO: implement onInit
     super.onInit();
   }
+
+  //we can upload image from camera or from gallery based on parameter
+  Future getImage(ImageSource media) async {
+    var img = await picker.pickImage(source: media);
+    // image = img;
+    attachment = File(img!.path);
+    update();
+  }
+
+  CreateExpense() async {
+    if (fromPlacenameController.text.toString()=='') {
+      showToast("Please enter from place");
+    }else if (toPlacenameController.text.toString()=='') {
+      showToast("Please enter to place");
+    }else if (kilometerController.text.toString()=='') {
+      showToast("Please enter kilometer");
+    }else if (fareController.text.toString()=='') {
+      showToast("Please enter fare");
+    }else if (dAController.text.toString()=='') {
+      showToast("Please enter DA");
+    }else if (hotelBillController.text.toString()=='') {
+      showToast("Please enter hotel bill");
+    }else if (internetController.text.toString()=='') {
+      showToast("Please enter Internet/Xerox");
+    }else if (courierController.text.toString()=='') {
+      showToast("Please enter Courier/Others");
+    }
+    else{
+      createExpense();
+    }
+  }
+
   Submit() async {
     if (from_date=='') {
       showToast("Please choose from date");
@@ -33,6 +91,82 @@ class ExpenseReimbursementController extends GetxController {
     }else{
       viewExpense();
     }
+  }
+
+  createExpense() async {
+    showDialog(
+        context: Get.context!,
+        builder: (context) {
+          return Center(
+              child: Container(
+                  decoration: BoxDecoration(
+                      color: Colors.white, shape: BoxShape.circle),
+                  alignment: Alignment.center,
+                  padding: EdgeInsets.all(10),
+                  width: 50,
+                  height: 50,
+                  child: CircularProgressIndicator()));
+        });
+    try {
+      isLoading(false);
+      update();
+      var body = {
+        // "customer_name": nameController.text.trim().toString(),
+        // "customer_group": customer_group.toString(),
+        // "territory": territory.toString(),
+        // "tax_id": taxIdController.text.trim().toString(),
+        // "gst_category": gstCategoryController.text.trim().toString(),
+        // "address_line1": addressController1.text.trim().toString(),
+        // "address_line2": addressController2.text.trim().toString(),
+        // "city": city.text.trim().toString(),
+        // "state": state.toString(),
+        // "gstin":gstin.text.trim().toString(),
+        // "email_id": emailIdController.text.trim().toString(),
+        // "mobile_no": mobileController.text.trim().toString(),
+        // "route": route.toString(),
+        // "upload_photo": image_url.toString(),
+        // "country":"India"
+      };
+      print(body);
+      var token = await getSavedObject("token") ?? "";
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.createExpenseReimbursement;
+
+      Dio dio = new Dio();
+      dio.options.headers["Authorization"] = "$token";
+      Response response = await dio.post(
+        url,
+        options: Options(headers: {
+          HttpHeaders.contentTypeHeader: "application/json",
+        }),
+        data: body,
+      );
+      // CreatePrimaryCustomerModel requests =
+      //     CreatePrimaryCustomerModel.fromJson(response.data);
+
+      log("data " + response.toString());
+      if (response.statusCode == 200) {
+        isLoading(false);
+        showToast("Primary customer added successfully");
+        Get.back();
+        Get.back();
+      }
+    } catch (error) {
+      Get.back();
+      isLoading(false);
+      if (error is DioError) {
+        DioError e = error;
+        print(e.response?.data);
+        if (e.response?.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(
+              e.response?.data['exception']);
+        }
+      }
+      throw Exception(error);
+
+    }
+    return null;
   }
 
   viewExpenseAPICall() async {

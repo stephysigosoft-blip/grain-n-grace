@@ -254,4 +254,12 @@ class Strings {
   static const String city = "City/Town";
   static const String stateorprovince = "State/Province";
   static const String partygstin = "Party GSTIN";
+  static const String mode = "Mode";
+
+  static const String fromPlaceName = "From: Place name";
+  static const String toPlaceName = "To: Place name";
+  static const String DA = "DA";
+  static const String hotelbill = "Hotel Bill";
+  static const String internet = "Internet/xerox";
+  static const String courier = "Couriers/Others";
 }

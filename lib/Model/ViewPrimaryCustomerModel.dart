@@ -78,7 +78,7 @@ class Message {
     mobileNo: json["mobile_no"],
     route: json["route"],
     emailId: json["email_id"],
-    image: json["image"],
+    image: json["upload_photo"],
       address_line1: json["address_line1"],
       address_line2: json["address_line2"],
       city: json["city"],

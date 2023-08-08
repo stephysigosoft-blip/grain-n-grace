@@ -9,6 +9,7 @@ import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/Person.dart';
+import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
@@ -1235,7 +1236,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                                         Alignment
                                                                             .topLeft,
                                                                     child: controller.customerList[i].image ==
-                                                                            null
+                                                                            null||controller.customerList[i].image ==""
                                                                         ? Image
                                                                             .asset(
                                                                             'lib/Assets/Images/photo.png',
@@ -1307,6 +1308,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                                             // side: BorderSide(color: colorPrimary),
                                                                           ))),
                                                                       onPressed: () => {
+                                                                        print("image "+controller.customerList[i].image.toString()),
                                                                             Get.to(EditPrimaryCustomer(data: controller.customerList[i]))?.then((value) =>
                                                                                 controller.viewPrimaryCustomers())
                                                                           }),

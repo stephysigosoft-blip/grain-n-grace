@@ -200,6 +200,7 @@ class route extends StatelessWidget {
                         date: DateFormat('yyyy MMM dd')
                             .format(data.routePlan[i].date));
                   }),
+                  
             ))
           ],
         ),

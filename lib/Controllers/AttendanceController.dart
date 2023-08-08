@@ -15,7 +15,7 @@ class AttendanceController extends GetxController {
   TextEditingController commentcontroller = TextEditingController();
   DateTime today = DateTime.now();
   RxBool isLoading = false.obs;
-  List<Message> attendlist = [];
+  List<Datum> attendlist = [];
   DateTime? startdateformat;
 
 

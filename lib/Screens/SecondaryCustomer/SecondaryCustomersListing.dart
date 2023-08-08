@@ -21,6 +21,7 @@ import '../Notifications/NotificationsListing.dart';
 import '../PrimaryCustomer/ExpansionTileCustom.dart';
 import '../Widgets/GradientButton.dart';
 import '../Widgets/MySeperator.dart';
+import 'EditSecondaryCustomer.dart';
 
 class SecondaryCustomersListing extends StatefulWidget {
   const SecondaryCustomersListing({Key? key}) : super(key: key);
@@ -198,12 +199,13 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                             onChanged: (Customer? value) {
                               controller.customer = value!.customerId;
                               customer = value;
+                              controller.customers = value;
                               controller.distibutor_name = value.customerName;
                               controller.customerList.clear();
                               controller.viewSecondaryCustomers();
                               print(controller.customer);
                             },
-                            selectedItem: customer,
+                            selectedItem: controller.customers,
                           ),
                         ),
                         // Container(
@@ -373,6 +375,14 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                 // final String bookingDateFormated =
                                                 // formatter.format(previousPrescriptionsList[index].createdAt);
                                                 return ExpansionTileCustom(
+                                                    editClick: () {
+                                                      Get.to(EditSecondaryCustomer(
+                                                          data: controller
+                                                              .customerList[
+                                                          i]))
+                                                          ?.then((value) => controller
+                                                          .viewSecondaryCustomers());
+                                                    },
                                                     headerBackgroundColor:
                                                         Colors.white,
                                                     iconColor: Colors.black,
@@ -786,6 +796,8 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                                               // side: BorderSide(color: colorPrimary),
                                                                             ))),
                                                                         onPressed: () => {
+                                                                          Get.to(EditSecondaryCustomer(data: controller.customerList[i]))?.then((value) =>
+                                                                              controller.viewSecondaryCustomers())
                                                                               // Navigator.pop(context)
                                                                             }),
                                                                   ),

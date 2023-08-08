@@ -124,15 +124,29 @@ class _ViewRRoutePlanState extends State<ViewRRoutePlan> {
                       color: colorPrimary,
                     ),
                   )
-                : routeplanController.routeList.isEmpty
-                    ? NoDataWidget()
-                    : ListView.builder(
-                        controller: scrollController,
-                        itemCount: routeplanController.routeList.length,
-                        itemBuilder: (context, i) {
-                          return route(
-                            data: routeplanController.routeList[i],
-                          );
-                        }))));
+                : SingleChildScrollView(
+                    child: routeplanController.routeList == 0
+                        ? NoDataWidget()
+                        : Column(
+                            children: [
+                              ListView.builder(
+                                  shrinkWrap: true,
+                                  physics: BouncingScrollPhysics(),
+                                  controller: scrollController,
+                                  itemCount:
+                                      routeplanController.routeList.length,
+                                  itemBuilder: (context, i) {
+                                    return route(
+                                      data: routeplanController.routeList[i],
+                                    );
+                                  }),
+                              routeplanController.loadMore.value
+                                  ? const Center(
+                                      child: CircularProgressIndicator(),
+                                    )
+                                  : SizedBox()
+                            ],
+                          ),
+                  ))));
   }
 }

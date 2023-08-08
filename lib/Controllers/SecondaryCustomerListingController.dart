@@ -16,6 +16,7 @@ class SecondaryCustomerListingController extends GetxController {
   List<Message> customerList = <Message>[].obs;
   List<Customer> customerIdAndName = [];
   String customer = "";
+  Customer? customers;
 
   String territory = '';
   String distibutor_name = '';
@@ -53,6 +54,7 @@ class SecondaryCustomerListingController extends GetxController {
             .toList();
         customerIdAndName = customerList;
         distibutor_name = customerIdAndName.first.customerName;
+        customers = customerIdAndName.first;
         update();
         viewSecondaryCustomers();
       }
@@ -150,6 +152,9 @@ class SecondaryCustomerListingController extends GetxController {
     return null;
   }
   viewSecondaryCustomers() async {
+    customerList.clear();
+    itemCount = 10;
+    startCount = 0;
     try {
       isLoading1(true);
       List<Message> data = await viewSecondaryCustomersAPICall();
