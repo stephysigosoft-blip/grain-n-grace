@@ -938,7 +938,11 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                                   child: Text(
                                                                       controller
                                                                           .customerList[
-                                                                              i]
+                                                                      i]
+                                                                          .state
+                                                                          .toString()=="null"?"":controller
+                                                                          .customerList[
+                                                                      i]
                                                                           .state
                                                                           .toString(),
                                                                       textAlign:
