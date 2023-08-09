@@ -1240,7 +1240,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                                         Alignment
                                                                             .topLeft,
                                                                     child: controller.customerList[i].image ==
-                                                                            null||controller.customerList[i].image ==""
+                                                                            null||controller.customerList[i].image ==""||controller.customerList[i].image =="null"
                                                                         ? Image
                                                                             .asset(
                                                                             'lib/Assets/Images/photo.png',

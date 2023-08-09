@@ -549,7 +549,7 @@ class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       controller.profilepic==null?
-                          controller.data?.image==null||controller.data?.image ==""?
+                          controller.data?.image==null||controller.data?.image ==""||controller.data?.image =="null"?
                       Image.asset(
                         "lib/Assets/Images/addPhoto.png",
                         height: 100,

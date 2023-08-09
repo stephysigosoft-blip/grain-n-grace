@@ -86,6 +86,7 @@ class SecondaryCustomerController extends GetxController {
           //from new primary customer
           createSecondaryCustomerAPI();
         } else {
+          image_url = data!.uploadPhoto.toString();//to get already added image url
           //edit customer
           editSecondaryCustomerAPI();
         }
@@ -272,7 +273,7 @@ class SecondaryCustomerController extends GetxController {
       isLoading(false);
       update();
       var body = {
-        "customer": distributor_name.toString(),
+        "customer": distributor_code.toString(),
         "end_customer": nameController.text.trim().toString(),
         "mobile": mobileController.text.trim().toString(),
         "route": route.toString(),
@@ -349,17 +350,17 @@ class SecondaryCustomerController extends GetxController {
       isLoading(false);
       update();
       var body = {
-        "customer": distributor_name.toString(),
+        "customer": distributor_code.toString(),
         "end_customer": nameController.text.trim().toString(),
-        "mobile_no": mobileController.text.trim().toString(),
+        "mobile": mobileController.text.trim().toString(),
         "route": route.toString(),
         "shop_address":shopAddressController.text.trim().toString(),
         "upload_photo": image_url.toString(),
       };
 
       var token = await getSavedObject("token") ?? "";
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.editSecondaryCustomers+"/"+data!.name.toString();
-      print(url);
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.editSecondaryCustomers+"/"+data!.end_customer_id.toString();
+      print(body);
       Dio dio = new Dio();
       dio.options.headers["Authorization"] = "$token";
       Response response = await dio.put(

@@ -727,7 +727,7 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                                       Alignment
                                                                           .topLeft,
                                                                       child: controller.customerList[i].uploadPhoto ==
-                                                                          null
+                                                                          null||controller.customerList[i].uploadPhoto ==""||controller.customerList[i].uploadPhoto =="null"
                                                                           ? Image
                                                                           .asset(
                                                                         'lib/Assets/Images/photo.png',
@@ -861,7 +861,7 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                               Expanded(
                                                                 flex: 3,
                                                                 child: Text(
-                                                                    controller.customerList[i].customer.toString(),
+                                                                    controller.customerList[i].name.toString(),
                                                                     textAlign:
                                                                         TextAlign
                                                                             .start,
