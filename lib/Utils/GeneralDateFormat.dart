@@ -30,7 +30,7 @@ String getDateFromTimeSTamp(String date) {
   var inputDate = inputFormat.parse(localDate.toString());
 
   /// outputFormat - convert into format you want to show.
-  var outputFormat = DateFormat('dd MM yyyy, hh:mm a');
+  var outputFormat = DateFormat('dd MMM yyyy, hh:mm a');
   var outputDate = outputFormat.format(inputDate);
 
   return outputDate.toString();
