@@ -34,7 +34,6 @@ class CustomTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print('$label $readOnly');
     return Padding(
       padding: padding!,
       child: TextFormField(

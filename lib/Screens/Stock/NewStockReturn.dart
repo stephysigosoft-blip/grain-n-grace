@@ -5,10 +5,10 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Screens/Widgets/GradientButton.dart';
-import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
+import '../../Controllers/HelperController.dart';
 import '../../Controllers/SalesOrderController.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
@@ -24,27 +24,28 @@ class NewStockReturn extends StatefulWidget {
 
 class _NewStockReturnState extends State<NewStockReturn> {
   String? selectedCountryCode;
-  var date_Controller = TextEditingController();
+  TextEditingController dateController = TextEditingController();
+  TextEditingController manufactureDateController = TextEditingController();
 
   String date = '';
+  String manufactureDate = '';
 
-  Future<void> _selectMonth(BuildContext context) async {
+  Future<DateTime?> _selectMonth(BuildContext context) async {
     final DateTime? d = await showDatePicker(
       context: context,
       initialDate: DateTime.now().subtract(Duration(days: 1)),
       firstDate: DateTime(1900),
       lastDate: DateTime.now().add(Duration(days: 1000)),
     );
-    if (d != null)
-      setState(() {
-        date = DateFormat('yyyy-MM-dd').format(d);
-        // _dateOfRegistration = new DateFormat.yMMMMd("en_US").format(d);
-        date_Controller.text = DateFormat('dd MMM yyyy').format(d);
-        print(date);
-      });
+    return d;
   }
 
   final formKey = GlobalKey<FormState>();
+
+  Customer? customer;
+
+  ItemData? itemName;
+  ItemData? itemCode;
   @override
   Widget build(BuildContext context) {
     return Sizer(builder: (context, orientation, deviceType) {
@@ -91,8 +92,15 @@ class _NewStockReturnState extends State<NewStockReturn> {
           body: GetBuilder<SalesOrderController>(
             init: SalesOrderController(),
             initState: (_) {},
-            didChangeDependencies: (state) {},
-            builder: (_) {
+            didChangeDependencies: (state) async {
+              await Get.put(HelperContrller()).customerIdAndName().then(
+                  (value) => state.controller?.customerIdAndName.addAll(value));
+              await Get.put(HelperContrller()).itemNameAndCode().then((value) {
+                state.controller?.itemCodeType.addAll(value);
+              });
+              state.controller?.update();
+            },
+            builder: (controller) {
               return SingleChildScrollView(
                   child: Container(
                 color: bgGray,
@@ -112,40 +120,48 @@ class _NewStockReturnState extends State<NewStockReturn> {
                             }
                             return null;
                           }),
-                      Container(
-                        width: double.infinity,
-                        height: 45,
-                        margin: EdgeInsets.only(top: 15, left: 15, right: 15),
-                        padding: EdgeInsets.only(
-                          left: 15,
-                          right: 15,
-                        ),
-                        decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.all(Radius.circular(80)),
-                            border: Border.all(color: Colors.grey.shade300)),
-                        child: DropdownSearch<String>(
+                      SizedBox(height: 15),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 15),
+                        child: DropdownSearch<Customer>(
                           popupProps: PopupProps.menu(
-                            showSelectedItems: true,
+                            showSelectedItems: false,
                             showSearchBox: true,
+                            searchDelay: Duration(microseconds: 500),
                           ),
-                          items: [
-                            "Grain N Grace",
-                            "Grain N Grace1",
-                            "Grain N Grace 3"
-                          ],
+                          itemAsString: (Customer customer) =>
+                              customer.customerName,
+                          items: controller.customerIdAndName,
                           dropdownDecoratorProps: DropDownDecoratorProps(
                             dropdownSearchDecoration: InputDecoration(
-                              border: InputBorder.none,
-                              hintText: Strings.customer_name,
-                              floatingLabelBehavior:
-                                  FloatingLabelBehavior.never,
-                              hintStyle: const TextStyle(
-                                  color: Colors.black,
-                                  fontSize: 14.0,
-                                  fontFamily: "Poppins-Regular"),
-                            ),
+                                fillColor: Colors.white,
+                                filled: true,
+                                border: OutlineInputBorder(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(80)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
+                                focusedBorder: OutlineInputBorder(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(80)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
+                                errorBorder: OutlineInputBorder(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(80)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
+                                focusedErrorBorder: OutlineInputBorder(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(80)),
+                                    borderSide:
+                                        BorderSide(color: Colors.grey.shade300)),
+                                enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                hintText: Strings.customer_name,
+                                label: RichText(text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.customer_name, children: [])),
+                                contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                           ),
+                          autoValidateMode: AutovalidateMode.onUserInteraction,
                           dropdownButtonProps: DropdownButtonProps(
                             icon: Image.asset(
                               'lib/Assets/Images/upanddownarrow.png',
@@ -154,107 +170,119 @@ class _NewStockReturnState extends State<NewStockReturn> {
                               color: Colors.grey.shade900,
                             ),
                           ),
-                          validator: (value){
-                            
+                          validator: (value) {
+                            if (value == null) {
+                              return "Enter ${Strings.customer_name}";
+                            }
                             return null;
-                          
-
                           },
-                          onChanged: print,
-                          selectedItem: Strings.customer_name,
+                          onChanged: (Customer? value) {
+                            controller.distributorName = value!.customerName;
+                            customer = value;
+                            controller.customer = customer!.customerId;
+                            controller.customerIdController.text =
+                                customer!.customerId;
+                            print(controller.distributorName);
+                          },
+                          selectedItem: customer,
                         ),
                       ),
-                      const CustomTextField(
+                      SizedBox(height: 15),
+                      CustomTextField(
+                        padding: const EdgeInsets.symmetric(horizontal: 15),
+                        controller: controller.customerIdController,
                         label: Strings.customerId,
                       ),
-                      InkWell(
-                        onTap: () {
-                          _selectMonth(context);
-                        },
-                        child: Container(
-                            margin:
-                                EdgeInsets.only(top: 15, left: 15, right: 15),
-                            height: 45,
-                            child: TextFormField(
-                              style: TextStyle(color: Colors.black),
-                              controller: date_Controller,
-                              autocorrect: true,
-                              textAlign: TextAlign.justify,
-                              readOnly: true,
-                              decoration: InputDecoration(
-                                hintText: Strings.date,
-                                hintStyle: TextStyle(
-                                    fontSize: 14,
-                                    color: colorPrimary,
-                                    fontFamily: 'Poppins-Regular'),
-                                suffixIcon: InkWell(
-                                  onTap: () {
-                                    _selectMonth(context);
-                                  },
-                                  child: Icon(
-                                    Icons.calendar_today_outlined,
-                                    color: colorPrimary,
-                                  ),
-                                ),
-                                filled: true,
-                                fillColor: Colors.white70,
-                                contentPadding: EdgeInsets.all(10.0),
-                                enabledBorder: OutlineInputBorder(
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(20.0)),
-                                  borderSide: BorderSide(
-                                      color: Colors.grey.shade300, width: 1),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(20.0)),
-                                  borderSide: BorderSide(
-                                      color: Colors.grey.shade300, width: 1),
-                                ),
-                              ),
-                            )),
-                      ),
-                      Container(
-                        width: double.infinity,
-                        height: 45,
-                        margin: EdgeInsets.only(top: 15, left: 15, right: 15),
-                        padding: EdgeInsets.only(
-                          left: 15,
-                          right: 15,
-                        ),
-                        // margin: EdgeInsets.only(bottom:
-                        // 10),
-                        decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.all(Radius.circular(80)),
-                            border: Border.all(color: Colors.grey.shade300)),
-                        child: DropdownSearch<String>(
-                          popupProps: PopupProps.menu(
-                            showSelectedItems: true,
-                            showSearchBox: true,
-                            // textStyle: TextStyle(
-                            //     color: colorPrimary.withOpacity(0.7),
-                            //     fontSize: 12,
-                            //     fontFamily: 'Poppins-Regular',
-                            //     fontWeight: FontWeight.bold),
-                          ),
-                          items: [
-                            "Grain N Grace",
-                            "Grain N Grace1",
-                            "Grain N Grace 3"
-                          ],
-                          dropdownDecoratorProps: DropDownDecoratorProps(
-                            dropdownSearchDecoration: InputDecoration(
-                              border: InputBorder.none,
-                              hintText: Strings.salesinvoice,
-                              floatingLabelBehavior:
-                                  FloatingLabelBehavior.never,
-                              hintStyle: const TextStyle(
-                                  color: Colors.black,
-                                  fontSize: 14.0,
-                                  fontFamily: "Poppins-Regular"),
+                      SizedBox(height: 15),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 15),
+                        child: TextFormField(
+                          style: TextStyle(color: Colors.black),
+                          controller: dateController,
+                          autocorrect: true,
+                          textAlign: TextAlign.justify,
+                          readOnly: true,
+                          onTap: () async {
+                            var dateTime = await _selectMonth(context);
+                            date = DateFormat('yyyy-MM-dd').format(dateTime!);
+                            dateController.text =
+                                DateFormat('dd MMM yyyy').format(dateTime);
+                          },
+                          decoration: InputDecoration(
+                            hintText: Strings.date,
+                            hintStyle: TextStyle(
+                                fontSize: 14,
+                                color: colorPrimary,
+                                fontFamily: 'Poppins-Regular'),
+                            suffixIcon: Icon(
+                              Icons.calendar_today_outlined,
+                              color: colorPrimary,
+                            ),
+                            filled: true,
+                            fillColor: Colors.white70,
+                            contentPadding: EdgeInsets.all(10.0),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(20.0)),
+                              borderSide: BorderSide(
+                                  color: Colors.grey.shade300, width: 1),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(20.0)),
+                              borderSide: BorderSide(
+                                  color: Colors.grey.shade300, width: 1),
                             ),
                           ),
+                        ),
+                      ),
+                      SizedBox(height: 15),
+
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 15),
+                        child: DropdownSearch<ItemData>(
+                          popupProps: const PopupProps.menu(
+                            showSelectedItems: false,
+                            searchDelay: Duration(microseconds: 500),
+                            showSearchBox: true,
+                          ),
+                          itemAsString: (item) => item.itemCode,
+                          items: controller.itemCodeType,
+                          dropdownDecoratorProps: DropDownDecoratorProps(
+                            dropdownSearchDecoration: InputDecoration(
+                                fillColor: Colors.white,
+                                filled: true,
+                                border: OutlineInputBorder(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(80)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
+                                focusedBorder: OutlineInputBorder(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(80)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
+                                errorBorder: OutlineInputBorder(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(80)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
+                                focusedErrorBorder: OutlineInputBorder(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(80)),
+                                    borderSide:
+                                        BorderSide(color: Colors.grey.shade300)),
+                                enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                hintText: Strings.item_code,
+                                label: RichText(text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.item_code, children: [])),
+                                contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
+                          ),
+                          validator: (value) {
+                            if (value == null) {
+                              return "Enter the item code";
+                            }
+                            return null;
+                          },
                           dropdownButtonProps: DropdownButtonProps(
                             icon: Image.asset(
                               'lib/Assets/Images/upanddownarrow.png',
@@ -263,77 +291,156 @@ class _NewStockReturnState extends State<NewStockReturn> {
                               color: Colors.grey.shade900,
                             ),
                           ),
-                          onChanged: print,
-                          selectedItem: Strings.salesinvoice,
+                          onChanged: (value) {
+                            controller.itemCode = value?.itemCode;
+                            itemName = value;
+                            controller.itemName = value?.itemName;
+                            print('${value!.itemName}');
+                            print('${value!.itemCode}');
+                            setState(() {});
+                          },
+                          selectedItem: itemCode,
                         ),
                       ),
-                      const CustomTextField(
-                        label: Strings.item_name,
-                      ),
-                      const CustomTextField(
-                        label: Strings.itemQuantity,
-                      ),
-                      const CustomTextField(
-                        label: Strings.sku,
-                      ),
-                      const CustomTextField(
-                        label: Strings.batchNo,
-                      ),
-                      InkWell(
-                        onTap: () {
-                          _selectMonth(context);
-                        },
-                        child: Container(
-                            margin:
-                                EdgeInsets.only(top: 15, left: 15, right: 15),
-                            height: 45,
-                            child: TextFormField(
-                              style: TextStyle(color: Colors.black),
-                              controller: date_Controller,
-                              autocorrect: true,
-                              textAlign: TextAlign.justify,
-                              readOnly: true,
-                              decoration: InputDecoration(
-                                hintText: Strings.manufacturingDate,
-                                hintStyle: TextStyle(
-                                    fontSize: 14,
-                                    color: colorPrimary,
-                                    fontFamily: 'Poppins-Regular'),
-                                suffixIcon: InkWell(
-                                  onTap: () {
-                                    _selectMonth(context);
-                                  },
-                                  child: Icon(
-                                    Icons.calendar_today_outlined,
-                                    color: colorPrimary,
-                                  ),
-                                ),
-                                filled: true,
-                                fillColor: Colors.white70,
-                                contentPadding: EdgeInsets.all(10.0),
-                                enabledBorder: OutlineInputBorder(
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(20.0)),
-                                  borderSide: BorderSide(
-                                      color: Colors.grey.shade300, width: 1),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(20.0)),
-                                  borderSide: BorderSide(
-                                      color: Colors.grey.shade300, width: 1),
-                                ),
+                      SizedBox(height: 15),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 15),
+                        child: DropdownSearch<ItemData>(
+                            popupProps: const PopupProps.menu(
+                              showSelectedItems: false,
+                              searchDelay: Duration(microseconds: 500),
+                              showSearchBox: true,
+                            ),
+                            itemAsString: (item) => item.itemName,
+                            items: controller.itemCodeType,
+                            dropdownDecoratorProps: DropDownDecoratorProps(
+                              dropdownSearchDecoration: InputDecoration(
+                                  fillColor: Colors.white,
+                                  filled: true,
+                                  border: OutlineInputBorder(
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(80)),
+                                      borderSide: BorderSide(
+                                          color: Colors.grey.shade300)),
+                                  focusedBorder: OutlineInputBorder(
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(80)),
+                                      borderSide: BorderSide(
+                                          color: Colors.grey.shade300)),
+                                  errorBorder: OutlineInputBorder(
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(80)),
+                                      borderSide: BorderSide(
+                                          color: Colors.grey.shade300)),
+                                  focusedErrorBorder: OutlineInputBorder(
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(80)),
+                                      borderSide: BorderSide(
+                                          color: Colors.grey.shade300)),
+                                  enabledBorder: OutlineInputBorder(
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(80)),
+                                      borderSide:
+                                          BorderSide(color: Colors.grey.shade300)),
+                                  // hintText: Strings.itemName,
+                                  label: RichText(text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.itemName, children: [])),
+                                  contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
+                            ),
+                            validator: (value) {
+                              if (value == null) {
+                                return "Enter the ${Strings.itemName}";
+                              }
+                              return null;
+                            },
+                            dropdownButtonProps: DropdownButtonProps(
+                              icon: Image.asset(
+                                'lib/Assets/Images/upanddownarrow.png',
+                                height: 14,
+                                width: 14,
+                                color: Colors.grey.shade900,
                               ),
-                            )),
+                            ),
+                            onChanged: (value) {
+                              controller.itemName = value?.itemName;
+                              print('${value!.itemName}');
+                              print('${value!.itemCode}');
+                              itemCode = value;
+                              controller.itemCode = value.itemCode;
+                              setState(() {});
+                            },
+                            selectedItem: itemName),
                       ),
-
-                      const CustomTextField(
+                      CustomTextField(
+                        label: Strings.sku,
+                        controller: controller.schemeController,
+                        validator: (value) {
+                          if (value!.isEmpty) {
+                            return "Enter sku";
+                          }
+                          return null;
+                        },
+                      ),
+                      CustomTextField(
+                        label: Strings.batchNo,
+                        controller: controller.batchNumberController,
+                      ),
+                      SizedBox(height: 15),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 15),
+                        child: TextFormField(
+                          style: TextStyle(color: Colors.black),
+                          controller: manufactureDateController,
+                          autocorrect: true,
+                          onTap: () async {
+                            var dateTime = await _selectMonth(context);
+                            manufactureDate =
+                                DateFormat('yyyy-MM-dd').format(dateTime!);
+                            manufactureDateController.text =
+                                DateFormat('dd MMM yyyy').format(dateTime);
+                          },
+                          textAlign: TextAlign.justify,
+                          readOnly: true,
+                          decoration: InputDecoration(
+                            hintText: Strings.manufacturingDate,
+                            hintStyle: TextStyle(
+                                fontSize: 14,
+                                color: colorPrimary,
+                                fontFamily: 'Poppins-Regular'),
+                            suffixIcon: Icon(
+                              Icons.calendar_today_outlined,
+                              color: colorPrimary,
+                            ),
+                            filled: true,
+                            fillColor: Colors.white70,
+                            contentPadding: EdgeInsets.all(10.0),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(20.0)),
+                              borderSide: BorderSide(
+                                  color: Colors.grey.shade300, width: 1),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(20.0)),
+                              borderSide: BorderSide(
+                                  color: Colors.grey.shade300, width: 1),
+                            ),
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: 15),
+                      CustomTextField(
+                        controller: controller.quantityController,
+                        textInputType: TextInputType.number,
                         label: Strings.qualityIssue,
+                        validator: (value) {
+                          if (value!.isEmpty) {
+                            return "Enter quantity";
+                          }
+                          return null;
+                        },
                       ),
-
-                      const SizedBox(
-                        height: 50,
-                      ),
+                      const SizedBox(height: 20),
                       Container(
                         margin: const EdgeInsets.all(15),
                         child: Row(
@@ -381,8 +488,11 @@ class _NewStockReturnState extends State<NewStockReturn> {
                             Expanded(
                                 child: GradientButton(
                                     onPressed: () {
-                                      // Navigator.push(
-                                      //     context, MaterialPageRoute(builder: (context) => TrackDelivery()));
+                                      if (formKey.currentState!.validate()) {
+                                        controller.createStockReturnAPI(
+                                            date: date,
+                                            manufactureData: manufactureDate);
+                                      }
                                     },
                                     height: 40,
                                     borderRadius: BorderRadius.circular(20),

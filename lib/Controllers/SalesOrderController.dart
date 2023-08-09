@@ -29,6 +29,8 @@ class SalesOrderController extends GetxController {
   TextEditingController taxController = TextEditingController();
   TextEditingController finalAmountController = TextEditingController();
   TextEditingController schemeController = TextEditingController();
+  TextEditingController customerIdController = TextEditingController();
+  TextEditingController batchNumberController = TextEditingController();
   List<Map<String, dynamic>> orderitems = [];
   RxBool isLoading = false.obs;
 
@@ -73,6 +75,8 @@ class SalesOrderController extends GetxController {
     taxController.dispose();
     finalAmountController.dispose();
     schemeController.dispose();
+    customerIdController.dispose();
+    batchNumberController.dispose();
     super.dispose();
   }
 
@@ -514,6 +518,68 @@ class SalesOrderController extends GetxController {
       throw Exception(error);
     } finally {
       isLoading(false);
+    }
+    return null;
+  }
+
+  createStockReturnAPI(
+      {required String date, required String manufactureData}) async {
+    showDialog(
+        context: Get.context!,
+        builder: (context) {
+          return Center(
+              child: Container(
+                  decoration: BoxDecoration(
+                      color: Colors.white, shape: BoxShape.circle),
+                  alignment: Alignment.center,
+                  padding: EdgeInsets.all(10),
+                  width: 50,
+                  height: 50,
+                  child: CircularProgressIndicator()));
+        });
+    try {
+      var token = await getSavedObject("token") ?? "";
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.stockReturns;
+      Dio dio = Dio();
+      var body = jsonEncode({
+        "customer": "$customer",
+        "customer_name": "$distributorName",
+        "posting_date": "$date", //"2023-03-14",
+        "currency": "INR",
+        "is_return": 1,
+        "items": [
+          {
+            "item_code": "$itemCode",
+            "item_name": "$itemName",
+            "qty": quantityController.text.trim(),
+            "batch_no": batchNumberController.text.trim()
+          }
+        ]
+      });
+      print(body);
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.post(url, data: body);
+      print(response.data);
+      if (response.statusCode == 200) {
+        print(response.data);
+        showToast("New stocks added");
+        Get.back();
+      }
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print(e.response?.data);
+        if (e.response?.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response?.data['exception'] ?? "Error occured");
+        }
+      }
+      // Get.back();
+      print(error.toString());
+      throw Exception(error);
+    } finally {
+      Get.back();
     }
     return null;
   }
