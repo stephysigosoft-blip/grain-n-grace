@@ -7,6 +7,7 @@ import 'package:grain_n_grace/Controllers/HomeController.dart';
 import 'package:grain_n_grace/Screens/Home/Barchart.dart';
 import 'package:grain_n_grace/Screens/Home/LineChart.dart';
 import 'package:grain_n_grace/Screens/Home/NavigationDrawer/Cartesian%20Chart.dart';
+import 'package:grain_n_grace/Screens/Home/NavigationDrawer/CartesianBarChart.dart';
 import 'package:grain_n_grace/Screens/Home/PieChart.dart';
 import 'package:intl/intl.dart';
 import '../../Resource/Strings.dart';
@@ -167,9 +168,10 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                   color: Color(0xffEDE7D1)),
                               child: Padding(
                                 padding: const EdgeInsets.only(left: 10),
-                                child: DropdownButton(
+                                child: DropdownButtonHideUnderline(
+                                child : DropdownButton(
                                   value: distributorsales.isEmpty
-                                      ? homeController.customerName[72]
+                                      ? homeController.customerName[0]
                                       : distributorsales,
                                   style: TextStyle(
                                       overflow: TextOverflow.ellipsis,
@@ -199,6 +201,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                   },
                                   isExpanded: true,
                                 ),
+                                )
                               ),
                             ),
                             Container(
@@ -359,8 +362,9 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                       setState(() {
                                         distributors = value3!;
                                       });
-                                      homeController.collectionChart(
-                                          distributors, payment, month);
+                                      // homeController.collectionChart(
+                                      //     distributors, payment, month);
+                                      _addressControllerListener();
                                     },
                                     isExpanded: true,
                                     // After selecting the desired option,it will
@@ -411,8 +415,9 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                       setState(() {
                                         month = val4!;
                                       });
-                                      homeController.collectionChart(
-                                          distributors, payment, month);
+                                      _addressControllerListener();
+                                      // homeController.collectionChart(
+                                      //     distributors, payment, month);
                                     },
                                     isExpanded: true,
                                     // After selecting the desired option,it will
@@ -448,10 +453,12 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                       Text(
                                         "Cash",
                                         style: TextStyle(
+                                            fontSize: 11,
                                             fontFamily: "Poppins-Regular"),
                                       ),
                                       Text("Cheque",
                                           style: TextStyle(
+                                            fontSize: 11,
                                             fontFamily: "Poppins-Regular",
                                           )),
                                     ]),
@@ -470,13 +477,15 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                 margin: EdgeInsets.symmetric(
                                     horizontal: 15, vertical: 15),
                                 width: 400,
-                                child: BarChartItems(),
+                                child:  GetBuilder<HomeController>(
+                                  builder: (value) => CartesianBarChart(),
+                                )
                               ),
                               Container(
                                 margin: EdgeInsets.symmetric(
                                     horizontal: 15, vertical: 15),
                                 width: 400,
-                                child: BarChartItems(),
+                                child: CartesianBarChart(),
                               ),
                             ]))
                       ],
@@ -543,10 +552,11 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                               child: Padding(
                                 padding: const EdgeInsets.only(left: 10),
                                 child: DropdownButtonHideUnderline(
+
                                   child: DropdownButton(
                                     // Initial Value
                                     value: distributoroutlet.isEmpty
-                                        ? homeController.secondaryCustomerName[19]??""
+                                        ? homeController.secondaryCustomerName[0]??""
                                         : distributoroutlet,
                                     style: TextStyle( 
                                        overflow: TextOverflow.ellipsis,

@@ -103,7 +103,7 @@ class HelperContrller extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
         "fields": '["customer_name"]',
-        "limit_page_length": "500"
+        "limit_page_length": "5000000"
       });
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
