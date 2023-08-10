@@ -54,12 +54,8 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
       Get.find<SalesOrderController>().loadMore(true);
       List<SalesData> data =
           await Get.find<SalesOrderController>().viewSalesOrderAPICall();
-      List<SalesData> newSalesList = [];
       if (data.isNotEmpty) {
-        for (var e in data) {
-          newSalesList.add(e);
-        }
-        Get.find<SalesOrderController>().salesData.addAll(newSalesList);
+        Get.find<SalesOrderController>().salesData.addAll(data);
         Get.find<SalesOrderController>().update();
       }
       print(

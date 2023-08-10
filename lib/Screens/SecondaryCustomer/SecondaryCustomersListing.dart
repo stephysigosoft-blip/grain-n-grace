@@ -12,6 +12,7 @@ import 'package:sizer/sizer.dart';
 
 import '../../../Resource/Strings.dart';
 import '../../Configs/ApiConfigs.dart';
+import '../../Controllers/HelperController.dart';
 import '../../Controllers/SecondaryCustomerListingController.dart';
 import '../../Model/ViewSecondaryCustomerModel.dart';
 import '../../Resource/colors.dart';
@@ -20,6 +21,7 @@ import '../Notifications/NotificationsListing.dart';
 import '../PrimaryCustomer/ExpansionTileCustom.dart';
 import '../Widgets/GradientButton.dart';
 import '../Widgets/MySeperator.dart';
+import 'EditSecondaryCustomer.dart';
 
 class SecondaryCustomersListing extends StatefulWidget {
   const SecondaryCustomersListing({Key? key}) : super(key: key);
@@ -31,7 +33,7 @@ class SecondaryCustomersListing extends StatefulWidget {
 
 class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
   ScrollController scrollController = ScrollController();
-
+  Customer? customer;
   @override
   void dispose() {
     scrollController.removeListener(scrollControllerAction);
@@ -63,14 +65,10 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
       Get.find<SecondaryCustomerListingController>().loadMore(true);
       List<Message> data = await Get.find<SecondaryCustomerListingController>()
           .viewSecondaryCustomersAPICall();
-      List<Message> newCustomerList = [];
       if (data.isNotEmpty) {
-        for (var e in data) {
-          newCustomerList.add(e);
-        }
         Get.find<SecondaryCustomerListingController>()
             .customerList
-            .addAll(newCustomerList);
+            .addAll(data);
         Get.find<SecondaryCustomerListingController>().update();
       }
       print(
@@ -130,8 +128,8 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                   init: SecondaryCustomerListingController(),
                   initState: (_) {},
                   didChangeDependencies: (state) async {
-                    // await Get.put(HelperContrller()).getCustomerName().then(
-                    //         (value) => state.controller?.customerNameList.addAll(value));
+                    // await Get.put(HelperContrller()).customerIdAndName().then(
+                    //         (value) => state.controller?.customerIdAndName.addAll(value));
                   },
                   builder: (controller) {
                     return Column(
@@ -139,36 +137,47 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       mainAxisSize: MainAxisSize.min,
                       children: [
+                        SizedBox(height: 25,),
                         Container(
-                          width: double.infinity,
+                          padding: EdgeInsets.symmetric(horizontal: 15),
                           height: 65,
-                          margin:
-                              EdgeInsets.only(top: 2.h, left: 15, right: 15),
-                          padding: EdgeInsets.only(
-                            left: 15,
-                            right: 15,
-                          ),
-                          // margin: EdgeInsets.only(bottom:
-                          // 10),
-                          decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(80)),
-                              border: Border.all(color: Colors.grey.shade300)),
-                          child: DropdownSearch<String>(
+                          child: DropdownSearch<Customer>(
                             popupProps: PopupProps.menu(
-                              showSelectedItems: true,
+                              showSelectedItems: false,
                               showSearchBox: true,
-                              // textStyle: TextStyle(
-                              //     color: colorPrimary.withOpacity(0.5),
-                              //     fontSize: 12,
-                              //     fontFamily: 'Poppins-Regular',
-                              //     fontWeight: FontWeight.bold),
                             ),
-                            items: controller.distributorsData,
+                            itemAsString: (Customer customer) =>
+                            customer.customerName,
+                            items: controller.customerIdAndName,
                             dropdownDecoratorProps: DropDownDecoratorProps(
                               dropdownSearchDecoration: InputDecoration(
-                                border: InputBorder.none,
+                                fillColor: Colors.white,
+                                filled: true,
+                                border: OutlineInputBorder(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(80)),
+                                    borderSide:
+                                    BorderSide(color: Colors.grey.shade300)),
+                                focusedBorder: OutlineInputBorder(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(80)),
+                                    borderSide:
+                                    BorderSide(color: Colors.grey.shade300)),
+                                errorBorder: OutlineInputBorder(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(80)),
+                                    borderSide:
+                                    BorderSide(color: Colors.grey.shade300)),
+                                focusedErrorBorder: OutlineInputBorder(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(80)),
+                                    borderSide:
+                                    BorderSide(color: Colors.grey.shade300)),
+                                enabledBorder: OutlineInputBorder(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(80)),
+                                    borderSide:
+                                    BorderSide(color: Colors.grey.shade300)),
                                 label: Text(
                                   Strings.distributor_name,
                                   style: TextStyle(
@@ -187,19 +196,79 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                 color: Colors.grey.shade900,
                               ),
                             ),
-                            onChanged: (value) {
-                              controller.distibutor_name = value!;
-
+                            onChanged: (Customer? value) {
+                              controller.customer = value!.customerId;
+                              customer = value;
+                              controller.customers = value;
+                              controller.distibutor_name = value.customerName;
                               controller.customerList.clear();
-                              controller.itemCount = 10;
-                              controller.startCount = 0;
                               controller.viewSecondaryCustomers();
+                              print(controller.customer);
                             },
-                            selectedItem: controller.distributorsData.isNotEmpty
-                                ? controller.distributorsData.first
-                                : "",
+                            selectedItem: controller.customers,
                           ),
                         ),
+                        // Container(
+                        //   width: double.infinity,
+                        //   height: 65,
+                        //   margin:
+                        //       EdgeInsets.only(top: 2.h, left: 15, right: 15),
+                        //   padding: EdgeInsets.only(
+                        //     left: 15,
+                        //     right: 15,
+                        //   ),
+                        //   // margin: EdgeInsets.only(bottom:
+                        //   // 10),
+                        //   decoration: BoxDecoration(
+                        //       color: Colors.white,
+                        //       borderRadius:
+                        //           BorderRadius.all(Radius.circular(80)),
+                        //       border: Border.all(color: Colors.grey.shade300)),
+                        //   child: DropdownSearch<String>(
+                        //     popupProps: PopupProps.menu(
+                        //       showSelectedItems: true,
+                        //       showSearchBox: true,
+                        //       // textStyle: TextStyle(
+                        //       //     color: colorPrimary.withOpacity(0.5),
+                        //       //     fontSize: 12,
+                        //       //     fontFamily: 'Poppins-Regular',
+                        //       //     fontWeight: FontWeight.bold),
+                        //     ),
+                        //     items: controller.distributorsData,
+                        //     dropdownDecoratorProps: DropDownDecoratorProps(
+                        //       dropdownSearchDecoration: InputDecoration(
+                        //         border: InputBorder.none,
+                        //         label: Text(
+                        //           Strings.distributor_name,
+                        //           style: TextStyle(
+                        //               color: colorPrimary.withOpacity(0.5),
+                        //               fontSize: 12,
+                        //               fontFamily: 'Poppins-Regular',
+                        //               fontWeight: FontWeight.bold),
+                        //         ),
+                        //       ),
+                        //     ),
+                        //     dropdownButtonProps: DropdownButtonProps(
+                        //       icon: Image.asset(
+                        //         'lib/Assets/Images/upanddownarrow.png',
+                        //         height: 14,
+                        //         width: 14,
+                        //         color: Colors.grey.shade900,
+                        //       ),
+                        //     ),
+                        //     onChanged: (value) {
+                        //       controller.distibutor_name = value!;
+                        //
+                        //       controller.customerList.clear();
+                        //       controller.itemCount = 10;
+                        //       controller.startCount = 0;
+                        //       controller.viewSecondaryCustomers();
+                        //     },
+                        //     selectedItem: controller.distributorsData.isNotEmpty
+                        //         ? controller.distributorsData.first
+                        //         : "",
+                        //   ),
+                        // ),
                         Obx(() => controller.isLoading1.value
                             ? const Expanded(
                                 child: Center(
@@ -306,6 +375,14 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                 // final String bookingDateFormated =
                                                 // formatter.format(previousPrescriptionsList[index].createdAt);
                                                 return ExpansionTileCustom(
+                                                    editClick: () {
+                                                      Get.to(EditSecondaryCustomer(
+                                                          data: controller
+                                                              .customerList[
+                                                          i]))
+                                                          ?.then((value) => controller
+                                                          .viewSecondaryCustomers());
+                                                    },
                                                     headerBackgroundColor:
                                                         Colors.white,
                                                     iconColor: Colors.black,
@@ -438,6 +515,8 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                                     flex: 1,
                                                                     child: Text(
                                                                         controller
+                                                                            .customerList[i]
+                                                                            .mobileNo.toString()=="null"?"": controller
                                                                             .customerList[i]
                                                                             .mobileNo.toString(),
                                                                         textAlign:
@@ -648,7 +727,7 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                                       Alignment
                                                                           .topLeft,
                                                                       child: controller.customerList[i].uploadPhoto ==
-                                                                          null
+                                                                          null||controller.customerList[i].uploadPhoto ==""||controller.customerList[i].uploadPhoto =="null"
                                                                           ? Image
                                                                           .asset(
                                                                         'lib/Assets/Images/photo.png',
@@ -717,6 +796,8 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                                               // side: BorderSide(color: colorPrimary),
                                                                             ))),
                                                                         onPressed: () => {
+                                                                          Get.to(EditSecondaryCustomer(data: controller.customerList[i]))?.then((value) =>
+                                                                              controller.viewSecondaryCustomers())
                                                                               // Navigator.pop(context)
                                                                             }),
                                                                   ),
@@ -780,7 +861,7 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                               Expanded(
                                                                 flex: 3,
                                                                 child: Text(
-                                                                    controller.customerList[i].customer.toString(),
+                                                                    controller.customerList[i].name.toString(),
                                                                     textAlign:
                                                                         TextAlign
                                                                             .start,

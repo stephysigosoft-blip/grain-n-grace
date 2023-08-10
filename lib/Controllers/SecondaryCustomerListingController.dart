@@ -7,14 +7,20 @@ import '../Model/DistributorModel.dart';
 import '../Model/TerritoryModel.dart';
 import '../Model/ViewSecondaryCustomerModel.dart';
 import '../Utils/Utils.dart';
+import 'HelperController.dart';
+
 
 class SecondaryCustomerListingController extends GetxController {
   RxBool isLoading = false.obs;
   List<String> distributorsData = <String>[].obs;
   List<Message> customerList = <Message>[].obs;
+  List<Customer> customerIdAndName = [];
+  String customer = "";
+  Customer? customers;
 
   String territory = '';
   String distibutor_name = '';
+  String distibutor_code = '';
 
   int i = 0;
   int itemCount = 10;
@@ -27,35 +33,30 @@ class SecondaryCustomerListingController extends GetxController {
     getDistributors();
   }
 
-  Future<List<String>> getDistributors() async {
-    List<String> customerList = [];
+  Future<List<Customer>> getDistributors() async {
+    List<Customer> customerList = [];
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getDistributors;
+      print(url);
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
-      var response = await dio.get(url,
-          queryParameters: {"fields": '["name"]', "limit_page_length": "500"});
-      print(response.data);
+      var response = await dio.get(url, queryParameters: {
+        "fields": '["name","customer_name"]',
+        "limit_page_length": "10000"
+      });
+      print(url);
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
         customerList.clear();
-        jsonData.map((e) => customerList.add(e['name'])).toList();
-        distributorsData = customerList;
-        distibutor_name = distributorsData.first;
-        // if (data != null) {
-        //   //from edit page
-        //   for (int i = 0; i < distributorsData.length; i++) {
-        //     if (data?.distributorsData != null && data?.distributorsData == routeData[i]) {
-        //       distributor_name = distributorsData[i];
-        //       update();
-        //     }
-        //   }
-        // }
-        // if (data?.distributorsData == null) {
-        //   distributor_name = Strings.distributorName;
-        // }
-        isLoading(false);
+        jsonData
+            .map((e) => customerList.add(Customer(
+            customerId: e['name'], customerName: e['customer_name'])))
+            .toList();
+        customerIdAndName = customerList;
+        distibutor_name = customerIdAndName.first.customerName;
+        distibutor_code = customerIdAndName.first.customerId;
+        customers = customerIdAndName.first;
         update();
         viewSecondaryCustomers();
       }
@@ -65,6 +66,44 @@ class SecondaryCustomerListingController extends GetxController {
       rethrow;
     }
   }
+  // Future<List<String>> getDistributors1() async {
+  //   List<String> customerList = [];
+  //   try {
+  //     var token = await getSavedObject("token");
+  //     var url = ApiConfigs.BASE_URL + ApiEndPoints.getDistributors;
+  //     Dio dio = Dio();
+  //     dio.options.headers["Authorization"] = "$token";
+  //     var response = await dio.get(url,
+  //         queryParameters: {"fields": '["name"]', "limit_page_length": "10000"});
+  //     print(response.data);
+  //     List<dynamic> jsonData = response.data['data'];
+  //     if (response.statusCode == 200) {
+  //       customerList.clear();
+  //       jsonData.map((e) => customerList.add(e['name'])).toList();
+  //       distributorsData = customerList;
+  //       distibutor_name = distributorsData.first;
+  //       // if (data != null) {
+  //       //   //from edit page
+  //       //   for (int i = 0; i < distributorsData.length; i++) {
+  //       //     if (data?.distributorsData != null && data?.distributorsData == routeData[i]) {
+  //       //       distributor_name = distributorsData[i];
+  //       //       update();
+  //       //     }
+  //       //   }
+  //       // }
+  //       // if (data?.distributorsData == null) {
+  //       //   distributor_name = Strings.distributorName;
+  //       // }
+  //       isLoading(false);
+  //       update();
+  //       viewSecondaryCustomers();
+  //     }
+  //     return customerList;
+  //   } catch (error) {
+  //     showErrorMessage(error);
+  //     rethrow;
+  //   }
+  // }
 
 
 
@@ -73,12 +112,12 @@ class SecondaryCustomerListingController extends GetxController {
       isLoading(true);
       // customerList.clear();
       var token = await getSavedObject("token") ?? "";
-      print("ds name"+distibutor_name);
+      print("ds name"+distibutor_code);
       var url = ApiConfigs.BASE_URL + ApiEndPoints.viewSeondaryCustomer;
       Dio dio = Dio();
       var body = {
         'filters':
-        '{"customer": "$distibutor_name","limit":"$itemCount","start":"$startCount"}'
+        '{"customer": "$distibutor_code","limit":"$itemCount","start":"$startCount"}'
       };
       // var body = {
       //   'filters': '{"customer_name": "","territory": ""}'
@@ -115,6 +154,9 @@ class SecondaryCustomerListingController extends GetxController {
     return null;
   }
   viewSecondaryCustomers() async {
+    customerList.clear();
+    itemCount = 10;
+    startCount = 0;
     try {
       isLoading1(true);
       List<Message> data = await viewSecondaryCustomersAPICall();
@@ -143,5 +185,6 @@ class SecondaryCustomerListingController extends GetxController {
     }
     return null;
   }
+
 
 }

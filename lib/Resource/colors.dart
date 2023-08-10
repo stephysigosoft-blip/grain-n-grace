@@ -11,7 +11,7 @@ const lineColor = Color(0xFFCDCDCD);
 const lightprimaryColor = Color(0xFFEDE7D1);
 const lightgreen = Color(0xFFBCFFCB);
 const lightblue = Color.fromARGB(255, 30, 124, 230);
-
+const lightred = Color(0xFFFFBCBC);
 
 
 

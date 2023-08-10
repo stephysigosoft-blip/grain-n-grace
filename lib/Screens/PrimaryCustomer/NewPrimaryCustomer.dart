@@ -154,7 +154,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                                                           style: TextStyle(color: Colors.red),
                                                         )
                                                       ])),
-                                                  floatingLabelBehavior: FloatingLabelBehavior.never,
+                                                  // floatingLabelBehavior: FloatingLabelBehavior.never,
                                                   hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                                                   contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                                             ),
@@ -222,7 +222,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                                                           style: TextStyle(color: Colors.red),
                                                         )
                                                       ])),
-                                                  floatingLabelBehavior: FloatingLabelBehavior.never,
+                                                  // floatingLabelBehavior: FloatingLabelBehavior.never,
                                                   hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                                                   contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                                             ),
@@ -327,7 +327,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                                                           style: TextStyle(color: Colors.red),
                                                         )
                                                       ])),
-                                                  floatingLabelBehavior: FloatingLabelBehavior.never,
+                                                  // floatingLabelBehavior: FloatingLabelBehavior.never,
                                                   hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                                                   contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                                             ),
@@ -521,7 +521,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                                                           style: TextStyle(color: Colors.red),
                                                         )
                                                       ])),
-                                                  floatingLabelBehavior: FloatingLabelBehavior.never,
+                                                  // floatingLabelBehavior: FloatingLabelBehavior.never,
                                                   hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                                                   contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                                             ),
@@ -676,7 +676,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                                                     if (formKey.currentState!
                                                         .validate()) {
                                                       controller
-                                                          .createPrimaryCustomerSubmit();
+                                                          .createOrEditPrimaryCustomerSubmit();
                                                     }
                                                   },
                                                   height: 40,

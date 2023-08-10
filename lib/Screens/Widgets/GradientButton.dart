@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../Resource/colors.dart';
+
 class GradientButton extends StatelessWidget {
   final BorderRadiusGeometry? borderRadius;
   final double? width;
@@ -8,6 +9,7 @@ class GradientButton extends StatelessWidget {
   final Color gradient;
   final VoidCallback? onPressed;
   final Widget child;
+  final bool isButtonDisable;
 
   const GradientButton({
     Key? key,
@@ -17,6 +19,7 @@ class GradientButton extends StatelessWidget {
     this.width,
     this.height = 40.0,
     this.gradient = colorPrimaryDark,
+    this.isButtonDisable = false,
   }) : super(key: key);
 
   @override
@@ -26,11 +29,11 @@ class GradientButton extends StatelessWidget {
       width: width,
       height: height,
       decoration: BoxDecoration(
-        color: gradient,
+        color: isButtonDisable ? null : gradient,
         borderRadius: borderRadius,
       ),
       child: ElevatedButton(
-        onPressed: onPressed,
+        onPressed: isButtonDisable ? null : onPressed,
         style: ElevatedButton.styleFrom(
           primary: Colors.transparent,
           shadowColor: Colors.transparent,

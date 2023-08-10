@@ -6,17 +6,20 @@ import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
 
+import '../../Model/DailyConsolidationModel.dart';
 import '../../Resource/Strings.dart';
 
-class CustomContainer extends StatelessWidget {
-  const CustomContainer({Key? key}) : super(key: key);
+class DailyConsolidatinoItem extends StatelessWidget {
+  final DailyConsolidationData data;
+  const DailyConsolidatinoItem({Key? key, required this.data})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Container(
         margin: EdgeInsets.symmetric(horizontal: 15),
         width: MediaQuery.of(context).size.width,
-        height: 135,
+        height: 155,
         decoration: BoxDecoration(
             color: Colors.white, borderRadius: BorderRadius.circular(10)),
         child: Container(
@@ -48,7 +51,7 @@ class CustomContainer extends StatelessWidget {
                     width: 20,
                   ),
                   Text(
-                    'Distributor A',
+                    data.customerName,
                     style: TextStyle(
                       fontSize: 12,
                       fontFamily: 'Poppins-Regular',
@@ -65,14 +68,14 @@ class CustomContainer extends StatelessWidget {
                   Container(
                       child: RichText(
                           text: TextSpan(
-                              text: Strings.customerName,
+                              text: Strings.secondarycustomers,
                               style: TextStyle(
                                   fontSize: 12,
                                   fontFamily: "Poppins-Regular",
                                   color: Colors.grey[600]),
                               children: [
                         TextSpan(
-                            text: "                 :",
+                            text: "        :",
                             style: TextStyle(
                                 color: Colors.black,
                                 fontWeight: FontWeight.bold))
@@ -81,7 +84,7 @@ class CustomContainer extends StatelessWidget {
                     width: 20,
                   ),
                   Text(
-                    'Customer b',
+                    data.endCustomer,
                     style: TextStyle(
                       fontSize: 12,
                       fontFamily: 'Poppins-Regular',
@@ -94,6 +97,7 @@ class CustomContainer extends StatelessWidget {
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Container(
                       child: RichText(
@@ -113,11 +117,15 @@ class CustomContainer extends StatelessWidget {
                   SizedBox(
                     width: 20,
                   ),
-                  Text(
-                    'Item A',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontFamily: 'Poppins-Regular',
+                  Expanded(
+                    child: SizedBox(
+                      child: Text(
+                        data.itemName,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontFamily: 'Poppins-Regular',
+                        ),
+                      ),
                     ),
                   )
                 ],
@@ -148,7 +156,7 @@ class CustomContainer extends StatelessWidget {
                     width: 20,
                   ),
                   Text(
-                    '10',
+                    data.quantity,
                     style: TextStyle(
                       fontSize: 12,
                       fontFamily: 'Poppins-Regular',

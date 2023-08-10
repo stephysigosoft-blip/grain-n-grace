@@ -16,6 +16,7 @@ import 'package:intl/intl.dart';
 import '../Configs/ApiConfigs.dart';
 import '../Model/CreatePrimaryCustomerModel.dart';
 import '../Model/DistributorModel.dart';
+import '../Model/FileModel.dart' as filemodel;
 import '../Model/TerritoryModel.dart';
 
 import '../Model/ViewPrimaryCustomerModel.dart';
@@ -51,6 +52,7 @@ class PrimaryCustomerController extends GetxController {
   String customer_group = '';
   String distibutor_name = '';
   String state = '';
+  String image_url = '';
 
   Message? data;
 
@@ -72,11 +74,11 @@ class PrimaryCustomerController extends GetxController {
       taxIdController = TextEditingController(text: data?.taxId);
       gstCategoryController = TextEditingController(text: data?.gstCategory);
       addressController1 =
-          TextEditingController(text: data?.customerPrimaryAddress);
+          TextEditingController(text: data?.address_line1);
       addressController2 =
-          TextEditingController(text: data?.customerPrimaryAddress);
+          TextEditingController(text: data?.address_line2);
       city =
-          TextEditingController(text: data?.customerPrimaryAddress);
+          TextEditingController(text: data?.city);
       mobileController = TextEditingController(text: data?.mobileNo);
       emailIdController = TextEditingController(text: data?.emailId);
     }
@@ -87,7 +89,7 @@ class PrimaryCustomerController extends GetxController {
     getStates();
   }
 
-  createPrimaryCustomerSubmit() async {
+  createOrEditPrimaryCustomerSubmit() async {
     if (nameController.text.trim().isEmpty) {
       showToast("Please enter your full name");
     } else if (customer_group == '') {
@@ -116,12 +118,17 @@ class PrimaryCustomerController extends GetxController {
       if (route == '') {
         showToast("Please enter your route");
       } else {
-        if (data == null) {
-          //from new primary customer
-          createPrimaryCustomerAPI();
-        } else {
-          //edit customer
-          editPrimaryCustomerAPI();
+        if(profilepic==null){
+          if (data == null) {
+            //from new primary customer
+            createPrimaryCustomerAPI();
+          } else {
+            image_url = data!.image.toString();//to get already added image url
+            //edit customer
+            editPrimaryCustomerAPI();
+          }
+        }else {
+          fileUpload();
         }
       }
     } else {
@@ -132,6 +139,62 @@ class PrimaryCustomerController extends GetxController {
       } else if (route == '') {
         showToast("Please enter your route");
       } else {
+        if(profilepic==null){
+          if (data == null) {
+            //from new primary customer
+            createPrimaryCustomerAPI();
+          } else {
+            //edit customer
+            image_url = data!.image.toString();//to get already added image url
+            editPrimaryCustomerAPI();
+          }
+        }else {
+          fileUpload();
+        }
+      }
+    }
+  }
+
+  Future<void> fileUpload() async {
+    showDialog(
+        context: Get.context!,
+        builder: (context) {
+          return Center(
+              child: Container(
+                  decoration: BoxDecoration(
+                      color: Colors.white, shape: BoxShape.circle),
+                  alignment: Alignment.center,
+                  padding: EdgeInsets.all(10),
+                  width: 50,
+                  height: 50,
+                  child: CircularProgressIndicator()));
+        });
+    try {
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.uploadFile;
+      Dio dio = new Dio();
+      dio.options.headers["Authorization"] = "$token";
+      print(url);
+
+      String fileName = profilepic!.path.split('/').last.toString();
+      FormData formData = FormData.fromMap({
+        "file":
+        await MultipartFile.fromFile(profilepic!.path.toString(), filename:fileName),
+      });
+
+      Response response = await dio.post(
+        url,
+        options: Options(headers: {
+          HttpHeaders.contentTypeHeader: "application/json",
+        }),
+        data: formData,
+      );
+       // print(response.toString());
+      if (response.statusCode == 200) {
+        filemodel.FileModel requests = filemodel.FileModel.fromJson(response.data);
+        image_url = requests.message.fileUrl.toString();
+        print(image_url.toString());
+        Get.back();
         if (data == null) {
           //from new primary customer
           createPrimaryCustomerAPI();
@@ -139,10 +202,28 @@ class PrimaryCustomerController extends GetxController {
           //edit customer
           editPrimaryCustomerAPI();
         }
+        isLoading(false);
+        update();
+      } else {
+        isLoading(false);
       }
+      // return requests;
+    } catch (error) {
+      Get.back();
+      isLoading(false);
+      if (error is DioError) {
+        DioError e = error;
+        print(e.response?.data);
+        if (e.response?.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(
+              e.response?.data['exception']);
+        }
+      }
+      throw Exception(error);
     }
   }
-
   Future<void> getTerritoryData() async {
     try {
       isLoading(true);
@@ -153,7 +234,7 @@ class PrimaryCustomerController extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       print(url);
       Response response = await dio.get(url,
-          queryParameters: {"fields": '["name"]', "limit_page_length": "500"});
+          queryParameters: {"fields": '["name"]', "limit_page_length": "10000"});
       DropDownModel requests = DropDownModel.fromJson(response.data);
 
       if (response.statusCode == 200) {
@@ -195,7 +276,7 @@ class PrimaryCustomerController extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       print(url);
       Response response =
-          await dio.get(url, queryParameters: {"fields": '["name"]', "limit_page_length": "500"});
+          await dio.get(url, queryParameters: {"fields": '["name"]', "limit_page_length": "10000"});
       DropDownModel requests = DropDownModel.fromJson(response.data);
 
       if (response.statusCode == 200) {
@@ -301,7 +382,7 @@ class PrimaryCustomerController extends GetxController {
         "email_id": emailIdController.text.trim().toString(),
         "mobile_no": mobileController.text.trim().toString(),
         "route": route.toString(),
-        "upload_photo": profilepic?.path.toString(),
+        "upload_photo": image_url.toString(),
         "country":"India"
       };
        print(body);
@@ -349,8 +430,7 @@ class PrimaryCustomerController extends GetxController {
         if (e.response?.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response?.data['exc_type'] +
-              " " +
+          showToast(
               e.response?.data['exception']);
         }
       }
@@ -389,6 +469,7 @@ class PrimaryCustomerController extends GetxController {
       isLoading(false);
       update();
       var body = {
+        "name": data?.name,
         "customer_name": nameController.text.trim().toString(),
         "customer_group": customer_group.toString(),
         "territory": territory.toString(),
@@ -402,13 +483,13 @@ class PrimaryCustomerController extends GetxController {
         "email_id": emailIdController.text.trim().toString(),
         "mobile_no": mobileController.text.trim().toString(),
         "route": route.toString(),
-        "upload_photo": profilepic?.path.toString(),
+        "upload_photo": image_url.toString(),
         "country":"India"
       };
-
       print("edit data: "+body.toString());
       var token = await getSavedObject("token") ?? "";
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.editPrimaryCustomers+"/"+data?.name;
+      // var url = ApiConfigs.BASE_URL + ApiEndPoints.editPrimaryCustomers+"/"+data?.name;
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.editPrimaryCustomers;
       print(url);
       Dio dio = new Dio();
       dio.options.headers["Authorization"] = "$token";

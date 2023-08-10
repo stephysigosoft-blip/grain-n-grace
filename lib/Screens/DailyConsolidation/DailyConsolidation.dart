@@ -6,10 +6,12 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Controllers/SalesOrderController.dart';
 import 'package:grain_n_grace/Screens/DailyConsolidation/CommonItem.dart';
+import 'package:grain_n_grace/Screens/Widgets/NoDataWidget.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Controllers/HelperController.dart';
+import '../../Model/DailyConsolidationModel.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
@@ -22,6 +24,51 @@ class DailyConsolidation extends StatefulWidget {
 }
 
 class _DailyConsolidationState extends State<DailyConsolidation> {
+  ScrollController scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    scrollController.removeListener(scrollControllerAction);
+    scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    scrollController.addListener(scrollControllerAction);
+    super.initState();
+  }
+
+  scrollControllerAction() async {
+    if (scrollController.position.maxScrollExtent ==
+        scrollController.position.pixels) {
+      // limit = 10;
+      Get.find<SalesOrderController>().itemCount =
+          Get.find<SalesOrderController>().itemCount + 10;
+      Get.find<SalesOrderController>().startCount =
+          Get.find<SalesOrderController>().startCount + 10;
+      loadMoreItems();
+      print('end');
+    }
+  }
+
+  Future<void> loadMoreItems() async {
+    try {
+      Get.find<SalesOrderController>().loadMore(true);
+      List<DailyConsolidationData> data = await Get.find<SalesOrderController>()
+          .viewDailyConsolidationAPICall();
+      if (data.isNotEmpty) {
+        Get.find<SalesOrderController>().dailyConsolidationList.addAll(data);
+        Get.find<SalesOrderController>().update();
+      }
+      print(
+          'array length:${Get.find<SalesOrderController>().salesData.length}');
+      Get.find<SalesOrderController>().loadMore(false);
+    } catch (error) {
+      print(error.toString());
+    }
+  }
+
   final formKey = GlobalKey<FormState>();
 
   Future<DateTime?> selectDatePicker(BuildContext context) async {
@@ -36,6 +83,7 @@ class _DailyConsolidationState extends State<DailyConsolidation> {
 
   TextEditingController fromDateController = TextEditingController();
   TextEditingController toDateController = TextEditingController();
+  Customer? customer;
 
   @override
   Widget build(BuildContext context) {
@@ -83,208 +131,238 @@ class _DailyConsolidationState extends State<DailyConsolidation> {
           body: GetBuilder<SalesOrderController>(
             init: SalesOrderController(),
             didChangeDependencies: (state) async {
-              await Get.put(HelperContrller()).getCustomerName().then(
-                  (value) => state.controller?.customerNameList.addAll(value));
+              //   await Get.put(HelperContrller()).getCustomerName().then(
+              //       (value) => state.controller?.customerNameList.addAll(value));
+              await Get.put(HelperContrller()).customerIdAndName().then(
+                  (value) => state.controller?.customerIdAndName.addAll(value));
             },
             initState: (_) {},
             builder: (controller) {
-              return SingleChildScrollView(
-                keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
-                child: Container(
-                  child: Form(
-                    key: formKey,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        SizedBox(
-                          height: 20,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 15),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              Expanded(
-                                child: TextFormField(
-                                  readOnly: true,
-                                  onTap: () async {
-                                    DateTime? date =
-                                        await selectDatePicker(context);
-                                    if (date != null) {
-                                      fromDateController.text =
-                                          DateFormat('dd MMM yyyy')
-                                              .format(date);
-                                    }
-                                  },
-                                  decoration: InputDecoration(
+              return Container(
+                child: Form(
+                  key: formKey,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        height: 20,
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 15),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            Expanded(
+                              child: TextFormField(
+                                readOnly: true,
+                                controller: fromDateController,
+                                onTap: () async {
+                                  DateTime? date =
+                                      await selectDatePicker(context);
+                                  if (date != null) {
+                                    fromDateController.text =
+                                        DateFormat('dd MMM yyyy').format(date);
+                                  }
+                                },
+                                decoration: InputDecoration(
+                                  fillColor: Colors.white,
+                                  filled: true,
+                                  border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.all(
+                                          Radius.circular(80))),
+                                  label: Text(
+                                    "From Date",
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.grey.shade600,
+                                        fontFamily: 'Poppins-Regular',
+                                        fontSize: 14),
+                                  ),
+                                  suffixIcon: Icon(
+                                    Icons.calendar_today_outlined,
+                                    color: Colors.grey.shade700,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            SizedBox(width: 50),
+                            Expanded(
+                              child: TextFormField(
+                                controller: toDateController,
+                                readOnly: true,
+                                onTap: () async {
+                                  DateTime? date =
+                                      await selectDatePicker(context);
+                                  if (date != null) {
+                                    toDateController.text =
+                                        DateFormat('dd MMM yyyy').format(date);
+                                  }
+                                },
+                                decoration: InputDecoration(
                                     fillColor: Colors.white,
                                     filled: true,
                                     border: OutlineInputBorder(
                                         borderRadius: BorderRadius.all(
                                             Radius.circular(80))),
                                     label: Text(
-                                      "From Date",
+                                      "To Date",
                                       style: TextStyle(
-                                          fontWeight: FontWeight.w600,
                                           color: Colors.grey.shade600,
+                                          fontWeight: FontWeight.w600,
                                           fontFamily: 'Poppins-Regular',
                                           fontSize: 14),
                                     ),
                                     suffixIcon: Icon(
                                       Icons.calendar_today_outlined,
                                       color: Colors.grey.shade700,
-                                    ),
+                                    )),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      SizedBox(height: 20),
+                      Container(
+                        padding: EdgeInsets.symmetric(horizontal: 15),
+                        height: 65,
+                        child: DropdownSearch<Customer>(
+                          popupProps: PopupProps.menu(
+                            showSelectedItems: false,
+                            showSearchBox: true,
+                          ),
+                          itemAsString: (Customer customer) =>
+                              customer.customerName,
+                          items: controller.customerIdAndName,
+                          dropdownDecoratorProps: DropDownDecoratorProps(
+                            dropdownSearchDecoration: InputDecoration(
+                              fillColor: Colors.white,
+                              filled: true,
+                              border: OutlineInputBorder(
+                                  borderRadius: const BorderRadius.all(
+                                      Radius.circular(80)),
+                                  borderSide:
+                                      BorderSide(color: Colors.grey.shade300)),
+                              focusedBorder: OutlineInputBorder(
+                                  borderRadius: const BorderRadius.all(
+                                      Radius.circular(80)),
+                                  borderSide:
+                                      BorderSide(color: Colors.grey.shade300)),
+                              errorBorder: OutlineInputBorder(
+                                  borderRadius: const BorderRadius.all(
+                                      Radius.circular(80)),
+                                  borderSide:
+                                      BorderSide(color: Colors.grey.shade300)),
+                              focusedErrorBorder: OutlineInputBorder(
+                                  borderRadius: const BorderRadius.all(
+                                      Radius.circular(80)),
+                                  borderSide:
+                                      BorderSide(color: Colors.grey.shade300)),
+                              enabledBorder: OutlineInputBorder(
+                                  borderRadius: const BorderRadius.all(
+                                      Radius.circular(80)),
+                                  borderSide:
+                                      BorderSide(color: Colors.grey.shade300)),
+                              label: Text(
+                                Strings.distributor_name,
+                                style: TextStyle(
+                                    color: colorPrimary.withOpacity(0.5),
+                                    fontSize: 12,
+                                    fontFamily: 'Poppins-Regular',
+                                    fontWeight: FontWeight.bold),
+                              ),
+                            ),
+                          ),
+                          dropdownButtonProps: DropdownButtonProps(
+                            icon: Image.asset(
+                              'lib/Assets/Images/upanddownarrow.png',
+                              height: 14,
+                              width: 14,
+                              color: Colors.grey.shade900,
+                            ),
+                          ),
+                          onChanged: (Customer? value) {
+                            controller.customer = value!.customerId;
+                            customer = value;
+                            print(controller.customer);
+                          },
+                          selectedItem: customer,
+                        ),
+                      ),
+                      Container(
+                        margin: EdgeInsets.only(right: 15, top: 10),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            InkWell(
+                              onTap: () => controller.viewDailyConsolidation(),
+                              child: Container(
+                                height: 35,
+                                width: 120,
+                                decoration: BoxDecoration(
+                                    color: colorPrimary,
+                                    borderRadius: BorderRadius.circular(100)),
+                                child: Center(
+                                  child: Text(
+                                    "SUBMIT",
+                                    style: TextStyle(
+                                        fontFamily: "Poppins-Regular",
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold),
                                   ),
                                 ),
                               ),
-                              SizedBox(width: 50),
-                              Expanded(
-                                child: TextFormField(
-                                  controller: toDateController,
-                                  readOnly: true,
-                                  onTap: () async {
-                                    DateTime? date =
-                                        await selectDatePicker(context);
-                                    if (date != null) {
-                                      toDateController.text =
-                                          DateFormat('dd MMM yyyy')
-                                              .format(date);
-                                    }
-                                  },
-                                  decoration: InputDecoration(
-                                      fillColor: Colors.white,
-                                      filled: true,
-                                      border: OutlineInputBorder(
-                                          borderRadius: BorderRadius.all(
-                                              Radius.circular(80))),
-                                      label: Text(
-                                        "To Date",
-                                        style: TextStyle(
-                                            color: Colors.grey.shade600,
-                                            fontWeight: FontWeight.w600,
-                                            fontFamily: 'Poppins-Regular',
-                                            fontSize: 14),
+                            )
+                          ],
+                        ),
+                      ),
+                      // controller.dailyConsolidationList.isEmpty
+                      //     ? NoDataWidget()
+                      //     :
+                      SizedBox(height: 15),
+                      Obx(() => controller.isLoading.value
+                          ? const Expanded(
+                              child: Center(
+                                child: CircularProgressIndicator(),
+                              ),
+                            )
+                          : Expanded(
+                              child: SingleChildScrollView(
+                                controller: scrollController,
+                                child: controller.dailyConsolidationList.isEmpty
+                                    ? NoDataWidget()
+                                    : Column(
+                                        children: [
+                                          ListView.separated(
+                                            separatorBuilder: (_, i) {
+                                              return SizedBox(height: 15);
+                                            },
+                                            itemCount: controller
+                                                .dailyConsolidationList.length,
+                                            physics:
+                                                const NeverScrollableScrollPhysics(),
+                                            shrinkWrap: true,
+                                            itemBuilder: (BuildContext context,
+                                                int index) {
+                                              var data = controller
+                                                      .dailyConsolidationList[
+                                                  index];
+
+                                              return DailyConsolidatinoItem(
+                                                data: data,
+                                              );
+                                            },
+                                          ),
+                                          controller.loadMore.value
+                                              ? const Center(
+                                                  child:
+                                                      CircularProgressIndicator(),
+                                                )
+                                              : SizedBox()
+                                        ],
                                       ),
-                                      suffixIcon: Icon(
-                                        Icons.calendar_today_outlined,
-                                        color: Colors.grey.shade700,
-                                      )),
-                                ),
                               ),
-                            ],
-                          ),
-                        ),
-                        SizedBox(height: 20),
-                        Container(
-                          padding: EdgeInsets.symmetric(horizontal: 15),
-                          height: 65,
-                          child: DropdownSearch<String>(
-                            popupProps: PopupProps.menu(
-                              showSelectedItems: true,
-                              showSearchBox: true,
-                            ),
-                            items: controller.customerNameList,
-                            dropdownDecoratorProps: DropDownDecoratorProps(
-                              dropdownSearchDecoration: InputDecoration(
-                                fillColor: Colors.white,
-                                filled: true,
-                                border: OutlineInputBorder(
-                                    borderRadius: const BorderRadius.all(
-                                        Radius.circular(80)),
-                                    borderSide: BorderSide(
-                                        color: Colors.grey.shade300)),
-                                focusedBorder: OutlineInputBorder(
-                                    borderRadius: const BorderRadius.all(
-                                        Radius.circular(80)),
-                                    borderSide: BorderSide(
-                                        color: Colors.grey.shade300)),
-                                errorBorder: OutlineInputBorder(
-                                    borderRadius: const BorderRadius.all(
-                                        Radius.circular(80)),
-                                    borderSide: BorderSide(
-                                        color: Colors.grey.shade300)),
-                                focusedErrorBorder: OutlineInputBorder(
-                                    borderRadius: const BorderRadius.all(
-                                        Radius.circular(80)),
-                                    borderSide: BorderSide(
-                                        color: Colors.grey.shade300)),
-                                enabledBorder: OutlineInputBorder(
-                                    borderRadius: const BorderRadius.all(
-                                        Radius.circular(80)),
-                                    borderSide: BorderSide(
-                                        color: Colors.grey.shade300)),
-                                label: Text(
-                                  Strings.distributor_name,
-                                  style: TextStyle(
-                                      color: colorPrimary.withOpacity(0.5),
-                                      fontSize: 12,
-                                      fontFamily: 'Poppins-Regular',
-                                      fontWeight: FontWeight.bold),
-                                ),
-                              ),
-                            ),
-                            dropdownButtonProps: DropdownButtonProps(
-                              icon: Image.asset(
-                                'lib/Assets/Images/upanddownarrow.png',
-                                height: 14,
-                                width: 14,
-                                color: Colors.grey.shade900,
-                              ),
-                            ),
-                            onChanged: (value) {
-                              controller.customer = value!;
-                            },
-                            selectedItem: controller.customer.isEmpty
-                                ? null
-                                : controller.customer,
-                          ),
-                        ),
-                        Container(
-                          margin: EdgeInsets.only(right: 15, top: 10),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              InkWell(
-                                onTap: () {},
-                                child: Container(
-                                  height: 35,
-                                  width: 120,
-                                  decoration: BoxDecoration(
-                                      color: colorPrimary,
-                                      borderRadius: BorderRadius.circular(100)),
-                                  child: Center(
-                                    child: Text(
-                                      "SUBMIT",
-                                      style: TextStyle(
-                                          fontFamily: "Poppins-Regular",
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.bold),
-                                    ),
-                                  ),
-                                ),
-                              )
-                            ],
-                          ),
-                        ),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        CustomContainer(),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        CustomContainer(),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        CustomContainer(),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        CustomContainer(),
-                      ],
-                    ),
+                            ))
+                    ],
                   ),
                 ),
               );

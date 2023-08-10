@@ -1,13 +1,14 @@
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:grain_n_grace/Model/AttendanceModel.dart';
+import 'package:grain_n_grace/Model/LeaveReportModel.dart';
 import 'package:intl/intl.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../Configs/ApiConfigs.dart';
-import '../Model/AttendanceModel.dart';
 import '../Model/DailySalesModel.dart';
-import '../Model/LeaveReportModel.dart';
 import '../Model/TodayVisitModel.dart';
 import '../Utils/Utils.dart';
 
@@ -35,11 +36,7 @@ class ReportController extends GetxController {
       isLoading(true);
       List<DailySalesData> data = await viewDailySalesAPICall();
       if (data.isNotEmpty) {
-        List<DailySalesData> dalesList = [];
-        for (var e in data) {
-          dalesList.add(e);
-        }
-        dailySalesList.addAll(dalesList);
+        dailySalesList.addAll(data);
         update();
       }
     } catch (error) {
@@ -79,11 +76,7 @@ class ReportController extends GetxController {
       isLoading(true);
       List<TodayVisitData> data = await viewTodayVisitAPICall();
       if (data.isNotEmpty) {
-        List<TodayVisitData> todayVisitList = [];
-        for (var e in data) {
-          todayVisitList.add(e);
-        }
-        todaysVisitList.addAll(todayVisitList);
+        todaysVisitList.addAll(data);
         update();
       }
     } catch (error) {
@@ -105,21 +98,26 @@ class ReportController extends GetxController {
   }
 
   Future<bool> requestFileStoragePermission() async {
-    PermissionStatus status = await Permission.storage.status;
-    if (status.isDenied) {
-      status = await Permission.storage.request();
-      if (status.isGranted) {
+    var androidInfo = await DeviceInfoPlugin().androidInfo;
+    String release = androidInfo.version.release;
+    if (int.parse(release) < 13) {
+      PermissionStatus status = await Permission.storage.status;
+      if (status.isDenied) {
+        status = await Permission.storage.request();
+        if (status.isGranted) {
+          return true;
+        } else {
+          return false;
+        }
+      } else if (status.isGranted) {
         return true;
-      } else {
+      } else if (status.isPermanentlyDenied) {
+        openAppSettings();
         return false;
       }
-    } else if (status.isGranted) {
-      return true;
-    } else if (status.isPermanentlyDenied) {
-      openAppSettings();
       return false;
     }
-    return false;
+    return true;
   }
 
   downloadPdf(List<dynamic> itemList,
@@ -159,16 +157,16 @@ class ReportController extends GetxController {
     Dio dio = Dio();
     var body = {
       "filters":
-          '{"customer":"$customer","from_date":"$fromDate","to_date":"$toData","item_name":"$itemName","limit":$itemCount,"start":$startCount}'
+          '{"customer_name":"$customer","from_date":"$fromDate","to_date":"$toData","item_name":"$itemName","limit":$itemCount,"start":$startCount}'
     };
     // var body = {
     //   "filters":
     //       '{"customer":"","from_date":"2022-03-18","to_date":"2022-04-18","item_name":"","limit":$itemCount,"start":$startCount}'
     // };
-    print(body);
     dio.options.headers["Authorization"] = "$token";
     var response = await dio.get(url, queryParameters: body);
     if (response.statusCode == 200) {
+      print(response.data);
       DailySalesModel result = DailySalesModel.fromJson(response.data);
       return result.message;
     }
@@ -197,13 +195,13 @@ List<String> getListItems(data) {
       break;
     case Message:
       item.add(data.name);
-      item.add(data.employeeid);
-      item.add(data.employeename);
-      item.add(data.leavetype);
-      item.add(data.fromdate);
-      item.add(data.todate);
+      item.add(data.employeeId);
+      item.add(data.employeeName);
+      item.add(data.leaveType);
+      item.add(DateFormat('dd MMM yyyy').format(data.fromDate));
+      item.add(DateFormat('dd MMM yyyy').format(data.toDate));
       item.add(data.status);
-      item.add(data.totalleavedays);
+      item.add(data.totalLeaveDays.toString());
       break;
   }
   return item;

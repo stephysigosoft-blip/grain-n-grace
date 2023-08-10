@@ -62,12 +62,8 @@ class _TodaysVisitView extends State<TodaysVisitView> {
       Get.find<ReportController>().loadMore(true);
       List<TodayVisitData> data =
           await Get.find<ReportController>().viewTodayVisitAPICall();
-      List<TodayVisitData> newStockList = [];
       if (data.isNotEmpty) {
-        for (var e in data) {
-          newStockList.add(e);
-        }
-        Get.find<ReportController>().todaysVisitList.addAll(newStockList);
+        Get.find<ReportController>().todaysVisitList.addAll(data);
         Get.find<ReportController>().update();
       }
       print(

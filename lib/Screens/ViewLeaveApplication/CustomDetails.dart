@@ -28,7 +28,7 @@ class CustomDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.only(bottom: 15),
       child: Container(
         margin: EdgeInsets.symmetric(horizontal: 15),
         width: MediaQuery.of(context).size.width,
@@ -43,38 +43,12 @@ class CustomDetails extends StatelessWidget {
             Container(
               margin: EdgeInsets.only(left: 10),
               child: Row(
-                children: [
-                  RichText(
-                    text: TextSpan(
-                        text: "Leave Type",
-                        style: TextStyle(
-                            fontFamily: "Poppins-Regular",
-                            fontSize: 13,
-                            color: Colors.grey.shade600),
-                        children: [
-                          TextSpan(
-                              text: "                    :  ",
-                              style: TextStyle(fontWeight: FontWeight.bold))
-                        ]),
-                  ),
-                  Text(leavetype,
-                      style: TextStyle(
-                          fontFamily: "Poppins-Regular", fontSize: 13))
-                ],
-              ),
-            ),
-            SizedBox(
-              height: 10,
-            ),
-            Container(
-              margin: EdgeInsets.only(left: 10),
-              child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Expanded(
                       flex: 2,
-                      child: Text("Strings.item_name",
+                      child: Text("Leave type",
                           style: TextStyle(
                               color: Colors.grey.shade600,
                               fontSize: 13,
@@ -92,36 +66,12 @@ class CustomDetails extends StatelessWidget {
                     ),
                     Expanded(
                       flex: 3,
-                      child: Text("salesData.itemName",
+                      child: Text(leavetype,
                           textAlign: TextAlign.start,
-                          style: const TextStyle(
-                              color: Colors.black,
-                              fontSize: 13,
-                              fontWeight: FontWeight.bold,
-                              fontFamily: "Poppins-Regular")),
+                          style: TextStyle(
+                          fontFamily: "Poppins-Regular", fontSize: 13)),
                     ),
                   ]),
-              // child: Row(
-              //   children: [
-              //     RichText(
-              //       text: TextSpan(
-              //           text: "Total Leave Days",
-              //           style: TextStyle(
-              //               fontFamily: "Poppins-Regular",
-              //               fontSize: 13,
-              //               color: Colors.grey.shade600),
-              //           children: [
-              //             TextSpan(
-              //                 text: "          :  ",
-              //                 style: TextStyle(
-              //                     fontWeight: FontWeight.bold))
-              //           ]),
-              //     ),
-              //     Text(totalleave,
-              //         style: TextStyle(
-              //             fontFamily: "Poppins-Regular", fontSize: 13))
-              //   ],
-              // ),
             ),
             SizedBox(
               height: 10,
@@ -129,84 +79,144 @@ class CustomDetails extends StatelessWidget {
             Container(
               margin: EdgeInsets.only(left: 10),
               child: Row(
-                children: [
-                  RichText(
-                    text: TextSpan(
-                        text: "From Date",
-                        style: TextStyle(
-                            fontFamily: "Poppins-Regular",
-                            fontSize: 13,
-                            color: Colors.grey.shade600),
-                        children: [
-                          TextSpan(
-                              text: "                      :  ",
-                              style: TextStyle(fontWeight: FontWeight.bold))
-                        ]),
-                  ),
-                  Text(DateFormat("dd MMM yyyy").format(fromdate),
-                      style: TextStyle(
-                          fontFamily: "Poppins-Regular", fontSize: 13))
-                ],
-              ),
-            ),
-            SizedBox(
-              height: 10,
-            ),
-            Container(
-              margin: EdgeInsets.only(left: 10),
-              child: Row(
-                children: [
-                  RichText(
-                    text: TextSpan(
-                        text: "To Date",
-                        style: TextStyle(
-                            fontFamily: "Poppins-Regular",
-                            fontSize: 13,
-                            color: Colors.grey.shade600),
-                        children: [
-                          TextSpan(
-                              text: "                           :  ",
-                              style: TextStyle(fontWeight: FontWeight.bold))
-                        ]),
-                  ),
-                  Text(DateFormat("dd MMM yyyy").format(todate),
-                      style: TextStyle(
-                          fontFamily: "Poppins-Regular", fontSize: 13))
-                ],
-              ),
-            ),
-            SizedBox(
-              height: 10,
-            ),
-            Container(
-              margin: EdgeInsets.only(left: 10),
-              child: Row(
-                children: [
-                  RichText(
-                    text: TextSpan(
-                        text: "Leave Reason",
-                        style: TextStyle(
-                            fontFamily: "Poppins-Regular",
-                            fontSize: 13,
-                            color: Colors.grey.shade600),
-                        children: [
-                          TextSpan(
-                              text: "                : ",
-                              style: TextStyle(fontWeight: FontWeight.bold))
-                        ]),
-                  ),
-                  SizedBox(
-                    height: 80,
-                    width: 100,
-                    child: Text(
-                      reason,
-                      style: TextStyle(
-                          fontFamily: "Poppins-Regular", fontSize: 13),
-                      maxLines: 5,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text("Total leave days",
+                          style: TextStyle(
+                              color: Colors.grey.shade600,
+                              fontSize: 13,
+                              fontWeight: FontWeight.normal,
+                              fontFamily: "Poppins-Regular")),
                     ),
-                  )
-                ],
-              ),
+                    const Text(" : ",
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 13,
+                            fontWeight: FontWeight.normal,
+                            fontFamily: "Poppins-Regular")),
+                    const SizedBox(
+                      width: 5,
+                    ),
+                    Expanded(
+                      flex: 3,
+                      child: Text(totalleave,
+                          textAlign: TextAlign.start,
+                          style: TextStyle(
+                          fontFamily: "Poppins-Regular", fontSize: 13)),
+                    ),
+                  ]),
+            ),
+            SizedBox(
+              height: 10,
+            ),
+            Container(
+              margin: EdgeInsets.only(left: 10),
+              child:  Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text("From date",
+                          style: TextStyle(
+                              color: Colors.grey.shade600,
+                              fontSize: 13,
+                              fontWeight: FontWeight.normal,
+                              fontFamily: "Poppins-Regular")),
+                    ),
+                    const Text(" : ",
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 13,
+                            fontWeight: FontWeight.normal,
+                            fontFamily: "Poppins-Regular")),
+                    const SizedBox(
+                      width: 5,
+                    ),
+                    Expanded(
+                      flex: 3,
+                      child: Text(DateFormat("dd MMM yyyy").format(fromdate),
+                          textAlign: TextAlign.start,
+                          style: TextStyle(
+                          fontFamily: "Poppins-Regular", fontSize: 13)),
+                    ),
+                  ]),
+            ),
+            SizedBox(
+              height: 10,
+            ),
+            Container(
+              margin: EdgeInsets.only(left: 10),
+              child:  Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text("To date",
+                          style: TextStyle(
+                              color: Colors.grey.shade600,
+                              fontSize: 13,
+                              fontWeight: FontWeight.normal,
+                              fontFamily: "Poppins-Regular")),
+                    ),
+                    const Text(" : ",
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 13,
+                            fontWeight: FontWeight.normal,
+                            fontFamily: "Poppins-Regular")),
+                    const SizedBox(
+                      width: 5,
+                    ),
+                    Expanded(
+                      flex: 3,
+                      child: Text(DateFormat("dd MMM yyyy").format(todate),
+                          textAlign: TextAlign.start,
+                          style: TextStyle(
+                          fontFamily: "Poppins-Regular", fontSize: 13)),
+                    ),
+                  ]),
+            ),
+            SizedBox(
+              height: 10,
+            ),
+            Container(
+              margin: EdgeInsets.only(left: 10),
+              child:  Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text("Leave Reason",
+                          style: TextStyle(
+                              color: Colors.grey.shade600,
+                              fontSize: 13,
+                              fontWeight: FontWeight.normal,
+                              fontFamily: "Poppins-Regular")),
+                    ),
+                    const Text(" : ",
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 13,
+                            fontWeight: FontWeight.normal,
+                            fontFamily: "Poppins-Regular")),
+                    const SizedBox(
+                      width: 5,
+                    ),
+                    Expanded(
+                      flex: 3,
+                      child: Text(reason,
+                          textAlign: TextAlign.start,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                          fontFamily: "Poppins-Regular", fontSize: 13)),
+                    ),
+                  ]),
             ),
             SizedBox(
               height: 10,
@@ -227,7 +237,7 @@ class CustomDetails extends StatelessWidget {
                             color: Colors.grey.shade600),
                         children: [
                           TextSpan(
-                              text: "                              : ",
+                              text: "                             : ",
                               style: TextStyle(fontWeight: FontWeight.bold))
                         ]),
                   ),
@@ -236,7 +246,7 @@ class CustomDetails extends StatelessWidget {
                     height: 30,
                     decoration: BoxDecoration(
                         color:
-                            status == "Approved" ? Colors.amber : Colors.blue,
+                            status == "Approved" ? Color(0xffBCFFCB) : Color(0xffFFBCBC),
                         borderRadius: BorderRadius.circular(100)),
                     child: Center(
                         child: Text(status,

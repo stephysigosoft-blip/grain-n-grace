@@ -1,49 +1,66 @@
+// To parse this JSON data, do
+//
+//     final attendanceModel = attendanceModelFromJson(jsonString);
+
 import 'dart:convert';
 
-List<AttendanceModel> attendanceModelFromJson(String str) =>
-    List<AttendanceModel>.from(
-        json.decode(str).map((x) => AttendanceModel.fromJson(x)));
+AttendanceModel attendanceModelFromJson(String str) => AttendanceModel.fromJson(json.decode(str));
 
-String attendanceModelToJson(List<AttendanceModel> data) =>
-    json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
+String attendanceModelToJson(AttendanceModel data) => json.encode(data.toJson());
 
 class AttendanceModel {
-  List<Datum> data;
+    List<Datum> message;
 
-  AttendanceModel({
-    required this.data,
-  });
+    AttendanceModel({
+        required this.message,
+    });
 
-  factory AttendanceModel.fromJson(Map<String, dynamic> json) =>
-      AttendanceModel(
-        data: List<Datum>.from(json["data"].map((x) => Datum.fromJson(x))),
-      );
+    factory AttendanceModel.fromJson(Map<String, dynamic> json) => AttendanceModel(
+        message: List<Datum>.from(json["message"].map((x) => Datum.fromJson(x))),
+    );
 
-  Map<String, dynamic> toJson() => {
-        "data": List<dynamic>.from(data.map((x) => x.toJson())),
-      };
+    Map<String, dynamic> toJson() => {
+        "message": List<dynamic>.from(message.map((x) => x.toJson())),
+    };
 }
 
 class Datum {
-  String name;
-  DateTime attendanceDate;
-  String status;
+    String name;
+    String employeeId;
+    String employeeName;
+    DateTime attendanceDate;
+    int year;
+    String status;
+    String month;
 
-  Datum({
-    required this.name,
-    required this.attendanceDate,
-    required this.status,
-  });
+    Datum({
+        required this.name,
+        required this.employeeId,
+        required this.employeeName,
+        required this.attendanceDate,
+        required this.year,
+        required this.status,
+        required this.month,
+    });
 
-  factory Datum.fromJson(Map<String, dynamic> json) => Datum(
-        name: json["name"] ?? "", 
-        attendanceDate: DateTime.parse(json["attendance_date"] ?? ""),
-        status: json["status"] ?? "", 
-      );
+    factory Datum.fromJson(Map<String, dynamic> json) => Datum(
+        name: json["name"],
+        employeeId: json["employee_id"],
+        employeeName: json["employee_name"],
+        attendanceDate: DateTime.parse(json["attendance_date"]),
+        year: json["year"],
+        status:json["status"]!,
+        month: json["month"]!,
+    );
 
-  Map<String, dynamic> toJson() => {
+    Map<String, dynamic> toJson() => {
         "name": name,
-        "attendance_date": attendanceDate.toIso8601String(), 
+        "employee_id": employeeId,
+        "employee_name": employeeName,
+        "attendance_date": "${attendanceDate.year.toString().padLeft(4, '0')}-${attendanceDate.month.toString().padLeft(2, '0')}-${attendanceDate.day.toString().padLeft(2, '0')}",
+        "year": year,
         "status": status,
-      };
+        "month": month,
+    };
 }
+

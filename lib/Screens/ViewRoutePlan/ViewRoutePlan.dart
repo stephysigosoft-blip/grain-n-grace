@@ -60,12 +60,12 @@ class _ViewRRoutePlanState extends State<ViewRRoutePlan> {
     try {
       Get.find<RouteplanController>().loadMore(true);
       List<RoutPlan> data = await Get.find<RouteplanController>().routeplan();
-      List<RoutPlan> newSalesList = [];
+      List<RoutPlan> routeList = [];
       if (data.isNotEmpty) {
         for (var e in data) {
-          newSalesList.add(e);
+          routeList.add(e);
         }
-        Get.find<RouteplanController>().routeList.addAll(newSalesList);
+        Get.find<RouteplanController>().routeList.addAll(routeList);
         Get.find<RouteplanController>().update();
       }
       print('array length:${Get.find<RouteplanController>().routeList.length}');
@@ -124,15 +124,29 @@ class _ViewRRoutePlanState extends State<ViewRRoutePlan> {
                       color: colorPrimary,
                     ),
                   )
-                : routeplanController.routeList.isEmpty
-                    ? NoDataWidget()
-                    : ListView.builder(
-                        controller: scrollController,
-                        itemCount: routeplanController.routeList.length,
-                        itemBuilder: (context, i) {
-                          return route(
-                            data: routeplanController.routeList[i],
-                          );
-                        }))));
+                : SingleChildScrollView(
+                    child: routeplanController.routeList == 0
+                        ? NoDataWidget()
+                        : Column(
+                            children: [
+                              ListView.builder(
+                                  shrinkWrap: true,
+                                  physics: BouncingScrollPhysics(),
+                                  controller: scrollController,
+                                  itemCount:
+                                      routeplanController.routeList.length,
+                                  itemBuilder: (context, i) {
+                                    return route(
+                                      data: routeplanController.routeList[i],
+                                    );
+                                  }),
+                              routeplanController.loadMore.value
+                                  ? const Center(
+                                      child: CircularProgressIndicator(),
+                                    )
+                                  : SizedBox()
+                            ],
+                          ),
+                  ))));
   }
 }

@@ -161,7 +161,7 @@ class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
                                       style: TextStyle(color: Colors.red),
                                     )
                                   ])),
-                              floatingLabelBehavior: FloatingLabelBehavior.never,
+                              // floatingLabelBehavior: FloatingLabelBehavior.never,
                               hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                               contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                         ),
@@ -228,7 +228,7 @@ class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
                                       style: TextStyle(color: Colors.red),
                                     )
                                   ])),
-                              floatingLabelBehavior: FloatingLabelBehavior.never,
+                              // floatingLabelBehavior: FloatingLabelBehavior.never,
                               hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                               contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                         ),
@@ -343,7 +343,7 @@ class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
                                       style: TextStyle(color: Colors.red),
                                     )
                                   ])),
-                              floatingLabelBehavior: FloatingLabelBehavior.never,
+                              // floatingLabelBehavior: FloatingLabelBehavior.never,
                               hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                               contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                         ),
@@ -504,7 +504,7 @@ class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
                                       style: TextStyle(color: Colors.red),
                                     )
                                   ])),
-                              floatingLabelBehavior: FloatingLabelBehavior.never,
+                              // floatingLabelBehavior: FloatingLabelBehavior.never,
                               hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                               contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                         ),
@@ -549,7 +549,7 @@ class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       controller.profilepic==null?
-                          controller.data?.image==null?
+                          controller.data?.image==null||controller.data?.image ==""||controller.data?.image =="null"?
                       Image.asset(
                         "lib/Assets/Images/addPhoto.png",
                         height: 100,
@@ -638,7 +638,7 @@ class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
                       Expanded(
                           child: GradientButton(
                               onPressed: () {
-                              controller.createPrimaryCustomerSubmit();
+                              controller.createOrEditPrimaryCustomerSubmit();
                               },
                               height: 40,
                               borderRadius: BorderRadius.circular(20),
