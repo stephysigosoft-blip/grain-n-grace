@@ -20,6 +20,7 @@ class SecondaryCustomerListingController extends GetxController {
 
   String territory = '';
   String distibutor_name = '';
+  String distibutor_code = '';
 
   int i = 0;
   int itemCount = 10;
@@ -54,6 +55,7 @@ class SecondaryCustomerListingController extends GetxController {
             .toList();
         customerIdAndName = customerList;
         distibutor_name = customerIdAndName.first.customerName;
+        distibutor_code = customerIdAndName.first.customerId;
         customers = customerIdAndName.first;
         update();
         viewSecondaryCustomers();
@@ -110,12 +112,12 @@ class SecondaryCustomerListingController extends GetxController {
       isLoading(true);
       // customerList.clear();
       var token = await getSavedObject("token") ?? "";
-      print("ds name"+distibutor_name);
+      print("ds name"+distibutor_code);
       var url = ApiConfigs.BASE_URL + ApiEndPoints.viewSeondaryCustomer;
       Dio dio = Dio();
       var body = {
         'filters':
-        '{"customer": "$distibutor_name","limit":"$itemCount","start":"$startCount"}'
+        '{"customer": "$distibutor_code","limit":"$itemCount","start":"$startCount"}'
       };
       // var body = {
       //   'filters': '{"customer_name": "","territory": ""}'

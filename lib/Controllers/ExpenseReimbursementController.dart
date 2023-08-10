@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 
@@ -13,7 +14,9 @@ import '../Model/DistributorModel.dart';
 import '../Model/TerritoryModel.dart';
 
 import '../Model/ViewExpenseReimbursementModel.dart';
+import '../Utils/GeneralDateFormat.dart';
 import '../Utils/Utils.dart';
+import 'HelperController.dart';
 
 class ExpenseReimbursementController extends GetxController {
   RxBool isLoading = false.obs;
@@ -31,10 +34,11 @@ class ExpenseReimbursementController extends GetxController {
   String route = '';
   String mode = '';
   String distributor_name = '';
+  String distributor_code = '';
   List<String> routeList = [];
-  List<String> distributorList = [];
+  List<Customer> distributorList = [];
   List<String> modesList = [];
-
+  Customer? customers;
 
   TextEditingController fromPlacenameController = TextEditingController();
   TextEditingController toPlacenameController = TextEditingController();
@@ -44,10 +48,15 @@ class ExpenseReimbursementController extends GetxController {
   TextEditingController hotelBillController = TextEditingController();
   TextEditingController internetController = TextEditingController();
   TextEditingController courierController = TextEditingController();
+  TextEditingController designationController =  TextEditingController();
+  TextEditingController nameController =  TextEditingController();
+  TextEditingController dateController =  TextEditingController();
 
   File? attachment = null;
   final ImagePicker picker = ImagePicker();
+  List<Map<String, dynamic>> expenses = [];
   void onInit() {
+    dateController.text = getDateFromTimeSTamp(DateTime.now().toString());
     // TODO: implement onInit
     super.onInit();
   }
@@ -61,7 +70,14 @@ class ExpenseReimbursementController extends GetxController {
   }
 
   CreateExpense() async {
-    if (fromPlacenameController.text.toString()=='') {
+    if (route=='') {
+      showToast("Please enter your route");
+    }else  if (distributor_name=='') {
+      showToast("Please enter your distributor name");
+    }else if (mode=='') {
+      showToast("Please enter your mode");
+    }
+    else if (fromPlacenameController.text.toString()=='') {
       showToast("Please enter from place");
     }else if (toPlacenameController.text.toString()=='') {
       showToast("Please enter to place");
@@ -79,6 +95,39 @@ class ExpenseReimbursementController extends GetxController {
       showToast("Please enter Courier/Others");
     }
     else{
+      Map<String, dynamic> data = {
+        "expense_type": "Bike",
+        "from": fromPlacenameController.text.toString(),
+        "to": toPlacenameController.text.toString(),
+        "kilometer": kilometerController.text.toString(),
+        "fare_per_kilometer": fareController.text.toString(),
+        "attach": attachment.toString()
+      };
+
+      Map<String, dynamic> data1 = {
+        "expense_type": "DA",
+        "amount": dAController.text.toString(),
+      };
+      Map<String, dynamic> data2 = {
+        "expense_type": "Hotel Bill",
+        "amount": hotelBillController.text.toString(),
+      };
+
+      Map<String, dynamic> data3 = {
+        "expense_type": "Internet/xerox",
+        "amount": internetController.text.toString(),
+      };
+
+      Map<String, dynamic> data4 = {
+        "expense_type": "Couriers/Others",
+        "amount": courierController.text.toString(),
+      };
+      expenses.add(data);
+      expenses.add(data1);
+      expenses.add(data2);
+      expenses.add(data3);
+      expenses.add(data4);
+      print(expenses.toString());
       createExpense();
     }
   }
@@ -94,6 +143,7 @@ class ExpenseReimbursementController extends GetxController {
   }
 
   createExpense() async {
+
     showDialog(
         context: Get.context!,
         builder: (context) {
@@ -110,23 +160,11 @@ class ExpenseReimbursementController extends GetxController {
     try {
       isLoading(false);
       update();
-      var body = {
-        // "customer_name": nameController.text.trim().toString(),
-        // "customer_group": customer_group.toString(),
-        // "territory": territory.toString(),
-        // "tax_id": taxIdController.text.trim().toString(),
-        // "gst_category": gstCategoryController.text.trim().toString(),
-        // "address_line1": addressController1.text.trim().toString(),
-        // "address_line2": addressController2.text.trim().toString(),
-        // "city": city.text.trim().toString(),
-        // "state": state.toString(),
-        // "gstin":gstin.text.trim().toString(),
-        // "email_id": emailIdController.text.trim().toString(),
-        // "mobile_no": mobileController.text.trim().toString(),
-        // "route": route.toString(),
-        // "upload_photo": image_url.toString(),
-        // "country":"India"
-      };
+      var body = jsonEncode({
+        "customer": distributor_code.toString(),
+        "route": route.toString(),
+        "expenses": expenses.toString(),
+      });
       print(body);
       var token = await getSavedObject("token") ?? "";
       var url = ApiConfigs.BASE_URL + ApiEndPoints.createExpenseReimbursement;
@@ -143,10 +181,10 @@ class ExpenseReimbursementController extends GetxController {
       // CreatePrimaryCustomerModel requests =
       //     CreatePrimaryCustomerModel.fromJson(response.data);
 
-      log("data " + response.toString());
+      log("data " + body.toString());
       if (response.statusCode == 200) {
         isLoading(false);
-        showToast("Primary customer added successfully");
+        showToast("Expense reimbursement added successfully");
         Get.back();
         Get.back();
       }

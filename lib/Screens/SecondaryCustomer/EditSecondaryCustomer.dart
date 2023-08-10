@@ -518,7 +518,7 @@ class _EditSecondaryCustomerState extends State<EditSecondaryCustomer> {
                                   CrossAxisAlignment.center,
                                   children: [
                                     controller.profilepic==null?
-                                    controller.data?.uploadPhoto==null?
+                                    controller.data?.uploadPhoto==null|| controller.data?.uploadPhoto ==""||controller.data?.uploadPhoto =="null"?
                                     Image.asset(
                                       "lib/Assets/Images/addPhoto.png",
                                       height: 100,

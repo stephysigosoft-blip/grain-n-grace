@@ -19,8 +19,8 @@ import '../Widgets/CustomTextField.dart';
 import '../Widgets/GradientButton.dart';
 
 class NewExpenseReimbursment extends StatelessWidget {
-  const NewExpenseReimbursment({Key? key}) : super(key: key);
-
+   NewExpenseReimbursment({Key? key}) : super(key: key);
+  Customer? customer;
   @override
   Widget build(BuildContext context) {
     return Sizer(
@@ -75,7 +75,7 @@ class NewExpenseReimbursment extends StatelessWidget {
                     await Get.put(HelperContrller()).getRoutes().then(
                             (value) => state.controller?.routeList.addAll(value));
 
-                    await Get.put(HelperContrller()).getCustomerName().then(
+                    await Get.put(HelperContrller()).customerIdAndName().then(
                             (value) => state.controller?.distributorList.addAll(value));
 
                     await Get.put(HelperContrller()).getModes().then(
@@ -107,6 +107,8 @@ class NewExpenseReimbursment extends StatelessWidget {
                                   child: Padding(
                                     padding: const EdgeInsets.only(left: 20),
                                     child: TextField(
+                                      readOnly: true,
+                                      controller: controller.nameController,
                                       decoration: InputDecoration(
                                           border: InputBorder.none,
                                           hintText: Strings.name,
@@ -132,6 +134,8 @@ class NewExpenseReimbursment extends StatelessWidget {
                                   child: Padding(
                                     padding: const EdgeInsets.only(left: 20),
                                     child: TextField(
+                                      readOnly: true,
+                                      controller: controller.designationController,
                                       decoration: InputDecoration(
                                           border: InputBorder.none,
                                           hintText: Strings.designation,
@@ -157,6 +161,8 @@ class NewExpenseReimbursment extends StatelessWidget {
                                   child: Padding(
                                     padding: const EdgeInsets.only(left: 20),
                                     child: TextField(
+                                      readOnly: true,
+                                      controller: controller.dateController,
                                       decoration: InputDecoration(
                                           border: InputBorder.none,
                                           hintText: Strings.date,
@@ -223,45 +229,57 @@ class NewExpenseReimbursment extends StatelessWidget {
                                     selectedItem: controller.route==""?null:controller.route,
                                   ),
                                 ),
+                                SizedBox(
+                                  height: 15,
+                                ),
                                 Container(
-                                  width: double.infinity,
-                                  height: 45,
-                                  margin: EdgeInsets.only(
-                                      top: 10, left: 15, right: 15),
-                                  padding: EdgeInsets.only(
-                                    left: 15,
-                                    right: 15,
-                                  ),
-                                  // margin: EdgeInsets.only(bottom:
-                                  // 10),
-                                  decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius:
-                                          BorderRadius.all(Radius.circular(80)),
-                                      border: Border.all(
-                                          color: Colors.grey.shade300)),
-                                  child: DropdownSearch<String>(
+                                  padding: EdgeInsets.symmetric(horizontal: 15),
+                                  height: 65,
+                                  child: DropdownSearch<Customer>(
                                     popupProps: PopupProps.menu(
-                                      showSelectedItems: true,
+                                      showSelectedItems: false,
                                       showSearchBox: true,
-                                      // textStyle: TextStyle(
-                                      //     color: colorPrimary.withOpacity(0.7),
-                                      //     fontSize: 12,
-                                      //     fontFamily: 'Poppins-Regular',
-                                      //     fontWeight: FontWeight.bold),
                                     ),
+                                    itemAsString: (Customer customer) =>
+                                    customer.customerName,
                                     items: controller.distributorList,
-                                    dropdownDecoratorProps:
-                                        DropDownDecoratorProps(
+                                    dropdownDecoratorProps: DropDownDecoratorProps(
                                       dropdownSearchDecoration: InputDecoration(
-                                        border: InputBorder.none,
-                                        hintText: Strings.distributor_name,
-                                        floatingLabelBehavior:
-                                            FloatingLabelBehavior.never,
-                                        hintStyle: const TextStyle(
-                                            color: Colors.black,
-                                            fontSize: 14.0,
-                                            fontFamily: "Poppins-Regular"),
+                                        fillColor: Colors.white,
+                                        filled: true,
+                                        border: OutlineInputBorder(
+                                            borderRadius: const BorderRadius.all(
+                                                Radius.circular(80)),
+                                            borderSide:
+                                            BorderSide(color: Colors.grey.shade300)),
+                                        focusedBorder: OutlineInputBorder(
+                                            borderRadius: const BorderRadius.all(
+                                                Radius.circular(80)),
+                                            borderSide:
+                                            BorderSide(color: Colors.grey.shade300)),
+                                        errorBorder: OutlineInputBorder(
+                                            borderRadius: const BorderRadius.all(
+                                                Radius.circular(80)),
+                                            borderSide:
+                                            BorderSide(color: Colors.grey.shade300)),
+                                        focusedErrorBorder: OutlineInputBorder(
+                                            borderRadius: const BorderRadius.all(
+                                                Radius.circular(80)),
+                                            borderSide:
+                                            BorderSide(color: Colors.grey.shade300)),
+                                        enabledBorder: OutlineInputBorder(
+                                            borderRadius: const BorderRadius.all(
+                                                Radius.circular(80)),
+                                            borderSide:
+                                            BorderSide(color: Colors.grey.shade300)),
+                                        label: Text(
+                                          Strings.distributor_name,
+                                          style: TextStyle(
+                                              color: Colors.black,
+                                              fontSize: 14,
+                                              fontFamily: 'Poppins-Regular',
+                                              fontWeight: FontWeight.normal),
+                                        ),
                                       ),
                                     ),
                                     dropdownButtonProps: DropdownButtonProps(
@@ -272,11 +290,14 @@ class NewExpenseReimbursment extends StatelessWidget {
                                         color: Colors.grey.shade900,
                                       ),
                                     ),
-                                    onChanged: (String? value) {
-                                      controller.distributor_name = value!;
+                                    onChanged: (Customer? value) {
+                                      controller.distributor_code = value!.customerId;
+                                      customer = value;
+                                      controller.customers = value;
+                                      controller.distributor_name = value.customerName;
                                       print(controller.distributor_name);
                                     },
-                                    selectedItem: controller.distributor_name==""?null:controller.distributor_name,
+                                    selectedItem: controller.customers,
                                   ),
                                 ),
                                 SizedBox(

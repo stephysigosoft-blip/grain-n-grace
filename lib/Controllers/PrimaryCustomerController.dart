@@ -123,6 +123,7 @@ class PrimaryCustomerController extends GetxController {
             //from new primary customer
             createPrimaryCustomerAPI();
           } else {
+            image_url = data!.image.toString();//to get already added image url
             //edit customer
             editPrimaryCustomerAPI();
           }
@@ -144,6 +145,7 @@ class PrimaryCustomerController extends GetxController {
             createPrimaryCustomerAPI();
           } else {
             //edit customer
+            image_url = data!.image.toString();//to get already added image url
             editPrimaryCustomerAPI();
           }
         }else {
