@@ -30,6 +30,8 @@ class HomeController extends GetxController {
   RxList<Message>salesChartList = <Message>[].obs;
   RxList<Collection> collectionChartList = <Collection>[].obs;
   Map<String,double> outletChartList = {};
+  String month = '';
+  String distributors = '';
 
   @override
   void onInit() {
@@ -46,8 +48,10 @@ class HomeController extends GetxController {
       customerName.addAll(value);
       // customerName.insert(0, "All Distributors");
     });
+    distributors = customerName[0];
     mainloading(false);
     String currentYear = DateFormat.y().format(DateTime.now());
+    month = currentYear;
     lineChart(customerName[0], currentYear);
     collectionChart(customerName[0],"cash",currentYear);
     update();
@@ -114,7 +118,6 @@ class HomeController extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url,
           queryParameters: body);
-      print("Respsone Status" + response.data.toString());
       if (response.statusCode == 200) {
           PiechartModel data = PiechartModel.fromJson(response.data);
           print(response.data);
