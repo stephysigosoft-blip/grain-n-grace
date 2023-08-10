@@ -130,4 +130,5 @@ class ApiEndPoints {
   static String getModes = "resource/Expense Claim Type";
   static String createExpenseReimbursement = "resource/Expense Claim";
   static String stockReturns = "resource/Sales Invoice";
+  static String priceList = "method/latest_item_price";
 }
