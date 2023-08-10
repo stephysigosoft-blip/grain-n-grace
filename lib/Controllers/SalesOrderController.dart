@@ -31,6 +31,7 @@ class SalesOrderController extends GetxController {
   TextEditingController schemeController = TextEditingController();
   TextEditingController customerIdController = TextEditingController();
   TextEditingController batchNumberController = TextEditingController();
+  TextEditingController qualityIssueController = TextEditingController();
   List<Map<String, dynamic>> orderitems = [];
   RxBool isLoading = false.obs;
 
@@ -77,6 +78,7 @@ class SalesOrderController extends GetxController {
     schemeController.dispose();
     customerIdController.dispose();
     batchNumberController.dispose();
+    qualityIssueController.dispose();
     super.dispose();
   }
 

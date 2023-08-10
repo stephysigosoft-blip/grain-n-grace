@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 
 import '../Configs/ApiConfigs.dart';
+import '../Model/PriceListModel.dart';
 import '../Utils/Utils.dart';
 
 class HelperContrller extends GetxController {
@@ -261,6 +262,31 @@ class HelperContrller extends GetxController {
         jsonData.map((e) => modesList.add(e['name'])).toList();
       }
       return modesList;
+    } catch (error) {
+      showErrorMessage(error);
+      rethrow;
+    }
+  }
+
+  Future<PriceItem> priceList(
+      {required String customerId, required String itemCode}) async {
+    PriceItem priceList = PriceItem(itemCode: "", name: "", rate: "");
+    try {
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.priceList;
+      Dio dio = Dio();
+      dio.options.headers["Authorization"] = "$token";
+      var body = {"filters": '{"customer": "${customerId}"}'};
+      var response = await dio.get(url, queryParameters: body);
+      if (response.statusCode == 200) {
+        PriceListModel result = PriceListModel.fromJson(response.data);
+        result.message.forEach((element) {
+          if (element.itemCode == itemCode) {
+            priceList = element;
+          }
+        });
+      }
+      return priceList;
     } catch (error) {
       showErrorMessage(error);
       rethrow;
