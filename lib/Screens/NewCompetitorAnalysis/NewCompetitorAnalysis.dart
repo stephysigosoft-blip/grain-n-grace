@@ -4,7 +4,9 @@ import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/get_instance.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:grain_n_grace/Controllers/CompetitorAnalysisController.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Resource/Strings.dart';
@@ -12,7 +14,9 @@ import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
 
 class NewCompetitorAnalysis extends StatelessWidget {
-  const NewCompetitorAnalysis({Key? key}) : super(key: key);
+  NewCompetitorAnalysis({Key? key}) : super(key: key);
+
+  CompetitorAnalysisController controller = Get.put(CompetitorAnalysisController());
 
   @override
   Widget build(BuildContext context) {
@@ -347,24 +351,29 @@ class NewCompetitorAnalysis extends StatelessWidget {
                           ),
                         ),
                       ),
-                      Container(
-                        width: 170,
-                        height: 40,
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(100),
-                            color: Color(0xff554625)),
-                        child: Center(
-                          child: Text(
-                            Strings.submit,
-                            style: TextStyle(
-                              fontFamily: "Poppins-Regular",
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white,
-                              fontSize: 15,
-                            ),
-                          ),
-                        ),
-                      ),
+                     InkWell(
+                       onTap: () {
+                         controller.addClick();
+                       },
+                       child:  Container(
+                         width: 170,
+                         height: 40,
+                         decoration: BoxDecoration(
+                             borderRadius: BorderRadius.circular(100),
+                             color: Color(0xff554625)),
+                         child: Center(
+                           child: Text(
+                             Strings.submit,
+                             style: TextStyle(
+                               fontFamily: "Poppins-Regular",
+                               fontWeight: FontWeight.w600,
+                               color: Colors.white,
+                               fontSize: 15,
+                             ),
+                           ),
+                         ),
+                       ),
+                     )
                     ],
                   ),
                 ),

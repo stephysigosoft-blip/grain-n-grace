@@ -21,6 +21,7 @@ class _CartesianChartState extends State<CartesianChart> {
     return
       GetBuilder<HomeController>(
           builder: (homeController) =>
+          homeController.salesChartList.length>0 ?
               Container(
                   width: MediaQuery
                       .of(context)
@@ -48,7 +49,14 @@ class _CartesianChartState extends State<CartesianChart> {
                         )
                       ]
                   )
+              ) :
+          Container(
+              child: Center(
+                child: Text("Nothing to show",
+                  style: TextStyle(color: Colors.black,
+                      fontWeight: FontWeight.bold),),
               )
+          )
       );
   }
 
