@@ -44,7 +44,8 @@ class PieCharts extends StatelessWidget {
         showChartValues: false,
         showChartValuesInPercentage: false,
       ),
-    ) : Container(
+    ) :
+        Container(
           child: Center(
             child: Text("Nothing to show",
               style: TextStyle(color: Colors.black,

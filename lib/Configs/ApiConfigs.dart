@@ -98,7 +98,7 @@ class ApiEndPoints {
   static String createPrimaryCustomer = "method/create_customer";
   static String liveStock = "method/live_stock";
   static String getToken = "method/get_token";
-  static String collectionchart = "method/collection_chart";
+  static String collectionchart = "method/new_collection_chart";
   static String getTerritory = "resource/Territory";
   static String getCustomerGroup = "resource/Customer Group";
   static String getRoute = "resource/Route";
@@ -131,4 +131,5 @@ class ApiEndPoints {
   static String createExpenseReimbursement = "resource/Expense Claim";
   static String stockReturns = "resource/Sales Invoice";
   static String priceList = "method/latest_item_price";
+  static String viewProductDemo = "";
 }

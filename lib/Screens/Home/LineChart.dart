@@ -12,17 +12,15 @@ class LineGraph extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     HomeController homeController= Get.put(HomeController());
-
-    // Message minValue = homeController.lineChartList[0].message.reduce((a, b) => a.grandTotal < b.grandTotal ? a : b);
-    // Message maxValue = homeController.lineChartList[0].message.reduce((a, b) => a.grandTotal >b.grandTotal ? a : b);
-
     return Obx(
-            () => homeController.dataloading.value
-                ? Center(
-                    child: CircularProgressIndicator(
-                      color: colorPrimary,
-                    ),
-                  )
+            () => homeController.salesChartList.length == 0
+                ?  Container(
+                child: Center(
+                  child: Text("Nothing to show",
+                    style: TextStyle(color: Colors.black,
+                        fontWeight: FontWeight.bold),),
+                )
+            )
                 :Container(
         margin: EdgeInsets.symmetric(horizontal: 10),
         width: MediaQuery.of(context).size.width,
