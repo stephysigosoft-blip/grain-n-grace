@@ -22,24 +22,24 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       title: 'Grain n Grace',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        scaffoldBackgroundColor: Colors.white,
-        primaryColor: colorPrimary,
-        fontFamily: "Poppins",
-        textTheme: const TextTheme(
-          bodyMedium: TextStyle(
-            fontSize: 14.0,
-          ),
-          bodyLarge: TextStyle(
-            fontSize: 14.0,
-            color: colorPrimary,
-          ),
-        ),
-        colorScheme: ColorScheme.fromSwatch(
-                primarySwatch: getMaterialColor(colorPrimary))
-            .copyWith(background: Colors.white),
-      ),
+     debugShowCheckedModeBanner: false,
+      // theme: ThemeData(
+      //   scaffoldBackgroundColor: Colors.white,
+      //   primaryColor: colorPrimary,
+      //   fontFamily: "Poppins",
+      //   textTheme: const TextTheme(
+      //     bodyMedium: TextStyle(
+      //       fontSize: 14.0,
+      //     ),
+      //     bodyLarge: TextStyle(
+      //       fontSize: 14.0,
+      //       color: colorPrimary,
+      //     ),
+      //   ),
+      //   colorScheme: ColorScheme.fromSwatch(
+      //           primarySwatch: getMaterialColor(colorPrimary))
+      //       .copyWith(background: Colors.white),
+      // ),
       initialRoute: isInDebugMode ? Splash.routeName : Splash.routeName,
       routes: {
         Splash.routeName: (context) => Splash()
@@ -48,7 +48,7 @@ class MyApp extends StatelessWidget {
 
         // Splash.routeName: (context) => ViewExpenseReimbursement(),
       },
-      navigatorObservers: <NavigatorObserver>[MyRouteObserver()],
+      // navigatorObservers: <NavigatorObserver>[MyRouteObserver()],
       builder: EasyLoading.init(),
     );
   }
