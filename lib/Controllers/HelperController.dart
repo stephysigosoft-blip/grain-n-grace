@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 
@@ -228,7 +230,7 @@ class HelperContrller extends GetxController {
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
-        "fields": '["item_code","item_name"]',
+        "fields": '["item_code","item_name","stock_uom"]',
         "limit_page_length": "10000"
       });
       print(url);
@@ -236,8 +238,10 @@ class HelperContrller extends GetxController {
       if (response.statusCode == 200) {
         items.clear();
         jsonData
-            .map((e) => items.add(
-                ItemData(itemCode: e['item_code'], itemName: e['item_name'])))
+            .map((e) => items.add(ItemData(
+                itemCode: e['item_code'],
+                itemName: e['item_name'],
+                stockUom: e['stock_uom'])))
             .toList();
       }
       return items;
@@ -304,8 +308,7 @@ class Customer {
 class ItemData {
   final String itemName;
   final String itemCode;
-  ItemData({
-    required this.itemName,
-    required this.itemCode,
-  });
+  final String stockUom;
+  ItemData(
+      {required this.itemName, required this.itemCode, this.stockUom = ""});
 }

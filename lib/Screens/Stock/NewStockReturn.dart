@@ -109,6 +109,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       CustomTextField(
+                          controller: controller.salePersonController,
                           label: Strings.salesPersonName,
                           fillColor: textfieldGrey,
                           validator: (value) {
@@ -291,7 +292,9 @@ class _NewStockReturnState extends State<NewStockReturn> {
                             controller.itemCode = value?.itemCode;
                             itemName = value;
                             controller.itemName = value?.itemName;
-                            print('${value!.itemName}');
+                            controller.skuController.text =
+                                value!.stockUom ?? "";
+                            print('${value!.stockUom}');
                             setState(() {});
                           },
                           selectedItem: itemCode,
@@ -352,15 +355,17 @@ class _NewStockReturnState extends State<NewStockReturn> {
                             onChanged: (value) {
                               controller.itemName = value?.itemName;
                               print('${value!.itemName}');
+                              print('${value!.stockUom}');
                               itemCode = value;
                               controller.itemCode = value.itemCode;
+                              controller.skuController.text = value.stockUom;
                               setState(() {});
                             },
                             selectedItem: itemName),
                       ),
                       CustomTextField(
                         label: Strings.sku,
-                        controller: controller.schemeController,
+                        controller: controller.skuController,
                         validator: (value) {
                           if (value!.isEmpty) {
                             return "Enter sku";
@@ -381,7 +386,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
                           autocorrect: true,
                           onTap: () async {
                             var dateTime = await _selectMonth(context);
-                            manufactureDate =
+                            controller.manufactureDate =
                                 DateFormat('yyyy-MM-dd').format(dateTime!);
                             manufactureDateController.text =
                                 DateFormat('dd MMM yyyy').format(dateTime);
@@ -422,7 +427,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
                         label: Strings.qualityIssue,
                         validator: (value) {
                           if (value!.isEmpty) {
-                            return "Enter quantity";
+                            return "Enter Issue";
                           }
                           return null;
                         },
