@@ -1,9 +1,6 @@
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Screens/Widgets/GradientButton.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
@@ -33,7 +30,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
   Future<DateTime?> _selectMonth(BuildContext context) async {
     final DateTime? d = await showDatePicker(
       context: context,
-      initialDate: DateTime.now().subtract(Duration(days: 1)),
+      initialDate: DateTime.now(),
       firstDate: DateTime(1900),
       lastDate: DateTime.now().add(Duration(days: 1000)),
     );
@@ -112,6 +109,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       CustomTextField(
+                          controller: controller.salePersonController,
                           label: Strings.salesPersonName,
                           fillColor: textfieldGrey,
                           validator: (value) {
@@ -237,7 +235,6 @@ class _NewStockReturnState extends State<NewStockReturn> {
                         ),
                       ),
                       SizedBox(height: 15),
-
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 15),
                         child: DropdownSearch<ItemData>(
@@ -295,8 +292,9 @@ class _NewStockReturnState extends State<NewStockReturn> {
                             controller.itemCode = value?.itemCode;
                             itemName = value;
                             controller.itemName = value?.itemName;
-                            print('${value!.itemName}');
-                            print('${value!.itemCode}');
+                            controller.skuController.text =
+                                value!.stockUom ?? "";
+                            print('${value!.stockUom}');
                             setState(() {});
                           },
                           selectedItem: itemCode,
@@ -335,14 +333,8 @@ class _NewStockReturnState extends State<NewStockReturn> {
                                   focusedErrorBorder: OutlineInputBorder(
                                       borderRadius: const BorderRadius.all(
                                           Radius.circular(80)),
-                                      borderSide: BorderSide(
-                                          color: Colors.grey.shade300)),
-                                  enabledBorder: OutlineInputBorder(
-                                      borderRadius: const BorderRadius.all(
-                                          Radius.circular(80)),
-                                      borderSide:
-                                          BorderSide(color: Colors.grey.shade300)),
-                                  // hintText: Strings.itemName,
+                                      borderSide: BorderSide(color: Colors.grey.shade300)),
+                                  enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                   label: RichText(text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.itemName, children: [])),
                                   contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                             ),
@@ -363,16 +355,17 @@ class _NewStockReturnState extends State<NewStockReturn> {
                             onChanged: (value) {
                               controller.itemName = value?.itemName;
                               print('${value!.itemName}');
-                              print('${value!.itemCode}');
+                              print('${value!.stockUom}');
                               itemCode = value;
                               controller.itemCode = value.itemCode;
+                              controller.skuController.text = value.stockUom;
                               setState(() {});
                             },
                             selectedItem: itemName),
                       ),
                       CustomTextField(
                         label: Strings.sku,
-                        controller: controller.schemeController,
+                        controller: controller.skuController,
                         validator: (value) {
                           if (value!.isEmpty) {
                             return "Enter sku";
@@ -393,7 +386,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
                           autocorrect: true,
                           onTap: () async {
                             var dateTime = await _selectMonth(context);
-                            manufactureDate =
+                            controller.manufactureDate =
                                 DateFormat('yyyy-MM-dd').format(dateTime!);
                             manufactureDateController.text =
                                 DateFormat('dd MMM yyyy').format(dateTime);
@@ -430,15 +423,64 @@ class _NewStockReturnState extends State<NewStockReturn> {
                       ),
                       SizedBox(height: 15),
                       CustomTextField(
-                        controller: controller.quantityController,
-                        textInputType: TextInputType.number,
+                        controller: controller.qualityIssueController,
                         label: Strings.qualityIssue,
                         validator: (value) {
                           if (value!.isEmpty) {
-                            return "Enter quantity";
+                            return "Enter Issue";
                           }
                           return null;
                         },
+                      ),
+                      const SizedBox(height: 15),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 15),
+                        child: TextFormField(
+                          controller: controller.quantityController,
+                          keyboardType: TextInputType.number,
+                          decoration: InputDecoration(
+                            contentPadding: const EdgeInsets.all(10),
+                            fillColor: Colors.white,
+                            filled: true,
+                            border: InputBorder.none,
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius:
+                                  const BorderRadius.all(Radius.circular(30.0)),
+                              borderSide: BorderSide(
+                                  color: colorPrimaryDark.withOpacity(0.2),
+                                  width: 1),
+                            ),
+                            errorBorder: OutlineInputBorder(
+                              borderRadius:
+                                  const BorderRadius.all(Radius.circular(30.0)),
+                              borderSide: BorderSide(
+                                  color: colorPrimaryDark.withOpacity(0.2),
+                                  width: 1),
+                            ),
+                            focusedErrorBorder: OutlineInputBorder(
+                              borderRadius:
+                                  const BorderRadius.all(Radius.circular(30.0)),
+                              borderSide: BorderSide(
+                                  color: colorPrimaryDark.withOpacity(0.2),
+                                  width: 1),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius:
+                                  const BorderRadius.all(Radius.circular(30.0)),
+                              borderSide: BorderSide(
+                                  color: colorPrimaryDark.withOpacity(0.2),
+                                  width: 1),
+                            ),
+                            label: Text(Strings.quantity,
+                                style: TextStyle(color: Colors.black)),
+                          ),
+                          validator: (value) {
+                            if (!int.parse(value!).isNegative) {
+                              return "quantity must be negative number";
+                            }
+                            return null;
+                          },
+                        ),
                       ),
                       const SizedBox(height: 20),
                       Container(
@@ -466,7 +508,6 @@ class _NewStockReturnState extends State<NewStockReturn> {
                                         backgroundColor:
                                             MaterialStateProperty.all<Color>(
                                                 Colors.white),
-                                        // padding: MaterialStateProperty.all<EdgeInsets>(EdgeInsets.only(left: 60,right: 60,)),
                                         foregroundColor:
                                             MaterialStateProperty.all<Color>(
                                                 colorPrimary),
@@ -477,7 +518,6 @@ class _NewStockReturnState extends State<NewStockReturn> {
                                             RoundedRectangleBorder(
                                           borderRadius:
                                               BorderRadius.circular(50.0),
-                                          // side: BorderSide(color: colorPrimary),
                                         ))),
                                     onPressed: () => {Navigator.pop(context)}),
                               ),
@@ -505,9 +545,6 @@ class _NewStockReturnState extends State<NewStockReturn> {
                           ],
                         ),
                       ),
-                      // SizedBox(
-                      //   height: 30,
-                      // ),
                     ],
                   ),
                 ),

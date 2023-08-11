@@ -27,15 +27,6 @@ class MyApp extends StatelessWidget {
         scaffoldBackgroundColor: Colors.white,
         primaryColor: colorPrimary,
         fontFamily: "Poppins",
-        textTheme: const TextTheme(
-          bodyMedium: TextStyle(
-            fontSize: 14.0,
-          ),
-          bodyLarge: TextStyle(
-            fontSize: 14.0,
-            color: colorPrimary,
-          ),
-        ),
         colorScheme: ColorScheme.fromSwatch(
                 primarySwatch: getMaterialColor(colorPrimary))
             .copyWith(background: Colors.white),
@@ -48,7 +39,7 @@ class MyApp extends StatelessWidget {
 
         // Splash.routeName: (context) => ViewExpenseReimbursement(),
       },
-      navigatorObservers: <NavigatorObserver>[MyRouteObserver()],
+      // navigatorObservers: <NavigatorObserver>[MyRouteObserver()],
       builder: EasyLoading.init(),
     );
   }

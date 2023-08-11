@@ -31,6 +31,9 @@ class SalesOrderController extends GetxController {
   TextEditingController schemeController = TextEditingController();
   TextEditingController customerIdController = TextEditingController();
   TextEditingController batchNumberController = TextEditingController();
+  TextEditingController qualityIssueController = TextEditingController();
+  TextEditingController skuController = TextEditingController();
+  TextEditingController salePersonController = TextEditingController();
   List<Map<String, dynamic>> orderitems = [];
   RxBool isLoading = false.obs;
 
@@ -51,6 +54,7 @@ class SalesOrderController extends GetxController {
   String? itemName;
   String secondaryCustomer = "";
   String customer = "";
+  String manufactureDate = "";
   List<SecondarySalesOrder> secondarySalesOrderList = <SecondarySalesOrder>[];
 
   List<StockReturn> stockReturnList = <StockReturn>[];
@@ -77,6 +81,9 @@ class SalesOrderController extends GetxController {
     schemeController.dispose();
     customerIdController.dispose();
     batchNumberController.dispose();
+    qualityIssueController.dispose();
+    salePersonController.dispose();
+    skuController.dispose();
     super.dispose();
   }
 
@@ -543,26 +550,28 @@ class SalesOrderController extends GetxController {
       Dio dio = Dio();
       var body = jsonEncode({
         "customer": "$customer",
+        "sales_person": "${salePersonController.text.trim()}",
         "customer_name": "$distributorName",
-        "posting_date": "$date", //"2023-03-14",
-        "currency": "INR",
+        "posting_date": "$date",
         "is_return": 1,
         "items": [
           {
             "item_code": "$itemCode",
             "item_name": "$itemName",
-            "qty": quantityController.text.trim(),
-            "batch_no": batchNumberController.text.trim()
+            "qty": "${quantityController.text.trim()}",
+            "batch_no": "${batchNumberController.text.trim()}",
+            "manufacturing_date": "$manufactureDate",
+            "description": "${qualityIssueController.text.trim()}",
+            "uom": "${skuController.text.trim()}"
           }
         ]
       });
       print(body);
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.post(url, data: body);
-      print(response.data);
       if (response.statusCode == 200) {
         print(response.data);
-        showToast("New stocks added");
+        showToast("New Stocks Returns added");
         Get.back();
       }
     } catch (error) {
@@ -575,7 +584,6 @@ class SalesOrderController extends GetxController {
           showToast(e.response?.data['exception'] ?? "Error occured");
         }
       }
-      // Get.back();
       print(error.toString());
       throw Exception(error);
     } finally {

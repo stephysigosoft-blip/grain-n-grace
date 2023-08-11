@@ -1,7 +1,10 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 
 import '../Configs/ApiConfigs.dart';
+import '../Model/PriceListModel.dart';
 import '../Utils/Utils.dart';
 
 class HelperContrller extends GetxController {
@@ -102,7 +105,7 @@ class HelperContrller extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
         "fields": '["customer_name"]',
-        "limit_page_length": "10000"
+        "limit_page_length": "5000000"
       });
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
@@ -227,7 +230,7 @@ class HelperContrller extends GetxController {
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
-        "fields": '["item_code","item_name"]',
+        "fields": '["item_code","item_name","stock_uom"]',
         "limit_page_length": "10000"
       });
       print(url);
@@ -235,8 +238,10 @@ class HelperContrller extends GetxController {
       if (response.statusCode == 200) {
         items.clear();
         jsonData
-            .map((e) => items.add(
-                ItemData(itemCode: e['item_code'], itemName: e['item_name'])))
+            .map((e) => items.add(ItemData(
+                itemCode: e['item_code'],
+                itemName: e['item_name'],
+                stockUom: e['stock_uom'])))
             .toList();
       }
       return items;
@@ -270,6 +275,31 @@ class HelperContrller extends GetxController {
       rethrow;
     }
   }
+
+  Future<PriceItem> priceList(
+      {required String customerId, required String itemCode}) async {
+    PriceItem priceList = PriceItem(itemCode: "", name: "", rate: "");
+    try {
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.priceList;
+      Dio dio = Dio();
+      dio.options.headers["Authorization"] = "$token";
+      var body = {"filters": '{"customer": "${customerId}"}'};
+      var response = await dio.get(url, queryParameters: body);
+      if (response.statusCode == 200) {
+        PriceListModel result = PriceListModel.fromJson(response.data);
+        result.message.forEach((element) {
+          if (element.itemCode == itemCode) {
+            priceList = element;
+          }
+        });
+      }
+      return priceList;
+    } catch (error) {
+      showErrorMessage(error);
+      rethrow;
+    }
+  }
 }
 
 class Customer {
@@ -282,10 +312,9 @@ class Customer {
 class ItemData {
   final String itemName;
   final String itemCode;
-  ItemData({
-    required this.itemName,
-    required this.itemCode,
-  });
+  final String stockUom;
+  ItemData(
+      {required this.itemName, required this.itemCode, this.stockUom = ""});
 }
 
 class Modes {

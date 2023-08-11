@@ -312,6 +312,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                           controller.distributorName =
                                               value!.customerId;
                                           customer = value;
+
                                           print(controller.distributorName);
                                         },
                                         selectedItem: customer,
@@ -385,7 +386,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                   color: Colors.grey.shade900,
                                                 ),
                                               ),
-                                              onChanged: (value) {
+                                              onChanged: (value) async {
                                                 controller.itemCode =
                                                     value?.itemCode;
                                                 itemName = value;
@@ -394,6 +395,16 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
 
                                                 print('${value!.itemName}');
                                                 print('${value!.itemCode}');
+                                                var data = await Get.find<
+                                                        HelperContrller>()
+                                                    .priceList(
+                                                        customerId: controller
+                                                            .distributorName,
+                                                        itemCode:
+                                                            value.itemCode);
+                                                controller.rateController.text =
+                                                    data.rate;
+
                                                 setState(() {});
                                               },
                                               selectedItem: itemCode,
@@ -462,7 +473,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                     color: Colors.grey.shade900,
                                                   ),
                                                 ),
-                                                onChanged: (value) {
+                                                onChanged: (value) async {
                                                   controller.itemName =
                                                       value?.itemName;
                                                   print('${value!.itemName}');
@@ -470,6 +481,15 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                   itemCode = value;
                                                   controller.itemCode =
                                                       value.itemCode;
+                                                  var data = await Get.find<
+                                                          HelperContrller>()
+                                                      .priceList(
+                                                          customerId: controller
+                                                              .distributorName,
+                                                          itemCode:
+                                                              value.itemCode);
+                                                  controller.rateController
+                                                      .text = data.rate;
                                                   setState(() {});
                                                 },
                                                 selectedItem: itemName),

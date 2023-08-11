@@ -38,6 +38,8 @@ class _LeaveState extends State<Leave> {
   @override
   Widget build(BuildContext context) {
     ReportController reportController = Get.put(ReportController());
+    TextEditingController fromDate = TextEditingController();
+    TextEditingController todate = TextEditingController();
 
     return Sizer(
         builder: (context, orientation, deviceType) => Scaffold(
@@ -125,6 +127,11 @@ class _LeaveState extends State<Leave> {
                                                         .format(DateTime
                                                             .tryParse(controller
                                                                 .fromDate)!);
+                                                    fromDate.text = DateFormat(
+                                                            'dd MMM yyyy')
+                                                        .format(DateTime
+                                                            .tryParse(controller
+                                                                .fromDate)!);
                                                   }
                                                 },
                                                 validator: (value) {
@@ -136,8 +143,7 @@ class _LeaveState extends State<Leave> {
                                                 autovalidateMode:
                                                     AutovalidateMode
                                                         .onUserInteraction,
-                                                controller: controller
-                                                    .fromDateController,
+                                                controller: fromDate,
                                                 decoration: InputDecoration(
                                                     fillColor: Colors.white,
                                                     filled: true,
@@ -206,6 +212,12 @@ class _LeaveState extends State<Leave> {
                                                             DateTime.tryParse(
                                                                 controller
                                                                     .toData)!);
+                                                    todate.text = DateFormat(
+                                                            'dd MMM yyyy')
+                                                        .format(
+                                                            DateTime.tryParse(
+                                                                controller
+                                                                    .toData)!);
                                                   }
                                                 },
                                                 validator: (value) {
@@ -214,8 +226,7 @@ class _LeaveState extends State<Leave> {
                                                   }
                                                   return null;
                                                 },
-                                                controller:
-                                                    controller.toDateController,
+                                                controller: todate,
                                                 decoration: InputDecoration(
                                                     fillColor: Colors.white,
                                                     filled: true,
@@ -454,7 +465,6 @@ class _LeaveState extends State<Leave> {
                                     ),
                                     controller.leavelist.isEmpty
                                         ? NoDataWidget()
-                                        
                                         : ListView.builder(
                                             itemCount:
                                                 controller.leavelist.length,

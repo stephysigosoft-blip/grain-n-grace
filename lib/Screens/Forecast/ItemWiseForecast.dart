@@ -4,9 +4,12 @@ import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:grain_n_grace/Controllers/ForecastController.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/Person.dart';
 import 'package:intl/intl.dart';
+import 'package:month_picker_dialog/month_picker_dialog.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../../Resource/Strings.dart';
@@ -30,25 +33,24 @@ class ItemWiseForecast extends StatefulWidget {
 class _ItemWiseForecastState extends State<ItemWiseForecast> {
   List<Person> persons = [];
   bool visible = true;
-  String month_Controller = "Jan 2023";
+  DateTime? month_Controller = DateTime.now();
   bool loading = true;
 
-  String month = '';
+  DateTime? month;
 
-  Future<void> _selectMonth(BuildContext context) async {
-    final DateTime? d = await showDatePicker(
+  ForecastController controller =Get.put(ForecastController());
+
+  Future<void> _selectDateRange(BuildContext context) async {
+    await showMonthPicker(
       context: context,
-      initialDate: DateTime.now().subtract(Duration(days: 1)),
-      firstDate: DateTime(1900),
-      lastDate: DateTime.now().add(Duration(days: 1000)),
-    );
-    if (d != null)
-      setState(() {
-        month = DateFormat('yyyy-MM-dd').format(d);
-        // _dateOfRegistration = new DateFormat.yMMMMd("en_US").format(d);
-        month_Controller = DateFormat('MMM yyyy').format(d);
-        print(month);
-      });
+      initialDate: DateTime.now(),
+    ).then((date) {
+      if (date != null) {
+        setState(() {
+          month = date;
+        });
+      }
+    });
   }
 
   @override
@@ -123,8 +125,7 @@ class _ItemWiseForecastState extends State<ItemWiseForecast> {
 
                 InkWell(
                   onTap: (){
-                    _selectMonth(context);
-                  },
+_selectDateRange(context);                  },
                   child:
                   Container(
                     margin: EdgeInsets.all(15),
@@ -154,8 +155,11 @@ class _ItemWiseForecastState extends State<ItemWiseForecast> {
                             Padding(
                               padding: const EdgeInsets.only(left: 15),
                               child: Text(
-                                month_Controller,
-                                style: TextStyle(
+ month == null
+                                          ? DateFormat("MMMM yyyy")
+                                              .format(month_Controller!)
+                                          : DateFormat("MMMM yyyy")
+                                              .format(month!),                                style: TextStyle(
                                     fontFamily: 'Poppins-Regular',
                                     fontSize: 13,
                                     color: Colors.grey.shade800,
@@ -165,8 +169,8 @@ class _ItemWiseForecastState extends State<ItemWiseForecast> {
                           ],
                         ),
                         IconButton(
-                            onPressed: () {
-                              _selectMonth(context);
+                            onPressed: ()async {
+_selectDateRange(context);                             
                             },
                             icon: Icon(
                               Icons.calendar_today_outlined,
