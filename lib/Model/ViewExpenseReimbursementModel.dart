@@ -38,7 +38,7 @@ class Message {
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
     postingDate: DateTime.parse(json["posting_date"]),
-    grandTotal: json["grand_total"],
+    grandTotal: json["total_claimed_amount"],
     approvalStatus: json["approval_status"],
   );
 

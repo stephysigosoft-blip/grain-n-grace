@@ -12,6 +12,7 @@ class CustomTextField extends StatelessWidget {
   final Color fillColor;
   final EdgeInsetsGeometry? padding;
   final String? Function(String?)? validator;
+  final String? Function(String?)? onChanged;
   final bool readOnly;
   final Function()? onTap;
   final int length;
@@ -29,6 +30,7 @@ class CustomTextField extends StatelessWidget {
     this.readOnly = false,
     this.length = 50,
     this.onTap,
+    this.onChanged,
     this.padding = const EdgeInsets.only(left: 15, right: 15, top: 10),
   }) : super(key: key);
 
@@ -91,6 +93,7 @@ class CustomTextField extends StatelessWidget {
             : textInputType,
         controller: controller,
         validator: validator,
+        onChanged: onChanged,
         textInputAction: TextInputAction.next,
       ),
     );

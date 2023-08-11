@@ -246,19 +246,23 @@ class HelperContrller extends GetxController {
     }
   }
 
-  Future<List<String>> getModes() async {
-    List<String> modesList = [];
+
+  Future<List<Modes>> getModes() async {
+    List<Modes> modesList = [];
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getModes;
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
-      var response =
-          await dio.get(url, queryParameters: {"limit_page_length": "500"});
+      var response = await dio.get(url, queryParameters: {
+        "fields": '["name","fare"]',
+        "limit_page_length": "500"
+      });
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
         modesList.clear();
-        jsonData.map((e) => modesList.add(e['name'])).toList();
+        jsonData.map((e) => modesList.add(Modes(
+            name: e['name'], fare: e['fare']))).toList();
       }
       return modesList;
     } catch (error) {
@@ -282,4 +286,11 @@ class ItemData {
     required this.itemName,
     required this.itemCode,
   });
+}
+
+class Modes {
+  final dynamic name;
+  final dynamic fare;
+
+  Modes({required this.name, required this.fare});
 }
