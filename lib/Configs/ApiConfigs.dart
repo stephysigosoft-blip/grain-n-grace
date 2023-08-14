@@ -131,5 +131,5 @@ class ApiEndPoints {
   static String createExpenseReimbursement = "resource/Expense Claim";
   static String stockReturns = "resource/Sales Invoice";
   static String priceList = "method/latest_item_price";
-  static String viewProductDemo = "";
+  static String viewProductDemo = "method/new_product_demo";
 }

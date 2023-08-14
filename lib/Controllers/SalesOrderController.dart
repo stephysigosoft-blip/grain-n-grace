@@ -455,7 +455,6 @@ class SalesOrderController extends GetxController {
             '{"customer_name": "$customer","limit":$itemCount,"start":$startCount}'
       });
       if (response.statusCode == 200) {
-        print(response.data);
         ViewStockReturnModel result =
             ViewStockReturnModel.fromJson(response.data);
         return result.message;

@@ -29,50 +29,66 @@ class ViewStockReturnModel {
 }
 
 class StockReturn {
+  String name;
   String customer;
   String customerName;
   DateTime date;
-  String isReturn;
+  int isReturn;
+  String salesPerson;
   String itemCode;
   String itemName;
   String quantity;
   String batchNo;
-  String qualityInspection;
+  String description;
+  String uom;
+  dynamic manufacturingDate;
 
   StockReturn({
+    required this.name,
     required this.customer,
     required this.customerName,
     required this.date,
     required this.isReturn,
+    required this.salesPerson,
     required this.itemCode,
     required this.itemName,
     required this.quantity,
     required this.batchNo,
-    required this.qualityInspection,
+    required this.description,
+    required this.uom,
+    required this.manufacturingDate,
   });
 
   factory StockReturn.fromJson(Map<String, dynamic> json) => StockReturn(
+        name: json["name"],
         customer: json["customer"],
         customerName: json["customer_name"],
         date: DateTime.parse(json["date"]),
-        isReturn: json["is_return"].toString(),
+        isReturn: json["is_return"],
+        salesPerson: json["sales_person"] ?? "",
         itemCode: json["item_code"],
         itemName: json["item_name"],
         quantity: json["quantity"].toString(),
         batchNo: json["batch_no"],
-        qualityInspection: json["quality_inspection"] ?? "",
+        description: json["description"],
+        uom: json["uom"],
+        manufacturingDate: json["manufacturing_date"],
       );
 
   Map<String, dynamic> toJson() => {
+        "name": name,
         "customer": customer,
         "customer_name": customerName,
         "date":
             "${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}",
         "is_return": isReturn,
+        "sales_person": salesPerson,
         "item_code": itemCode,
         "item_name": itemName,
         "quantity": quantity,
         "batch_no": batchNo,
-        "quality_inspection": qualityInspection,
+        "description": description,
+        "uom": uom,
+        "manufacturing_date": manufacturingDate,
       };
 }

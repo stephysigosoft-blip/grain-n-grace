@@ -433,54 +433,17 @@ class _NewStockReturnState extends State<NewStockReturn> {
                         },
                       ),
                       const SizedBox(height: 15),
-                      Padding(
+                      CustomTextField(
                         padding: const EdgeInsets.symmetric(horizontal: 15),
-                        child: TextFormField(
-                          controller: controller.quantityController,
-                          keyboardType: TextInputType.number,
-                          decoration: InputDecoration(
-                            contentPadding: const EdgeInsets.all(10),
-                            fillColor: Colors.white,
-                            filled: true,
-                            border: InputBorder.none,
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius:
-                                  const BorderRadius.all(Radius.circular(30.0)),
-                              borderSide: BorderSide(
-                                  color: colorPrimaryDark.withOpacity(0.2),
-                                  width: 1),
-                            ),
-                            errorBorder: OutlineInputBorder(
-                              borderRadius:
-                                  const BorderRadius.all(Radius.circular(30.0)),
-                              borderSide: BorderSide(
-                                  color: colorPrimaryDark.withOpacity(0.2),
-                                  width: 1),
-                            ),
-                            focusedErrorBorder: OutlineInputBorder(
-                              borderRadius:
-                                  const BorderRadius.all(Radius.circular(30.0)),
-                              borderSide: BorderSide(
-                                  color: colorPrimaryDark.withOpacity(0.2),
-                                  width: 1),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius:
-                                  const BorderRadius.all(Radius.circular(30.0)),
-                              borderSide: BorderSide(
-                                  color: colorPrimaryDark.withOpacity(0.2),
-                                  width: 1),
-                            ),
-                            label: Text(Strings.quantity,
-                                style: TextStyle(color: Colors.black)),
-                          ),
-                          validator: (value) {
-                            if (!int.parse(value!).isNegative) {
-                              return "quantity must be negative number";
-                            }
-                            return null;
-                          },
-                        ),
+                        label: Strings.quantity,
+                        controller: controller.quantityController,
+                        textInputType: TextInputType.number,
+                        validator: (value) {
+                          if (!int.parse(value!).isNegative) {
+                            return "quantity must be negative number";
+                          }
+                          return null;
+                        },
                       ),
                       const SizedBox(height: 20),
                       Container(

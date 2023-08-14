@@ -178,8 +178,8 @@ class HelperContrller extends GetxController {
         "limit_page_length": "10000"
       });
       print(url);
-      List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
+        List<dynamic> jsonData = response.data['data'];
         customerList.clear();
         jsonData
             .map((e) => customerList.add(Customer(
@@ -206,8 +206,8 @@ class HelperContrller extends GetxController {
         "limit_page_length": "10000"
       });
       print(url);
-      List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
+        List<dynamic> jsonData = response.data['data'];
         customerList.clear();
         jsonData
             .map((e) => customerList.add(Customer(

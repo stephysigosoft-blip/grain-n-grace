@@ -270,41 +270,41 @@ class SecondarySalesOrderItem extends StatelessWidget {
                     color: lineColor,
                     height: 1,
                   ),
-                  Container(
-                    height: 30,
-                    width: 70,
-                    margin: EdgeInsets.only(top: 10, bottom: 0),
-                    // width: double.infinity,
-                    alignment: Alignment.centerRight,
-                    decoration: BoxDecoration(
-                        color: colorPrimary,
-                        borderRadius: BorderRadius.circular(30),
-                        border: Border.all(color: colorPrimary)),
-                    child: TextButton(
-                        child: Text(Strings.edit,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                                fontSize: 11,
-                                color: colorPrimary,
-                                fontFamily: 'Poppins-Regular',
-                                fontWeight: FontWeight.normal)),
-                        style: ButtonStyle(
-                            backgroundColor: MaterialStateProperty.all<Color>(
-                                lightprimaryColor),
-                            // padding: MaterialStateProperty.all<EdgeInsets>(EdgeInsets.only(left: 60,right: 60,)),
-                            foregroundColor:
-                                MaterialStateProperty.all<Color>(colorPrimary),
-                            fixedSize:
-                                MaterialStateProperty.all(const Size(70, 30)),
-                            shape: MaterialStateProperty.all<
-                                RoundedRectangleBorder>(RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(30.0),
-                              // side: BorderSide(color: colorPrimary),
-                            ))),
-                        onPressed: () => {
-                              // Navigator.pop(context)
-                            }),
-                  ),
+                  // Container(
+                  //   height: 30,
+                  //   width: 70,
+                  //   margin: EdgeInsets.only(top: 10, bottom: 0),
+                  //   // width: double.infinity,
+                  //   alignment: Alignment.centerRight,
+                  //   decoration: BoxDecoration(
+                  //       color: colorPrimary,
+                  //       borderRadius: BorderRadius.circular(30),
+                  //       border: Border.all(color: colorPrimary)),
+                  //   child: TextButton(
+                  //       child: Text(Strings.edit,
+                  //           textAlign: TextAlign.center,
+                  //           style: TextStyle(
+                  //               fontSize: 11,
+                  //               color: colorPrimary,
+                  //               fontFamily: 'Poppins-Regular',
+                  //               fontWeight: FontWeight.normal)),
+                  //       style: ButtonStyle(
+                  //           backgroundColor: MaterialStateProperty.all<Color>(
+                  //               lightprimaryColor),
+                  //           // padding: MaterialStateProperty.all<EdgeInsets>(EdgeInsets.only(left: 60,right: 60,)),
+                  //           foregroundColor:
+                  //               MaterialStateProperty.all<Color>(colorPrimary),
+                  //           fixedSize:
+                  //               MaterialStateProperty.all(const Size(70, 30)),
+                  //           shape: MaterialStateProperty.all<
+                  //               RoundedRectangleBorder>(RoundedRectangleBorder(
+                  //             borderRadius: BorderRadius.circular(30.0),
+                  //             // side: BorderSide(color: colorPrimary),
+                  //           ))),
+                  //       onPressed: () => {
+                  //             // Navigator.pop(context)
+                  //           }),
+                  // ),
                 ]),
               ],
             ),

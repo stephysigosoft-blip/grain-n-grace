@@ -36,17 +36,19 @@ class ChefController extends GetxController {
   viewProudctDemo() async {
     try {
       isLoading(true);
-      // customerList.clear();
       var token = await getSavedObject("token") ?? "";
       var url = ApiConfigs.BASE_URL + ApiEndPoints.viewProductDemo;
       Dio dio = Dio();
       var body = {
         'filters':
-            '{"customer_name": "$distributorName", "item_name":"$itemName", "from_date":"$fromDate","to_date":"$toDate", "limit":"$itemCount","start":"$startCount"}'
+            // '{"customer_name": "$distributorName", "item_name":"$itemName", "from_date":"$fromDate","to_date":"$toDate", "limit":"$itemCount","start":"$startCount"}'
+            '{"customer_type":"Primary Customer","from_date":"2023-04-16","to_date":"2023-09-16","primary_customer":"GNGE0002","item":"FG0172-20"}'
       };
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
-      if (response.statusCode == 200) {}
+      if (response.statusCode == 200) {
+        
+      }
     } catch (error) {
       if (error is DioError) {
         DioError e = error;
