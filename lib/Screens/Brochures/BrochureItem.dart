@@ -6,7 +6,7 @@ class BrochureItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 250,
-      margin: EdgeInsets.only(left: 10,right: 10,top: 10),
+      margin: EdgeInsets.only(left: 10,right: 10,top: 10,bottom: 10),
       child: ClipRRect(
           borderRadius: BorderRadius.circular(10.0),
           child: Image.asset('lib/Assets/Images/brochure.png',fit: BoxFit.cover,)),

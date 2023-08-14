@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'dart:ffi';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -8,6 +9,7 @@ import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:get/state_manager.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
 
 import '../Configs/ApiConfigs.dart';
 import '../Model/DistributorModel.dart';
@@ -37,17 +39,16 @@ class ExpenseReimbursementController extends GetxController {
   String distributor_code = '';
   List<String> routeList = [];
   List<Customer> distributorList = [];
-  List<String> modesList = [];
+  List<Modes> modesList = [];
+  List<ClaimTypes> claimTypeList = [];
   Customer? customers;
+  Modes? modes;
+  DateTime? month;
 
   TextEditingController fromPlacenameController = TextEditingController();
   TextEditingController toPlacenameController = TextEditingController();
   TextEditingController kilometerController = TextEditingController();
   TextEditingController fareController = TextEditingController();
-  TextEditingController dAController = TextEditingController();
-  TextEditingController hotelBillController = TextEditingController();
-  TextEditingController internetController = TextEditingController();
-  TextEditingController courierController = TextEditingController();
   TextEditingController designationController =  TextEditingController();
   TextEditingController nameController =  TextEditingController();
   TextEditingController dateController =  TextEditingController();
@@ -58,9 +59,10 @@ class ExpenseReimbursementController extends GetxController {
   void onInit() {
     dateController.text = getDateFromTimeSTamp(DateTime.now().toString());
     // TODO: implement onInit
+    getClaimTypes();
+    getNameAndDesignation();
     super.onInit();
   }
-
   //we can upload image from camera or from gallery based on parameter
   Future getImage(ImageSource media) async {
     var img = await picker.pickImage(source: media);
@@ -85,65 +87,57 @@ class ExpenseReimbursementController extends GetxController {
       showToast("Please enter kilometer");
     }else if (fareController.text.toString()=='') {
       showToast("Please enter fare");
-    }else if (dAController.text.toString()=='') {
-      showToast("Please enter DA");
-    }else if (hotelBillController.text.toString()=='') {
-      showToast("Please enter hotel bill");
-    }else if (internetController.text.toString()=='') {
-      showToast("Please enter Internet/Xerox");
-    }else if (courierController.text.toString()=='') {
-      showToast("Please enter Courier/Others");
     }
     else{
-      Map<String, dynamic> data = {
-        "expense_type": "Bike",
-        "from": fromPlacenameController.text.toString(),
-        "to": toPlacenameController.text.toString(),
-        "kilometer": kilometerController.text.toString(),
-        "fare_per_kilometer": fareController.text.toString(),
-        "attach": attachment.toString()
-      };
+      bool status = false;
+      for(int i=0;i<claimTypeList.length;i++){
+        if(claimTypeList[i].amount==0.0||claimTypeList[i].amount=="0"||claimTypeList[i].amount==""){
+          showToast("Please enter "+claimTypeList[i].expense_type.toString());
+          status = false;
+          break;
+        }else{
+          status = true;
+        }
+      }
 
-      Map<String, dynamic> data1 = {
-        "expense_type": "DA",
-        "amount": dAController.text.toString(),
-      };
-      Map<String, dynamic> data2 = {
-        "expense_type": "Hotel Bill",
-        "amount": hotelBillController.text.toString(),
-      };
 
-      Map<String, dynamic> data3 = {
-        "expense_type": "Internet/xerox",
-        "amount": internetController.text.toString(),
-      };
-
-      Map<String, dynamic> data4 = {
-        "expense_type": "Couriers/Others",
-        "amount": courierController.text.toString(),
-      };
-      expenses.add(data);
-      expenses.add(data1);
-      expenses.add(data2);
-      expenses.add(data3);
-      expenses.add(data4);
-      print(expenses.toString());
-      createExpense();
+      if(status) {
+        claimTypeList.add(ClaimTypes(expense_type: "", amount: 0.0,from: fromPlacenameController.text,kilometer: double.parse(kilometerController.text),expense_mode: mode,to: toPlacenameController.text,fare: double.parse(fareController.text)));
+        for (int i =0; (i < claimTypeList.length); i++ ) {
+                Map<String, dynamic> data = {
+                  'expense_type': claimTypeList[i].expense_type,
+                  'amount': claimTypeList[i].amount,
+                  'from': claimTypeList[i].from,
+                  'expense_mode': claimTypeList[i].expense_mode,
+                  'kilometer': claimTypeList[i].kilometer,
+                  'to': claimTypeList[i].to,
+                  'fare': claimTypeList[i].fare,
+                };
+                expenses.add(data);
+        }
+        print(expenses.toString());
+        createExpense();
+      }
     }
   }
 
   Submit() async {
-    if (from_date=='') {
-      showToast("Please choose from date");
-    }else if (to_date =='') {
-      showToast("Please choose to date");
-    }else{
+    if (month==null) {
+      showToast("Please choose month");
+    }
+    // else if (to_date =='') {
+    //   showToast("Please choose to date");
+    // }
+    else{
       viewExpense();
     }
   }
 
   createExpense() async {
-
+    var now = new DateTime.now();
+    var formatter = new DateFormat('yyyy-MM-dd');
+    String formattedDate = formatter.format(now);
+    print(formattedDate); // 2016-01-25
     showDialog(
         context: Get.context!,
         builder: (context) {
@@ -161,9 +155,11 @@ class ExpenseReimbursementController extends GetxController {
       isLoading(false);
       update();
       var body = jsonEncode({
+        "posting_date":formattedDate,
         "customer": distributor_code.toString(),
         "route": route.toString(),
-        "expenses": expenses.toString(),
+        "attach":attachment.toString(),
+        "expenses": expenses
       });
       print(body);
       var token = await getSavedObject("token") ?? "";
@@ -178,8 +174,6 @@ class ExpenseReimbursementController extends GetxController {
         }),
         data: body,
       );
-      // CreatePrimaryCustomerModel requests =
-      //     CreatePrimaryCustomerModel.fromJson(response.data);
 
       log("data " + body.toString());
       if (response.statusCode == 200) {
@@ -189,6 +183,7 @@ class ExpenseReimbursementController extends GetxController {
         Get.back();
       }
     } catch (error) {
+      claimTypeList.removeAt(claimTypeList.length-1);
       Get.back();
       isLoading(false);
       if (error is DioError) {
@@ -215,26 +210,22 @@ class ExpenseReimbursementController extends GetxController {
 
       var url = ApiConfigs.BASE_URL + ApiEndPoints.viewExpense;
       Dio dio = Dio();
-      var body = {
-        'filters':
-        '{"from_date": "$from_date", "to_date":"$to_date","limit":"$itemCount","start":"$startCount"}'
-      };
       // var body = {
-      //   'filters': '{"customer_name": "","territory": ""}'
+      //   'filters':
+      //   '{"from_date": "$from_date", "to_date":"$to_date","limit":"$itemCount","start":"$startCount"}'
       // };
+      var body = {
+        "filters":
+        '{"month":"${DateFormat("MMMM").format(month!)}","year":"${DateFormat("yyyy").format(month!)}"}'
+      };
+      print(body);
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
-      print(response.data);
+
       if (response.statusCode == 200) {
         ViewExpenseReimbursementModel result =
         ViewExpenseReimbursementModel.fromJson(response.data);
-        // customerList = result.message;
         return result.message;
-        // for(int i =40;i<41;i++){
-        //   customerList.add(requests.message[i]);
-        // }
-        isLoading(false);
-        update();
       }
     } catch (error) {
       if (error is DioError) {
@@ -282,4 +273,67 @@ class ExpenseReimbursementController extends GetxController {
     return null;
   }
 
+  Future<List<ClaimTypes>> getClaimTypes() async {
+    List<ClaimTypes> typeList = [];
+    try {
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.getClaimTypes;
+      Dio dio = Dio();
+      dio.options.headers["Authorization"] = "$token";
+      var response =
+      await dio.get(url, queryParameters: {"limit_page_length": "500"});
+      List<dynamic> jsonData = response.data['data'];
+      if (response.statusCode == 200) {
+        typeList.clear();
+        jsonData.map((e) => typeList.add(ClaimTypes(expense_type: e['name'], amount: 0.0,from: "",kilometer: 0.0,expense_mode: "",to: "",fare: 0.0 ))).toList();
+      }
+      claimTypeList = typeList;
+      update();
+      return typeList;
+    } catch (error) {
+      showErrorMessage(error);
+      rethrow;
+    }
+  }
+
+  Future getNameAndDesignation() async {
+    try {
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.getNameAndDesignation;
+      Dio dio = Dio();
+      dio.options.headers["Authorization"] = "$token";
+      var response =
+      await dio.get(url);
+      print(response);
+      if (response.statusCode == 200) {
+        var name = response.data['message']['employee_name'];
+        var designation = response.data['message']['designation'];
+        nameController.text = name.toString();
+        designationController.text = designation.toString();
+      }
+      update();
+    } catch (error) {
+      showErrorMessage(error);
+      rethrow;
+    }
+  }
+
+}
+
+class ClaimTypes{
+  dynamic expense_type;
+  dynamic amount=0.0;
+  dynamic from;
+  double kilometer=0.0;
+  dynamic expense_mode;
+  dynamic to;
+  double fare=0.0;
+
+   ClaimTypes({required this.expense_type,required this.amount,required this.from,required this.kilometer,required this.expense_mode,required this.to,required this.fare});
+
+
+//    @override
+//    String toString(){
+//      return '{"expense_type": "$expense_type","amount": "$amount","from": "$from","kilometer": "$kilometer","expense_mode": "$expense_mode","to": "$to","fare": "$fare"}';
+// }
 }
