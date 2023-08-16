@@ -397,7 +397,8 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                         .distributorName,
                                                     itemCode: value.itemCode);
                                             controller.rateController.text =
-                                                data.rate;
+                                                double.parse(data.rate)
+                                                    .toStringAsFixed(2);
                                             controller.basicAmountController
                                                 .text = (double.parse(
                                                         data.rate.isEmpty
@@ -407,7 +408,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                             .quantityController
                                                             .text
                                                             .isEmpty
-                                                        ? "1"
+                                                        ? "0"
                                                         : controller
                                                             .quantityController
                                                             .text))
@@ -492,7 +493,8 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                           .distributorName,
                                                       itemCode: value.itemCode);
                                               controller.rateController.text =
-                                                  data.rate;
+                                                  double.parse(data.rate)
+                                                      .toStringAsFixed(2);
                                               controller.basicAmountController
                                                   .text = (double.parse(
                                                           data.rate.isEmpty
@@ -502,7 +504,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                               .quantityController
                                                               .text
                                                               .isEmpty
-                                                          ? "1"
+                                                          ? "0"
                                                           : controller
                                                               .quantityController
                                                               .text))
@@ -535,7 +537,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                             .rateController
                                                             .text) *
                                                     double.parse(value == null
-                                                        ? "1"
+                                                        ? "0"
                                                         : value))
                                                 .toString();
                                             setState(() {});
