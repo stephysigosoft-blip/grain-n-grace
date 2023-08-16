@@ -220,47 +220,49 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                   color: Color(0xffEDE7D1)),
                               child: Padding(
                                 padding: const EdgeInsets.only(left: 10),
-                                child: DropdownButton(
-                                  // Initial Value
-                                  value: salesmonth.isEmpty
-                                      ? list2.contains(currentMonth)
-                                          ? currentMonth
-                                          : ""
-                                      : salesmonth,
-                                  style: TextStyle(
-                                    overflow: TextOverflow.ellipsis,
-                                      fontFamily: "Poppins-Regular",
-                                      fontSize: 12,
-                                      color: Colors.grey.shade800),
+                                child: DropdownButtonHideUnderline(
+                                  child: DropdownButton(
+                                    // Initial Value
+                                    value: salesmonth.isEmpty
+                                        ? list2.contains(currentMonth)
+                                        ? currentMonth
+                                        : ""
+                                        : salesmonth,
+                                    style: TextStyle(
+                                        overflow: TextOverflow.ellipsis,
+                                        fontFamily: "Poppins-Regular",
+                                        fontSize: 12,
+                                        color: Colors.grey.shade800),
 
-                                  // Down Arrow Icon
-                                  icon: Container(
-                                      margin: EdgeInsets.only(left: 10),
-                                      child: const Icon(
-                                        Icons.keyboard_arrow_down,
-                                        size: 20,
-                                      )),
-                                  items: list2.map<DropdownMenuItem<String>>(
-                                      (String val) {
-                                    return DropdownMenuItem<String>(
-                                      value: val,
-                                      child: Text(val),
-                                    );
-                                  }).toList(),
+                                    // Down Arrow Icon
+                                    icon: Container(
+                                        margin: EdgeInsets.only(left: 10),
+                                        child: const Icon(
+                                          Icons.keyboard_arrow_down,
+                                          size: 20,
+                                        )),
+                                    items: list2.map<DropdownMenuItem<String>>(
+                                            (String val) {
+                                          return DropdownMenuItem<String>(
+                                            value: val,
+                                            child: Text(val),
+                                          );
+                                        }).toList(),
 
-                                  // Array list of items
-                                  onChanged: (String? val) {
-                                    // This is called when the user selects an item.
-                                    setState(() {
-                                      salesmonth = val!;
-                                    });
-                                    homeController.lineChart(
-                                        distributorsales, salesmonth);
-                                  },
-                                  isExpanded: true,
-                                  // After selecting the desired option,it will
-                                  // change button value to selected value
-                                ),
+                                    // Array list of items
+                                    onChanged: (String? val) {
+                                      // This is called when the user selects an item.
+                                      setState(() {
+                                        salesmonth = val!;
+                                      });
+                                      homeController.lineChart(
+                                          distributorsales, salesmonth);
+                                    },
+                                    isExpanded: true,
+                                    // After selecting the desired option,it will
+                                    // change button value to selected value
+                                  ),
+                                )
                               ),
                             )
                           ],
@@ -442,6 +444,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                               child: Padding(
                                 padding: const EdgeInsets.only(bottom: 6),
                                 child: TabBar(
+                                  isScrollable: true,
                                     labelColor: tabController.index == 0
                                         ? Colors.white
                                         : Colors.black,
@@ -454,12 +457,12 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                       Text(
                                         "Cash",
                                         style: TextStyle(
-                                            fontSize: 11,
+                                            fontSize: 10,
                                             fontFamily: "Poppins-Regular"),
                                       ),
                                       Text("Cheque",
                                           style: TextStyle(
-                                            fontSize: 11,
+                                            fontSize: 10,
                                             fontFamily: "Poppins-Regular",
                                           )),
                                     ]),
