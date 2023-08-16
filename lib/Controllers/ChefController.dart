@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -7,6 +8,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
 import '../Configs/ApiConfigs.dart';
+import '../Model/ViewProductDemoModel.dart';
 import '../Utils/Utils.dart';
 import 'HelperController.dart';
 
@@ -42,6 +44,9 @@ class ChefController extends GetxController {
     }
   }
 
+  var loadMore = false.obs;
+  List<ProductDemo> productDemoList = [];
+
   Future<DateTime?> selectMonth(BuildContext context) async {
     final DateTime? d = await showDatePicker(
       context: context,
@@ -55,17 +60,48 @@ class ChefController extends GetxController {
   viewProudctDemo() async {
     try {
       isLoading(true);
-      // customerList.clear();
+      List<ProductDemo> data = await viewProudctDemoAPICall();
+      if (data.isNotEmpty) {
+        productDemoList.addAll(data);
+        update();
+      }
+      print('array length:${productDemoList.length}');
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print('error on view product demo:${e.response!.data}');
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response!.data['message']);
+        }
+      }
+      throw Exception(error);
+    } finally {
+      isLoading(false);
+    }
+    return null;
+  }
+
+  viewProudctDemoAPICall() async {
+    try {
+      isLoading(true);
       var token = await getSavedObject("token") ?? "";
       var url = ApiConfigs.BASE_URL + ApiEndPoints.viewProductDemo;
       Dio dio = Dio();
       var body = {
         'filters':
-            '{"customer_name": "$distributorName", "item_name":"$itemName", "from_date":"$fromDate","to_date":"$toDate", "limit":"$itemCount","start":"$startCount"}'
+            // '{"customer_name": "$distributorName", "item_name":"$itemName", "from_date":"$fromDate","to_date":"$toDate", "limit":"$itemCount","start":"$startCount"}'
+            '{"customer_type":"Primary Customer","from_date":"2023-04-16","to_date":"2023-09-16","primary_customer":"GNGE0002","item":"FG0172-20"}'
       };
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
-      if (response.statusCode == 200) {}
+      if (response.statusCode == 200) {
+        print(jsonEncode(response.data));
+        ViewProductDemoModel result =
+            ViewProductDemoModel.fromJson(response.data);
+        return result.message;
+      }
     } catch (error) {
       if (error is DioError) {
         DioError e = error;

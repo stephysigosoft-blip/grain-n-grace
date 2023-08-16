@@ -109,6 +109,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       CustomTextField(
+                          controller: controller.salePersonController,
                           label: Strings.salesPersonName,
                           fillColor: textfieldGrey,
                           validator: (value) {
@@ -291,7 +292,9 @@ class _NewStockReturnState extends State<NewStockReturn> {
                             controller.itemCode = value?.itemCode;
                             itemName = value;
                             controller.itemName = value?.itemName;
-                            print('${value!.itemName}');
+                            controller.skuController.text =
+                                value!.stockUom ?? "";
+                            print('${value!.stockUom}');
                             setState(() {});
                           },
                           selectedItem: itemCode,
@@ -352,15 +355,17 @@ class _NewStockReturnState extends State<NewStockReturn> {
                             onChanged: (value) {
                               controller.itemName = value?.itemName;
                               print('${value!.itemName}');
+                              print('${value!.stockUom}');
                               itemCode = value;
                               controller.itemCode = value.itemCode;
+                              controller.skuController.text = value.stockUom;
                               setState(() {});
                             },
                             selectedItem: itemName),
                       ),
                       CustomTextField(
                         label: Strings.sku,
-                        controller: controller.schemeController,
+                        controller: controller.skuController,
                         validator: (value) {
                           if (value!.isEmpty) {
                             return "Enter sku";
@@ -381,7 +386,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
                           autocorrect: true,
                           onTap: () async {
                             var dateTime = await _selectMonth(context);
-                            manufactureDate =
+                            controller.manufactureDate =
                                 DateFormat('yyyy-MM-dd').format(dateTime!);
                             manufactureDateController.text =
                                 DateFormat('dd MMM yyyy').format(dateTime);
@@ -422,60 +427,23 @@ class _NewStockReturnState extends State<NewStockReturn> {
                         label: Strings.qualityIssue,
                         validator: (value) {
                           if (value!.isEmpty) {
-                            return "Enter quantity";
+                            return "Enter Issue";
                           }
                           return null;
                         },
                       ),
                       const SizedBox(height: 15),
-                      Padding(
+                      CustomTextField(
                         padding: const EdgeInsets.symmetric(horizontal: 15),
-                        child: TextFormField(
-                          controller: controller.quantityController,
-                          keyboardType: TextInputType.number,
-                          decoration: InputDecoration(
-                            contentPadding: const EdgeInsets.all(10),
-                            fillColor: Colors.white,
-                            filled: true,
-                            border: InputBorder.none,
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius:
-                                  const BorderRadius.all(Radius.circular(30.0)),
-                              borderSide: BorderSide(
-                                  color: colorPrimaryDark.withOpacity(0.2),
-                                  width: 1),
-                            ),
-                            errorBorder: OutlineInputBorder(
-                              borderRadius:
-                                  const BorderRadius.all(Radius.circular(30.0)),
-                              borderSide: BorderSide(
-                                  color: colorPrimaryDark.withOpacity(0.2),
-                                  width: 1),
-                            ),
-                            focusedErrorBorder: OutlineInputBorder(
-                              borderRadius:
-                                  const BorderRadius.all(Radius.circular(30.0)),
-                              borderSide: BorderSide(
-                                  color: colorPrimaryDark.withOpacity(0.2),
-                                  width: 1),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius:
-                                  const BorderRadius.all(Radius.circular(30.0)),
-                              borderSide: BorderSide(
-                                  color: colorPrimaryDark.withOpacity(0.2),
-                                  width: 1),
-                            ),
-                            label: Text(Strings.quantity,
-                                style: TextStyle(color: Colors.black)),
-                          ),
-                          validator: (value) {
-                            if (!int.parse(value!).isNegative) {
-                              return "quantity must be negative number";
-                            }
-                            return null;
-                          },
-                        ),
+                        label: Strings.quantity,
+                        controller: controller.quantityController,
+                        textInputType: TextInputType.number,
+                        validator: (value) {
+                          if (!int.parse(value!).isNegative) {
+                            return "quantity must be negative number";
+                          }
+                          return null;
+                        },
                       ),
                       const SizedBox(height: 20),
                       Container(

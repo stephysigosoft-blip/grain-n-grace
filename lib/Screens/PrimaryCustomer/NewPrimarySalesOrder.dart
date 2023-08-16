@@ -387,14 +387,14 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                 ),
                                               ),
                                               onChanged: (value) async {
-                                                controller.itemCode =
-                                                    value?.itemCode;
                                                 itemName = value;
+                                                controller.itemCode =
+                                                    itemName?.itemCode;
                                                 controller.itemName =
-                                                    value?.itemName;
+                                                    itemName?.itemName;
 
                                                 print('${value!.itemName}');
-                                                print('${value!.itemCode}');
+                                                print('${value.itemCode}');
                                                 var data = await Get.find<
                                                         HelperContrller>()
                                                     .priceList(
@@ -447,7 +447,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                           errorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                                           focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                                           enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
-                                                          // hintText: Strings.itemName,
+                                                          hintText: Strings.itemName,
                                                           label: RichText(
                                                               text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.itemName, children: [
                                                             TextSpan(
@@ -474,13 +474,13 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                   ),
                                                 ),
                                                 onChanged: (value) async {
+                                                  itemCode = value;
                                                   controller.itemName =
-                                                      value?.itemName;
+                                                      itemCode?.itemName;
                                                   print('${value!.itemName}');
                                                   print('${value!.itemCode}');
-                                                  itemCode = value;
                                                   controller.itemCode =
-                                                      value.itemCode;
+                                                      itemCode?.itemCode;
                                                   var data = await Get.find<
                                                           HelperContrller>()
                                                       .priceList(
@@ -552,6 +552,10 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                 if (itemForm.currentState!
                                                     .validate()) {
                                                   controller.addItems();
+                                                  setState(() {
+                                                    itemCode = null;
+                                                    itemName = null;
+                                                  });
                                                 }
                                               },
                                               height: 40,

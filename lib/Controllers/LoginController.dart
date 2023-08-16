@@ -69,6 +69,7 @@ class LoginController extends GetxController {
           await getToken(userNameController.text.trim());
           await savename('fullName', result.data['full_name']);
           await savename('employeeCode', userNameController.text.trim());
+          await savename('designation', "");
           userNameController.clear();
           passwordController.clear();
           Get.offAll(() => const Home());

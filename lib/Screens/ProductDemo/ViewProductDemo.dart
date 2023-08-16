@@ -5,12 +5,14 @@ import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
 import 'package:grain_n_grace/Controllers/HelperController.dart';
-import 'package:grain_n_grace/Screens/ProductDemo/CustomProductTile.dart';
 
 import '../../Controllers/chefController.dart';
+import '../../Model/ViewProductDemoModel.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
+import '../Widgets/NoDataWidget.dart';
+import 'ViewProductDemoItem.dart';
 
 class ViewProductDemo extends StatefulWidget {
   const ViewProductDemo({Key? key}) : super(key: key);
@@ -25,12 +27,51 @@ class _ViewProductDemoState extends State<ViewProductDemo> {
 
   TextEditingController fromDateController = TextEditingController();
   TextEditingController toDateController = TextEditingController();
+  ScrollController scrollController = ScrollController();
 
   @override
   void dispose() {
+    scrollController.removeListener(scrollControllerAction);
+    scrollController.dispose();
     fromDateController.dispose();
     toDateController.dispose();
     super.dispose();
+  }
+
+  @override
+  void initState() {
+    scrollController.addListener(scrollControllerAction);
+    super.initState();
+  }
+
+  scrollControllerAction() async {
+    if (scrollController.position.maxScrollExtent ==
+        scrollController.position.pixels) {
+      // limit = 10;
+      Get.find<ChefController>().itemCount =
+          Get.find<ChefController>().itemCount + 10;
+      Get.find<ChefController>().startCount =
+          Get.find<ChefController>().startCount + 10;
+      loadMoreItems();
+      print('end');
+    }
+  }
+
+  Future<void> loadMoreItems() async {
+    try {
+      Get.find<ChefController>().loadMore(true);
+      List<ProductDemo> data =
+          await Get.find<ChefController>().viewProudctDemo();
+      if (data.isNotEmpty) {
+        Get.find<ChefController>().productDemoList.addAll(data);
+        Get.find<ChefController>().update();
+      }
+      print(
+          'array length:${Get.find<ChefController>().productDemoList.length}');
+      Get.find<ChefController>().loadMore(false);
+    } catch (error) {
+      print(error.toString());
+    }
   }
 
   Customer? customer;
@@ -309,7 +350,7 @@ class _ViewProductDemoState extends State<ViewProductDemo> {
                             onChanged: (value) async {
                               itemData = value;
                               controller.itemName = value!.itemName;
-
+                              controller.viewProudctDemo();
                               setState(() {});
                             },
                             selectedItem: itemData,
@@ -318,282 +359,30 @@ class _ViewProductDemoState extends State<ViewProductDemo> {
                         SizedBox(
                           height: 15,
                         ),
-                        Expanded(
-                          child: SingleChildScrollView(
-                            child: ListView.builder(
-                              physics: NeverScrollableScrollPhysics(),
-                              itemBuilder: (context, index) =>
-                                  ProductExpantionTileCustom(
-                                      children: [
-                                    Container(
-                                      padding: EdgeInsets.only(
-                                          left: 10, right: 10, bottom: 0),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Expanded(
-                                            flex: 1,
-                                            child: Text(
-                                                Strings.secondaryCustomerName,
-                                                style: TextStyle(
-                                                    color: Colors.grey.shade600,
-                                                    fontSize: 13,
-                                                    fontWeight:
-                                                        FontWeight.normal,
-                                                    fontFamily:
-                                                        "Poppins-Regular")),
-                                          ),
-                                          Text(" : ",
-                                              style: TextStyle(
-                                                  color: Colors.black,
-                                                  fontSize: 13,
-                                                  fontWeight: FontWeight.normal,
-                                                  fontFamily:
-                                                      "Poppins-Regular")),
-                                          SizedBox(
-                                            width: 5,
-                                          ),
-                                          Expanded(
-                                            flex: 1,
-                                            child: Text("Customer B",
-                                                textAlign: TextAlign.start,
-                                                style: TextStyle(
-                                                    color: Colors.black,
-                                                    fontSize: 13,
-                                                    fontWeight: FontWeight.bold,
-                                                    fontFamily:
-                                                        "Poppins-Regular")),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    SizedBox(
-                                      height: 15,
-                                    ),
-                                    Container(
-                                      padding: EdgeInsets.only(
-                                          left: 10, right: 10, bottom: 0),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Expanded(
-                                            flex: 1,
-                                            child: Text(Strings.demonstratedate,
-                                                style: TextStyle(
-                                                    color: Colors.grey.shade600,
-                                                    fontSize: 13,
-                                                    fontWeight:
-                                                        FontWeight.normal,
-                                                    fontFamily:
-                                                        "Poppins-Regular")),
-                                          ),
-                                          Text(" : ",
-                                              style: TextStyle(
-                                                  color: Colors.black,
-                                                  fontSize: 13,
-                                                  fontWeight: FontWeight.normal,
-                                                  fontFamily:
-                                                      "Poppins-Regular")),
-                                          SizedBox(
-                                            width: 5,
-                                          ),
-                                          Expanded(
-                                            flex: 1,
-                                            child: Text("06 july 2022",
-                                                textAlign: TextAlign.start,
-                                                style: TextStyle(
-                                                    color: Colors.black,
-                                                    fontSize: 13,
-                                                    fontWeight: FontWeight.bold,
-                                                    fontFamily:
-                                                        "Poppins-Regular")),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    SizedBox(
-                                      height: 15,
-                                    ),
-                                    Container(
-                                      padding: EdgeInsets.only(
-                                          left: 10, right: 10, bottom: 0),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Expanded(
-                                            flex: 1,
-                                            child: Text("Items demonstrated",
-                                                style: TextStyle(
-                                                    color: Colors.grey.shade600,
-                                                    fontSize: 13,
-                                                    fontWeight:
-                                                        FontWeight.normal,
-                                                    fontFamily:
-                                                        "Poppins-Regular")),
-                                          ),
-                                          Text(" : ",
-                                              style: TextStyle(
-                                                  color: Colors.black,
-                                                  fontSize: 13,
-                                                  fontWeight: FontWeight.normal,
-                                                  fontFamily:
-                                                      "Poppins-Regular")),
-                                          SizedBox(
-                                            width: 5,
-                                          ),
-                                          Expanded(
-                                            flex: 1,
-                                            child: Text("Item 1",
-                                                textAlign: TextAlign.start,
-                                                style: TextStyle(
-                                                    color: Colors.black,
-                                                    fontSize: 13,
-                                                    fontWeight: FontWeight.bold,
-                                                    fontFamily:
-                                                        "Poppins-Regular")),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    SizedBox(
-                                      height: 15,
-                                    ),
-                                    Container(
-                                      margin: EdgeInsets.only(left: 70),
-                                      width: 80,
-                                      height: 80,
-                                      child: Row(
-                                        children: [
-                                          Image(
-                                              image: AssetImage(
-                                                  "lib/Assets/Images/photo.png")),
-                                        ],
-                                      ),
-                                    )
-                                  ],
-                                      title: Container(
-                                          child: Column(
-                                        // crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Container(
-                                            padding: EdgeInsets.only(
-                                                left: 10, right: 10, bottom: 0),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Expanded(
-                                                  flex: 4,
-                                                  child: Text(Strings.chefname,
-                                                      style: TextStyle(
-                                                          color: Colors
-                                                              .grey.shade600,
-                                                          fontSize: 13,
-                                                          fontWeight:
-                                                              FontWeight.normal,
-                                                          fontFamily:
-                                                              "Poppins-Regular")),
-                                                ),
-                                                Text(" : ",
-                                                    style: TextStyle(
-                                                        color: Colors.black,
-                                                        fontSize: 13,
-                                                        fontWeight:
-                                                            FontWeight.normal,
-                                                        fontFamily:
-                                                            "Poppins-Regular")),
-                                                SizedBox(
-                                                  width: 5,
-                                                ),
-                                                Expanded(
-                                                  flex: 3,
-                                                  child: Text("Chef A",
-                                                      textAlign:
-                                                          TextAlign.start,
-                                                      style: TextStyle(
-                                                          color: Colors.black,
-                                                          fontSize: 13,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          fontFamily:
-                                                              "Poppins-Regular")),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                          SizedBox(
-                                            height: 10,
-                                          ),
-                                          Container(
-                                            padding: EdgeInsets.only(
-                                                left: 10, right: 10, bottom: 0),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Expanded(
-                                                  flex: 4,
-                                                  child: Text(
-                                                      Strings
-                                                          .primary_customer_name,
-                                                      style: TextStyle(
-                                                          color: Colors
-                                                              .grey.shade600,
-                                                          fontSize: 13,
-                                                          fontWeight:
-                                                              FontWeight.normal,
-                                                          fontFamily:
-                                                              "Poppins-Regular")),
-                                                ),
-                                                Text(" : ",
-                                                    style: TextStyle(
-                                                        color: Colors.black,
-                                                        fontSize: 13,
-                                                        fontWeight:
-                                                            FontWeight.normal,
-                                                        fontFamily:
-                                                            "Poppins-Regular")),
-                                                SizedBox(
-                                                  width: 5,
-                                                ),
-                                                Expanded(
-                                                  flex: 3,
-                                                  child: Text("Customer A",
-                                                      textAlign:
-                                                          TextAlign.start,
-                                                      style: TextStyle(
-                                                          color: Colors.black,
-                                                          fontSize: 13,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          fontFamily:
-                                                              "Poppins-Regular")),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ],
-                                      ))),
-                              itemCount: 18,
-                              shrinkWrap: true,
-                            ),
-                          ),
-                        )
+                        Obx(() => controller.isLoading.value
+                            ? const Expanded(
+                                child: Center(
+                                  child: CircularProgressIndicator(),
+                                ),
+                              )
+                            : Expanded(
+                                child: SingleChildScrollView(
+                                  controller: scrollController,
+                                  child: controller.productDemoList.isEmpty
+                                      ? NoDataWidget()
+                                      : ListView.builder(
+                                          itemCount:
+                                              controller.productDemoList.length,
+                                          shrinkWrap: true,
+                                          physics:
+                                              NeverScrollableScrollPhysics(),
+                                          itemBuilder: (context, index) =>
+                                              ViewProductDemoItem(
+                                                data: controller
+                                                    .productDemoList[index],
+                                              )),
+                                ),
+                              ))
                       ],
                     );
             }),
