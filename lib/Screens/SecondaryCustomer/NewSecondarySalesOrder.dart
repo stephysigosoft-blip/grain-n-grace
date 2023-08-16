@@ -450,6 +450,10 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                         if (itemFormKey.currentState!
                                             .validate()) {
                                           controller.addItems();
+                                          setState(() {
+                                            itemCode = null;
+                                            itemName = null;
+                                          });
                                         }
                                       },
                                       height: 40,
@@ -485,12 +489,12 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                           },
                         ),
                         SizedBox(height: 15),
-                        CustomTextField( readOnly: controller.orderitems.isEmpty
-                                      ? true
-                                      : false,
-                                  fillColor: controller.orderitems.isEmpty
-                                      ? Color.fromARGB(255, 200, 200, 200)
-                                      : Colors.white,
+                        CustomTextField(
+                          readOnly:
+                              controller.orderitems.isEmpty ? true : false,
+                          fillColor: controller.orderitems.isEmpty
+                              ? Color.fromARGB(255, 200, 200, 200)
+                              : Colors.white,
                           padding: EdgeInsets.symmetric(horizontal: 15),
                           controller: controller.finalAmountController,
                           textInputType: TextInputType.number,
@@ -503,12 +507,12 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                           },
                         ),
                         SizedBox(height: 15),
-                        CustomTextField( readOnly: controller.orderitems.isEmpty
-                                      ? true
-                                      : false,
-                                  fillColor: controller.orderitems.isEmpty
-                                      ? Color.fromARGB(255, 200, 200, 200)
-                                      : Colors.white,
+                        CustomTextField(
+                          readOnly:
+                              controller.orderitems.isEmpty ? true : false,
+                          fillColor: controller.orderitems.isEmpty
+                              ? Color.fromARGB(255, 200, 200, 200)
+                              : Colors.white,
                           padding: EdgeInsets.symmetric(horizontal: 15),
                           controller: controller.schemeController,
                           textInputType: TextInputType.number,

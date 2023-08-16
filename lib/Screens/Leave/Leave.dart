@@ -11,6 +11,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Controllers/LeaveController.dart';
 import 'package:grain_n_grace/Controllers/ReportController.dart';
+import 'package:grain_n_grace/Model/LeaveReportModel.dart';
 import 'package:grain_n_grace/Screens/Pdf%20Viewer/PdfViewer.dart';
 import 'package:grain_n_grace/Screens/Widgets/NoDataWidget.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
@@ -35,9 +36,53 @@ class _LeaveState extends State<Leave> {
   String month_Controller = "01 Jan 2023";
   final formKey = GlobalKey<FormState>();
 
+
+   ScrollController scrollController = ScrollController();
+
+@override
+  void initState() {
+  scrollController.addListener(scrollControllerAction);
+    super.initState();
+  }
+
+  scrollControllerAction() async {
+    if (scrollController.position.maxScrollExtent ==
+        scrollController.position.pixels) {
+      // limit = 10;
+      Get.find<LeaveController>().itemCount =
+          Get.find<LeaveController>().itemCount + 10;
+      Get.find<LeaveController>().startCount =
+          Get.find<LeaveController>().startCount + 10;
+      loadMoreItems();
+      print('end');
+    }
+  }
+
+  Future<void> loadMoreItems() async {
+    try {
+      Get.find<LeaveController>().loadMore(true);
+      List<Message> data = await Get.find<LeaveController>().getLeave();
+      List<Message> routeList = [];
+      if (data.isNotEmpty) {
+        for (var e in data) {
+          routeList.add(e);
+        }
+        Get.find<LeaveController>().leavelist.addAll(routeList);
+        Get.find<LeaveController>().update();
+      }
+      print('array length:${Get.find<LeaveController>().leavelist.length}');
+      Get.find<LeaveController>().loadMore(false);
+    } catch (error) {
+      print(error.toString());
+    }
+  }
+
+
   @override
   Widget build(BuildContext context) {
     ReportController reportController = Get.put(ReportController());
+    TextEditingController fromDate = TextEditingController();
+    TextEditingController todate = TextEditingController();
 
     return Sizer(
         builder: (context, orientation, deviceType) => Scaffold(
@@ -125,6 +170,11 @@ class _LeaveState extends State<Leave> {
                                                         .format(DateTime
                                                             .tryParse(controller
                                                                 .fromDate)!);
+                                                    fromDate.text = DateFormat(
+                                                            'dd MMM yyyy')
+                                                        .format(DateTime
+                                                            .tryParse(controller
+                                                                .fromDate)!);
                                                   }
                                                 },
                                                 validator: (value) {
@@ -136,8 +186,7 @@ class _LeaveState extends State<Leave> {
                                                 autovalidateMode:
                                                     AutovalidateMode
                                                         .onUserInteraction,
-                                                controller: controller
-                                                    .fromDateController,
+                                                controller: fromDate,
                                                 decoration: InputDecoration(
                                                     fillColor: Colors.white,
                                                     filled: true,
@@ -206,6 +255,12 @@ class _LeaveState extends State<Leave> {
                                                             DateTime.tryParse(
                                                                 controller
                                                                     .toData)!);
+                                                    todate.text = DateFormat(
+                                                            'dd MMM yyyy')
+                                                        .format(
+                                                            DateTime.tryParse(
+                                                                controller
+                                                                    .toData)!);
                                                   }
                                                 },
                                                 validator: (value) {
@@ -214,8 +269,7 @@ class _LeaveState extends State<Leave> {
                                                   }
                                                   return null;
                                                 },
-                                                controller:
-                                                    controller.toDateController,
+                                                controller: todate,
                                                 decoration: InputDecoration(
                                                     fillColor: Colors.white,
                                                     filled: true,
@@ -454,8 +508,8 @@ class _LeaveState extends State<Leave> {
                                     ),
                                     controller.leavelist.isEmpty
                                         ? NoDataWidget()
-                                        
                                         : ListView.builder(
+                                          controller: scrollController,
                                             itemCount:
                                                 controller.leavelist.length,
                                             shrinkWrap: true,
@@ -1053,7 +1107,12 @@ class _LeaveState extends State<Leave> {
                                                     ],
                                                   )));
                                             },
-                                          )
+                                          ),
+                                               controller.loadMore.value
+                                  ? const Center(
+                                      child: CircularProgressIndicator(),
+                                    )
+                                  : SizedBox()
                                   ],
                                 ),
                               ),

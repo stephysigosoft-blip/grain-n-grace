@@ -4,12 +4,18 @@ import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/get_instance.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/Person.dart';
 import 'package:intl/intl.dart';
+import 'package:month_picker_dialog/month_picker_dialog.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../../Resource/Strings.dart';
+import '../../Controllers/BudgetReportController.dart';
+import '../../Model/ViewExpenseReimbursementModel.dart';
 import '../../Resource/colors.dart';
 
 import '../Customer/CustomerExpansionTileCustom.dart';
@@ -17,6 +23,7 @@ import '../Notifications/NotificationsListing.dart';
 import '../PrimaryCustomer/ExpansionTileCustom.dart';
 import '../Widgets/GradientButton.dart';
 import '../Widgets/MySeperator.dart';
+import '../Widgets/NoDataWidget.dart';
 
 
 
@@ -28,44 +35,76 @@ class BudgetVersusActual extends StatefulWidget {
 }
 
 class _BudgetVersusActualState extends State<BudgetVersusActual> {
-  List<Person> persons = [];
+
   bool visible = true;
-  String month_Controller = "Jan 2023";
   bool loading = true;
+  DateTime? startdateformat;
+  DateTime? month_Controller = DateTime.now();
 
-  String month = '';
-
-  Future<void> _selectMonth(BuildContext context) async {
-    final DateTime? d = await showDatePicker(
+  Future<void> _selectDateRange(BuildContext context) async {
+    await showMonthPicker(
       context: context,
-      initialDate: DateTime.now().subtract(Duration(days: 1)),
-      firstDate: DateTime(1900),
-      lastDate: DateTime.now().add(Duration(days: 1000)),
-    );
-    if (d != null)
-      setState(() {
-        month = DateFormat('yyyy-MM-dd').format(d);
-        // _dateOfRegistration = new DateFormat.yMMMMd("en_US").format(d);
-        month_Controller = DateFormat('MMM yyyy').format(d);
-        print(month);
-      });
+      initialDate: DateTime.now(),
+    ).then((date) {
+      if (date != null) {
+        setState(() {
+          startdateformat = date;
+        });
+      }
+    });
+  }
+  ScrollController scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    scrollController.removeListener(scrollControllerAction);
+    scrollController.dispose();
+    super.dispose();
   }
 
   @override
   void initState() {
+    scrollController.addListener(scrollControllerAction);
     super.initState();
-
-    persons.add(Person(
-        id: "1",
-        name: "Hari Prasad Chaudhary",
-        phone: "9812122233",
-        address: "Kathmandu, Nepal"));
-    persons.add(Person(
-        id: "2",
-        name: "Krishna Karki",
-        phone: "9812122244",
-        address: "Pokhara, Nepal"));
   }
+
+  scrollControllerAction() async {
+    if (scrollController.position.maxScrollExtent ==
+        scrollController.position.pixels) {
+      // limit = 10;
+      Get.find<BudgetReportController>().itemCount =
+          Get.find<BudgetReportController>().itemCount + 10;
+      Get.find<BudgetReportController>().startCount =
+          Get.find<BudgetReportController>().startCount + 10;
+      loadMoreItems();
+      print('end');
+    }
+  }
+
+  Future<void> loadMoreItems() async {
+
+    try {
+      Get.find<BudgetReportController>().loadMore(true);
+      List<Message> data = await Get.find<BudgetReportController>()
+          .viewBudgetsAPICall();
+      List<Message> newCustomerList = [];
+      if (data.isNotEmpty) {
+        for (var e in data) {
+          newCustomerList.add(e);
+        }
+        Get.find<BudgetReportController>()
+            .budgetList
+            .addAll(newCustomerList);
+        Get.find<BudgetReportController>().update();
+      }
+      print(
+          'array length:${Get.find<BudgetReportController>().budgetList.length}');
+      Get.find<BudgetReportController>().loadMore(false);
+    } catch (error) {
+      print(error.toString());
+    }
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -110,7 +149,12 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
               )
             ],
           ),
-          body: Container(
+          body: GetBuilder<BudgetReportController>(
+    init: BudgetReportController(),
+    initState: (_) {},
+    didChangeDependencies: (state) async {},
+    builder: (controller) {
+      return Container(
             color: bgGray,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -123,7 +167,7 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
 
               InkWell(
                 onTap: (){
-                  _selectMonth(context);
+                  _selectDateRange(context);
                 },
                 child:
                 Container(
@@ -153,8 +197,12 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
                             ),),
                           Padding(
                             padding: const EdgeInsets.only(left: 15),
-                            child: Text(
-                              month_Controller,
+                            child:Text(
+                              startdateformat == null
+                                  ? DateFormat("MMMM yyyy")
+                                  .format(month_Controller!)
+                                  : DateFormat("MMMM yyyy")
+                                  .format(startdateformat!),
                               style: TextStyle(
                                   fontFamily: 'Poppins-Regular',
                                   fontSize: 13,
@@ -166,7 +214,7 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
                       ),
                       IconButton(
                           onPressed: () {
-                            _selectMonth(context);
+                            _selectDateRange(context);
                           },
                           icon: Icon(
                             Icons.calendar_today_outlined,
@@ -213,8 +261,13 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
                           height: 45,
                           width: 130,
                           onPressed: () {
-                            /* Navigator.push(
-                      context, MaterialPageRoute(builder: (context) => Home()));*/
+                            controller.budgetList.clear();
+                            if(startdateformat == null){
+                              controller.month = month_Controller;
+                            }else{
+                              controller.month = startdateformat;
+                            }
+                            controller.Submit();
                           },
                           borderRadius: BorderRadius.circular(80),
                           child: Text(Strings.view.toUpperCase(),
@@ -226,80 +279,24 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
                     ),
                   ],
                 ),
-                Expanded(
+        Obx(() => controller.isLoading1.value
+            ? const Expanded(
+          child: Center(
+            child: CircularProgressIndicator(),
+          ),
+        )
+            :
+        Expanded(
                   child: SingleChildScrollView(
-                    child: persons.length == 0
-                        ? Container(
-                        color: Colors.white,
-                        alignment: Alignment.center,
-                        margin: const EdgeInsets.only(
-                            left: 15, right: 15, top: 100),
-                        child: SafeArea(
-                            child: Stack(
-                              children: <Widget>[
-                                Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    Container(
-                                      alignment: Alignment.center,
-                                      margin: const EdgeInsets.only(
-                                          bottom: 50,
-                                          // top: 100,
-                                          left: 40,
-                                          right: 40),
-                                      child: Image.asset(
-                                        "lib/Assets/Images/nodata.png",
-                                      ),
-                                    ),
-                                    Container(
-                                      alignment: Alignment.center,
-                                      child: Column(
-                                        children: [
-                                          Text(
-                                            "No Data Found",
-                                            style: TextStyle(
-                                              color: Colors.black,
-                                              fontSize: 22,
-                                              fontWeight: FontWeight.bold,
-                                              fontFamily: 'Poppins-Regular',
-                                            ),
-                                          ),
-                                          const SizedBox(
-                                            height: 20,
-                                          ),
-                                          Text(
-                                            "There is no data to show",
-                                            style: TextStyle(
-                                                fontFamily: 'Poppins-Regular',
-                                                fontSize: 16,
-                                                color: Colors.black,
-                                                fontWeight: FontWeight.normal),
-                                          ),
-                                          const SizedBox(
-                                            height: 3,
-                                          ),
-                                          Text(
-                                            "you right now.",
-                                            style: TextStyle(
-                                                fontFamily: 'Poppins-Regular',
-                                                fontSize: 16,
-                                                color: Colors.black,
-                                                fontWeight: FontWeight.normal),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            )))
+                      controller: scrollController,
+                      child: controller.budgetList.length == 0
+                          ? NoDataWidget()
                         : Column(
                       children: [
                         ListView.builder(
                           physics: NeverScrollableScrollPhysics(),
                           shrinkWrap: true,
-                          itemBuilder: (BuildContext context, int index) {
+                          itemBuilder: (BuildContext context, int i) {
                             // List<Images> prescriptions =
                             //     previousPrescriptionsList[index].images;
                             // if (persons[index].id == "") {
@@ -367,7 +364,9 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
                                               Expanded(
                                                 flex: 1,
                                                 child: Text(
-                                                    "State",
+                                                    controller
+                                                        .budgetList[
+                                                    i].approvalStatus,
                                                     textAlign:
                                                     TextAlign.start,
                                                     style: TextStyle(
@@ -686,15 +685,21 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
                                       ],
                                     )));
                           },
-                          itemCount: persons.length,
+                          itemCount: controller.budgetList.length,
                         ),
+                        controller.loadMore.value
+                            ? const Center(
+                          child:
+                          CircularProgressIndicator(),
+                        )
+                            : SizedBox()
                       ],
                     ),
                   ),
                 )
-              ],
+        )],
             ),
-          ));
+          );}));
     });
   }
 }

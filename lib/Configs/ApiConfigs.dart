@@ -127,8 +127,12 @@ class ApiEndPoints {
   static String leavetype = "resource/Leave Type";
   static String viewDailyConsolidation = "method/view_daily_consolidation";
   static String uploadFile = "method/upload_file";
-  static String getModes = "resource/Expense Claim Type";
+  static String getClaimTypes = "resource/Expense Claim Type";
+  static String getModes ="resource/Expense Mode";
   static String createExpenseReimbursement = "resource/Expense Claim";
   static String stockReturns = "resource/Sales Invoice";
+  static String viewBudget = "method/expense_view";
+  static String getNameAndDesignation="method/employee_designation";
   static String priceList = "method/latest_item_price";
+  static String viewProductDemo = "method/new_product_demo";
 }

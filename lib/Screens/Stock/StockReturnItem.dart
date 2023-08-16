@@ -211,7 +211,7 @@ class StockReturnItem extends StatelessWidget {
                       ),
                       Expanded(
                         flex: 1,
-                        child: Text("Sku",
+                        child: Text(data.uom,
                             textAlign: TextAlign.start,
                             style: TextStyle(
                                 color: Colors.black,
@@ -251,7 +251,7 @@ class StockReturnItem extends StatelessWidget {
                       ),
                       Expanded(
                         flex: 1,
-                        child: Text("3210",
+                        child: Text(data.batchNo,
                             textAlign: TextAlign.start,
                             style: TextStyle(
                                 color: Colors.black,
@@ -291,7 +291,11 @@ class StockReturnItem extends StatelessWidget {
                       ),
                       Expanded(
                         flex: 1,
-                        child: Text("06 July 2022",
+                        child: Text(
+                            data.manufacturingDate == null
+                                ? "Not provided"
+                                : DateFormat("dd MMM yyyy")
+                                    .format(data.manufacturingDate),
                             textAlign: TextAlign.start,
                             style: TextStyle(
                                 color: Colors.black,
@@ -331,7 +335,7 @@ class StockReturnItem extends StatelessWidget {
                       ),
                       Expanded(
                         flex: 1,
-                        child: Text("Issue",
+                        child: Text(data.description,
                             textAlign: TextAlign.start,
                             style: TextStyle(
                                 color: Colors.black,

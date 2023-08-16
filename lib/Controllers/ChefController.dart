@@ -1,0 +1,222 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
+
+import '../Configs/ApiConfigs.dart';
+import '../Model/ViewProductDemoModel.dart';
+import '../Utils/Utils.dart';
+import 'HelperController.dart';
+
+class ChefController extends GetxController {
+  RxBool isLoading = false.obs;
+  String distributorName = "";
+  String itemName = "";
+  String fromDate = "";
+  String toDate = "";
+  int itemCount = 0;
+  int startCount = 0;
+  String secondaryCustomer = "";
+  List<Customer> customerList = [];
+  List<Customer> secondaryCustomerList = [];
+  List<ItemData> itemList = [];
+  List productdemofeedbacklist=[];
+  File? selectedImage;
+  TextEditingController feedbackfromdate=TextEditingController();
+    TextEditingController feedbacktodate=TextEditingController();
+
+    Future<String> selectMonths(BuildContext context) async {
+    DateTime? date = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(1900),
+      lastDate: DateTime.now().add(const Duration(days: 1000)),
+    );
+    if (date != null) {
+      String formattedDate = DateFormat('yyyy-MM-dd').format(date);
+      return formattedDate;
+    } else {
+      return "";
+    }
+  }
+
+  var loadMore = false.obs;
+  List<ProductDemo> productDemoList = [];
+
+  Future<DateTime?> selectMonth(BuildContext context) async {
+    final DateTime? d = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(1900),
+      lastDate: DateTime.now().add(Duration(days: 1000)),
+    );
+    return d;
+  }
+
+  viewProudctDemo() async {
+    try {
+      isLoading(true);
+      List<ProductDemo> data = await viewProudctDemoAPICall();
+      if (data.isNotEmpty) {
+        productDemoList.addAll(data);
+        update();
+      }
+      print('array length:${productDemoList.length}');
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print('error on view product demo:${e.response!.data}');
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response!.data['message']);
+        }
+      }
+      throw Exception(error);
+    } finally {
+      isLoading(false);
+    }
+    return null;
+  }
+
+  viewProudctDemoAPICall() async {
+    try {
+      isLoading(true);
+      var token = await getSavedObject("token") ?? "";
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.viewProductDemo;
+      Dio dio = Dio();
+      var body = {
+        'filters':
+            // '{"customer_name": "$distributorName", "item_name":"$itemName", "from_date":"$fromDate","to_date":"$toDate", "limit":"$itemCount","start":"$startCount"}'
+            '{"customer_type":"Primary Customer","from_date":"2023-04-16","to_date":"2023-09-16","primary_customer":"GNGE0002","item":"FG0172-20"}'
+      };
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url, queryParameters: body);
+      if (response.statusCode == 200) {
+        print(jsonEncode(response.data));
+        ViewProductDemoModel result =
+            ViewProductDemoModel.fromJson(response.data);
+        return result.message;
+      }
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print('error on view product demo:${e.response!.data}');
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response!.data['exception']);
+        }
+      }
+      throw Exception(error);
+    } finally {
+      isLoading(false);
+    }
+    return null;
+  }
+
+  Future getImage(ImageSource imageSource) async {
+    var img = await ImagePicker().pickImage(source: imageSource);
+    selectedImage = File(img!.path);
+    update();
+  }
+
+  void showDialouge(BuildContext context) {
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            title: Text('Please choose media to select',
+                style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 14,
+                    fontFamily: 'Poppins-Regular',
+                    fontWeight: FontWeight.bold)),
+            content: Container(
+              height: MediaQuery.of(context).size.height / 6,
+              child: Column(
+                children: [
+                  ElevatedButton(
+                    onPressed: () {
+                      Navigator.pop(context);
+                      getImage(ImageSource.gallery);
+                    },
+                    child: Row(
+                      children: [
+                        Icon(Icons.image),
+                        Text('  From Gallery',
+                            style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 12,
+                                fontFamily: 'Poppins-Regular',
+                                fontWeight: FontWeight.bold)),
+                      ],
+                    ),
+                  ),
+                  ElevatedButton(
+                    onPressed: () {
+                      Navigator.pop(context);
+                      getImage(ImageSource.camera);
+                    },
+                    child: Row(
+                      children: [
+                        Icon(Icons.camera),
+                        Text('  From Camera',
+                            style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 12,
+                                fontFamily: 'Poppins-Regular',
+                                fontWeight: FontWeight.bold)),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        });
+  }
+
+
+    Viewdemofeedback() async {
+    try {
+      isLoading(true);
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.leaveapplication;
+      Dio dio = Dio();
+      var body = {
+        "filters": '[["leave_type","=","${""}"]]',
+        "fields": '["*"]',
+      };
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(
+        url,
+        queryParameters: body,
+      );
+      if (response.statusCode == 200) {
+        // LeaveApplicationModel res =
+        //     LeaveApplicationModel.fromJson(response.data);
+        // productdemofeedbacklist = res.data;
+        print(response.data);
+      }
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        }
+      }
+      throw Exception(error);
+    } finally {
+      isLoading(false);
+    }
+    return null;
+  }
+
+}

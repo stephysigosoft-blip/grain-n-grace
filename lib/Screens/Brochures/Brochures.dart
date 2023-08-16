@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:get/get_state_manager/src/simple/get_state.dart';
 
+import '../../Controllers/BrochureController.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
@@ -18,51 +20,63 @@ class _BrochuresState extends State<Brochures> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: colorPrimary,
-        titleSpacing: 0,
-        elevation: 1,
-        centerTitle: false,
-        leading: InkWell(
-          onTap: () {
-            Get.back();
-          },
-          child: const Icon(
-            Icons.arrow_back_ios,
-            color: Colors.white,
-          ),
-        ),
-        title: const Text(
-          Strings.brochures,
-          style: TextStyle(
-              color: Colors.white,
-              fontSize: 18,
-              fontFamily: 'Poppins-Regular',
-              fontWeight: FontWeight.bold),
-        ),
-        actions: [
-          InkWell(
+        appBar: AppBar(
+          backgroundColor: colorPrimary,
+          titleSpacing: 0,
+          elevation: 1,
+          centerTitle: false,
+          leading: InkWell(
             onTap: () {
-              Get.to(NotificationsListing());
+              Get.back();
             },
-            child: Container(
-              margin: const EdgeInsets.only(right: 15),
-              child: Image.asset(
-                'lib/Assets/Images/bell.png',
-                width: 25,
-                height: 25,
-              ),
+            child: const Icon(
+              Icons.arrow_back_ios,
+              color: Colors.white,
             ),
-          )
-        ],
-      ),
-      body: ListView.builder(
-        itemCount: 2,
-        shrinkWrap: true,
-        itemBuilder: (context, index) {
-          return const BrochureItem();
-        },
-      ),
-    );
+          ),
+          title: const Text(
+            Strings.brochures,
+            style: TextStyle(
+                color: Colors.white,
+                fontSize: 18,
+                fontFamily: 'Poppins-Regular',
+                fontWeight: FontWeight.bold),
+          ),
+          actions: [
+            InkWell(
+              onTap: () {
+                Get.to(NotificationsListing());
+              },
+              child: Container(
+                margin: const EdgeInsets.only(right: 15),
+                child: Image.asset(
+                  'lib/Assets/Images/bell.png',
+                  width: 25,
+                  height: 25,
+                ),
+              ),
+            )
+          ],
+        ),
+        body: GetBuilder<BrochureController>(
+          init: BrochureController(),
+          initState: (_) {},
+          didChangeDependencies: (state) async {},
+          builder: (controller) {
+            return controller.isLoading.value
+                ? const Expanded(
+              child: Center(
+                child: CircularProgressIndicator(),
+              ),
+            )
+                : ListView.builder(
+                  itemCount: 4,
+                  shrinkWrap: true,
+                  itemBuilder: (context, index) {
+                    return const BrochureItem();
+                  },
+                );
+          },
+        ));
   }
 }

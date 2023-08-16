@@ -30,7 +30,7 @@ class Strings {
   static const String budgetvsactual = "Budget V/S Actual";
   static const String paymentby = "Payment By";
   static const String itemwiseforcast = "Itemwise Forecast";
-  static const String viewproductdemo = "ViewProduct Demo";
+  static const String viewproductdemo = "View Product Demo";
   static const String outlesschart = "Outlets Chart";
   static const String customerlist = "Customer List";
   static const String lastoneyear = "Last 1 Year";

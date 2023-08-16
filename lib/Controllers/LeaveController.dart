@@ -24,6 +24,7 @@ class LeaveController extends GetxController {
 
   RxBool isLoading = false.obs;
   RxBool isLoadings = false.obs;
+  var loadMore = false.obs;
 
   List<Message> leavelist = [];
   List<Datum> leaveapplicationlist = [];
@@ -32,6 +33,9 @@ class LeaveController extends GetxController {
   String fromDate = "";
   String toData = "";
   String leavetype = "";
+
+  int itemCount = 10;
+  int startCount = 0;
 
   RxBool dayleave = false.obs;
 
@@ -59,6 +63,7 @@ class LeaveController extends GetxController {
   }
 
   getLeave() async {
+    print("getlave");
     try {
       isLoading(true);
       var token = await getSavedObject("token");
@@ -66,7 +71,7 @@ class LeaveController extends GetxController {
       Dio dio = Dio();
       var body = {
         "filters":
-            '{"from_date":"${fromDateController.text}","to_date":"${toDateController.text}","leave_type":"${leavetype}"}',
+            '{"from_date":"${fromDateController.text}","to_date":"${toDateController.text}","leave_type":"${leavetype}","limit":"$itemCount","start":"$startCount"}',
       };
       print(body);
       dio.options.headers["Authorization"] = "$token";
@@ -95,6 +100,7 @@ class LeaveController extends GetxController {
   }
 
   getLeaveApplication() async {
+    print("getleaveapplication");
     try {
       isLoading(true);
       var token = await getSavedObject("token");
@@ -103,6 +109,7 @@ class LeaveController extends GetxController {
       var body = {
         "filters": '[["leave_type","=","${leavetype}"]]',
         "fields": '["*"]',
+        "limit_page_length": itemCount
       };
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(
