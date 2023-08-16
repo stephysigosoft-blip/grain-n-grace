@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Controllers/ReportController.dart';
+import 'package:grain_n_grace/Model/AttendanceModel.dart';
 import 'package:grain_n_grace/Screens/Pdf%20Viewer/PdfViewer.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/Person.dart';
 import 'package:grain_n_grace/Screens/Widgets/NoDataWidget.dart';
@@ -32,6 +33,49 @@ class MonthlyAttendance extends StatefulWidget {
 }
 
 class _MonthlyAttendanceState extends State<MonthlyAttendance> {
+
+    ScrollController scrollController = ScrollController();
+
+  @override
+  void initState() {
+    scrollController.addListener(scrollControllerAction);
+    super.initState();
+  }
+
+  scrollControllerAction() async {
+    if (scrollController.position.maxScrollExtent ==
+        scrollController.position.pixels) {
+      // limit = 10;
+      Get.find<AttendanceController>().itemCount =
+          Get.find<AttendanceController>().itemCount + 10;
+      Get.find<AttendanceController>().startCount =
+          Get.find<AttendanceController>().startCount + 10;
+      loadMoreItems();
+      print('end');
+    }
+  }
+
+  Future<void> loadMoreItems() async {
+    try {
+      Get.find<AttendanceController>().loadMore(true);
+      List<Datum> data = await Get.find<AttendanceController>().getattendence(
+          startdateformat == null ? month_Controller : startdateformat);
+      List<Datum> routeList = [];
+      if (data.isNotEmpty) {
+        for (var e in data) {
+          routeList.add(e);
+        }
+        Get.find<AttendanceController>().attendlist.addAll(routeList);
+        Get.find<AttendanceController>().update();
+      }
+      print(
+          'array length:${Get.find<AttendanceController>().attendlist.length}');
+      Get.find<AttendanceController>().loadMore(false);
+    } catch (error) {
+      print(error.toString());
+    }
+  }
+
   AttendanceController attendanceController = Get.put(AttendanceController());
   ReportController reportController = Get.put(ReportController());
 
@@ -252,12 +296,16 @@ class _MonthlyAttendanceState extends State<MonthlyAttendance> {
                       SizedBox(
                         height: 10,
                       ),
-                      attendanceController.attendlist.isEmpty
-                          ? NoDataWidget()
-                          : ListView.builder(
-                              itemCount: attendanceController.attendlist.length,
-                              shrinkWrap: true,
-                              physics: BouncingScrollPhysics(),
+                      SingleChildScrollView(
+                    child: attendanceController.attendlist == 0
+                        ? NoDataWidget()
+                        : Column(
+                            children: [
+                              ListView.builder(
+                                  shrinkWrap: true,
+                                  physics: BouncingScrollPhysics(),
+                                  controller: scrollController,
+                                  itemCount: attendanceController.attendlist.length,
                               itemBuilder: (context, i) {
                                 return ItemMonthlySale(
                                     status: attendanceController
@@ -266,10 +314,16 @@ class _MonthlyAttendanceState extends State<MonthlyAttendance> {
                                       attendanceController
                                           .attendlist[i].attendanceDate,
                                     ));
-                              },
-                            ),
+                              }),
+                                attendanceController.loadMore.value
+                                  ? const Center(
+                                      child: CircularProgressIndicator(),
+                                    )
+                                  : SizedBox()
                     ],
                   ),
+                      )]
+                  )
                 ))));
     });
   }

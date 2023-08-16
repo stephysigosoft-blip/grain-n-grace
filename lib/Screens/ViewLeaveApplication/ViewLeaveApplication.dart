@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Controllers/LeaveController.dart';
+import 'package:grain_n_grace/Model/LeaveApplicationModel.dart';
 import 'package:grain_n_grace/Screens/Widgets/NoDataWidget.dart';
 import 'package:sizer/sizer.dart';
 
@@ -25,6 +26,46 @@ class ViewLeaveApplication extends StatefulWidget {
 class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
   LeaveController leaveController = Get.put(LeaveController());
   final formKey = GlobalKey<FormState>();
+  ScrollController scrollController = ScrollController();
+
+@override
+  void initState() {
+  scrollController.addListener(scrollControllerAction);
+    super.initState();
+  }
+
+  scrollControllerAction() async {
+    if (scrollController.position.maxScrollExtent ==
+        scrollController.position.pixels) {
+      // limit = 10;
+      Get.find<LeaveController>().itemCount =
+          Get.find<LeaveController>().itemCount + 10;
+      Get.find<LeaveController>().startCount =
+          Get.find<LeaveController>().startCount + 10;
+      loadMoreItems();
+      print('end');
+    }
+  }
+
+  Future<void> loadMoreItems() async {
+    try {
+      Get.find<LeaveController>().loadMore(true);
+      List<Datum> data = await Get.find<LeaveController>().getLeave();
+      List<Datum> routeList = [];
+      if (data.isNotEmpty) {
+        for (var e in data) {
+          routeList.add(e);
+        }
+        Get.find<LeaveController>().leaveapplicationlist.addAll(routeList);
+        Get.find<LeaveController>().update();
+      }
+      print('array length:${Get.find<LeaveController>().leaveapplicationlist.length}');
+      Get.find<LeaveController>().loadMore(false);
+    } catch (error) {
+      print(error.toString());
+    }
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -220,6 +261,7 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
                                 leaveController.leaveapplicationlist.isEmpty
                                     ? NoDataWidget()
                                     : ListView.builder(
+                                       controller: scrollController,
                                         itemCount: leaveController
                                             .leaveapplicationlist.length,
                                         shrinkWrap: true,
@@ -246,6 +288,11 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
                                                 .leaveapplicationlist[i].status,
                                           );
                                         }),
+                                        leaveController.loadMore.value
+                                  ? const Center(
+                                      child: CircularProgressIndicator(),
+                                    )
+                                  : SizedBox()
                               ],
                             ),
                           ),
