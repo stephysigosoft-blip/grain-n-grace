@@ -18,7 +18,9 @@ class AttendanceController extends GetxController {
   List<Datum> attendlist = [];
   DateTime? startdateformat;
 
-
+  var loadMore = false.obs;
+   int itemCount = 10;
+  int startCount = 0;
   
 
   Addattendance() async {
@@ -71,10 +73,10 @@ class AttendanceController extends GetxController {
       Dio dio = Dio();
       var body = {
         "filters":
-            '{"month":"${DateFormat("MMMM").format(month!)}","year":"${DateFormat("yyyy").format(month)}"}'
+            '{"month":"${DateFormat("MMMM").format(month!)}","year":"${DateFormat("yyyy").format(month)}"}',
         //     '[["attendance_date","between",["${startdate}" ,"${endDate}"]]]',
         // "fields": '["name", "attendance_date", "status"]',
-        // "limit_page_length": 50,
+         "limit_page_length": 50,
       };
       print(body);
       dio.options.headers["Authorization"] = "$token";

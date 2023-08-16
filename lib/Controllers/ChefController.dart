@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
 
 import '../Configs/ApiConfigs.dart';
 import '../Utils/Utils.dart';
@@ -21,7 +22,25 @@ class ChefController extends GetxController {
   List<Customer> customerList = [];
   List<Customer> secondaryCustomerList = [];
   List<ItemData> itemList = [];
+  List productdemofeedbacklist=[];
   File? selectedImage;
+  TextEditingController feedbackfromdate=TextEditingController();
+    TextEditingController feedbacktodate=TextEditingController();
+
+    Future<String> selectMonths(BuildContext context) async {
+    DateTime? date = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(1900),
+      lastDate: DateTime.now().add(const Duration(days: 1000)),
+    );
+    if (date != null) {
+      String formattedDate = DateFormat('yyyy-MM-dd').format(date);
+      return formattedDate;
+    } else {
+      return "";
+    }
+  }
 
   Future<DateTime?> selectMonth(BuildContext context) async {
     final DateTime? d = await showDatePicker(
@@ -127,4 +146,41 @@ class ChefController extends GetxController {
           );
         });
   }
+
+
+    Viewdemofeedback() async {
+    try {
+      isLoading(true);
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.leaveapplication;
+      Dio dio = Dio();
+      var body = {
+        "filters": '[["leave_type","=","${""}"]]',
+        "fields": '["*"]',
+      };
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(
+        url,
+        queryParameters: body,
+      );
+      if (response.statusCode == 200) {
+        // LeaveApplicationModel res =
+        //     LeaveApplicationModel.fromJson(response.data);
+        // productdemofeedbacklist = res.data;
+        print(response.data);
+      }
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        }
+      }
+      throw Exception(error);
+    } finally {
+      isLoading(false);
+    }
+    return null;
+  }
+
 }

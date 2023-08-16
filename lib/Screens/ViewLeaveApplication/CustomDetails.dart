@@ -69,7 +69,7 @@ class CustomDetails extends StatelessWidget {
                       child: Text(leavetype,
                           textAlign: TextAlign.start,
                           style: TextStyle(
-                          fontFamily: "Poppins-Regular", fontSize: 13)),
+                              fontFamily: "Poppins-Regular", fontSize: 13)),
                     ),
                   ]),
             ),
@@ -105,7 +105,7 @@ class CustomDetails extends StatelessWidget {
                       child: Text(totalleave,
                           textAlign: TextAlign.start,
                           style: TextStyle(
-                          fontFamily: "Poppins-Regular", fontSize: 13)),
+                              fontFamily: "Poppins-Regular", fontSize: 13)),
                     ),
                   ]),
             ),
@@ -114,7 +114,7 @@ class CustomDetails extends StatelessWidget {
             ),
             Container(
               margin: EdgeInsets.only(left: 10),
-              child:  Row(
+              child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -141,7 +141,7 @@ class CustomDetails extends StatelessWidget {
                       child: Text(DateFormat("dd MMM yyyy").format(fromdate),
                           textAlign: TextAlign.start,
                           style: TextStyle(
-                          fontFamily: "Poppins-Regular", fontSize: 13)),
+                              fontFamily: "Poppins-Regular", fontSize: 13)),
                     ),
                   ]),
             ),
@@ -150,7 +150,7 @@ class CustomDetails extends StatelessWidget {
             ),
             Container(
               margin: EdgeInsets.only(left: 10),
-              child:  Row(
+              child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -177,7 +177,7 @@ class CustomDetails extends StatelessWidget {
                       child: Text(DateFormat("dd MMM yyyy").format(todate),
                           textAlign: TextAlign.start,
                           style: TextStyle(
-                          fontFamily: "Poppins-Regular", fontSize: 13)),
+                              fontFamily: "Poppins-Regular", fontSize: 13)),
                     ),
                   ]),
             ),
@@ -186,7 +186,7 @@ class CustomDetails extends StatelessWidget {
             ),
             Container(
               margin: EdgeInsets.only(left: 10),
-              child:  Row(
+              child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -214,7 +214,7 @@ class CustomDetails extends StatelessWidget {
                           textAlign: TextAlign.start,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                          fontFamily: "Poppins-Regular", fontSize: 13)),
+                              fontFamily: "Poppins-Regular", fontSize: 13)),
                     ),
                   ]),
             ),
@@ -245,11 +245,14 @@ class CustomDetails extends StatelessWidget {
                     width: 90,
                     height: 30,
                     decoration: BoxDecoration(
-                        color:
-                            status == "Approved" ? Color(0xffBCFFCB) : Color(0xffFFBCBC),
+                        color: status == "Approved"
+                            ? Color(0xffBCFFCB)
+                            : status == "Open"
+                                ? Color.fromARGB(255, 120, 198, 227)
+                                : Color(0xffFFBCBC),
                         borderRadius: BorderRadius.circular(100)),
                     child: Center(
-                        child: Text(status,
+                        child: Text(status == "Open" ? "Pending" : status,
                             style: TextStyle(
                                 color: Colors.grey.shade900,
                                 fontFamily: "Poppins-Regular",
