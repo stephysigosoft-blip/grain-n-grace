@@ -4,7 +4,6 @@ import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/HelperController.dart';
-import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
@@ -607,9 +606,10 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                               controller
                                                   .addDataToTodaysVisitList(
                                                       data);
-                                              customer = null;
-                                              secondaryCustomer = null;
-                                              setState(() {});
+                                              setState(() {
+                                                customer = null;
+                                                secondaryCustomer = null;
+                                              });
                                               print(customer?.customerName);
                                             }
                                           },

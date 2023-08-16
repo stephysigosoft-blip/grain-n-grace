@@ -313,10 +313,15 @@ class NewProductDemo extends StatelessWidget {
                                   ),
                                 ),
                                 dropdownBuilder: (_, item) {
-                                  return Text(
-                                    item!.itemName,
-                                    style: TextStyle(fontSize: 14),
-                                  );
+                                  return item == null
+                                      ? Text(
+                                          "Items",
+                                          style: TextStyle(fontSize: 14),
+                                        )
+                                      : Text(
+                                          item.itemName,
+                                          style: TextStyle(fontSize: 14),
+                                        );
                                 },
                                 itemAsString: (item) =>
                                     "${item.itemName}(${item.itemCode})",

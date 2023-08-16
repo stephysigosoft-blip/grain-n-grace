@@ -251,7 +251,6 @@ class HelperContrller extends GetxController {
     }
   }
 
-
   Future<List<Modes>> getModes() async {
     List<Modes> modesList = [];
     try {
@@ -266,8 +265,9 @@ class HelperContrller extends GetxController {
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
         modesList.clear();
-        jsonData.map((e) => modesList.add(Modes(
-            name: e['name'], fare: e['fare']))).toList();
+        jsonData
+            .map((e) => modesList.add(Modes(name: e['name'], fare: e['fare'])))
+            .toList();
       }
       return modesList;
     } catch (error) {
@@ -287,6 +287,7 @@ class HelperContrller extends GetxController {
       var body = {"filters": '{"customer": "${customerId}"}'};
       var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
+        print(jsonEncode(response.data));
         PriceListModel result = PriceListModel.fromJson(response.data);
         result.message.forEach((element) {
           if (element.itemCode == itemCode) {
