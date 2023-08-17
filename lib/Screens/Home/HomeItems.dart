@@ -369,8 +369,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                       setState(() {
                                         homeController.distributors = value3!;
                                       });
-                                      // homeController.collectionChart(
-                                      //     distributors, payment, month);
+                                      homeController.collectionChart( homeController.distributors, payment,  homeController.month);
                                     },
                                     isExpanded: true,
                                     // After selecting the desired option,it will
@@ -421,6 +420,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                       setState(() {
                                         homeController.month = val4!;
                                       });
+                                      homeController.collectionChart( homeController.distributors, payment,  homeController.month);
                                     },
                                     isExpanded: true,
                                     // After selecting the desired option,it will
