@@ -29,17 +29,53 @@ class ViewProductDemoModel {
 }
 
 class ProductDemo {
-  String name;
+  String demoName;
+  String primaryCustomer;
+  String customerName;
+  String endCustomer;
+  String nameOfEndCustomer;
+  String chefName;
+  DateTime demonstratedDate;
+  String item;
+  String itemName;
+  String price;
 
   ProductDemo({
-    required this.name,
+    required this.demoName,
+    required this.primaryCustomer,
+    required this.customerName,
+    required this.endCustomer,
+    required this.nameOfEndCustomer,
+    required this.chefName,
+    required this.demonstratedDate,
+    required this.item,
+    required this.itemName,
+    required this.price,
   });
 
   factory ProductDemo.fromJson(Map<String, dynamic> json) => ProductDemo(
-        name: json["name"],
+        demoName: json["demo_name"],
+        primaryCustomer: json["primary_customer"],
+        customerName: json["customer_name"],
+        endCustomer: json["end_customer"],
+        nameOfEndCustomer: json["name_of_end_customer"],
+        chefName: json["chef_name"],
+        demonstratedDate: DateTime.parse(json["demonstrated_date"]),
+        item: json["item"],
+        itemName: json["item_name"],
+        price: json["price"].toString(),
       );
 
   Map<String, dynamic> toJson() => {
-        "name": name,
+        "demo_name": demoName,
+        "primary_customer": primaryCustomer,
+        "customer_name": customerName,
+        "end_customer": endCustomer,
+        "name_of_end_customer": nameOfEndCustomer,
+        "chef_name": chefName,
+        "demonstrated_date": demonstratedDate.toIso8601String(),
+        "item": item,
+        "item_name": itemName,
+        "price": price,
       };
 }
