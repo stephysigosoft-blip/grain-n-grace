@@ -276,6 +276,52 @@ class HelperContrller extends GetxController {
     }
   }
 
+  Future getCompetitorName() async {
+    List<String> nameList = [];
+    try {
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.getCompetitor;
+      Dio dio = Dio();
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url, queryParameters: {
+        "fields": '["competitor_name"]',
+        "limit_page_length": "10000"
+      });
+      List<dynamic> jsonData = response.data['data'];
+      if (response.statusCode == 200) {
+        nameList.clear();
+        jsonData
+            .map((e) => nameList.add(e['competitor_name']))
+            .toList();
+      }
+      return nameList;
+    } catch (error) {
+      showErrorMessage(error);
+      rethrow;
+    }
+  }
+  Future getCompetitorType() async {
+    List<String> nameList = [];
+    try {
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.getCompetitorType;
+      Dio dio = Dio();
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url);
+      List<dynamic> jsonData = response.data['data'];
+      if (response.statusCode == 200) {
+        nameList.clear();
+        jsonData
+            .map((e) => nameList.add(e['name']))
+            .toList();
+      }
+      return nameList;
+    } catch (error) {
+      showErrorMessage(error);
+      rethrow;
+    }
+  }
+
   Future<PriceItem> priceList(
       {required String customerId, required String itemCode}) async {
     PriceItem priceList = PriceItem(itemCode: "", name: "", rate: "");

@@ -137,4 +137,11 @@ class ApiEndPoints {
   static String viewProductDemo = "method/new_product_demo";
   static String viewchefPerfomace = "method/view_chef_performance";
   static String getchefName = "resource/Chef List";
+  static String getBrochures = "resource/GNG Brochure";
+  static String addCompetitor = "resource/New Competitor Analysis";
+  static String getCompetitor ="resource/New Competitor Analysis";
+  static String viewCompetitorAnalysis = "method/competitor_analysis_report";
+  static String getCompetitorType ="resource/Competitor Type";
+  static String addProductDemo = "resource/Product Demo";
+  static String Viewdemofeedback = "method/product_demo_feedback";
 }

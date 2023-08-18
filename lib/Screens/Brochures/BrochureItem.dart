@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
-class BrochureItem extends StatelessWidget {
-  const BrochureItem({Key? key}) : super(key: key);
 
+import '../../Configs/ApiConfigs.dart';
+class BrochureItem extends StatelessWidget {
+  BrochureItem({Key? key,required this.data}) : super(key: key);
+  String data;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -9,7 +11,13 @@ class BrochureItem extends StatelessWidget {
       margin: EdgeInsets.only(left: 10,right: 10,top: 10,bottom: 10),
       child: ClipRRect(
           borderRadius: BorderRadius.circular(10.0),
-          child: Image.asset('lib/Assets/Images/brochure.png',fit: BoxFit.cover,)),
+          child:Image
+              .network(
+            ApiConfigs.BASE_URL.replaceAll("/api/", '') +
+                data,
+            fit: BoxFit.contain,
+            // width: 100,
+          ),),
     );
   }
 }

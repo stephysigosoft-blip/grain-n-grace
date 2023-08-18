@@ -262,4 +262,14 @@ class Strings {
   static const String hotelbill = "Hotel Bill";
   static const String internet = "Internet/xerox";
   static const String courier = "Couriers/Others";
+  static const String competitive_advantage="Competitive Advantage";
+  static const String marketing_strategies = "Marketing Strategies";
+  static const String product_services = "Products and Services";
+  static const String pricing_costs = "Pricing and Costs";
+  static const String competitor_product = "Competitor product-wise off-take quantity";
+  static const String social_media = "Social media Presence";
+  static const String competitive_name = "Competitor Name";
+  static const String competitor_name ="Competitor Profile (Competitor name)";
+  static const String target_market = "Target Market";
+  static const String competitor_type = "Competitor Type";
 }
