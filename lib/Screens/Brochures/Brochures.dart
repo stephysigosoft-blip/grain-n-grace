@@ -7,6 +7,7 @@ import '../../Controllers/BrochureController.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
+import '../Widgets/NoDataWidget.dart';
 import 'BrochureItem.dart';
 
 class Brochures extends StatefulWidget {
@@ -64,16 +65,16 @@ class _BrochuresState extends State<Brochures> {
           didChangeDependencies: (state) async {},
           builder: (controller) {
             return controller.isLoading.value
-                ? const Expanded(
-              child: Center(
-                child: CircularProgressIndicator(),
-              ),
-            )
+                ? Center(
+                  child: CircularProgressIndicator(),
+                )
+                : controller.brochureList.length == 0
+                ? NoDataWidget()
                 : ListView.builder(
-                  itemCount: 4,
+                  itemCount: controller.brochureList.length,
                   shrinkWrap: true,
                   itemBuilder: (context, index) {
-                    return const BrochureItem();
+                    return  BrochureItem(data:controller.brochureList[index]);
                   },
                 );
           },
