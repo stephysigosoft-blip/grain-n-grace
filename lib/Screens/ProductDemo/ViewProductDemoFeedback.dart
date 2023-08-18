@@ -63,7 +63,7 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
   Future<void> loadMoreItems() async {
     try {
       Get.find<ChefController>().loadMore(true);
-      List<Message> data = await Get.find<ChefController>().Viewfeedback();
+      List<Message> data = await Get.find<ChefController>().Viewdemofeedback();
       List<Message> routeList = [];
       if (data.isNotEmpty) {
         for (var e in data) {
@@ -184,7 +184,7 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
                                               onChanged: (value) {
                                                 if (formKey.currentState!
                                                     .validate()) {
-                                                  controller.Viewfeedback();
+                                                  controller.Viewdemofeedback();
                                                 }
                                               },
                                               autovalidateMode: AutovalidateMode
@@ -266,7 +266,7 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
                                               onChanged: (value) {
                                                 if (formKey.currentState!
                                                     .validate()) {
-                                                  controller.Viewfeedback();
+                                                  controller.Viewdemofeedback();
                                                 }
                                               },
                                               controller:
@@ -385,7 +385,7 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
                                       },
                                       onChanged: (value) {
                                         if (formKey.currentState!.validate()) {
-                                          controller.Viewfeedback();
+                                          controller.Viewdemofeedback();
                                         }
                                       },
                                       selectedItem: controller.distributorName,
