@@ -39,6 +39,7 @@ class ChefController extends GetxController {
   TextEditingController date = TextEditingController();
   List<String> distributorList = <String>[].obs;
 
+
   Future<String> selectMonths(BuildContext context) async {
     DateTime? date = await showDatePicker(
       context: context,
@@ -95,18 +96,18 @@ class ChefController extends GetxController {
 
   viewProudctDemoAPICall() async {
     try {
-      isLoading(true);
       var token = await getSavedObject("token") ?? "";
       var url = ApiConfigs.BASE_URL + ApiEndPoints.viewProductDemo;
       Dio dio = Dio();
       var body = {
         'filters':
-            // '{"customer_name": "$distributorName", "item_name":"$itemName", "from_date":"$fromDate","to_date":"$toDate", "limit":"$itemCount","start":"$startCount"}'
-            '{"customer_type":"Primary Customer","from_date":"2023-04-16","to_date":"2023-09-16","primary_customer":"GNGE0002","item":"FG0172-20"}'
+            '{"customer_type":"Primary Customer","primary_customer": "$distributorName", "item":"$itemName", "from_date":"$fromDate","to_date":"$toDate", "limit":"$itemCount","start":"$startCount"}'
+        // '{"customer_type":"Primary Customer","from_date":"2023-04-16","to_date":"2023-09-16","primary_customer":"GNGE0002","item":"FG0172-20"}'
       };
+      print(body);
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
-      if (response.statusCode == 200) {
+      if (response.statusCode == 200 && response.data.isNotEmpty) {
         print(jsonEncode(response.data));
         ViewProductDemoModel result =
             ViewProductDemoModel.fromJson(response.data);
@@ -123,10 +124,8 @@ class ChefController extends GetxController {
         }
       }
       throw Exception(error);
-    } finally {
-      isLoading(false);
     }
-    return null;
+    return <ProductDemo>[];
   }
 
   Future getImage(ImageSource imageSource) async {
@@ -241,7 +240,8 @@ class ChefController extends GetxController {
     return null;
   }
 
-  Viewfeedback() async {
+
+  Viewdemofeedback() async {
     try {
       isLoading(true);
       var token = await getSavedObject("token");

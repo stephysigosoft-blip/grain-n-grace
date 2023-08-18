@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:grain_n_grace/Resource/Strings.dart';
+import 'package:intl/intl.dart';
 
 import '../../Model/ViewProductDemoModel.dart';
 import 'CustomProductTile.dart';
@@ -42,7 +43,7 @@ class ViewProductDemoItem extends StatelessWidget {
                 ),
                 Expanded(
                   flex: 1,
-                  child: Text(data.name,
+                  child: Text(data.nameOfEndCustomer,
                       textAlign: TextAlign.start,
                       style: TextStyle(
                           color: Colors.black,
@@ -82,7 +83,8 @@ class ViewProductDemoItem extends StatelessWidget {
                 ),
                 Expanded(
                   flex: 1,
-                  child: Text("06 july 2022",
+                  child: Text(
+                      DateFormat('dd MMM yyyy').format(data.demonstratedDate),
                       textAlign: TextAlign.start,
                       style: TextStyle(
                           color: Colors.black,
@@ -122,7 +124,7 @@ class ViewProductDemoItem extends StatelessWidget {
                 ),
                 Expanded(
                   flex: 1,
-                  child: Text("Item 1",
+                  child: Text(data.itemName,
                       textAlign: TextAlign.start,
                       style: TextStyle(
                           color: Colors.black,
@@ -177,7 +179,7 @@ class ViewProductDemoItem extends StatelessWidget {
                   ),
                   Expanded(
                     flex: 3,
-                    child: Text("Chef A",
+                    child: Text(data.chefName,
                         textAlign: TextAlign.start,
                         style: TextStyle(
                             color: Colors.black,
@@ -217,7 +219,7 @@ class ViewProductDemoItem extends StatelessWidget {
                   ),
                   Expanded(
                     flex: 3,
-                    child: Text("Customer A",
+                    child: Text(data.customerName,
                         textAlign: TextAlign.start,
                         style: TextStyle(
                             color: Colors.black,

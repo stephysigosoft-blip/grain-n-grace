@@ -61,7 +61,7 @@ class _ViewProductDemoState extends State<ViewProductDemo> {
     try {
       Get.find<ChefController>().loadMore(true);
       List<ProductDemo> data =
-          await Get.find<ChefController>().viewProudctDemo();
+          await Get.find<ChefController>().viewProudctDemoAPICall();
       if (data.isNotEmpty) {
         Get.find<ChefController>().productDemoList.addAll(data);
         Get.find<ChefController>().update();
@@ -129,6 +129,7 @@ class _ViewProductDemoState extends State<ViewProductDemo> {
               await Get.put(HelperContrller())
                   .itemNameAndCode()
                   .then((value) => state.controller?.itemList.addAll(value));
+              
               state.controller?.update();
             },
             builder: (controller) {
@@ -161,6 +162,11 @@ class _ViewProductDemoState extends State<ViewProductDemo> {
                                     controller.fromDate =
                                         DateFormat('yyyy-MM-dd')
                                             .format(dateTime);
+                                    if (controller.distributorName.isNotEmpty &&
+                                        controller.itemName.isNotEmpty &&
+                                        controller.toDate.isNotEmpty) {
+                                      controller.viewProudctDemo();
+                                    }
                                   }
                                 },
                                 decoration: InputDecoration(
@@ -200,6 +206,11 @@ class _ViewProductDemoState extends State<ViewProductDemo> {
                                             .format(dateTime);
                                     controller.toDate = DateFormat('yyyy-MM-dd')
                                         .format(dateTime);
+                                    if (controller.distributorName.isNotEmpty &&
+                                        controller.fromDate.isNotEmpty &&
+                                        controller.itemName.isNotEmpty) {
+                                      controller.viewProudctDemo();
+                                    }
                                   }
                                 },
                                 decoration: InputDecoration(
@@ -286,6 +297,11 @@ class _ViewProductDemoState extends State<ViewProductDemo> {
                             },
                             onChanged: (Customer? value) {
                               controller.distributorName = value!.customerId;
+                              if (controller.itemName.isNotEmpty &&
+                                  controller.fromDate.isNotEmpty &&
+                                  controller.toDate.isNotEmpty) {
+                                controller.viewProudctDemo();
+                              }
                               customer = value;
                               print(controller.distributorName);
                             },
@@ -303,7 +319,8 @@ class _ViewProductDemoState extends State<ViewProductDemo> {
                               searchDelay: Duration(microseconds: 500),
                               showSearchBox: true,
                             ),
-                            itemAsString: (item) => item.itemCode,
+                            itemAsString: (item) =>
+                                "${item.itemName} (${item.itemCode})",
                             items: controller.itemList,
                             dropdownDecoratorProps: DropDownDecoratorProps(
                               dropdownSearchDecoration: InputDecoration(
@@ -349,8 +366,12 @@ class _ViewProductDemoState extends State<ViewProductDemo> {
                             ),
                             onChanged: (value) async {
                               itemData = value;
-                              controller.itemName = value!.itemName;
-                              controller.viewProudctDemo();
+                              controller.itemName = value!.itemCode;
+                              if (controller.distributorName.isNotEmpty &&
+                                  controller.fromDate.isNotEmpty &&
+                                  controller.toDate.isNotEmpty) {
+                                controller.viewProudctDemo();
+                              }
                               setState(() {});
                             },
                             selectedItem: itemData,
@@ -370,17 +391,28 @@ class _ViewProductDemoState extends State<ViewProductDemo> {
                                   controller: scrollController,
                                   child: controller.productDemoList.isEmpty
                                       ? NoDataWidget()
-                                      : ListView.builder(
-                                          itemCount:
-                                              controller.productDemoList.length,
-                                          shrinkWrap: true,
-                                          physics:
-                                              NeverScrollableScrollPhysics(),
-                                          itemBuilder: (context, index) =>
-                                              ViewProductDemoItem(
-                                                data: controller
-                                                    .productDemoList[index],
-                                              )),
+                                      : Column(
+                                          children: [
+                                            ListView.builder(
+                                                itemCount: controller
+                                                    .productDemoList.length,
+                                                shrinkWrap: true,
+                                                physics:
+                                                    NeverScrollableScrollPhysics(),
+                                                itemBuilder: (context, index) =>
+                                                    ViewProductDemoItem(
+                                                      data: controller
+                                                              .productDemoList[
+                                                          index],
+                                                    )),
+                                            controller.loadMore.value
+                                                ? const Center(
+                                                    child:
+                                                        CircularProgressIndicator(),
+                                                  )
+                                                : SizedBox()
+                                          ],
+                                        ),
                                 ),
                               ))
                       ],
