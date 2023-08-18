@@ -34,9 +34,7 @@ class MyApp extends StatelessWidget {
       initialRoute: isInDebugMode ? Splash.routeName : Splash.routeName,
       routes: {
         Splash.routeName: (context) => Splash()
-
         // Splash.routeName: (context) => CustomerDetails(),
-
         // Splash.routeName: (context) => ViewExpenseReimbursement(),
       },
       // navigatorObservers: <NavigatorObserver>[MyRouteObserver()],

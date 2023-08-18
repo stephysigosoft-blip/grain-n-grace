@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../Configs/ApiConfigs.dart';
+import '../Model/ChefPerformance.dart';
 import '../Model/DailySalesModel.dart';
 import '../Model/TodayVisitModel.dart';
 import '../Utils/Utils.dart';
@@ -16,16 +17,20 @@ class ReportController extends GetxController {
   RxBool isLoading = false.obs;
   List<DailySalesData> dailySalesList = <DailySalesData>[].obs;
   List<TodayVisitData> todaysVisitList = <TodayVisitData>[].obs;
+  List<ChefData> chefsList = <ChefData>[].obs;
 
   String customer = '';
   String fromDate = "";
   String toData = "";
   String itemName = '';
+  String chefName = '';
+  String feedback = '';
   TextEditingController fromDateController = TextEditingController();
   TextEditingController toDateController = TextEditingController();
 
   List<String> customerName = <String>[].obs;
   List<String> itemNameList = <String>[].obs;
+  List<String> chefNameList = <String>[].obs;
 
   int itemCount = 10;
   int startCount = 0;
@@ -170,6 +175,54 @@ class ReportController extends GetxController {
       DailySalesModel result = DailySalesModel.fromJson(response.data);
       return result.message;
     }
+  }
+
+  viewChefPerfomanceAPICall() async {
+    var token = await getSavedObject("token") ?? "";
+    var url = ApiConfigs.BASE_URL + ApiEndPoints.viewchefPerfomace;
+    Dio dio = Dio();
+    var body = {
+      "filters":
+          '{"from_date":"2023-02-10","to_date":"2023-09-10","chef_name":"$chefName","feedback":"$feedback"}'
+    };
+    // var body = {
+    //   "filters":
+    //       '{"customer":"","from_date":"2022-03-18","to_date":"2022-04-18","item_name":"","limit":$itemCount,"start":$startCount}'
+    // };
+    print('body:$body');
+    dio.options.headers["Authorization"] = "$token";
+    var response = await dio.get(url, queryParameters: body);
+    if (response.statusCode == 200) {
+      print('chef peromacr${response.data}');
+      ChefPerfomaceModel result = ChefPerfomaceModel.fromJson(response.data);
+      return result.message;
+    }
+  }
+
+  viewChefPerfomance() async {
+    try {
+      isLoading(true);
+      List<ChefData> data = await viewChefPerfomanceAPICall();
+      if (data.isNotEmpty) {
+        chefsList.addAll(data);
+        update();
+      }
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print('error on view chef perfomace:${e.response!.data}');
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response!.data['exception']);
+        }
+      }
+      throw Exception(error);
+    } finally {
+      isLoading(false);
+      update();
+    }
+    return null;
   }
 }
 

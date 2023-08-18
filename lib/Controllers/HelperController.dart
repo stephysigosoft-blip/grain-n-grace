@@ -301,6 +301,31 @@ class HelperContrller extends GetxController {
       rethrow;
     }
   }
+
+  Future<List<String>> getChefName() async {
+    List<String> chefList = [];
+    try {
+      var token = await getSavedObject("token");
+      print(token);
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.getchefName;
+      Dio dio = Dio();
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url, queryParameters: {
+        "fields": '["chef_name"]',
+        "limit_page_length": "5000"
+      });
+      if (response.statusCode == 200) {
+        List<dynamic> jsonData = response.data['data'];
+        print(response.data);
+        chefList.clear();
+        jsonData.map((e) => chefList.add(e['chef_name'])).toList();
+      }
+      return chefList;
+    } catch (error) {
+      showErrorMessage(error);
+      rethrow;
+    }
+  }
 }
 
 class Customer {
