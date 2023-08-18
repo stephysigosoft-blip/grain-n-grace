@@ -173,6 +173,15 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
                                                       .format(DateTime.tryParse(
                                                           controller
                                                               .fromDate)!);
+                                                  if (controller
+                                                          .feedbackfromdate
+                                                          .text
+                                                          .isNotEmpty &&
+                                                      controller.distributorName
+                                                          .isNotEmpty) {
+                                                    controller
+                                                        .Viewdemofeedback();
+                                                  }
                                                 }
                                               },
                                               validator: (value) {
@@ -180,12 +189,6 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
                                                   return "Enter from data";
                                                 }
                                                 return null;
-                                              },
-                                              onChanged: (value) {
-                                                if (formKey.currentState!
-                                                    .validate()) {
-                                                  controller.Viewdemofeedback();
-                                                }
                                               },
                                               autovalidateMode: AutovalidateMode
                                                   .onUserInteraction,
@@ -255,6 +258,16 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
                                                           'yyyy-MM-dd')
                                                       .format(DateTime.tryParse(
                                                           controller.toDate)!);
+                                                  controller.Viewdemofeedback();
+                                                    if (controller
+                                                          .feedbacktodate
+                                                          .text
+                                                          .isNotEmpty &&
+                                                      controller.distributorName
+                                                          .isNotEmpty) {
+                                                    controller
+                                                        .Viewdemofeedback();
+                                                  }
                                                 }
                                               },
                                               validator: (value) {
@@ -262,12 +275,6 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
                                                   return "Enter to data";
                                                 }
                                                 return null;
-                                              },
-                                              onChanged: (value) {
-                                                if (formKey.currentState!
-                                                    .validate()) {
-                                                  controller.Viewdemofeedback();
-                                                }
                                               },
                                               controller:
                                                   controller.feedbacktodate,
