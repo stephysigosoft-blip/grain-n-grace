@@ -9,6 +9,7 @@ import 'package:get/get_instance/get_instance.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:grain_n_grace/Resource/Strings.dart';
+import 'package:grain_n_grace/Screens/NewCompetitorAnalysis/EditCompetitorAnalysis.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Controllers/CompetitorAnalysisController.dart';
@@ -127,8 +128,6 @@ class _ViewCompetitorAnalysisState extends State<ViewCompetitorAnalysis> {
         ),
         backgroundColor: bgGray,
         body: Container(
-          width: MediaQuery.of(context).size.width,
-          height: MediaQuery.of(context).size.height,
           child: GetBuilder<CompetitorAnalysisController>(
             init: CompetitorAnalysisController(),
             initState: (_) {},
@@ -292,6 +291,14 @@ class _ViewCompetitorAnalysisState extends State<ViewCompetitorAnalysis> {
                                 // final String bookingDateFormated =
                                 // formatter.format(previousPrescriptionsList[index].createdAt);
                                 return ExpantionTileCustom(
+                                    editClick: () {
+                                      Get.to(EditCompetitorAnalysis(
+                                          data: controller
+                                              .customerList[
+                                          i]))
+                                          ?.then((value) => controller
+                                          .viewCompetitorCustomers());
+                                    },
                                     headerBackgroundColor: Colors.white,
                                     iconColor: Colors.black,
                                     isEditButton: true,
@@ -813,7 +820,12 @@ class _ViewCompetitorAnalysisState extends State<ViewCompetitorAnalysis> {
                                                               // side: BorderSide(color: colorPrimary),
                                                             ))),
                                                         onPressed: () => {
-                                                              // Navigator.pop(context)
+                                                        Get.to(EditCompetitorAnalysis(
+                                                        data: controller
+                                                            .customerList[
+                                                        i]))
+                                                            ?.then((value) => controller
+                                                            .viewCompetitorCustomers())
                                                             }),
                                                   ),
                                                 ]),
