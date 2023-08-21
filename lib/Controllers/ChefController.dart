@@ -32,13 +32,14 @@ class ChefController extends GetxController {
   List<Message> viewproductdemofeedbacklist = [];
 
   List<Map<String, dynamic>> demoitems = [];
+  List<String>chefs =  <String>[].obs;
 
   File? selectedImage;
   TextEditingController feedbackfromdate = TextEditingController();
   TextEditingController feedbacktodate = TextEditingController();
   TextEditingController date = TextEditingController();
   List<String> distributorList = <String>[].obs;
-    List<String> chefs = <String>[].obs;
+
 
 
   Future<String> selectMonths(BuildContext context) async {

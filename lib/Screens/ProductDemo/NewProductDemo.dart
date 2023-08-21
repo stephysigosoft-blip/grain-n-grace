@@ -1,11 +1,12 @@
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:get/instance_manager.dart';
+import 'package:get/route_manager.dart';
+
 import 'package:sizer/sizer.dart';
+import '../../Controllers/ChefController.dart';
 import '../../Controllers/HelperController.dart';
-import '../../Controllers/chefController.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
@@ -71,8 +72,11 @@ class NewProductDemo extends StatelessWidget {
                     init: ChefController(),
                     initState: (_) {},
                     didChangeDependencies: (state) async {
+                      var chefController = Get.put(ChefController());
                       await Get.put(HelperContrller()).getChefName().then(
-                          (value) => state.controller?.chefslist.addAll(value));
+                          (value) {
+                         ;   chefController.chefs = value;
+                          });
                       var controller = Get.put(HelperContrller());
                       controller.customerIdAndName().then((value) =>
                           state.controller?.customerList.addAll(value));
