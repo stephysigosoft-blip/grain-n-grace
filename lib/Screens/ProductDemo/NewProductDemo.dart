@@ -1,11 +1,11 @@
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:get/get_state_manager/get_state_manager.dart';
+import 'package:get/instance_manager.dart';
 import 'package:sizer/sizer.dart';
-
-import 'package:grain_n_grace/Controllers/chefController.dart';
-
 import '../../Controllers/HelperController.dart';
+import '../../Controllers/chefController.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
@@ -70,12 +70,15 @@ class NewProductDemo extends StatelessWidget {
                   child: GetBuilder<ChefController>(
                     init: ChefController(),
                     initState: (_) {},
-                    didChangeDependencies: (state) {
+                    didChangeDependencies: (state) async {
+                      await Get.put(HelperContrller()).getChefName().then(
+                          (value) => state.controller?.chefslist.addAll(value));
                       var controller = Get.put(HelperContrller());
                       controller.customerIdAndName().then((value) =>
                           state.controller?.customerList.addAll(value));
                       controller.secondaryCustomerIdAndName().then((value) =>
-                          state.controller?.secondaryCustomerList.addAll(value));
+                          state.controller?.secondaryCustomerList
+                              .addAll(value));
                       controller.itemNameAndCode().then(
                           (value) => state.controller?.itemList.addAll(value));
                     },
@@ -88,7 +91,8 @@ class NewProductDemo extends StatelessWidget {
                               height: 10,
                             ),
                             Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 15),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 15),
                               child: DropdownSearch<String>(
                                 popupProps: PopupProps.menu(
                                   showSelectedItems: true,
@@ -99,7 +103,7 @@ class NewProductDemo extends StatelessWidget {
                                   "Grain N Grace1",
                                   "Grain N Grace 3"
                                 ],
-                               dropdownDecoratorProps: DropDownDecoratorProps(
+                                dropdownDecoratorProps: DropDownDecoratorProps(
                                   dropdownSearchDecoration: InputDecoration(
                                       fillColor: Colors.white,
                                       filled: true,
@@ -135,22 +139,20 @@ class NewProductDemo extends StatelessWidget {
                                     color: Colors.grey.shade900,
                                   ),
                                 ),
-                                  validator: (value) {
+                                validator: (value) {
                                   if (value == null) {
                                     return "Select Chef";
                                   }
                                   return null;
                                 },
-                                onChanged: (value) {
-                                   
-                                  
-                                },
+                                onChanged: (value) {},
                                 selectedItem: "",
                               ),
                             ),
                             SizedBox(height: 10),
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 15),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 15),
                               child: DropdownSearch<Customer>(
                                 popupProps: const PopupProps.menu(
                                   showSearchBox: true,
@@ -210,7 +212,8 @@ class NewProductDemo extends StatelessWidget {
                             ),
                             SizedBox(height: 10),
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 15),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 15),
                               child: DropdownSearch<Customer>(
                                 popupProps: const PopupProps.menu(
                                   showSearchBox: true,
@@ -273,7 +276,8 @@ class NewProductDemo extends StatelessWidget {
                               height: 10,
                             ),
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 15),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 15),
                               child: TextFormField(
                                 onTap: () async {
                                   controller.date.text =
@@ -282,50 +286,44 @@ class NewProductDemo extends StatelessWidget {
                                 controller: controller.date,
                                 readOnly: true,
                                 decoration: InputDecoration(
-                                fillColor:   Colors.grey.shade400,
-                                filled: true,
-                                    border: InputBorder.none,
-                                    hintText: Strings.demonstratedate,
-                                    hintStyle: TextStyle(
-                                      color: colorPrimary,
-                                      fontFamily: "Poppins-Regular",
-                                      fontSize: 14,
-                                    ),
+                                  fillColor: Colors.grey.shade400,
+                                  filled: true,
+                                  border: InputBorder.none,
+                                  hintText: Strings.demonstratedate,
+                                  hintStyle: TextStyle(
+                                    color: colorPrimary,
+                                    fontFamily: "Poppins-Regular",
+                                    fontSize: 14,
+                                  ),
                                   enabledBorder: OutlineInputBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(75),
-                                        borderSide: BorderSide(
-                                          color: Colors.grey.shade300,
-                                        ),
-                                      ),
-                                      focusedErrorBorder: OutlineInputBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(75),
-                                          borderSide: BorderSide(
-                                            color: Colors.grey.shade300,
-                                          )),
-                                      errorBorder: OutlineInputBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(75),
-                                        borderSide: BorderSide(
-                                          color: Colors.grey.shade300,
-                                        ),
-                                      ),
-                                      focusedBorder: OutlineInputBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(75),
-                                          borderSide: BorderSide(
-                                            color: Colors.grey.shade300,
-                                          )),
+                                    borderRadius: BorderRadius.circular(75),
+                                    borderSide: BorderSide(
+                                      color: Colors.grey.shade300,
+                                    ),
+                                  ),
+                                  focusedErrorBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(75),
+                                      borderSide: BorderSide(
+                                        color: Colors.grey.shade300,
+                                      )),
+                                  errorBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(75),
+                                    borderSide: BorderSide(
+                                      color: Colors.grey.shade300,
+                                    ),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(75),
+                                      borderSide: BorderSide(
+                                        color: Colors.grey.shade300,
+                                      )),
                                 ),
-                                   validator: (value) {
-                                      if (value!.isEmpty) {
-                                        return "Please Select Demonstrated Date";
-                                      }
-                                      return null;
-                                    },
-                                    
-                                    
+                                validator: (value) {
+                                  if (value!.isEmpty) {
+                                    return "Please Select Demonstrated Date";
+                                  }
+                                  return null;
+                                },
                               ),
                             ),
                             SizedBox(
@@ -539,13 +537,15 @@ class NewProductDemo extends StatelessWidget {
                             Container(
                               margin: EdgeInsets.symmetric(horizontal: 15),
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Container(
                                     width: 170,
                                     height: 40,
                                     decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(100),
+                                        borderRadius:
+                                            BorderRadius.circular(100),
                                         border: Border.all(
                                             color: Color(0xff554625), width: 2),
                                         color: Colors.white),
