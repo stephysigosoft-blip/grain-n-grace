@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/state_manager.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
+import 'package:intl/intl.dart';
 
 import '../Configs/ApiConfigs.dart';
 import '../Model/ViewCompetotorAnalysisModel.dart';
@@ -13,85 +14,84 @@ import '../Model/ViewCompetotorAnalysisModel.dart';
 class SampleFeedbackController extends GetxController {
   RxBool isLoading = false.obs;
 
-  TextEditingController companyNameController =  TextEditingController();
-  TextEditingController competitor_name =  TextEditingController();
-  TextEditingController cmp_adavantage = TextEditingController();
-  TextEditingController target_market =  TextEditingController();
-  TextEditingController marketing_strategies = TextEditingController();
-  TextEditingController pdtAndServices = TextEditingController();
-  TextEditingController pricingAndCosts = TextEditingController();
-  TextEditingController cmp_takeQuantity = TextEditingController();
-  TextEditingController socialMediaPresence = TextEditingController();
+  TextEditingController asscociateNameController =  TextEditingController();
+  TextEditingController sample_arranged_month =  TextEditingController();
+  TextEditingController sample_name = TextEditingController();
+  TextEditingController arranged_on =  TextEditingController();
+  TextEditingController sample_send_on = TextEditingController();
+  TextEditingController test_feedback = TextEditingController();
+  TextEditingController if_no_enter_reason = TextEditingController();
+  TextEditingController if_yes_enter_business_possibility = TextEditingController();
+  TextEditingController next_expect_order = TextEditingController();
+  TextEditingController remarks = TextEditingController();
 
-  List<String> competitorNameData = <String>[].obs;
-  List<String> competitorTypeData = <String>[].obs;
-  List<Message> customerList = <Message>[].obs;
-
-  String competitorName = '';
-  String competitor_type ='';
-
-  int i = 0;
-  int itemCount = 10;
-  int startCount = 0;
-  var loadMore = false.obs;
-
-  // Message? data;
-  //
-  // CompetitorAnalysisController(this.data);
-  String competitorname='';
+  DateTime? sample_month;
+  String arrangedDate = '';
+  String sampleSendOn = '';
+  String nextExpectOrder = '';
   void onInit() {
     // TODO: implement onInit
     super.onInit();
-
+    getName();
+  }
+  Future<void> getName() async {
+    var username = await getSavedObject("fullName");
+    print(username);
+    asscociateNameController.text = username.toString();
+    update();
   }
   addClick() {
-    if (competitor_type == "") {
-      showToast("Please choose competitor type");
-    } else if (competitor_name.text
+    // if (sample_arranged_month.text
+    //     .trim()
+    //     .isEmpty) {
+    //   showToast("Please choose sample arranged month");
+    // }
+    // else
+      if (sample_name.text
         .trim()
         .isEmpty) {
-      showToast("Please enter your Competitor name");
+      showToast("Please enter your sample name");
     }
-    else if (cmp_adavantage.text
+    else if (arranged_on.text
         .trim()
         .isEmpty) {
-      showToast("Please enter your Competitive Advantage");
-    } else if (target_market.text
+      showToast("Please choose arranged on");
+    } else if (sample_send_on.text
         .trim()
         .isEmpty) {
-      showToast("Please enter Target market");
+      showToast("Please choose sample send on");
     }
-    else if (marketing_strategies.text
+    else if (test_feedback.text
         .trim()
         .isEmpty) {
-      showToast("Please enter Marketing Strategies");
+      showToast("Please enter test feedback");
     }
-    else if (pdtAndServices.text
+    else if (if_no_enter_reason.text
         .trim()
         .isEmpty) {
-      showToast("Please enter Product and Services");
+      showToast("Please enter reason");
     }
-    else if (pricingAndCosts.text
+    else if (if_yes_enter_business_possibility.text
         .trim()
         .isEmpty) {
-      showToast("Please enter Pricing and Costs");
+      showToast("Please enter business possibility");
     }
-    else if (cmp_takeQuantity.text
+    else if (next_expect_order.text
         .trim()
         .isEmpty) {
-      showToast("Please enter Competitor Product Wise off take quantity");
+      showToast("Please choose next expect order");
     }
-    else if (socialMediaPresence.text
+    else if (remarks.text
         .trim()
         .isEmpty) {
-      showToast("Please enter Social Media Presence");
+      showToast("Please enter remarks");
     }
     else {
-      competitorAdd();
+      sampleFeedbackAdd();
     }
   }
 
-  competitorAdd() async {
+  sampleFeedbackAdd() async {
     showDialog(
         context: Get.context!,
         builder: (context) {
@@ -107,25 +107,26 @@ class SampleFeedbackController extends GetxController {
         });
     try {
       var token = await getSavedObject("token");
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.addCompetitor;
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.addSampleFeedback;
       Dio dio = Dio();
+
       var body = {
-        "company_name":companyNameController.text.toString(),
-        "competitor_name":competitor_name.text.toString(),
-        "competitive_advantage": cmp_adavantage.text.toString(),
-        "target_market": target_market.text.toString(),
-        "marketing_strategies":marketing_strategies.text.toString(),
-        "competitot_type": competitor_type,
-        "products_and_services":pdtAndServices.text.toString(),
-        "pricing_and_costs":pricingAndCosts.text.toString(),
-        "competitor_product_wise_off_take_quantity":cmp_takeQuantity.text.toString(),
-        "social_media_presence":socialMediaPresence.text.toString()
+        "associate_name":asscociateNameController.text.toString(),
+        "sample_arranged_month":"${DateFormat("MMMM").format(sample_month!)}",
+        "sample_name": sample_name.text.toString(),
+        "arranged_on": arrangedDate,
+        "sample_send_on":sampleSendOn,
+        "test_feedback": test_feedback.text.toString(),
+        "if_no_enter_reason":if_no_enter_reason.text.toString(),
+        "if_yes_enter_business_possibility":if_yes_enter_business_possibility.text.toString(),
+        "next_expect_order":nextExpectOrder,
+        "remarks":remarks.text.toString()
       };
       print(body);
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
-        showToast("Competitor analysis added successfully");
+        showToast("Sample feedback added successfully");
         Get.back();
         Get.back();
       }
