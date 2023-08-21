@@ -135,4 +135,5 @@ class ApiEndPoints {
   static String getNameAndDesignation="method/employee_designation";
   static String priceList = "method/latest_item_price";
   static String viewProductDemo = "method/new_product_demo";
+  static String paymentEntry = "resource/Payment Entry";
 }
