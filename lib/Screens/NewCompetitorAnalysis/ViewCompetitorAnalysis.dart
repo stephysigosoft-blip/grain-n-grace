@@ -5,10 +5,16 @@ import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/get_instance.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:grain_n_grace/Resource/Strings.dart';
+import 'package:grain_n_grace/Screens/NewCompetitorAnalysis/EditCompetitorAnalysis.dart';
 import 'package:sizer/sizer.dart';
 
+import '../../Controllers/CompetitorAnalysisController.dart';
+import '../../Controllers/HelperController.dart';
+import '../../Model/ViewCompetotorAnalysisModel.dart';
 import '../../Resource/colors.dart';
 
 import '../PrimaryCustomer/Person.dart';
@@ -25,24 +31,58 @@ class ViewCompetitorAnalysis extends StatefulWidget {
 }
 
 class _ViewCompetitorAnalysisState extends State<ViewCompetitorAnalysis> {
-  List<Person> persons = [];
   bool visible = true;
+  ScrollController scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    scrollController.removeListener(scrollControllerAction);
+    scrollController.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
+    scrollController.addListener(scrollControllerAction);
     super.initState();
-
-    persons.add(Person(
-        id: "1",
-        name: "Hari Prasad Chaudhary",
-        phone: "9812122233",
-        address: "Kathmandu, Nepal"));
-    persons.add(Person(
-        id: "2",
-        name: "Krishna Karki",
-        phone: "9812122244",
-        address: "Pokhara, Nepal"));
   }
+
+  scrollControllerAction() async {
+    if (scrollController.position.maxScrollExtent ==
+        scrollController.position.pixels) {
+      // limit = 10;
+      Get.find<CompetitorAnalysisController>().itemCount =
+          Get.find<CompetitorAnalysisController>().itemCount + 10;
+      Get.find<CompetitorAnalysisController>().startCount =
+          Get.find<CompetitorAnalysisController>().startCount + 10;
+      loadMoreItems();
+      print('end');
+    }
+  }
+
+  Future<void> loadMoreItems() async {
+    try {
+      Get.find<CompetitorAnalysisController>().loadMore(true);
+      List<Message> data = await Get.find<CompetitorAnalysisController>()
+          .viewCompetitorAPICall();
+      List<Message> newCustomerList = [];
+      if (data.isNotEmpty) {
+        for (var e in data) {
+          newCustomerList.add(e);
+        }
+        Get.find<CompetitorAnalysisController>()
+            .customerList
+            .addAll(newCustomerList);
+        Get.find<CompetitorAnalysisController>().update();
+      }
+      print(
+          'array length:${Get.find<CompetitorAnalysisController>().customerList.length}');
+      Get.find<CompetitorAnalysisController>().loadMore(false);
+    } catch (error) {
+      print(error.toString());
+    }
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -88,9 +128,15 @@ class _ViewCompetitorAnalysisState extends State<ViewCompetitorAnalysis> {
         ),
         backgroundColor: bgGray,
         body: Container(
-          width: MediaQuery.of(context).size.width,
-          height: MediaQuery.of(context).size.height,
-          child: Column(
+          child: GetBuilder<CompetitorAnalysisController>(
+            init: CompetitorAnalysisController(),
+            initState: (_) {},
+            didChangeDependencies: (state) async {
+              await Get.put(HelperContrller()).getCompetitorName().then(
+                      (value) => state.controller?.competitorNameData.addAll(value));
+            },
+            builder: (controller) {
+              return Column(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               SizedBox(
@@ -99,7 +145,7 @@ class _ViewCompetitorAnalysisState extends State<ViewCompetitorAnalysis> {
               Container(
                 width: double.infinity,
                 height: 65,
-                margin: EdgeInsets.only(left: 15, right: 15),
+                margin: EdgeInsets.only(top: 1.h, left: 15, right: 15),
                 padding: EdgeInsets.only(
                   left: 15,
                   right: 15,
@@ -120,17 +166,12 @@ class _ViewCompetitorAnalysisState extends State<ViewCompetitorAnalysis> {
                     //     fontFamily: 'Poppins-Regular',
                     //     fontWeight: FontWeight.bold),
                   ),
-                  items: [
-                    "Territory A",
-                    "Territory B",
-                    "Territory C",
-                    'Territory D'
-                  ],
+                  items: controller.competitorNameData,
                   dropdownDecoratorProps: DropDownDecoratorProps(
                     dropdownSearchDecoration: InputDecoration(
                       border: InputBorder.none,
                       label: Text(
-                        "Competitor Name",
+                        Strings.competitive_name,
                         style: TextStyle(
                             color: colorPrimary.withOpacity(0.5),
                             fontSize: 12,
@@ -147,18 +188,32 @@ class _ViewCompetitorAnalysisState extends State<ViewCompetitorAnalysis> {
                       color: Colors.grey.shade900,
                     ),
                   ),
-                  onChanged: print,
-                  selectedItem: "Competitor A",
+                  onChanged: (value) {
+                    controller.competitorName = value!;
+                    controller.customerList.clear();
+                    controller.itemCount = 10;
+                    controller.startCount = 0;
+                    controller.viewCompetitorCustomers();
+                  },
+                  selectedItem: controller.competitorNameData.isNotEmpty
+                      ? controller.competitorName
+                      : "Choose competitor name",
                 ),
               ),
               Expanded(
-                child: SingleChildScrollView(
-                  child: persons.length == 0
-                      ? Container(
-                          color: Colors.white,
+                child: controller.isLoading.value
+              ? const Expanded(
+              child: Center(
+              child: CircularProgressIndicator(),
+              ),
+              )
+                  : SingleChildScrollView(
+              controller: scrollController,
+                  child:controller.customerList.length==0?Container(
+                          // color: Colors.white,
                           alignment: Alignment.center,
                           margin: const EdgeInsets.only(
-                              left: 15, right: 15, top: 100),
+                              left: 0, right: 0, top: 100),
                           child: SafeArea(
                               child: Stack(
                             children: <Widget>[
@@ -224,7 +279,7 @@ class _ViewCompetitorAnalysisState extends State<ViewCompetitorAnalysis> {
                             ListView.builder(
                               physics: NeverScrollableScrollPhysics(),
                               shrinkWrap: true,
-                              itemBuilder: (BuildContext context, int index) {
+                              itemBuilder: (BuildContext context, int i) {
                                 // List<Images> prescriptions =
                                 //     previousPrescriptionsList[index].images;
                                 // if (persons[index].id == "") {
@@ -236,6 +291,14 @@ class _ViewCompetitorAnalysisState extends State<ViewCompetitorAnalysis> {
                                 // final String bookingDateFormated =
                                 // formatter.format(previousPrescriptionsList[index].createdAt);
                                 return ExpantionTileCustom(
+                                    editClick: () {
+                                      Get.to(EditCompetitorAnalysis(
+                                          data: controller
+                                              .customerList[
+                                          i]))
+                                          ?.then((value) => controller
+                                          .viewCompetitorCustomers());
+                                    },
                                     headerBackgroundColor: Colors.white,
                                     iconColor: Colors.black,
                                     isEditButton: true,
@@ -290,7 +353,7 @@ class _ViewCompetitorAnalysisState extends State<ViewCompetitorAnalysis> {
                                                   ),
                                                   Expanded(
                                                     flex: 1,
-                                                    child: Text("competitor A",
+                                                    child: Text(controller.customerList[i].competitorName,
                                                         textAlign:
                                                             TextAlign.start,
                                                         style: TextStyle(
@@ -346,7 +409,7 @@ class _ViewCompetitorAnalysisState extends State<ViewCompetitorAnalysis> {
                                                   ),
                                                   Expanded(
                                                     flex: 1,
-                                                    child: Text("advantage",
+                                                    child: Text(controller.customerList[i].competitiveAdvantage,
                                                         textAlign:
                                                             TextAlign.start,
                                                         style: TextStyle(
@@ -403,7 +466,7 @@ class _ViewCompetitorAnalysisState extends State<ViewCompetitorAnalysis> {
                                                   ),
                                                   Expanded(
                                                     flex: 1,
-                                                    child: Text("market",
+                                                    child: Text(controller.customerList[i].targetMarket,
                                                         textAlign:
                                                             TextAlign.start,
                                                         style: TextStyle(
@@ -459,7 +522,7 @@ class _ViewCompetitorAnalysisState extends State<ViewCompetitorAnalysis> {
                                                   ),
                                                   Expanded(
                                                     flex: 1,
-                                                    child: Text("strategies",
+                                                    child: Text(controller.customerList[i].marketingStrategies,
                                                         textAlign:
                                                             TextAlign.start,
                                                         style: TextStyle(
@@ -515,7 +578,7 @@ class _ViewCompetitorAnalysisState extends State<ViewCompetitorAnalysis> {
                                                   ),
                                                   Expanded(
                                                     flex: 1,
-                                                    child: Text("products",
+                                                    child: Text(controller.customerList[i].productsAndServices,
                                                         textAlign:
                                                             TextAlign.start,
                                                         style: TextStyle(
@@ -571,7 +634,7 @@ class _ViewCompetitorAnalysisState extends State<ViewCompetitorAnalysis> {
                                                   ),
                                                   Expanded(
                                                     flex: 1,
-                                                    child: Text("price",
+                                                    child: Text(controller.customerList[i].pricingAndCosts,
                                                         textAlign:
                                                             TextAlign.start,
                                                         style: TextStyle(
@@ -627,7 +690,7 @@ class _ViewCompetitorAnalysisState extends State<ViewCompetitorAnalysis> {
                                                   ),
                                                   Expanded(
                                                     flex: 1,
-                                                    child: Text("quantity",
+                                                    child: Text(controller.customerList[i].competitorProductWiseOffTakeQuantity,
                                                         textAlign:
                                                             TextAlign.start,
                                                         style: TextStyle(
@@ -683,7 +746,7 @@ class _ViewCompetitorAnalysisState extends State<ViewCompetitorAnalysis> {
                                                   ),
                                                   Expanded(
                                                     flex: 1,
-                                                    child: Text("presence",
+                                                    child: Text(controller.customerList[i].socialMediaPresence,
                                                         textAlign:
                                                             TextAlign.start,
                                                         style: TextStyle(
@@ -757,7 +820,12 @@ class _ViewCompetitorAnalysisState extends State<ViewCompetitorAnalysis> {
                                                               // side: BorderSide(color: colorPrimary),
                                                             ))),
                                                         onPressed: () => {
-                                                              // Navigator.pop(context)
+                                                        Get.to(EditCompetitorAnalysis(
+                                                        data: controller
+                                                            .customerList[
+                                                        i]))
+                                                            ?.then((value) => controller
+                                                            .viewCompetitorCustomers())
                                                             }),
                                                   ),
                                                 ]),
@@ -806,7 +874,7 @@ class _ViewCompetitorAnalysisState extends State<ViewCompetitorAnalysis> {
                                               ),
                                               Expanded(
                                                 flex: 3,
-                                                child: Text("company A",
+                                                child: Text(controller.customerList[i].companyName,
                                                     textAlign: TextAlign.start,
                                                     style: TextStyle(
                                                         color: Colors.black,
@@ -856,7 +924,7 @@ class _ViewCompetitorAnalysisState extends State<ViewCompetitorAnalysis> {
                                               ),
                                               Expanded(
                                                 flex: 3,
-                                                child: Text("Type B",
+                                                child: Text(controller.customerList[i].competitotType,
                                                     textAlign: TextAlign.start,
                                                     style: TextStyle(
                                                         color: Colors.black,
@@ -877,14 +945,20 @@ class _ViewCompetitorAnalysisState extends State<ViewCompetitorAnalysis> {
                                       ],
                                     )));
                               },
-                              itemCount: persons.length,
+                              itemCount: controller.customerList.length,
                             ),
+                            controller.loadMore.value
+                                ? const Center(
+                              child:
+                              CircularProgressIndicator(),
+                            )
+                                : SizedBox()
                           ],
-                        ),
+
                 ),
               )
-            ],
-          ),
+                )]);
+          }),
         ),
       ),
     );

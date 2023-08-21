@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:grain_n_grace/Model/DistributorModel.dart';
+import 'package:grain_n_grace/Model/ViewProductDemoFeedbackModel.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
@@ -15,7 +17,10 @@ import 'HelperController.dart';
 class ChefController extends GetxController {
   RxBool isLoading = false.obs;
   String distributorName = "";
+  String Chefname = "";
+  String customer = "";
   String itemName = "";
+  String itemCode = "";
   String fromDate = "";
   String toDate = "";
   int itemCount = 0;
@@ -24,10 +29,17 @@ class ChefController extends GetxController {
   List<Customer> customerList = [];
   List<Customer> secondaryCustomerList = [];
   List<ItemData> itemList = [];
-  List productdemofeedbacklist = [];
+  List<Message> viewproductdemofeedbacklist = [];
+
+  List<Map<String, dynamic>> demoitems = [];
+
   File? selectedImage;
   TextEditingController feedbackfromdate = TextEditingController();
   TextEditingController feedbacktodate = TextEditingController();
+  TextEditingController date = TextEditingController();
+  List<String> distributorList = <String>[].obs;
+    List<String> chefs = <String>[].obs;
+
 
   Future<String> selectMonths(BuildContext context) async {
     DateTime? date = await showDatePicker(
@@ -181,26 +193,79 @@ class ChefController extends GetxController {
         });
   }
 
+  addItems() {
+    Map<String, dynamic> data = {
+      "image": "$selectedImage",
+      "item_name": "$itemName",
+      "item": "$itemCode",
+    };
+    demoitems.add(data);
+    selectedImage = null;
+    itemName == "";
+    itemCode == "";
+    update();
+  }
+
+  Addnewproductdemo() async {
+    try {
+      var token = await getSavedObject("token") ?? "";
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.addProductDemo;
+      Dio dio = Dio();
+      var body = jsonEncode({
+        "chef_name": "",
+        "primary_customer": "${distributorName}",
+        "demonstrated_date": "${date.text}",
+        "end_customer": '${secondaryCustomer}',
+        "items": demoitems,
+      });
+      print(body);
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.post(url, data: body);
+      print(response.data);
+      if (response.statusCode == 200) {
+        showToast("product Added Successfully");
+      }
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print(e.response?.data);
+        if (e.response?.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response?.data['exception'] ?? "Error occured");
+        }
+      }
+      print(error.toString());
+      throw Exception(error);
+    } finally {}
+    return null;
+  }
+
+
   Viewdemofeedback() async {
     try {
       isLoading(true);
       var token = await getSavedObject("token");
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.leaveapplication;
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.Viewdemofeedback;
       Dio dio = Dio();
       var body = {
-        "filters": '[["leave_type","=","${""}"]]',
-        "fields": '["*"]',
+        'filters':
+            '{"customer_type":"Primary Customer","from_date":"${feedbackfromdate.text}","to_date":"${feedbacktodate.text}","primary_customer":"${distributorName}","limit":"${itemCount}","start":"${startCount}"}'
+
+        //  '{"customer_type":"Primary Customer","from_date":"${feedbackfromdate.text}","to_date":"${feedbacktodate.text}","primary_customer":"${customer}","limit":"10","start":"0"}'
       };
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(
         url,
         queryParameters: body,
       );
+      print(response.data);
+      print(body);
       if (response.statusCode == 200) {
-        // LeaveApplicationModel res =
-        //     LeaveApplicationModel.fromJson(response.data);
-        // productdemofeedbacklist = res.data;
-        print(response.data);
+        ProductdemofeedbackModel res =
+            ProductdemofeedbackModel.fromJson(response.data);
+        viewproductdemofeedbacklist = res.message;
+        update();
       }
     } catch (error) {
       if (error is DioError) {

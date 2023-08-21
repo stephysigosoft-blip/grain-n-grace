@@ -39,6 +39,7 @@ class ProductDemo {
   String item;
   String itemName;
   String price;
+  String image;
 
   ProductDemo({
     required this.demoName,
@@ -51,6 +52,7 @@ class ProductDemo {
     required this.item,
     required this.itemName,
     required this.price,
+    required this.image,
   });
 
   factory ProductDemo.fromJson(Map<String, dynamic> json) => ProductDemo(
@@ -64,6 +66,7 @@ class ProductDemo {
         item: json["item"],
         itemName: json["item_name"],
         price: json["price"].toString(),
+        image: json["image"] ?? "",
       );
 
   Map<String, dynamic> toJson() => {
@@ -77,5 +80,6 @@ class ProductDemo {
         "item": item,
         "item_name": itemName,
         "price": price,
+        "image": image,
       };
 }

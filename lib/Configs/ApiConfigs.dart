@@ -128,12 +128,21 @@ class ApiEndPoints {
   static String viewDailyConsolidation = "method/view_daily_consolidation";
   static String uploadFile = "method/upload_file";
   static String getClaimTypes = "resource/Expense Claim Type";
-  static String getModes ="resource/Expense Mode";
+  static String getModes = "resource/Expense Mode";
   static String createExpenseReimbursement = "resource/Expense Claim";
   static String stockReturns = "resource/Sales Invoice";
   static String viewBudget = "method/expense_view";
-  static String getNameAndDesignation="method/employee_designation";
+  static String getNameAndDesignation = "method/employee_designation";
   static String priceList = "method/latest_item_price";
   static String viewProductDemo = "method/new_product_demo";
+  static String viewchefPerfomace = "method/view_chef_performance";
+  static String getchefName = "resource/Chef List";
+  static String getBrochures = "resource/GNG Brochure";
+  static String addCompetitor = "resource/New Competitor Analysis";
+  static String getCompetitor ="resource/New Competitor Analysis";
+  static String viewCompetitorAnalysis = "method/competitor_analysis_report";
+  static String getCompetitorType ="resource/Competitor Type";
+  static String addProductDemo = "resource/Product Demo";
+  static String Viewdemofeedback = "method/product_demo_feedback";
   static String paymentEntry = "resource/Payment Entry";
 }

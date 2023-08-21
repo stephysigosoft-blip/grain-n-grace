@@ -25,7 +25,7 @@ class ExpantionTileCustom extends StatefulWidget {
   /// Creates a single-line [ListTile] with a trailing button that expands or collapses
   /// the tile to reveal or hide the [children]. The [initiallyExpanded] property must
   /// be non-null
-  const ExpantionTileCustom({
+   ExpantionTileCustom({
     Key? key,
     this.leading,
     required this.title,
@@ -37,12 +37,14 @@ class ExpantionTileCustom extends StatefulWidget {
     this.trailing,
     this.initiallyExpanded = false,
     this.isEditButton = false,
+    this.editClick,
   }) : super(key: key);
 
   /// A widget to display before the title.
   ///
   /// Typically a [CircleAvatar] widget.
   final Widget? leading;
+  VoidCallback? editClick;
 
   /// The primary content of the list item.
   ///
@@ -234,10 +236,10 @@ class _ExpansionTileState extends State<ExpantionTileCustom>
                                       // side: BorderSide(color: colorPrimary),
                                     ))),
                                 onPressed: () => {
-                                      // Navigator.pop(context)
-                                    }),
+                                  widget.editClick!()
+                                }
                           ),
-                        ])
+                          )])
                   : Container(),
               !_isExpanded && !widget.isEditButton
                   ? const MySeparator(
