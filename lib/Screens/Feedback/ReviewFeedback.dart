@@ -5,8 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/get_instance.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 
+import '../../Controllers/SampleFeedbackController.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../../Utils/InternetAvailability.dart';
@@ -15,27 +17,18 @@ import '../Notifications/NotificationsListing.dart';
 import '../Widgets/GradientButton.dart';
 
 class ReviewFeedback extends StatefulWidget {
-  const ReviewFeedback({Key? key}) : super(key: key);
-  static String routeName = "/profile";
-
+  ReviewFeedback( this.body, {Key? key}) : super(key: key);
+  static String routeName = "/review_feedback";
+  Map<String, String> body;
   @override
   State<ReviewFeedback> createState() => _ReviewFeedbackState();
 }
 
 class _ReviewFeedbackState extends State<ReviewFeedback> {
+  SampleFeedbackController controller = Get.put(SampleFeedbackController());
   @override
   void initState() {
     super.initState();
-    InternetAvailability().then((intenet) {
-      if (intenet != null && intenet) {
-        // getMyProfile();
-      } else {
-        // Navigator.push(
-        //   context,
-        //   MaterialPageRoute(builder: (context) => NoInternetConnection()),
-        // );
-      }
-    });
   }
 
   @override
@@ -123,7 +116,7 @@ class _ReviewFeedbackState extends State<ReviewFeedback> {
                 Container(
                   padding: const EdgeInsets.only(left: 15),
                   child: Text(
-                    "Associate Name",
+                    widget.body['associate_name']!,
                     style: TextStyle(
                         fontFamily: 'Poppins-Regular',
                         fontSize: 15,
@@ -151,7 +144,7 @@ class _ReviewFeedbackState extends State<ReviewFeedback> {
                 Container(
                   padding: const EdgeInsets.only(left: 15),
                   child: Text(
-                    "July",
+                    widget.body['sample_arranged_month']!,
                     style: TextStyle(
                         fontFamily: 'Poppins-Regular',
                         fontSize: 15,
@@ -179,7 +172,7 @@ class _ReviewFeedbackState extends State<ReviewFeedback> {
                 Container(
                   padding: const EdgeInsets.only(left: 15),
                   child: Text(
-                    "Sample AB",
+                    widget.body['sample_name']!,
                     style: TextStyle(
                         fontFamily: 'Poppins-Regular',
                         fontSize: 15,
@@ -207,7 +200,7 @@ class _ReviewFeedbackState extends State<ReviewFeedback> {
                 Container(
                   padding: const EdgeInsets.only(left: 15),
                   child: Text(
-                    "01 July 2022, 10:00AM",
+                    widget.body['arranged_on']!,
                     style: TextStyle(
                         fontFamily: 'Poppins-Regular',
                         fontSize: 15,
@@ -235,7 +228,7 @@ class _ReviewFeedbackState extends State<ReviewFeedback> {
                 Container(
                   padding: const EdgeInsets.only(left: 15),
                   child: Text(
-                    "01 July 2022, 10:00AM",
+                    widget.body['sample_send_on']!,
                     style: TextStyle(
                         fontFamily: 'Poppins-Regular',
                         fontSize: 15,
@@ -263,7 +256,7 @@ class _ReviewFeedbackState extends State<ReviewFeedback> {
                 Container(
                   padding: const EdgeInsets.only(left: 15),
                   child: Text(
-                    "Sed ut perspiciatis unde omnis",
+                    widget.body['test_feedback']!,
                     style: TextStyle(
                         fontFamily: 'Poppins-Regular',
                         fontSize: 15,
@@ -291,7 +284,7 @@ class _ReviewFeedbackState extends State<ReviewFeedback> {
                 Container(
                   padding: const EdgeInsets.only(left: 15),
                   child: Text(
-                    "Sed ut perspiciatis unde omnis",
+                    widget.body['if_no_enter_reason']!,
                     style: TextStyle(
                         fontFamily: 'Poppins-Regular',
                         fontSize: 15,
@@ -319,7 +312,7 @@ class _ReviewFeedbackState extends State<ReviewFeedback> {
                 Container(
                   padding: const EdgeInsets.only(left: 15),
                   child: Text(
-                    "20 July 2022",
+                    widget.body['next_expect_order']!,
                     style: TextStyle(
                         fontFamily: 'Poppins-Regular',
                         fontSize: 15,
@@ -347,7 +340,7 @@ class _ReviewFeedbackState extends State<ReviewFeedback> {
                 Container(
                   padding: const EdgeInsets.only(left: 15),
                   child: Text(
-                    "Ponec finibus Sed ut perspiciatis unde omnis",
+                    widget.body['remarks']!,
                     style: TextStyle(
                         fontFamily: 'Poppins-Regular',
                         fontSize: 15,
@@ -404,7 +397,9 @@ class _ReviewFeedbackState extends State<ReviewFeedback> {
                   Expanded(
                       child: GradientButton(
                           onPressed: () {
-
+                            controller.review_status = false;
+                            controller.addClick();
+                            Get.back();
                           },
                           height: 40,
                           borderRadius: BorderRadius.circular(20),

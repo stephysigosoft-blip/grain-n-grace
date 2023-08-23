@@ -34,6 +34,11 @@ class CompetitorAnalysisController extends GetxController {
   int itemCount = 10;
   int startCount = 0;
   var loadMore = false.obs;
+
+  // Message? data;
+  //
+  // CompetitorAnalysisController(this.data);
+ String competitorname='';
   void onInit() {
     // TODO: implement onInit
     super.onInit();
@@ -66,7 +71,11 @@ class CompetitorAnalysisController extends GetxController {
       showToast("Please enter Social Media Presence");
     }
     else {
-      competitorAdd();
+      if (competitorname!='') {
+        competitorEdit();
+      }else {
+        competitorAdd();
+      }
     }
 
   }
@@ -128,6 +137,58 @@ class CompetitorAnalysisController extends GetxController {
     return null;
   }
 
+  competitorEdit() async {
+    showDialog(
+        context: Get.context!,
+        builder: (context) {
+          return Center(
+              child: Container(
+                  decoration: BoxDecoration(
+                      color: Colors.white, shape: BoxShape.circle),
+                  alignment: Alignment.center,
+                  padding: EdgeInsets.all(10),
+                  width: 50,
+                  height: 50,
+                  child: CircularProgressIndicator()));
+        });
+    try {
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.addCompetitor+"/"+competitorname;
+      Dio dio = Dio();
+      var body = {
+        "company_name":companyNameController.text.toString(),
+        "competitor_name":competitor_name.text.toString(),
+        "competitive_advantage": cmp_adavantage.text.toString(),
+        "target_market": target_market.text.toString(),
+        "marketing_strategies":marketing_strategies.text.toString(),
+        "competitot_type": competitor_type,
+        "products_and_services":pdtAndServices.text.toString(),
+        "pricing_and_costs":pricingAndCosts.text.toString(),
+        "competitor_product_wise_off_take_quantity":cmp_takeQuantity.text.toString(),
+        "social_media_presence":socialMediaPresence.text.toString()
+      };
+      print(body);
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.put(url, data: body);
+      if (response.statusCode == 200) {
+        showToast("Competitor analysis updated successfully");
+        Get.back();
+        Get.back();
+      }
+    } catch (error) {
+      Get.back();
+      if (error is DioError) {
+        DioError e = error;
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        }else{
+          showToast(e.response!.data['exception']);
+        }
+      }
+      throw Exception(error);
+    }
+    return null;
+  }
   viewCompetitorAPICall() async {
     try {
       isLoading(true);

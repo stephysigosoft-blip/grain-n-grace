@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'dart:ffi';
 import 'dart:io';
 
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/get_navigation.dart';
@@ -10,6 +11,7 @@ import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:get/state_manager.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 import '../Configs/ApiConfigs.dart';
 
@@ -51,8 +53,41 @@ class BudgetReportController extends GetxController {
       viewBudgets();
     }
   }
-
-
+  Future<bool> requestFileStoragePermission() async {
+    var androidInfo = await DeviceInfoPlugin().androidInfo;
+    String release = androidInfo.version.release;
+    if (int.parse(release) < 13) {
+      PermissionStatus status = await Permission.storage.status;
+      if (status.isDenied) {
+        status = await Permission.storage.request();
+        if (status.isGranted) {
+          return true;
+        } else {
+          return false;
+        }
+      } else if (status.isGranted) {
+        return true;
+      } else if (status.isPermanentlyDenied) {
+        openAppSettings();
+        return false;
+      }
+      return false;
+    }
+    return true;
+  }
+  downloadPdf(List<dynamic> itemList,
+      {List<String> title = const <String>[]}) async {
+    if (await requestFileStoragePermission()) {
+      List<List<String>> dataList = [];
+      if (itemList.isNotEmpty) {
+        dataList.addAll([title]);
+        for (var e in itemList) {
+          dataList.add(getListItems(e));
+        }
+      }
+      return dataList;
+    }
+  }
   viewBudgetsAPICall() async {
     try {
       isLoading(true);
@@ -128,3 +163,17 @@ class BudgetReportController extends GetxController {
 
 }
 
+List<String> getListItems(data) {
+  List<String> item = [];
+  // switch (data.runtimeType) {
+  //   case TodayVisitData:
+  //     item.add(DateFormat('dd MMM yyyy').format(data.date));
+  //     item.add(data.route);
+  //     item.add(data.customer);
+  //     item.add(data.endcustomer);
+  //     item.add(DateFormat('hh:mm a').format(data.starttime));
+  //     item.add(DateFormat('hh:mm a').format(data.endtime));
+  //     break;
+  // }
+  return item;
+}
