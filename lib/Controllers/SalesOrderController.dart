@@ -391,6 +391,67 @@ class SalesOrderController extends GetxController {
         dateController.clear();
         finalAmountController.clear();
         schemeController.clear();
+        showToast("primary sales order edited");
+        // NewSalesOrder requests = NewSalesOrder.fromJson(response.data);
+        Get.back();
+      }
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print(e.response?.data);
+        if (e.response?.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response?.data['exception'] ?? "Error occured");
+        }
+      }
+      Get.back();
+      print(error.toString());
+      throw Exception(error);
+    } finally {
+      Get.back();
+    }
+    return null;
+  }
+
+  editSecondarySalesOrder() async {
+    showDialog(
+        context: Get.context!,
+        builder: (context) {
+          return Center(
+              child: Container(
+                  decoration: BoxDecoration(
+                      color: Colors.white, shape: BoxShape.circle),
+                  alignment: Alignment.center,
+                  padding: EdgeInsets.all(10),
+                  width: 50,
+                  height: 50,
+                  child: CircularProgressIndicator()));
+        });
+    try {
+      var token = await getSavedObject("token") ?? "";
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.createSalesOrder;
+      Dio dio = Dio();
+      var body = jsonEncode({
+        "delivery_date": "${selectedDate}",
+        "customer": "${customer}",
+        "secondary_customer": "${secondaryCustomer}",
+        "secondary_sales_order":
+            "1", //primary order creation value will be 0 and on secodary order careatin value will be 1
+        "items": orderitems,
+        "total_taxes_and_charges": "${taxController.text.trim()}",
+        "base_grand_total": "${finalAmountController.text.trim()}"
+      });
+      print(body);
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.put(url, data: body);
+      print(response.data);
+      if (response.statusCode == 200) {
+        print(response.data);
+        taxController.clear();
+        dateController.clear();
+        finalAmountController.clear();
+        schemeController.clear();
         showToast("sales order edited");
         // NewSalesOrder requests = NewSalesOrder.fromJson(response.data);
         Get.back();

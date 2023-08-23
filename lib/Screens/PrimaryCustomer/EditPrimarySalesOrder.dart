@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/SalesOrderController.dart';
 import 'package:grain_n_grace/Screens/Widgets/GradientButton.dart';
+import 'package:intl/intl.dart';
 
 import '../../Controllers/HelperController.dart';
 import '../../Model/ViewSalesOrderModel.dart';
@@ -46,6 +47,8 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
         itemName: widget.salesData.itemName,
         itemCode: widget.salesData.itemCode);
     controller.quantityController.text = widget.salesData.qty;
+    controller.dateController.text =
+        DateFormat('dd MMM yyyy').format(DateTime.now());
     controller.rateController.text = widget.salesData.rate;
     controller.finalAmountController.text = widget.salesData.finalAmount;
     controller.taxController.text = widget.salesData.tax;
@@ -117,7 +120,7 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
             state.controller?.orderitems.clear();
             state.controller?.update();
           },
-          builder: (controller) {
+          builder: (_) {
             return controller.itemCodeType.isEmpty ||
                     controller.customerIdAndName.isEmpty
                 ? Center(
