@@ -290,9 +290,7 @@ class HelperContrller extends GetxController {
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
         nameList.clear();
-        jsonData
-            .map((e) => nameList.add(e['competitor_name']))
-            .toList();
+        jsonData.map((e) => nameList.add(e['competitor_name'])).toList();
       }
       return nameList;
     } catch (error) {
@@ -300,6 +298,7 @@ class HelperContrller extends GetxController {
       rethrow;
     }
   }
+
   Future getCompetitorType() async {
     List<String> nameList = [];
     try {
@@ -311,9 +310,7 @@ class HelperContrller extends GetxController {
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
         nameList.clear();
-        jsonData
-            .map((e) => nameList.add(e['name']))
-            .toList();
+        jsonData.map((e) => nameList.add(e['name'])).toList();
       }
       return nameList;
     } catch (error) {
@@ -375,15 +372,15 @@ class HelperContrller extends GetxController {
 }
 
 class Customer {
-  final String customerId;
-  final String customerName;
+  String customerId;
+  String customerName;
 
   Customer({required this.customerId, required this.customerName});
 }
 
 class ItemData {
-  final String itemName;
-  final String itemCode;
+  String itemName;
+  String itemCode;
   final String stockUom;
   ItemData(
       {required this.itemName, required this.itemCode, this.stockUom = ""});
