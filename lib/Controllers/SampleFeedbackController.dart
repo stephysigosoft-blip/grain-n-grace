@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/state_manager.dart';
+import 'package:grain_n_grace/Screens/Feedback/ReviewFeedback.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:intl/intl.dart';
 
@@ -29,6 +30,7 @@ class SampleFeedbackController extends GetxController {
   String arrangedDate = '';
   String sampleSendOn = '';
   String nextExpectOrder = '';
+  bool review_status = false;
   void onInit() {
     // TODO: implement onInit
     super.onInit();
@@ -87,7 +89,23 @@ class SampleFeedbackController extends GetxController {
       showToast("Please enter remarks");
     }
     else {
-      sampleFeedbackAdd();
+      if(review_status){
+        var body = {
+          "associate_name":asscociateNameController.text.toString(),
+          "sample_arranged_month":"${DateFormat("MMMM").format(sample_month!)}",
+          "sample_name": sample_name.text.toString(),
+          "arranged_on": arranged_on.text.toString(),
+          "sample_send_on":sample_send_on.text.toString(),
+          "test_feedback": test_feedback.text.toString(),
+          "if_no_enter_reason":if_no_enter_reason.text.toString(),
+          "if_yes_enter_business_possibility":if_yes_enter_business_possibility.text.toString(),
+          "next_expect_order":next_expect_order.text.toString(),
+          "remarks":remarks.text.toString()
+        };
+       Get.to(ReviewFeedback(body));
+      }else {
+        sampleFeedbackAdd();
+      }
     }
   }
 

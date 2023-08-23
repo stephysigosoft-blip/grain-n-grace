@@ -465,8 +465,16 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                                               BorderRadius.circular(50.0),
                                           // side: BorderSide(color: colorPrimary),
                                         ))),
-                                    onPressed: () =>
-                                        {Get.to(ReviewFeedback())}),
+                                  onPressed: () {
+                                      controller.review_status = true;
+                                    if(startdateformat == null){
+                                      controller.sample_month = month_Controller;
+                                    }else{
+                                      controller.sample_month = startdateformat;
+                                    }
+                                    controller.addClick();
+                                  },
+                                ),
                               ),
                             ),
                             SizedBox(
@@ -475,6 +483,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                             Expanded(
                                 child: GradientButton(
                                     onPressed: () {
+                                      controller.review_status = false;
                                       if(startdateformat == null){
                                         controller.sample_month = month_Controller;
                                       }else{
