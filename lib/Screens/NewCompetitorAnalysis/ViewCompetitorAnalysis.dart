@@ -301,7 +301,9 @@ class _ViewCompetitorAnalysisState extends State<ViewCompetitorAnalysis> {
                                     },
                                     headerBackgroundColor: Colors.white,
                                     iconColor: Colors.black,
-                                    isEditButton: true,
+                                    isEditButton: controller
+                                        .customerList[
+                                    i].docstatus.toString()=="0"?true:false,
                                     children: [
                                       Container(
                                         alignment: Alignment.topLeft,
@@ -771,6 +773,7 @@ class _ViewCompetitorAnalysisState extends State<ViewCompetitorAnalysis> {
                                                     color: lineColor,
                                                     height: 1,
                                                   ),
+                                                  controller.customerList[i].docstatus.toString()=="1"?Container():
                                                   Container(
                                                     height: 30,
                                                     width: 70,
