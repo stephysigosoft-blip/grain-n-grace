@@ -18,8 +18,10 @@ import '../../Controllers/BudgetReportController.dart';
 import '../../Model/ViewExpenseReimbursementModel.dart';
 import '../../Resource/colors.dart';
 
+import '../../Utils/Utils.dart';
 import '../Customer/CustomerExpansionTileCustom.dart';
 import '../Notifications/NotificationsListing.dart';
+import '../Pdf Viewer/PdfViewer.dart';
 import '../PrimaryCustomer/ExpansionTileCustom.dart';
 import '../Widgets/GradientButton.dart';
 import '../Widgets/MySeperator.dart';
@@ -231,7 +233,23 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
                       alignment: Alignment.topRight,
                       margin: EdgeInsets.only(right: 10),
                       child: InkWell(
-                        onTap: () {},
+                        onTap: () async {
+                          // var data = await controller.downloadPdf(
+                          //     controller.dailySalesList,
+                          //     title: <String>[
+                          //       'Item Code',
+                          //       'Item Name',
+                          //       'Quantity',
+                          //     ]);
+                          // if (data.isNotEmpty) {
+                          //   Get.to(() => PdfPreviewPage(
+                          //     title: "Budget V/S Actual",
+                          //     dataList: data,
+                          //   ));
+                          // } else {
+                          //   showToast(Strings.pdferror);
+                          // }
+                        },
                         overlayColor: MaterialStateProperty.all(Colors.grey),
                         child: Container(
                           width: 175,
