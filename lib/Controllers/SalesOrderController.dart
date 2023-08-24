@@ -354,6 +354,127 @@ class SalesOrderController extends GetxController {
     return null;
   }
 
+  editPrimarySalesOrder() async {
+    showDialog(
+        context: Get.context!,
+        builder: (context) {
+          return Center(
+              child: Container(
+                  decoration: BoxDecoration(
+                      color: Colors.white, shape: BoxShape.circle),
+                  alignment: Alignment.center,
+                  padding: EdgeInsets.all(10),
+                  width: 50,
+                  height: 50,
+                  child: CircularProgressIndicator()));
+        });
+    try {
+      var token = await getSavedObject("token") ?? "";
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.createSalesOrder;
+      Dio dio = Dio();
+      var body = jsonEncode({
+        "delivery_date": "${selectedDate}",
+        "customer": "${customer}",
+        "secondary_sales_order":
+            "0", //primary order creation value will be 0 and on secodary order careatin value will be 1
+        "items": orderitems,
+        "total_taxes_and_charges": "${taxController.text.trim()}",
+        "base_grand_total": "${finalAmountController.text.trim()}"
+      });
+      print(body);
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.put(url, data: body);
+      print(response.data);
+      if (response.statusCode == 200) {
+        print(response.data);
+        taxController.clear();
+        dateController.clear();
+        finalAmountController.clear();
+        schemeController.clear();
+        showToast("primary sales order edited");
+        // NewSalesOrder requests = NewSalesOrder.fromJson(response.data);
+        Get.back();
+      }
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print(e.response?.data);
+        if (e.response?.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response?.data['exception'] ?? "Error occured");
+        }
+      }
+      Get.back();
+      print(error.toString());
+      throw Exception(error);
+    } finally {
+      Get.back();
+    }
+    return null;
+  }
+
+  editSecondarySalesOrder() async {
+    showDialog(
+        context: Get.context!,
+        builder: (context) {
+          return Center(
+              child: Container(
+                  decoration: BoxDecoration(
+                      color: Colors.white, shape: BoxShape.circle),
+                  alignment: Alignment.center,
+                  padding: EdgeInsets.all(10),
+                  width: 50,
+                  height: 50,
+                  child: CircularProgressIndicator()));
+        });
+    try {
+      var token = await getSavedObject("token") ?? "";
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.createSalesOrder;
+      Dio dio = Dio();
+      var body = jsonEncode({
+        "delivery_date": "${selectedDate}",
+        "customer": "${customer}",
+        "secondary_customer": "${secondaryCustomer}",
+        "secondary_sales_order":
+            "1", //primary order creation value will be 0 and on secodary order careatin value will be 1
+        "items": orderitems,
+        "total_taxes_and_charges": "${taxController.text.trim()}",
+        "base_grand_total": "${finalAmountController.text.trim()}"
+      });
+      print(body);
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.put(url, data: body);
+      print(response.data);
+      if (response.statusCode == 200) {
+        print(response.data);
+        taxController.clear();
+        dateController.clear();
+        finalAmountController.clear();
+        schemeController.clear();
+        showToast("sales order edited");
+        // NewSalesOrder requests = NewSalesOrder.fromJson(response.data);
+        Get.back();
+      }
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print(e.response?.data);
+        if (e.response?.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response?.data['exception'] ?? "Error occured");
+        }
+      }
+      Get.back();
+      print(error.toString());
+      throw Exception(error);
+    } finally {
+      Get.back();
+    }
+    return null;
+  }
+
   Future<List<SecondarySalesOrder>> viewSecondarySalesOrderAPICall() async {
     try {
       var token = await getSavedObject("token") ?? "";
@@ -528,6 +649,49 @@ class SalesOrderController extends GetxController {
     return null;
   }
 
+  editDailyConsolidation() async {
+    showDialog(
+        context: Get.context!,
+        builder: (context) {
+          return Center(
+              child: Container(
+                  decoration: BoxDecoration(
+                      color: Colors.white, shape: BoxShape.circle),
+                  alignment: Alignment.center,
+                  padding: EdgeInsets.all(10),
+                  width: 50,
+                  height: 50,
+                  child: CircularProgressIndicator()));
+        });
+    try {
+      var token = await getSavedObject("token") ?? "";
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.editDailyConsolidation;
+      Dio dio = Dio();
+      dio.options.headers["Authorization"] = "$token";
+
+      var response = await dio.put(url,
+          data: jsonEncode({
+            "filters":
+                '{"customer":"${distributorName}","consolidation_child":[{"customer":"${distributorName}","end_customer":"${secondaryCustomer}","item_name":"${itemName}","quantity":"${quantityController.text.trim()}" }]}'
+          }));
+      if (response.statusCode == 200) {
+        viewDailyConsolidation();
+        Get.back();
+      }
+    } catch (error) {
+      if (error is DioException) {
+        DioException e = error;
+        print('error on view live stock:${e.response!.data}');
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response!.data['message']);
+        }
+      }
+      throw Exception(error);
+    }
+  }
+
   createStockReturnAPI(
       {required String date, required String manufactureData}) async {
     showDialog(
@@ -574,8 +738,8 @@ class SalesOrderController extends GetxController {
         Get.back();
       }
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print(e.response?.data);
         if (e.response?.statusCode == 404) {
           showToast("Error 404");

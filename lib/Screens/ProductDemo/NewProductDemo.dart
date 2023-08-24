@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:get/instance_manager.dart';
 import 'package:get/route_manager.dart';
+import 'package:grain_n_grace/Utils/Utils.dart';
 
 import 'package:sizer/sizer.dart';
 import '../../Controllers/ChefController.dart';
@@ -72,11 +73,8 @@ class NewProductDemo extends StatelessWidget {
                     init: ChefController(),
                     initState: (_) {},
                     didChangeDependencies: (state) async {
-                      var chefController = Get.put(ChefController());
                       await Get.put(HelperContrller()).getChefName().then(
-                          (value) {
-                         ;   chefController.chefs = value;
-                          });
+                          (value) => state.controller?.chefs.addAll(value));
                       var controller = Get.put(HelperContrller());
                       controller.customerIdAndName().then((value) =>
                           state.controller?.customerList.addAll(value));
@@ -102,11 +100,8 @@ class NewProductDemo extends StatelessWidget {
                                   showSelectedItems: true,
                                   showSearchBox: true,
                                 ),
-                                items: [
-                                  "Grain N Grace",
-                                  "Grain N Grace1",
-                                  "Grain N Grace 3"
-                                ],
+                                itemAsString: (item) => item,
+                                items: controller.chefs,
                                 dropdownDecoratorProps: DropDownDecoratorProps(
                                   dropdownSearchDecoration: InputDecoration(
                                       fillColor: Colors.white,
@@ -130,7 +125,7 @@ class NewProductDemo extends StatelessWidget {
                                           borderRadius: const BorderRadius.all(Radius.circular(80)),
                                           borderSide: BorderSide(color: Colors.grey.shade300)),
                                       enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
-                                      hintText: Strings.chefname,
+                                      hintText: Strings.customerNamep,
                                       floatingLabelBehavior: FloatingLabelBehavior.never,
                                       hintStyle: TextStyle(color: colorPrimary, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                                       contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
@@ -143,14 +138,16 @@ class NewProductDemo extends StatelessWidget {
                                     color: Colors.grey.shade900,
                                   ),
                                 ),
+                                onChanged: (value) {
+                                  controller.Chefname = value!;
+                                },
                                 validator: (value) {
                                   if (value == null) {
-                                    return "Select Chef";
+                                    return "Select Primary customer";
                                   }
                                   return null;
                                 },
-                                onChanged: (value) {},
-                                selectedItem: "",
+                                selectedItem: controller.Chefname.isEmpty?"Chef Name":controller.Chefname,
                               ),
                             ),
                             SizedBox(height: 10),
@@ -567,8 +564,10 @@ class NewProductDemo extends StatelessWidget {
                                   ),
                                   InkWell(
                                     onTap: () async {
-                                      if (formKey.currentState!.validate()) {
+                                      if (controller.demoitems.isNotEmpty) {
                                         await controller.Addnewproductdemo();
+                                      } else {
+                                        formKey.currentState!.validate();
                                       }
                                     },
                                     child: Container(

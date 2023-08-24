@@ -5,9 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
+import 'package:get/get.dart';
 
 import '../../Model/DailyConsolidationModel.dart';
 import '../../Resource/Strings.dart';
+import 'DailyConsolidationEdit.dart';
 
 class DailyConsolidatinoItem extends StatelessWidget {
   final DailyConsolidationData data;
@@ -167,20 +169,25 @@ class DailyConsolidatinoItem extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  Container(
-                    height: 25,
-                    width: 50,
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: Colors.grey.shade400),
-                        color: Color(0xffEDE7D1)),
-                    child: Center(
-                      child: Text(
-                        'Edit',
-                        style: TextStyle(
-                            color: Colors.black,
-                            fontFamily: 'Poppins-Regular',
-                            fontSize: 13),
+                  InkWell(
+                    onTap: () {
+                      Get.to(() => DailyConsolidationEdit(data: data));
+                    },
+                    child: Container(
+                      height: 25,
+                      width: 50,
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(color: Colors.grey.shade400),
+                          color: Color(0xffEDE7D1)),
+                      child: Center(
+                        child: Text(
+                          'Edit',
+                          style: TextStyle(
+                              color: Colors.black,
+                              fontFamily: 'Poppins-Regular',
+                              fontSize: 13),
+                        ),
                       ),
                     ),
                   ),
