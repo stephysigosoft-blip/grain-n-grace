@@ -37,6 +37,7 @@ class Message {
   String pricingAndCosts;
   String competitorProductWiseOffTakeQuantity;
   String socialMediaPresence;
+  dynamic docstatus;
 
   Message({
     required this.name,
@@ -50,6 +51,7 @@ class Message {
     required this.pricingAndCosts,
     required this.competitorProductWiseOffTakeQuantity,
     required this.socialMediaPresence,
+    required this.docstatus,
   });
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
@@ -64,6 +66,7 @@ class Message {
     pricingAndCosts: json["pricing_and_costs"],
     competitorProductWiseOffTakeQuantity: json["competitor_product_wise_off_take_quantity"],
     socialMediaPresence: json["social_media_presence"],
+      docstatus:json["docstatus"]
   );
 
   Map<String, dynamic> toJson() => {
@@ -78,5 +81,6 @@ class Message {
     "pricing_and_costs": pricingAndCosts,
     "competitor_product_wise_off_take_quantity": competitorProductWiseOffTakeQuantity,
     "social_media_presence": socialMediaPresence,
+    "docstatus":docstatus
   };
 }

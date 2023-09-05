@@ -213,6 +213,7 @@ class _EditCompetitorAnalysisState extends State<EditCompetitorAnalysis> {
                         CustomTextField(
                           controller: controller.competitor_name,
                           label: Strings.competitor_name,
+                          readOnly: true,
                           isRequired: false,
                         ),
                         CustomTextField(
