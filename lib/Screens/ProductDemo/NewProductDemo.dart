@@ -143,11 +143,13 @@ class NewProductDemo extends StatelessWidget {
                                 },
                                 validator: (value) {
                                   if (value == null) {
-                                    return "Select Primary customer";
+                                    return "Select Chef";
                                   }
                                   return null;
                                 },
-                                selectedItem: controller.Chefname.isEmpty?"Chef Name":controller.Chefname,
+                                selectedItem: controller.Chefname.isEmpty
+                                    ? null
+                                    : controller.Chefname,
                               ),
                             ),
                             SizedBox(height: 10),

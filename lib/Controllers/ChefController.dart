@@ -312,7 +312,8 @@ class ChefController extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.productdemofeedback;
       Dio dio = Dio();
       var body = jsonEncode({
-        "demonstrated_date":"2023-08-14",
+        "chef_name":Chefname,
+        "demonstrated_date":date.text,
         "primary_customer": "${distributorName}",
         "end_customer": '${secondaryCustomer}',
         "item_feedback": itemfeedback,
@@ -323,7 +324,7 @@ class ChefController extends GetxController {
       var response = await dio.post(url, data: body);
      print(response.data);
      if (response.statusCode == 200) {
-       showToast("product Added Successfully");
+       showToast("product Demo Added Successfully");
      }
     } catch (error) {
       if (error is DioError) {

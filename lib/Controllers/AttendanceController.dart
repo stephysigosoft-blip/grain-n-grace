@@ -17,10 +17,13 @@ class AttendanceController extends GetxController {
   RxBool isLoading = false.obs;
   List<Datum> attendlist = [];
   DateTime? startdateformat;
-
   var loadMore = false.obs;
    int itemCount = 10;
-  int startCount = 0;
+   int startCount = 0;
+   int first_half = 1;
+   int second_half =0;
+  bool checkbox1 = true;
+  bool checkbox11 = false;
   
 
   Addattendance() async {
@@ -34,17 +37,23 @@ class AttendanceController extends GetxController {
         "employee": "HRG-00370",
         "from_date": "${today}",
         "to_date": "${today}",
-        "first_half": "0",
-        "second_half": "0",
-        "explanation": "${commentcontroller}"
+        "first_half": first_half,
+        "second_half":second_half,
+        "explanation": "${commentcontroller.text}"
       });
+      print("rrrr${first_half}");
+      print("sss${second_half}");
       print(body);
-      print("data${code}");
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.post(url, data: body);
       print(response.data);
       if (response.statusCode == 200) {
-        Get.back();
+        showToast("Attendance Added");
+        if(checkbox1==true && checkbox11== false){
+        savename('attendance',"firsthalf");
+        }else if(checkbox11== true){
+        removename('attendance');
+        }
       }
     } catch (error) {
       if (error is DioError) {
