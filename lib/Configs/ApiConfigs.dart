@@ -148,5 +148,5 @@ class ApiEndPoints {
   static String addSampleFeedback = "resource/Sample Feedback";
   static String paymentEntry = "resource/Payment Entry";
   static String productdemofeedback = "method/create_product_demo_feedback";
-
+  static String viewCustomerList = "resource/Customer";
 }
