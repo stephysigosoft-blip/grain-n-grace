@@ -9,6 +9,7 @@ import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:grain_n_grace/Controllers/ChefController.dart';
 import 'package:grain_n_grace/Screens/Sample.dart';
+import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
@@ -103,6 +104,9 @@ class _ProductDemoFeedbackState extends State<ProductDemoFeedback> {
               init: ChefController(),
               initState: (_) {},
               didChangeDependencies: (state) async {
+                await Get.put(HelperContrller())
+                    .getChefName()
+                    .then((value) => state.controller?.chefs.addAll(value));
                 var controller = Get.put(HelperContrller());
                 controller.customerIdAndName().then(
                     (value) => state.controller?.customerList.addAll(value));
@@ -129,6 +133,68 @@ class _ProductDemoFeedbackState extends State<ProductDemoFeedback> {
                               child: Column(
                                   mainAxisAlignment: MainAxisAlignment.start,
                                   children: [
+                                    SizedBox(
+                                      height: 10,
+                                    ),
+                                    DropdownSearch<String>(
+                                      popupProps: PopupProps.menu(
+                                        showSelectedItems: true,
+                                        showSearchBox: true,
+                                      ),
+                                      itemAsString: (item) => item,
+                                      items: controller.chefs,
+                                      dropdownDecoratorProps:
+                                          DropDownDecoratorProps(
+                                        dropdownSearchDecoration: InputDecoration(
+                                            fillColor: Colors.white,
+                                            filled: true,
+                                            border: OutlineInputBorder(
+                                                borderRadius: const BorderRadius.all(
+                                                    Radius.circular(80)),
+                                                borderSide: BorderSide(
+                                                    color:
+                                                        Colors.grey.shade300)),
+                                            focusedBorder: OutlineInputBorder(
+                                                borderRadius: const BorderRadius.all(
+                                                    Radius.circular(80)),
+                                                borderSide: BorderSide(
+                                                    color:
+                                                        Colors.grey.shade300)),
+                                            errorBorder: OutlineInputBorder(
+                                                borderRadius:
+                                                    const BorderRadius.all(
+                                                        Radius.circular(80)),
+                                                borderSide: BorderSide(color: Colors.grey.shade300)),
+                                            focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                            enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                            hintText: Strings.chefname,
+                                            floatingLabelBehavior: FloatingLabelBehavior.never,
+                                            hintStyle: TextStyle(color: colorPrimary, fontSize: 14.0, fontFamily: "Poppins-Regular"),
+                                            contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
+                                      ),
+                                      dropdownButtonProps: DropdownButtonProps(
+                                        icon: Image.asset(
+                                          'lib/Assets/Images/upanddownarrow.png',
+                                          height: 14,
+                                          width: 14,
+                                          color: Colors.grey.shade900,
+                                        ),
+                                      ),
+                                     autoValidateMode:
+                                          AutovalidateMode.onUserInteraction,
+                                      onChanged: (value) {
+                                        controller.Chefname = value!;
+                                      },
+                                      validator: (value) {
+                                        if (value == null) {
+                                          return "Select Chef";
+                                        }
+                                        return null;
+                                      },
+                                      selectedItem: controller.Chefname.isEmpty
+                                          ? null
+                                          : controller.Chefname,
+                                    ),
                                     SizedBox(
                                       height: 10,
                                     ),
@@ -319,7 +385,7 @@ class _ProductDemoFeedbackState extends State<ProductDemoFeedback> {
                                           AutovalidateMode.onUserInteraction,
                                       validator: (value) {
                                         if (value!.isEmpty) {
-                                          return "Select secondary customer";
+                                          return "Select Date";
                                         }
                                         return null;
                                       },
@@ -395,7 +461,7 @@ class _ProductDemoFeedbackState extends State<ProductDemoFeedback> {
                                           AutovalidateMode.onUserInteraction,
                                       validator: (value) {
                                         if (value == null) {
-                                          return "Select secondary customer";
+                                          return "Select item";
                                         }
                                         return null;
                                       },
@@ -463,10 +529,9 @@ class _ProductDemoFeedbackState extends State<ProductDemoFeedback> {
                                         autovalidateMode:
                                             AutovalidateMode.onUserInteraction,
                                         validator: (value) {
-                                          if (controller
-                                              .itemfeedback.isEmpty) {
+                                          if (controller.itemfeedback.isEmpty) {
                                             if (value!.isEmpty) {
-                                              return "Please provide feedback";
+                                              return "Please enter feedback";
                                             }
                                             return null;
                                           }
@@ -510,12 +575,17 @@ class _ProductDemoFeedbackState extends State<ProductDemoFeedback> {
                                       ),
                                     ),
                                     SizedBox(
-                                      height: 180,
+                                      height: 160,
                                     ),
                                     InkWell(
                                       onTap: () {
                                         if (formKey.currentState!.validate()) {
-                                          controller.adddemofeedback();
+                                          if(controller.itemfeedback.isNotEmpty){
+                                           controller.adddemofeedback();
+                                          }else{
+                                           showToast("Please add item");
+                                          }
+                                          
                                         }
                                       },
                                       child: Container(
@@ -524,7 +594,7 @@ class _ProductDemoFeedbackState extends State<ProductDemoFeedback> {
                                               MainAxisAlignment.spaceEvenly,
                                           children: [
                                             Container(
-                                              width: 170,
+                                              width: 160,
                                               height: 40,
                                               decoration: BoxDecoration(
                                                   borderRadius:
