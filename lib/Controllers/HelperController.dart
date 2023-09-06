@@ -118,6 +118,7 @@ class HelperContrller extends GetxController {
       rethrow;
     }
   }
+
   Future<List<String>> getCustomerID() async {
     List<String> customerList = [];
     try {
@@ -343,7 +344,7 @@ class HelperContrller extends GetxController {
 
   Future<PriceItem> priceList(
       {required String customerId, required String itemCode}) async {
-    PriceItem priceList = PriceItem(itemCode: "", name: "", rate: "");
+    PriceItem priceList = PriceItem(itemCode: itemCode, name: "", rate: "0.00");
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.priceList;

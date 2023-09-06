@@ -10,6 +10,7 @@ import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Controllers/HelperController.dart';
+import '../../Model/PriceListModel.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
@@ -322,10 +323,33 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                       color: Colors.grey.shade900,
                                     ),
                                   ),
-                                  onChanged: (value) {
+                                  onChanged: (value) async {
                                     controller.itemCode = value?.itemCode;
                                     itemName = value;
                                     controller.itemName = value?.itemName;
+                                    print('${value!.itemName}');
+                                    print('${value.itemCode}');
+                                    PriceItem data =
+                                        await Get.find<HelperContrller>()
+                                            .priceList(
+                                                customerId:
+                                                    controller.distributorName,
+                                                itemCode: value.itemCode);
+                                    print('rate ${data.rate}');
+                                    controller.rateController.text =
+                                        double.parse(data.rate)
+                                            .toStringAsFixed(2);
+                                    controller
+                                        .quantityController.text = controller
+                                            .quantityController.text.isEmpty
+                                        ? "1"
+                                        : controller.quantityController.text;
+
+                                    controller.basicAmountController.text =
+                                        (double.parse(data.rate) *
+                                                double.parse(controller
+                                                    .quantityController.text))
+                                            .toStringAsFixed(2);
                                     setState(() {});
                                   },
                                   selectedItem: itemCode,
@@ -393,10 +417,31 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                       color: Colors.grey.shade900,
                                     ),
                                   ),
-                                  onChanged: (value) {
+                                  onChanged: (value) async {
                                     controller.itemName = value?.itemName;
                                     itemCode = value;
                                     controller.itemCode = value?.itemCode;
+                                    PriceItem data =
+                                        await Get.find<HelperContrller>()
+                                            .priceList(
+                                                customerId:
+                                                    controller.distributorName,
+                                                itemCode: value!.itemCode);
+                                    print('rate ${data.rate}');
+                                    controller.rateController.text =
+                                        double.parse(data.rate)
+                                            .toStringAsFixed(2);
+                                    controller
+                                        .quantityController.text = controller
+                                            .quantityController.text.isEmpty
+                                        ? "1"
+                                        : controller.quantityController.text;
+
+                                    controller.basicAmountController.text =
+                                        (double.parse(data.rate) *
+                                                double.parse(controller
+                                                    .quantityController.text))
+                                            .toStringAsFixed(2);
                                     setState(() {});
                                   },
                                   selectedItem: itemName,
@@ -408,6 +453,15 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                 controller: controller.quantityController,
                                 textInputType: TextInputType.number,
                                 label: Strings.quantity,
+                                onChanged: (value) {
+                                  controller.basicAmountController
+                                      .text = (double.parse(
+                                              controller.rateController.text) *
+                                          double.parse(
+                                              value == null ? "1" : value))
+                                      .toString();
+                                  setState(() {});
+                                },
                                 validator: (value) {
                                   if (value!.isEmpty) {
                                     return "Enter the quantity";
@@ -421,6 +475,15 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                 controller: controller.rateController,
                                 textInputType: TextInputType.number,
                                 label: Strings.rate,
+                                onChanged: (value) {
+                                  controller.basicAmountController.text =
+                                      (double.parse(controller
+                                                  .quantityController.text) *
+                                              double.parse(
+                                                  value == null ? "1" : value))
+                                          .toString();
+                                  setState(() {});
+                                },
                                 validator: (value) {
                                   if (value!.isEmpty) {
                                     return "Enter the rate";

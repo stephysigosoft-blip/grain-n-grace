@@ -2,6 +2,7 @@ import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/HelperController.dart';
+import 'package:grain_n_grace/Model/PriceListModel.dart';
 import 'package:grain_n_grace/Screens/Widgets/GradientButton.dart';
 import 'package:sizer/sizer.dart';
 
@@ -390,29 +391,31 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
 
                                             print('${value!.itemName}');
                                             print('${value.itemCode}');
-                                            var data = await Get.find<
+                                            PriceItem data = await Get.find<
                                                     HelperContrller>()
                                                 .priceList(
                                                     customerId: controller
                                                         .distributorName,
                                                     itemCode: value.itemCode);
+                                            print('rate ${data.rate}');
                                             controller.rateController.text =
                                                 double.parse(data.rate)
                                                     .toStringAsFixed(2);
+                                            controller.quantityController.text =
+                                                controller.quantityController
+                                                        .text.isEmpty
+                                                    ? "1"
+                                                    : controller
+                                                        .quantityController
+                                                        .text;
+
                                             controller.basicAmountController
-                                                .text = (double.parse(
-                                                        data.rate.isEmpty
-                                                            ? "0"
-                                                            : data.rate) *
-                                                    double.parse(controller
-                                                            .quantityController
-                                                            .text
-                                                            .isEmpty
-                                                        ? "0"
-                                                        : controller
+                                                    .text =
+                                                (double.parse(data.rate) *
+                                                        double.parse(controller
                                                             .quantityController
                                                             .text))
-                                                .toStringAsFixed(2);
+                                                    .toStringAsFixed(2);
                                             setState(() {});
                                           },
                                           selectedItem: itemCode,
@@ -486,28 +489,31 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                               print('${value!.itemName}');
                                               controller.itemCode =
                                                   itemCode?.itemCode;
-                                              var data = await Get.find<
+                                              PriceItem data = await Get.find<
                                                       HelperContrller>()
                                                   .priceList(
                                                       customerId: controller
                                                           .distributorName,
                                                       itemCode: value.itemCode);
+                                              print('rate ${data.rate}');
                                               controller.rateController.text =
                                                   double.parse(data.rate)
                                                       .toStringAsFixed(2);
+                                              controller.quantityController
+                                                  .text = controller
+                                                      .quantityController
+                                                      .text
+                                                      .isEmpty
+                                                  ? "1"
+                                                  : controller
+                                                      .quantityController.text;
+
                                               controller.basicAmountController
                                                   .text = (double.parse(
-                                                          data.rate.isEmpty
-                                                              ? "0"
-                                                              : data.rate) *
+                                                          data.rate) *
                                                       double.parse(controller
-                                                              .quantityController
-                                                              .text
-                                                              .isEmpty
-                                                          ? "0"
-                                                          : controller
-                                                              .quantityController
-                                                              .text))
+                                                          .quantityController
+                                                          .text))
                                                   .toStringAsFixed(2);
                                               setState(() {});
                                             },
@@ -529,18 +535,13 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                           onChanged: (value) {
                                             controller.basicAmountController
                                                 .text = (double.parse(controller
-                                                            .rateController
-                                                            .text
-                                                            .isEmpty
-                                                        ? "0"
-                                                        : controller
-                                                            .rateController
-                                                            .text) *
+                                                        .rateController.text) *
                                                     double.parse(value == null
-                                                        ? "0"
+                                                        ? "1"
                                                         : value))
                                                 .toString();
                                             setState(() {});
+                                            return null;
                                           },
                                         ),
                                         SizedBox(height: 10),
@@ -548,7 +549,15 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                           padding: EdgeInsets.zero,
                                           controller: controller.rateController,
                                           label: Strings.rate,
-                                          textInputType: TextInputType.number,
+                                          textInputType: TextInputType.number,  onChanged: (value){
+                                       controller.basicAmountController
+                                      .text = (double.parse(
+                                              controller.quantityController.text) *
+                                          double.parse(
+                                              value == null ? "1" : value))
+                                      .toString();
+                                  setState(() {});
+                                },
                                           validator: (value) {
                                             if (value!.isEmpty) {
                                               return "Enter the rate";
