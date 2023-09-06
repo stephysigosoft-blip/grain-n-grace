@@ -38,6 +38,7 @@ abstract class BaseUrlConfig {
 class GrainAndGrace implements BaseUrlConfig {
   @override
   String get baseUrl => "https://fimuat.grainngrace.co/api/";
+  //https://fim.grainngrace.co (live url)
 
   @override
   saveBaseUrl() async {
@@ -149,4 +150,6 @@ class ApiEndPoints {
   static String paymentEntry = "resource/Payment Entry";
   static String productdemofeedback = "method/create_product_demo_feedback";
   static String viewCustomerList = "resource/Customer";
+  static String primaryOrderList = "method/primary_order_list";
+  static String secondaryOrderList= "method/secondary_order_list";
 }

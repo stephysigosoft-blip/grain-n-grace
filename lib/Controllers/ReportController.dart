@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -7,11 +9,13 @@ import 'package:grain_n_grace/Model/AttendanceModel.dart';
 import 'package:grain_n_grace/Model/CustomerListModel.dart';
 import 'package:grain_n_grace/Model/LeaveReportModel.dart';
 import 'package:intl/intl.dart';
+import 'package:month_picker_dialog/month_picker_dialog.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../Configs/ApiConfigs.dart';
 import '../Model/ChefPerformance.dart';
 import '../Model/DailySalesModel.dart';
+import '../Model/PrimaryOrderListModel.dart';
 import '../Model/TodayVisitModel.dart';
 import '../Utils/Utils.dart';
 
@@ -20,6 +24,7 @@ class ReportController extends GetxController {
   List<DailySalesData> dailySalesList = <DailySalesData>[].obs;
   List<TodayVisitData> todaysVisitList = <TodayVisitData>[].obs;
   List<CustomerListData> customerList = <CustomerListData>[].obs;
+  List<PrimaryOrderListData> primaryOrderList = <PrimaryOrderListData>[].obs;
   List<ChefData> chefsList = <ChefData>[].obs;
 
   String customer = '';
@@ -30,6 +35,11 @@ class ReportController extends GetxController {
   String feedback = '';
   TextEditingController fromDateController = TextEditingController();
   TextEditingController toDateController = TextEditingController();
+
+  ({int year, String month}) record = (
+    year: DateTime.now().year,
+    month: 'a',
+  );
 
   List<String> customerName = <String>[].obs;
   List<String> itemNameList = <String>[].obs;
@@ -77,6 +87,22 @@ class ReportController extends GetxController {
       return formattedDate;
     } else {
       return "";
+    }
+  }
+
+  Future<String> monthPicker(BuildContext context) async {
+    var date = await showMonthPicker(
+      context: context,
+      initialDate: DateTime.now(),
+    );
+    if (date != null) {
+      record = (
+        month: DateFormat('MMMM').format(date),
+        year: int.parse(DateFormat('yyyy').format(date))
+      );
+      return DateFormat('MMM yyyy').format(date);
+    } else {
+      return '';
     }
   }
 
@@ -256,21 +282,79 @@ class ReportController extends GetxController {
   }
 
   viewCustomerListAPICall() async {
-    var token = await getSavedObject("token") ?? "";
-    var url = ApiConfigs.BASE_URL + ApiEndPoints.viewCustomerList;
-    Dio dio = Dio();
-    var body = {
-      "fields":
-          '["name","territory","primary_address","customer_name","mobile_no","customer_primary_address","customer_primary_contact","customer_group"]',
-      'filters': '{"name": "$customer"}'
-    };
-    print('body:$body');
-    dio.options.headers["Authorization"] = "$token";
-    var response = await dio.get(url, queryParameters: body);
-    if (response.statusCode == 200) {
-      print('chef peromacr${response.data}');
-      CustomerListModel result = CustomerListModel.fromJson(response.data);
-      return result.data;
+    try {
+      var token = await getSavedObject("token") ?? "";
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.viewCustomerList;
+      Dio dio = Dio();
+      var body = {
+        "fields":
+            '["name","territory","primary_address","customer_name","mobile_no","customer_primary_address","customer_primary_contact","customer_group"]',
+        'filters': '{"name": "$customer"}'
+      };
+      print('body:$body');
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url, queryParameters: body);
+      if (response.statusCode == 200) {
+        print('chef peromacr${response.data}');
+        CustomerListModel result = CustomerListModel.fromJson(response.data);
+        return result.data;
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  viewPrimaryList() async {
+    try {
+      isLoading(true);
+      update();
+      List<PrimaryOrderListData> data = await viewPrimaryOrderListAPICall();
+      if (data.isNotEmpty) {
+        primaryOrderList.clear();
+        primaryOrderList.addAll(data);
+        update();
+      }
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print('error on view chef perfomace:${e.response!.data}');
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response!.data['exception']);
+        }
+      }
+      throw Exception(error);
+    } finally {
+      isLoading(false);
+      update();
+    }
+    return null;
+  }
+
+  viewPrimaryOrderListAPICall() async {
+    try {
+      var token = await getSavedObject("token") ?? "";
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.primaryOrderList;
+      Dio dio = Dio();
+      var body = {
+        'filters':
+            '{"month":"${record.month}","year":"${record.year}","customer_name":"$customer","limit":"15","start":"0"}'
+      };
+      print('body:$body');
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url, queryParameters: body);
+      if (response.statusCode == 200) {
+        print(jsonEncode(response.data));
+        PrimaryOrderListModel result =
+            PrimaryOrderListModel.fromJson(response.data);
+        return result.message;
+      }
+    } catch (e) {
+      if (e is DioException) {
+        print(e.response?.data);
+      }
+      throw e;
     }
   }
 }
@@ -304,6 +388,12 @@ List<String> getListItems(data) {
       item.add(DateFormat('dd MMM yyyy').format(data.toDate));
       item.add(data.status);
       item.add(data.totalLeaveDays.toString());
+      break;
+    case PrimaryOrderListData:
+      item.add(data.name);
+      item.add(data.customerName);
+      item.add(data.DateFormat('dd MMM yyyy').format(data.transactionDate));
+      item.add(data.finalAmount);
       break;
   }
   return item;
