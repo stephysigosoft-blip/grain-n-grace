@@ -138,9 +138,6 @@ class CollectionOfPayment extends StatelessWidget {
                       children: [
                         CollectionOfPaymentCash(),
                         CollectionOfPaymentCheque(),
-                        Container(
-                          color: Colors.deepPurple,
-                        )
                       ]),
                 )
               ],

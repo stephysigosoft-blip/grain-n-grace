@@ -53,7 +53,7 @@ dependencies:
   dropdown_search: ^5.0.2
   table_calendar: ^3.0.8
   dotted_line: ^3.1.0
-  groovin_widgets: ^3.1.0
+#  groovin_widgets: any
   fl_chart: ^0.55.2
   pie_chart: ^5.3.2
   get: ^4.6.5
@@ -70,6 +70,7 @@ dependencies:
   flutter_svg: any
   month_picker_dialog: ^2.0.2
   device_info_plus: ^9.0.2
+
 
 dev_dependencies:
   flutter_test:
