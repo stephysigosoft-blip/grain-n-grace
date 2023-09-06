@@ -14,7 +14,7 @@ import 'package:grain_n_grace/Screens/Home/NavigationDrawer/ReportsItem.dart';
 import 'package:grain_n_grace/Screens/Home/NavigationDrawer/SalesOrderItems.dart';
 import 'package:grain_n_grace/Screens/Home/NavigationDrawer/SettingsItems.dart';
 import 'package:grain_n_grace/Screens/Notifications/NotificationsListing.dart';
-import 'package:groovin_widgets/groovin_widgets.dart';
+
 
 import 'package:sizer/sizer.dart';
 
@@ -153,7 +153,7 @@ class _HomeState extends State<Home> {
                       SizedBox(
                         height: 10,
                       ),
-                      GroovinExpansionTile(
+                      ExpansionTile(
                         expandedCrossAxisAlignment: CrossAxisAlignment.start,
                         expandedAlignment: Alignment.topLeft,
                         leading: SvgPicture.asset(
@@ -178,7 +178,7 @@ class _HomeState extends State<Home> {
                           CustomerItems()
                         ],
                       ),
-                      GroovinExpansionTile(
+                      ExpansionTile(
                         leading: SvgPicture.asset(
                           "lib/Assets/Images/SVG/sales.svg",
                           width: 25,
@@ -201,7 +201,7 @@ class _HomeState extends State<Home> {
                           SalesOderItems()
                         ],
                       ),
-                      GroovinExpansionTile(
+                     ExpansionTile(
                         leading: SvgPicture.asset(
                           "lib/Assets/Images/SVG/employee.svg",
                           width: 25,
@@ -224,7 +224,7 @@ class _HomeState extends State<Home> {
                           EmployeeItems()
                         ],
                       ),
-                      GroovinExpansionTile(
+                    ExpansionTile(
                         leading: SvgPicture.asset(
                           "lib/Assets/Images/SVG/payment.svg",
                           width: 25,
@@ -247,7 +247,7 @@ class _HomeState extends State<Home> {
                           PaymentItems()
                         ],
                       ),
-                      GroovinExpansionTile(
+                      ExpansionTile(
                         leading: SvgPicture.asset(
                           "lib/Assets/Images/SVG/expense.svg",
                           width: 25,
@@ -270,7 +270,7 @@ class _HomeState extends State<Home> {
                           ExpenseItem()
                         ],
                       ),
-                      GroovinExpansionTile(
+                      ExpansionTile(
                         leading: SvgPicture.asset(
                           "lib/Assets/Images/SVG/reports.svg",
                           width: 25,
@@ -329,7 +329,7 @@ class _HomeState extends State<Home> {
                       SizedBox(
                         height: 10,
                       ),
-                      GroovinExpansionTile(
+                      ExpansionTile(
                         leading: SvgPicture.asset(
                           "lib/Assets/Images/SVG/chef.svg",
                           width: 25,
@@ -352,7 +352,7 @@ class _HomeState extends State<Home> {
                           ChefItems()
                         ],
                       ),
-                      GroovinExpansionTile(
+                      ExpansionTile(
                         leading: SvgPicture.asset(
                           "lib/Assets/Images/SVG/competitor.svg",
                           width: 25,
@@ -408,7 +408,7 @@ class _HomeState extends State<Home> {
                       SizedBox(
                         height: 10,
                       ),
-                      GroovinExpansionTile(
+                      ExpansionTile(
                         leading: SvgPicture.asset(
                           "lib/Assets/Images/SVG/settings.svg",
                           width: 25,
