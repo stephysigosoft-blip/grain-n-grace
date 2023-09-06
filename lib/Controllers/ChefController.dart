@@ -26,19 +26,25 @@ class ChefController extends GetxController {
   int itemCount = 0;
   int startCount = 0;
   String secondaryCustomer = "";
+  String radioButtonItem = 'Approved';
+  String dates="";
+
+
   List<Customer> customerList = [];
   List<Customer> secondaryCustomerList = [];
   List<ItemData> itemList = [];
   List<Message> viewproductdemofeedbacklist = [];
-
   List<Map<String, dynamic>> demoitems = [];
   List<String>chefs =  <String>[].obs;
+  List<String> distributorList = <String>[].obs;
+  List<Map<String, dynamic>> itemfeedback = [];
 
   File? selectedImage;
+
   TextEditingController feedbackfromdate = TextEditingController();
   TextEditingController feedbacktodate = TextEditingController();
   TextEditingController date = TextEditingController();
-  List<String> distributorList = <String>[].obs;
+  TextEditingController feedback= TextEditingController();
 
 
 
@@ -202,6 +208,7 @@ class ChefController extends GetxController {
     };
     demoitems.add(data);
     selectedImage = null;
+    date.clear();
     itemName == "";
     itemCode == "";
     update();
@@ -213,13 +220,14 @@ class ChefController extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.addProductDemo;
       Dio dio = Dio();
       var body = jsonEncode({
-        "chef_name": "",
+        "chef_name": "${Chefname}",
         "primary_customer": "${distributorName}",
         "demonstrated_date": "${date.text}",
         "end_customer": '${secondaryCustomer}',
         "items": demoitems,
       });
-      print(body);
+      print(Chefname);
+      print(date.text);
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.post(url, data: body);
       print(response.data);
@@ -281,4 +289,57 @@ class ChefController extends GetxController {
     }
     return null;
   }
+
+
+
+  addItem() {
+    Map<String, dynamic> data = {
+      "item": "$itemCode",
+      "item_name": "$itemName",
+      "status": "$radioButtonItem",
+      "feedback":"${feedback.text}",
+    };
+    itemfeedback.add(data);
+    itemName == "";
+    itemCode == "";
+    feedback.clear();
+    update();
+  }
+
+  adddemofeedback() async {
+    try {
+      var token = await getSavedObject("token") ?? "";
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.productdemofeedback;
+      Dio dio = Dio();
+      var body = jsonEncode({
+        "chef_name":Chefname,
+        "demonstrated_date":date.text,
+        "primary_customer": "${distributorName}",
+        "end_customer": '${secondaryCustomer}',
+        "item_feedback": itemfeedback,
+      });
+      print(Chefname);
+      print(body);
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.post(url, data: body);
+     print(response.data);
+     if (response.statusCode == 200) {
+       showToast("product Demo Added Successfully");
+     }
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print(e.response?.data);
+        if (e.response?.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response?.data['exception'] ?? "Error occured");
+        }
+      }
+      print(error.toString());
+      throw Exception(error);
+    } finally {}
+    return null;
+  }
+
 }

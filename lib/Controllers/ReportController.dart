@@ -2,7 +2,9 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:grain_n_grace/Controllers/HelperController.dart';
 import 'package:grain_n_grace/Model/AttendanceModel.dart';
+import 'package:grain_n_grace/Model/CustomerListModel.dart';
 import 'package:grain_n_grace/Model/LeaveReportModel.dart';
 import 'package:intl/intl.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -17,6 +19,7 @@ class ReportController extends GetxController {
   RxBool isLoading = false.obs;
   List<DailySalesData> dailySalesList = <DailySalesData>[].obs;
   List<TodayVisitData> todaysVisitList = <TodayVisitData>[].obs;
+  List<CustomerListData> customerList = <CustomerListData>[].obs;
   List<ChefData> chefsList = <ChefData>[].obs;
 
   String customer = '';
@@ -31,6 +34,7 @@ class ReportController extends GetxController {
   List<String> customerName = <String>[].obs;
   List<String> itemNameList = <String>[].obs;
   List<String> chefNameList = <String>[].obs;
+  List<Customer> customerNameAndId = <Customer>[].obs;
 
   int itemCount = 10;
   int startCount = 0;
@@ -223,6 +227,51 @@ class ReportController extends GetxController {
       update();
     }
     return null;
+  }
+
+  viewCustomerList() async {
+    try {
+      isLoading(true);
+      List<CustomerListData> data = await viewCustomerListAPICall();
+      if (data.isNotEmpty) {
+        customerList.addAll(data);
+        update();
+      }
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print('error on view chef perfomace:${e.response!.data}');
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response!.data['exception']);
+        }
+      }
+      throw Exception(error);
+    } finally {
+      isLoading(false);
+      update();
+    }
+    return null;
+  }
+
+  viewCustomerListAPICall() async {
+    var token = await getSavedObject("token") ?? "";
+    var url = ApiConfigs.BASE_URL + ApiEndPoints.viewCustomerList;
+    Dio dio = Dio();
+    var body = {
+      "fields":
+          '["name","territory","primary_address","customer_name","mobile_no","customer_primary_address","customer_primary_contact","customer_group"]',
+      'filters': '{"name": "$customer"}'
+    };
+    print('body:$body');
+    dio.options.headers["Authorization"] = "$token";
+    var response = await dio.get(url, queryParameters: body);
+    if (response.statusCode == 200) {
+      print('chef peromacr${response.data}');
+      CustomerListModel result = CustomerListModel.fromJson(response.data);
+      return result.data;
+    }
   }
 }
 
