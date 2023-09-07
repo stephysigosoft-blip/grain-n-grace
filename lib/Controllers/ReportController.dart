@@ -16,6 +16,7 @@ import '../Configs/ApiConfigs.dart';
 import '../Model/ChefPerformance.dart';
 import '../Model/DailySalesModel.dart';
 import '../Model/PrimaryOrderListModel.dart';
+import '../Model/SecondaryOrderListModel.dart';
 import '../Model/TodayVisitModel.dart';
 import '../Utils/Utils.dart';
 
@@ -25,6 +26,8 @@ class ReportController extends GetxController {
   List<TodayVisitData> todaysVisitList = <TodayVisitData>[].obs;
   List<CustomerListData> customerList = <CustomerListData>[].obs;
   List<PrimaryOrderListData> primaryOrderList = <PrimaryOrderListData>[].obs;
+  List<SecondaryOrderListData> secondaryOrderList =
+      <SecondaryOrderListData>[].obs;
   List<ChefData> chefsList = <ChefData>[].obs;
 
   String customer = '';
@@ -213,7 +216,7 @@ class ReportController extends GetxController {
     Dio dio = Dio();
     var body = {
       "filters":
-          '{"from_date":"2023-02-10","to_date":"2023-09-10","chef_name":"$chefName","feedback":"$feedback"}'
+          '{"from_date":"$fromDate","to_date":"$toData","chef_name":"$chefName","feedback":"$feedback"}'
     };
     // var body = {
     //   "filters":
@@ -339,7 +342,7 @@ class ReportController extends GetxController {
       Dio dio = Dio();
       var body = {
         'filters':
-            '{"month":"${record.month}","year":"${record.year}","customer_name":"$customer","limit":"15","start":"0"}'
+            '{"month":"${record.month}","year":"${record.year}","customer_name":"$customer","limit":"$itemCount","start":"$startCount"}'
       };
       print('body:$body');
       dio.options.headers["Authorization"] = "$token";
@@ -348,6 +351,60 @@ class ReportController extends GetxController {
         print(jsonEncode(response.data));
         PrimaryOrderListModel result =
             PrimaryOrderListModel.fromJson(response.data);
+        return result.message;
+      }
+    } catch (e) {
+      if (e is DioException) {
+        print(e.response?.data);
+      }
+      throw e;
+    }
+  }
+
+  viewSecondaryList() async {
+    try {
+      isLoading(true);
+      update();
+      List<SecondaryOrderListData> data = await viewSecondaryOrderListAPICall();
+      if (data.isNotEmpty) {
+        secondaryOrderList.clear();
+        secondaryOrderList.addAll(data);
+        update();
+      }
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print('error on view secondary order:${e.response!.data}');
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response!.data['exception']);
+        }
+      }
+      throw Exception(error);
+    } finally {
+      isLoading(false);
+      update();
+    }
+    return null;
+  }
+
+  viewSecondaryOrderListAPICall() async {
+    try {
+      var token = await getSavedObject("token") ?? "";
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.secondaryOrderList;
+      Dio dio = Dio();
+      var body = {
+        'filters':
+            '{"month":"${record.month}","year":"${record.year}","customer_name": "$customer","item_name":"$itemName","limit":"$itemCount","start":"$startCount"}'
+      };
+      print('body:$body');
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url, queryParameters: body);
+      if (response.statusCode == 200) {
+        print(jsonEncode(response.data));
+        SecondaryOrderListModel result =
+            SecondaryOrderListModel.fromJson(response.data);
         return result.message;
       }
     } catch (e) {
