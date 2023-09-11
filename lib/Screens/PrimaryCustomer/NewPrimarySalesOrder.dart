@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/HelperController.dart';
 import 'package:grain_n_grace/Model/PriceListModel.dart';
+import 'package:grain_n_grace/Model/TaxTemplateModel.dart';
 import 'package:grain_n_grace/Screens/Widgets/GradientButton.dart';
+import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Controllers/SalesOrderController.dart';
@@ -21,13 +23,12 @@ class NewPrimarySalesOrder extends StatefulWidget {
 }
 
 class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
-  final formKey = GlobalKey<FormState>();
-  final itemForm = GlobalKey<FormState>();
-
   Customer? customer;
-
-  ItemData? itemName;
+  final formKey = GlobalKey<FormState>();
   ItemData? itemCode;
+  final itemForm = GlobalKey<FormState>();
+  ItemData? itemName;
+  TaxTemplate? tax;
 
   @override
   Widget build(BuildContext context) {
@@ -81,6 +82,8 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
               await Get.put(HelperContrller()).itemNameAndCode().then((value) {
                 state.controller?.itemCodeType.addAll(value);
               });
+              state.controller?.dateController.text =
+                  DateFormat('dd MMM yyyy').format(DateTime.now());
               state.controller?.update();
             },
             builder: (controller) {
@@ -175,76 +178,6 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                   const EdgeInsets.symmetric(horizontal: 15),
                               child: Column(
                                 children: [
-                                  // SizedBox(
-                                  //   height: 65,
-                                  //   child: DropdownSearch<String>(
-                                  //     popupProps: const PopupProps.menu(
-                                  //       showSelectedItems: true,
-                                  //       showSearchBox: true,
-                                  //     ),
-                                  //     items: controller.customerNameList,
-                                  //     dropdownDecoratorProps: DropDownDecoratorProps(
-                                  //       dropdownSearchDecoration: InputDecoration(
-                                  //           fillColor: Colors.white,
-                                  //           filled: true,
-                                  //           border: OutlineInputBorder(
-                                  //               borderRadius: const BorderRadius.all(
-                                  //                   Radius.circular(80)),
-                                  //               borderSide: BorderSide(
-                                  //                   color: Colors.grey.shade300)),
-                                  //           focusedBorder: OutlineInputBorder(
-                                  //               borderRadius: const BorderRadius.all(
-                                  //                   Radius.circular(80)),
-                                  //               borderSide: BorderSide(
-                                  //                   color: Colors.grey.shade300)),
-                                  //           errorBorder: OutlineInputBorder(
-                                  //               borderRadius: const BorderRadius.all(
-                                  //                   Radius.circular(80)),
-                                  //               borderSide: BorderSide(
-                                  //                   color: Colors.grey.shade300)),
-                                  //           focusedErrorBorder: OutlineInputBorder(
-                                  //               borderRadius: const BorderRadius.all(
-                                  //                   Radius.circular(80)),
-                                  //               borderSide: BorderSide(
-                                  //                   color: Colors.grey.shade300)),
-                                  //           enabledBorder:
-                                  //               OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
-                                  //           hintText: Strings.distributor_name,
-                                  //           label: RichText(
-                                  //               text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.distributor_name, children: [
-                                  //             TextSpan(
-                                  //                 text: '*',
-                                  //                 style: const TextStyle(
-                                  //                     color: Colors.red)),
-                                  //           ])),
-                                  //           floatingLabelBehavior: FloatingLabelBehavior.never,
-                                  //           hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
-                                  //           contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
-                                  //     ),
-                                  //     autoValidateMode:
-                                  //         AutovalidateMode.onUserInteraction,
-                                  //     validator: (value) {
-                                  //       if (value == null) {
-                                  //         return "Enter distributor name";
-                                  //       }
-                                  //       return null;
-                                  //     },
-                                  //     dropdownButtonProps: DropdownButtonProps(
-                                  //       icon: Image.asset(
-                                  //         'lib/Assets/Images/upanddownarrow.png',
-                                  //         height: 14,
-                                  //         width: 14,
-                                  //         color: Colors.grey.shade900,
-                                  //       ),
-                                  //     ),
-                                  //     onChanged: (value) {
-                                  //       controller.distributorName = value!;
-                                  //     },
-                                  //     selectedItem: controller.distributorName.isEmpty
-                                  //         ? null
-                                  //         : controller.distributorName,
-                                  //   ),
-                                  // ),
                                   DropdownSearch<Customer>(
                                     popupProps: PopupProps.menu(
                                       showSelectedItems: false,
@@ -316,7 +249,6 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                     selectedItem: customer,
                                   ),
                                   SizedBox(height: 10),
-
                                   Form(
                                     key: itemForm,
                                     child: Column(
@@ -549,15 +481,19 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                           padding: EdgeInsets.zero,
                                           controller: controller.rateController,
                                           label: Strings.rate,
-                                          textInputType: TextInputType.number,  onChanged: (value){
-                                       controller.basicAmountController
-                                      .text = (double.parse(
-                                              controller.quantityController.text) *
-                                          double.parse(
-                                              value == null ? "1" : value))
-                                      .toString();
-                                  setState(() {});
-                                },
+                                          textInputType: TextInputType.number,
+                                          onChanged: (value) {
+                                            controller.basicAmountController
+                                                .text = (double.parse(controller
+                                                        .quantityController
+                                                        .text) *
+                                                    double.parse(value == null
+                                                        ? "1"
+                                                        : value))
+                                                .toString();
+                                            setState(() {});
+                                            return null;
+                                          },
                                           validator: (value) {
                                             if (value!.isEmpty) {
                                               return "Enter the rate";
@@ -614,22 +550,66 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                 ],
                               ),
                             ),
-                            SizedBox(height: 5),
-                            CustomTextField(
-                              controller: controller.taxController,
-                              label: Strings.tax,
-                              readOnly:
-                                  controller.orderitems.isEmpty ? true : false,
-                              fillColor: controller.orderitems.isEmpty
-                                  ? Color.fromARGB(255, 200, 200, 200)
-                                  : Colors.white,
-                              textInputType: TextInputType.number,
-                              validator: (value) {
-                                if (value!.isEmpty) {
-                                  return "Enter the tax";
-                                }
-                                return null;
-                              },
+
+                            SizedBox(height: 10),
+                            Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 15),
+                              child: DropdownSearch<TaxTemplate>(
+                                  popupProps: const PopupProps.menu(
+                                    showSelectedItems: false,
+                                    searchDelay: Duration(microseconds: 500),
+                                    showSearchBox: true,
+                                  ),
+                                  itemAsString: (item) => item.itemTaxTemplate,
+                                  items: controller.taxTemplateList,
+                                  dropdownDecoratorProps:
+                                      DropDownDecoratorProps(
+                                    dropdownSearchDecoration: InputDecoration(
+                                        fillColor: Colors.white,
+                                        filled: true,
+                                        border: OutlineInputBorder(
+                                            borderRadius: const BorderRadius.all(
+                                                Radius.circular(80)),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade300)),
+                                        focusedBorder: OutlineInputBorder(
+                                            borderRadius: const BorderRadius.all(
+                                                Radius.circular(80)),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade300)),
+                                        errorBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                const BorderRadius.all(
+                                                    Radius.circular(80)),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade300)),
+                                        focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                        enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                        hintText: Strings.tax,
+                                        label: RichText(text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.tax, children: [])),
+                                        contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
+                                  ),
+                                  validator: (value) {
+                                    if (value == null) {
+                                      return "Enter the ${Strings.tax}";
+                                    }
+                                    return null;
+                                  },
+                                  dropdownButtonProps: DropdownButtonProps(
+                                    icon: Image.asset(
+                                      'lib/Assets/Images/upanddownarrow.png',
+                                      height: 14,
+                                      width: 14,
+                                      color: Colors.grey.shade900,
+                                    ),
+                                  ),
+                                  onChanged: (TaxTemplate? value) async {
+                                    controller.tax = value!.itemTaxTemplate;
+                                    tax = value;
+                                    setState(() {});
+                                  },
+                                  selectedItem: tax),
                             ),
                             SizedBox(height: 5),
                             CustomTextField(
@@ -658,12 +638,6 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                   ? Color.fromARGB(255, 200, 200, 200)
                                   : Colors.white,
                               textInputType: TextInputType.number,
-                              validator: (value) {
-                                if (value!.isEmpty) {
-                                  return "Enter the scheme";
-                                }
-                                return null;
-                              },
                             ),
                             const SizedBox(
                               height: 10,

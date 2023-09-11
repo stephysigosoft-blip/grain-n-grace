@@ -151,7 +151,6 @@ class HelperContrller extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url,
           queryParameters: {"fields": '["name"]', "limit_page_length": "500"});
-      print(response.data);
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
         customerList.clear();
@@ -256,7 +255,6 @@ class HelperContrller extends GetxController {
         "fields": '["item_code","item_name","stock_uom"]',
         "limit_page_length": "10000"
       });
-      print(url);
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
         items.clear();
@@ -353,7 +351,6 @@ class HelperContrller extends GetxController {
       var body = {"filters": '{"customer": "${customerId}"}'};
       var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
-        print(jsonEncode(response.data));
         PriceListModel result = PriceListModel.fromJson(response.data);
         result.message.forEach((element) {
           if (element.itemCode == itemCode) {
