@@ -14,12 +14,13 @@ import '../Configs/ApiConfigs.dart';
 import '../Model/DailyConsolidationModel.dart';
 import '../Model/LiveStocksModel.dart';
 import '../Model/SecondarySalesOrderModel.dart';
+import '../Model/TaxTemplateModel.dart';
 import '../Model/ViewStockReturnModel.dart';
 import '../Utils/Utils.dart';
 
 class SalesOrderController extends GetxController {
   String? selectedCountryCode;
-  String selectedDate = '';
+  String selectedDate = DateFormat('yyyy-MM-dd').format(DateTime.now());
   String orderStatus = "";
   TextEditingController dateController = TextEditingController();
   TextEditingController itemNameController = TextEditingController();
@@ -64,10 +65,17 @@ class SalesOrderController extends GetxController {
   int i = 0;
   int itemCount = 10;
   int startCount = 0;
+  String tax = "";
   var loadMore = false.obs;
-
+  List<TaxTemplate> taxTemplateList = [];
   List<ItemData> itemNameType = [];
   List<ItemData> itemCodeType = [];
+
+  @override
+  void onInit() {
+    getTaxAndItems();
+    super.onInit();
+  }
 
   @override
   void dispose() {
@@ -116,7 +124,43 @@ class SalesOrderController extends GetxController {
     quantityController.clear();
     rateController.clear();
     basicAmountController.clear();
+    print(orderitems);
     update();
+  }
+
+  getTaxAndItems() async {
+    try {
+      var token = await getSavedObject("token");
+      print(token);
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.taxTemplate;
+      Dio dio = Dio();
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url, queryParameters: {
+        'filters': '{"limit":"50","start":"0"}',
+        "limit_page_length": "5000"
+      });
+      if (response.statusCode == 200) {
+        TaxTemplateModel result = TaxTemplateModel.fromJson(response.data);
+        result.message.map((e) => taxTemplateList.add(e)).toList();
+      }
+    } catch (error) {
+      if (error is DioException) {
+        print(error.response?.data);
+      }
+      // showErrorMessage(error);
+      rethrow;
+    }
+  }
+
+  TaxTemplate? getTaxTemplateFromItemName(String item) {
+    for (var element in taxTemplateList) {
+      if (element.item == item) {
+        print(element.itemTaxTemplate);
+        TaxTemplate tax = element;
+        return tax;
+      }
+    }
+    return null;
   }
 
   createSaleOrderAPI() async {
@@ -143,7 +187,7 @@ class SalesOrderController extends GetxController {
         "secondary_sales_order":
             "0", //primary order creation value will be 0 and on secodary order careatin value will be 1
         "items": orderitems,
-        "total_taxes_and_charges": "${taxController.text.trim()}",
+        "total_taxes_and_charges": "$tax",
         "grand_total": "${finalAmountController.text.trim()}"
       });
       print(body);
@@ -378,7 +422,7 @@ class SalesOrderController extends GetxController {
         "secondary_sales_order":
             "0", //primary order creation value will be 0 and on secodary order careatin value will be 1
         "items": orderitems,
-        "total_taxes_and_charges": "${taxController.text.trim()}",
+        "total_taxes_and_charges": "${tax}",
         "base_grand_total": "${finalAmountController.text.trim()}"
       });
       print(body);
