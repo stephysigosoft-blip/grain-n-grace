@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:dio/dio.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 
@@ -253,7 +251,7 @@ class HelperContrller extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
         "fields": '["item_code","item_name","stock_uom"]',
-        "limit_page_length": "10000"
+        "limit_page_length": "50000"
       });
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {

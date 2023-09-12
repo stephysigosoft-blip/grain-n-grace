@@ -152,15 +152,30 @@ class SalesOrderController extends GetxController {
     }
   }
 
-  TaxTemplate? getTaxTemplateFromItemName(String item) {
+  double? getTaxTemplateFromItemName(String item) {
+    //taxrate = tax/100
+    //final amount = amount + (amount * taxrate)
+    double tax = 0;
     for (var element in taxTemplateList) {
       if (element.item == item) {
-        print(element.itemTaxTemplate);
-        TaxTemplate tax = element;
-        return tax;
+        element.tax.forEach((element) {
+          // tax = double.parse(element.taxRate) + tax;
+          tax = element.taxRate + tax;
+        });
+        double itemTotal = getTotalFromItem();
+        print('total amount ${itemTotal + (itemTotal * tax)}');
+        return itemTotal + (itemTotal * tax);
       }
     }
-    return null;
+    return 0;
+  }
+
+  double getTotalFromItem() {
+    double total = 0;
+    orderitems.forEach((element) {
+      total = 0 + double.parse(element['amount']);
+    });
+    return total;
   }
 
   createSaleOrderAPI() async {
@@ -205,8 +220,8 @@ class SalesOrderController extends GetxController {
         Get.back();
       }
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print(e.response?.data);
         if (e.response?.statusCode == 404) {
           showToast("Error 404");
@@ -237,8 +252,8 @@ class SalesOrderController extends GetxController {
       }
       print('array length:${salesData.length}');
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print('error on view salesorder:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
@@ -262,8 +277,8 @@ class SalesOrderController extends GetxController {
         update();
       }
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print('error on livestock:${e.response!.data}');
         if (e.response?.statusCode == 404) {
           showToast("Error 404");
@@ -295,8 +310,8 @@ class SalesOrderController extends GetxController {
         return result.message;
       }
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print('error on view salesorder:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");

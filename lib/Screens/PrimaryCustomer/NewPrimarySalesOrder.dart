@@ -320,7 +320,10 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                 itemName?.itemCode;
                                             controller.itemName =
                                                 itemName?.itemName;
-
+                                            var tax = controller
+                                                .getTaxTemplateFromItemName(
+                                                    controller.itemCode!);
+                                            print('tax $tax');
                                             print('${value!.itemName}');
                                             print('${value.itemCode}');
                                             PriceItem data = await Get.find<
