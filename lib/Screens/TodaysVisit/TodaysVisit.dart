@@ -91,6 +91,8 @@ class _TodaysVisitState extends State<TodaysVisit> {
                     .then((value) => state
                         .controller?.secondaryCustomerIdAndName
                         .addAll(value));
+                state.controller?.dateController.text =
+                    DateFormat('dd MMM yyyy').format(DateTime.now());
                 state.controller?.update();
               },
               builder: (controller) {
@@ -116,7 +118,7 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                   margin: EdgeInsets.symmetric(horizontal: 15),
                                   width: MediaQuery.of(context).size.width,
                                   decoration: BoxDecoration(
-                                      color: Color(0xffD9D9D9),
+                                      color: Colors.white,
                                       borderRadius: BorderRadius.circular(100),
                                       border: Border.all(
                                         color: Colors.grey.shade400,
@@ -124,9 +126,16 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                   child: Padding(
                                     padding: const EdgeInsets.only(left: 20),
                                     child: TextFormField(
-                                      readOnly: true,
-                                      initialValue: DateFormat('dd MMM yyyy')
-                                          .format(DateTime.now()),
+                                      validator: (value) {
+                                        if (value!.isEmpty) {
+                                          return "Enter the Date";
+                                        }
+                                        return null;
+                                      },
+                                      onTap: () {
+                                        controller.selectDatePicker(context);
+                                      },
+                                      controller: controller.dateController,
                                       decoration: InputDecoration(
                                           border: InputBorder.none,
                                           hintText: "Today’s Date",

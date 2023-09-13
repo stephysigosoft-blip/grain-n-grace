@@ -11,12 +11,14 @@ import 'HelperController.dart';
 
 class EmployeeController extends GetxController {
   RxBool isLoading = false.obs;
+  String selectedDate = DateFormat('yyyy-MM-dd').format(DateTime.now());
   List<Map<String, dynamic>> todayVisitData = [];
 
   RxBool single = true.obs;
   RxBool joint = false.obs;
   TextEditingController startTimeController = TextEditingController();
   TextEditingController endTimeController = TextEditingController();
+  TextEditingController dateController = TextEditingController();
   TextEditingController toWhomController = TextEditingController();
   String route = "";
   String primaryCustomer = "";
@@ -48,6 +50,20 @@ class EmployeeController extends GetxController {
     update();
   }
 
+  Future<void> selectDatePicker(BuildContext context) async {
+    DateTime? date = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2100),
+    );
+    if (date != null) {
+      //2023-03-06
+      selectedDate = DateFormat('yyyy-MM-dd').format(date);
+      dateController.text = DateFormat('dd MMM yyyy').format(date);
+    }
+  }
+
   createTodayVisit() async {
     try {
       isLoading(true);
@@ -55,7 +71,7 @@ class EmployeeController extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.createTodayVisit;
       Dio dio = Dio();
       Map body = {
-        "date": "${DateFormat('yyyy-MM-dd').format(DateTime.now())}",
+        "date": "$selectedDate",
         "route": "$route",
         "single": single.value ? 1 : "0",
         "joint": joint.value ? 1 : "0",

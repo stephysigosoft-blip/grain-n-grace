@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Controllers/SalesOrderController.dart';
-import 'package:grain_n_grace/Model/TaxTemplateModel.dart';
 import 'package:grain_n_grace/Screens/Widgets/GradientButton.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:intl/intl.dart';
@@ -13,6 +12,7 @@ import 'package:sizer/sizer.dart';
 
 import '../../Controllers/HelperController.dart';
 import '../../Model/PriceListModel.dart';
+import '../../Model/TaxTemplateModel.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
@@ -33,7 +33,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
   ItemData? itemName;
   Customer? secondarycustomers;
   String? selectedCountryCode;
-  TaxTemplate? tax;
+  TaxTemplateData? tax;
 
   @override
   Widget build(BuildContext context) {
@@ -540,13 +540,13 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                         SizedBox(height: 15),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 15),
-                          child: DropdownSearch<TaxTemplate>(
+                          child: DropdownSearch<TaxTemplateData>(
                               popupProps: const PopupProps.menu(
                                 showSelectedItems: false,
                                 searchDelay: Duration(microseconds: 500),
                                 showSearchBox: true,
                               ),
-                              itemAsString: (item) => item.itemTaxTemplate,
+                              itemAsString: (item) => item.taxTemplate,
                               items: controller.taxTemplateList,
                               dropdownDecoratorProps: DropDownDecoratorProps(
                                 dropdownSearchDecoration: InputDecoration(
@@ -589,8 +589,8 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                   color: Colors.grey.shade900,
                                 ),
                               ),
-                              onChanged: (TaxTemplate? value) async {
-                                controller.tax = value!.itemTaxTemplate;
+                              onChanged: (TaxTemplateData? value) async {
+                                controller.tax = value!.taxTemplate;
                                 tax = value;
                                 setState(() {});
                               },

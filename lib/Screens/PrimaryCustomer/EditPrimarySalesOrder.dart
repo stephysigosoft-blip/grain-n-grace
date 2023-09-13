@@ -34,7 +34,7 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
   ItemData? itemCode;
   final itemForm = GlobalKey<FormState>();
   ItemData? itemName;
-  TaxTemplate? tax;
+  TaxTemplateData? tax;
 
   @override
   void initState() {
@@ -351,6 +351,9 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                               itemName?.itemName;
                                           print('${value!.itemName}');
                                           print('${value.itemCode}');
+                                          // tax = controller
+                                          // .getTaxTemplateFromItemName(
+                                          // controller.itemCode!);
                                           PriceItem data =
                                               await Get.find<HelperContrller>()
                                                   .priceList(
@@ -446,6 +449,9 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                             print('${value!.itemName}');
                                             controller.itemCode =
                                                 itemCode?.itemCode;
+                                            // tax = controller
+                                            //     .getTaxTemplateFromItemName(
+                                            //         controller.itemCode!);
                                             PriceItem data = await Get.find<
                                                     HelperContrller>()
                                                 .priceList(
@@ -575,13 +581,13 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                           SizedBox(height: 5),
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 15),
-                            child: DropdownSearch<TaxTemplate>(
+                            child: DropdownSearch<TaxTemplateData>(
                                 popupProps: const PopupProps.menu(
                                   showSelectedItems: false,
                                   searchDelay: Duration(microseconds: 500),
                                   showSearchBox: true,
                                 ),
-                                itemAsString: (item) => item.itemTaxTemplate,
+                                itemAsString: (item) => item.taxTemplate,
                                 items: controller.taxTemplateList,
                                 dropdownDecoratorProps: DropDownDecoratorProps(
                                   dropdownSearchDecoration: InputDecoration(
@@ -624,8 +630,22 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                     color: Colors.grey.shade900,
                                   ),
                                 ),
-                                onChanged: (TaxTemplate? value) async {
-                                  controller.tax = value!.itemTaxTemplate;
+                                onChanged: (TaxTemplateData? value) async {
+                                  controller.tax = value!.taxTemplate;
+                                  double totalTax = 0;
+                                  value.items.forEach((element) {
+                                    // tax = double.parse(element.taxRate) + tax;
+                                    totalTax = element.taxRate + totalTax;
+                                  });
+                                  double amountTotal =
+                                      controller.getTotalFromItem();
+
+                                  print('total tax amount:$totalTax');
+                                  print('total basic amount:$amountTotal');
+                                  controller.finalAmountController.text =
+                                      (amountTotal +
+                                              ((amountTotal / 100) * totalTax))
+                                          .toStringAsFixed(2);
                                   tax = value;
                                   setState(() {});
                                 },
