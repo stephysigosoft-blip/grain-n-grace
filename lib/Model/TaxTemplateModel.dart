@@ -11,7 +11,7 @@ String taxTemplateModelToJson(TaxTemplateModel data) =>
     json.encode(data.toJson());
 
 class TaxTemplateModel {
-  List<TaxTemplate> message;
+  List<TaxTemplateData> message;
 
   TaxTemplateModel({
     required this.message,
@@ -19,8 +19,8 @@ class TaxTemplateModel {
 
   factory TaxTemplateModel.fromJson(Map<String, dynamic> json) =>
       TaxTemplateModel(
-        message: List<TaxTemplate>.from(
-            json["message"].map((x) => TaxTemplate.fromJson(x))),
+        message: List<TaxTemplateData>.from(
+            json["message"].map((x) => TaxTemplateData.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -28,50 +28,48 @@ class TaxTemplateModel {
       };
 }
 
-class TaxTemplate {
-  String title;
-  List<Tax> tax;
-  String itemTaxTemplate;
-  String item;
+class TaxTemplateData {
+  String taxTemplate;
+  List<TaxItem> items;
 
-  TaxTemplate({
-    required this.title,
-    required this.tax,
-    required this.itemTaxTemplate,
-    required this.item,
+  TaxTemplateData({
+    required this.taxTemplate,
+    required this.items,
   });
 
-  factory TaxTemplate.fromJson(Map<String, dynamic> json) => TaxTemplate(
-        title: json["title"],
-        tax: List<Tax>.from(json["tax"].map((x) => Tax.fromJson(x))),
-        itemTaxTemplate: json["item_tax_template"],
-        item: json["item"],
+  factory TaxTemplateData.fromJson(Map<String, dynamic> json) =>
+      TaxTemplateData(
+        taxTemplate: json["tax_template"],
+        items:
+            List<TaxItem>.from(json["items"].map((x) => TaxItem.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
-        "title": title,
-        "tax": List<dynamic>.from(tax.map((x) => x.toJson())),
-        "item_tax_template": itemTaxTemplate,
-        "item": item,
+        "tax_template": taxTemplate,
+        "items": List<dynamic>.from(items.map((x) => x.toJson())),
       };
 }
 
-class Tax {
+class TaxItem {
   String taxType;
   double taxRate;
+  String itemCode;
 
-  Tax({
+  TaxItem({
     required this.taxType,
     required this.taxRate,
+    required this.itemCode,
   });
 
-  factory Tax.fromJson(Map<String, dynamic> json) => Tax(
+  factory TaxItem.fromJson(Map<String, dynamic> json) => TaxItem(
         taxType: json["tax_type"],
         taxRate: json["tax_rate"]?.toDouble(),
+        itemCode: json["item_code"] ?? "",
       );
 
   Map<String, dynamic> toJson() => {
         "tax_type": taxType,
         "tax_rate": taxRate,
+        "item_code": itemCode,
       };
 }

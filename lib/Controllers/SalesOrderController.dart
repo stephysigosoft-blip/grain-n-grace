@@ -67,7 +67,7 @@ class SalesOrderController extends GetxController {
   int startCount = 0;
   String tax = "";
   var loadMore = false.obs;
-  List<TaxTemplate> taxTemplateList = [];
+  List<TaxTemplateData> taxTemplateList = [];
   List<ItemData> itemNameType = [];
   List<ItemData> itemCodeType = [];
 
@@ -136,10 +136,10 @@ class SalesOrderController extends GetxController {
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
-        'filters': '{"limit":"50","start":"0"}',
-        "limit_page_length": "5000"
+        'filters': '{"limit":"50000","start":"0"}',
       });
       if (response.statusCode == 200) {
+        print(jsonEncode(response.data));
         TaxTemplateModel result = TaxTemplateModel.fromJson(response.data);
         result.message.map((e) => taxTemplateList.add(e)).toList();
       }
@@ -152,28 +152,31 @@ class SalesOrderController extends GetxController {
     }
   }
 
-  double? getTaxTemplateFromItemName(String item) {
+  TaxTemplateData? getTaxTemplateFromItemName(String item) {
     //taxrate = tax/100
     //final amount = amount + (amount * taxrate)
     double tax = 0;
     for (var element in taxTemplateList) {
-      if (element.item == item) {
-        element.tax.forEach((element) {
+      if (element.items.first.itemCode == item) {
+        element.items.forEach((element) {
           // tax = double.parse(element.taxRate) + tax;
           tax = element.taxRate + tax;
         });
+        print('total tax :$tax');
         double itemTotal = getTotalFromItem();
-        print('total amount ${itemTotal + (itemTotal * tax)}');
-        return itemTotal + (itemTotal * tax);
+        print('total amount ${itemTotal + ((itemTotal / 100) * tax)}');
+        finalAmountController.text =
+            (itemTotal + ((itemTotal / 100) * tax)).toStringAsFixed(2);
+        return element;
       }
     }
-    return 0;
+    return null;
   }
 
   double getTotalFromItem() {
     double total = 0;
     orderitems.forEach((element) {
-      total = 0 + double.parse(element['amount']);
+      total = total + double.parse(element['amount']);
     });
     return total;
   }

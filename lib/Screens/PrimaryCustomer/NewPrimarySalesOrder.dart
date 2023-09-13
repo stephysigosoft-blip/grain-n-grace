@@ -28,7 +28,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
   ItemData? itemCode;
   final itemForm = GlobalKey<FormState>();
   ItemData? itemName;
-  TaxTemplate? tax;
+  TaxTemplateData? tax;
 
   @override
   Widget build(BuildContext context) {
@@ -320,9 +320,9 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                 itemName?.itemCode;
                                             controller.itemName =
                                                 itemName?.itemName;
-                                            var tax = controller
-                                                .getTaxTemplateFromItemName(
-                                                    controller.itemCode!);
+                                            // tax = controller
+                                            //     .getTaxTemplateFromItemName(
+                                            // controller.itemCode!);
                                             print('tax $tax');
                                             print('${value!.itemName}');
                                             print('${value.itemCode}');
@@ -424,6 +424,9 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                               print('${value!.itemName}');
                                               controller.itemCode =
                                                   itemCode?.itemCode;
+                                              // tax = controller
+                                              //     .getTaxTemplateFromItemName(
+                                              //         controller.itemCode!);
                                               PriceItem data = await Get.find<
                                                       HelperContrller>()
                                                   .priceList(
@@ -558,13 +561,13 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                             Padding(
                               padding:
                                   const EdgeInsets.symmetric(horizontal: 15),
-                              child: DropdownSearch<TaxTemplate>(
+                              child: DropdownSearch<TaxTemplateData>(
                                   popupProps: const PopupProps.menu(
                                     showSelectedItems: false,
                                     searchDelay: Duration(microseconds: 500),
                                     showSearchBox: true,
                                   ),
-                                  itemAsString: (item) => item.itemTaxTemplate,
+                                  itemAsString: (item) => item.taxTemplate,
                                   items: controller.taxTemplateList,
                                   dropdownDecoratorProps:
                                       DropDownDecoratorProps(
@@ -607,8 +610,22 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                       color: Colors.grey.shade900,
                                     ),
                                   ),
-                                  onChanged: (TaxTemplate? value) async {
-                                    controller.tax = value!.itemTaxTemplate;
+                                  onChanged: (TaxTemplateData? value) async {
+                                    controller.tax = value!.taxTemplate;
+                                    double totalTax = 0;
+                                    value.items.forEach((element) {
+                                      // tax = double.parse(element.taxRate) + tax;
+                                      totalTax = element.taxRate + totalTax;
+                                    });
+                                    double amountTotal =
+                                        controller.getTotalFromItem();
+
+                                    print('total tax amount:$totalTax');
+                                    print('total basic amount:$amountTotal');
+                                    controller.finalAmountController
+                                        .text = (amountTotal +
+                                            ((amountTotal / 100) * totalTax))
+                                        .toStringAsFixed(2);
                                     tax = value;
                                     setState(() {});
                                   },
@@ -618,11 +635,11 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                             CustomTextField(
                               controller: controller.finalAmountController,
                               label: Strings.final_amount,
-                              readOnly:
-                                  controller.orderitems.isEmpty ? true : false,
-                              fillColor: controller.orderitems.isEmpty
-                                  ? Color.fromARGB(255, 200, 200, 200)
-                                  : Colors.white,
+                              // readOnly:
+                              //     controller.orderitems.isEmpty ? true : false,
+                              // fillColor: controller.orderitems.isEmpty
+                              //     ? Color.fromARGB(255, 200, 200, 200)
+                              //     : Colors.white,
                               textInputType: TextInputType.number,
                               validator: (value) {
                                 if (value!.isEmpty) {
@@ -635,11 +652,11 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                             CustomTextField(
                               controller: controller.schemeController,
                               label: Strings.scheme,
-                              readOnly:
-                                  controller.orderitems.isEmpty ? true : false,
-                              fillColor: controller.orderitems.isEmpty
-                                  ? Color.fromARGB(255, 200, 200, 200)
-                                  : Colors.white,
+                              // readOnly:
+                              //     controller.orderitems.isEmpty ? true : false,
+                              // fillColor: controller.orderitems.isEmpty
+                              //     ? Color.fromARGB(255, 200, 200, 200)
+                              //     : Colors.white,
                               textInputType: TextInputType.number,
                             ),
                             const SizedBox(
@@ -693,10 +710,6 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                   ),
                                   Expanded(
                                       child: GradientButton(
-                                          isButtonDisable:
-                                              controller.orderitems.isEmpty
-                                                  ? true
-                                                  : false,
                                           onPressed: () {
                                             if (formKey.currentState!
                                                 .validate()) {
@@ -713,10 +726,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                               BorderRadius.circular(20),
                                           child: Text(Strings.submit,
                                               style: TextStyle(
-                                                  color: controller
-                                                          .orderitems.isNotEmpty
-                                                      ? Colors.white
-                                                      : Colors.black,
+                                                  color: Colors.white,
                                                   fontSize: 14,
                                                   fontFamily: 'Poppins-Regular',
                                                   fontWeight:
