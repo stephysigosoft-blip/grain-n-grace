@@ -185,6 +185,7 @@ class ReportController extends GetxController {
     dio.options.headers["Authorization"] = "$token";
     var response = await dio.get(url, queryParameters: body);
     if (response.statusCode == 200) {
+      print(jsonEncode(response.data));
       TodaysVisitModel data = TodaysVisitModel.fromJson(response.data);
       return data.message;
     }

@@ -444,7 +444,7 @@ class _TodaysVisitView extends State<TodaysVisitView> {
                                                                         flex: 1,
                                                                         child: Text(
                                                                             todayVisit
-                                                                                .customer,
+                                                                                .customer!,
                                                                             textAlign: TextAlign
                                                                                 .start,
                                                                             style: TextStyle(
@@ -502,7 +502,7 @@ class _TodaysVisitView extends State<TodaysVisitView> {
                                                                         flex: 1,
                                                                         child: Text(
                                                                             todayVisit
-                                                                                .endcustomer,
+                                                                                .endcustomer!,
                                                                             textAlign: TextAlign
                                                                                 .start,
                                                                             style: TextStyle(
@@ -558,15 +558,11 @@ class _TodaysVisitView extends State<TodaysVisitView> {
                                                                       Expanded(
                                                                         flex: 1,
                                                                         child: Text(
-                                                                            DateFormat('hh:mm a').format(todayVisit
-                                                                                .starttime),
-                                                                            textAlign: TextAlign
-                                                                                .start,
-                                                                            style: TextStyle(
-                                                                                color: Colors.black,
-                                                                                fontSize: 13,
-                                                                                fontWeight: FontWeight.bold,
-                                                                                fontFamily: "Poppins-Regular")),
+                                                                            todayVisit.starttime == null
+                                                                                ? "Not provided"
+                                                                                : DateFormat('hh:mm a').format(todayVisit.starttime!),
+                                                                            textAlign: TextAlign.start,
+                                                                            style: TextStyle(color: Colors.black, fontSize: 13, fontWeight: FontWeight.bold, fontFamily: "Poppins-Regular")),
                                                                       ),
                                                                     ],
                                                                   ),
@@ -615,15 +611,11 @@ class _TodaysVisitView extends State<TodaysVisitView> {
                                                                       Expanded(
                                                                         flex: 1,
                                                                         child: Text(
-                                                                            DateFormat('hh:mm a').format(todayVisit
-                                                                                .endtime),
-                                                                            textAlign: TextAlign
-                                                                                .start,
-                                                                            style: TextStyle(
-                                                                                color: Colors.black,
-                                                                                fontSize: 13,
-                                                                                fontWeight: FontWeight.bold,
-                                                                                fontFamily: "Poppins-Regular")),
+                                                                            todayVisit.endtime == null
+                                                                                ? "Not provided"
+                                                                                : DateFormat('hh:mm a').format(todayVisit.endtime!),
+                                                                            textAlign: TextAlign.start,
+                                                                            style: TextStyle(color: Colors.black, fontSize: 13, fontWeight: FontWeight.bold, fontFamily: "Poppins-Regular")),
                                                                       ),
                                                                     ],
                                                                   ),
