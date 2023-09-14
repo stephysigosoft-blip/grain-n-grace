@@ -63,10 +63,12 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
             double.parse(controller.quantityController.text.isEmpty
                 ? "0"
                 : controller.quantityController.text))
-        .toStringAsFixed(3);
+        .toStringAsFixed(2);
 
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      controller.addItems();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await controller.getTaxAndItems(widget.salesData.itemCode);
+   controller.taxTemlate=   controller.getTaxTemplateFromItemName(widget.salesData.itemTaxTemplate);
+      // controller.addItems();
     });
     setState(() {});
     super.initState();
@@ -91,7 +93,7 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
             ),
           ),
           title: const Text(
-            Strings.newPrimarySalesOrder,
+            "Edit Primary Sales Order",
             style: TextStyle(
                 color: Colors.white,
                 fontSize: 18,
@@ -351,9 +353,8 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                               itemName?.itemName;
                                           print('${value!.itemName}');
                                           print('${value.itemCode}');
-                                          // tax = controller
-                                          // .getTaxTemplateFromItemName(
-                                          // controller.itemCode!);
+                                          await controller.getTaxAndItems(
+                                              controller.itemCode!);
                                           PriceItem data =
                                               await Get.find<HelperContrller>()
                                                   .priceList(
@@ -449,9 +450,8 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                             print('${value!.itemName}');
                                             controller.itemCode =
                                                 itemCode?.itemCode;
-                                            // tax = controller
-                                            //     .getTaxTemplateFromItemName(
-                                            //         controller.itemCode!);
+                                            await controller.getTaxAndItems(
+                                                controller.itemCode!);
                                             PriceItem data = await Get.find<
                                                     HelperContrller>()
                                                 .priceList(
@@ -534,6 +534,8 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                       SizedBox(height: 10),
                                       CustomTextField(
                                         padding: EdgeInsets.zero,
+                                        fillColor: Colors.grey[300]!,
+                                        readOnly: true,
                                         controller:
                                             controller.basicAmountController,
                                         label: Strings.basic_amount,
@@ -545,6 +547,85 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                           return null;
                                         },
                                       ),
+                                      SizedBox(height: 10),
+                                      DropdownSearch<TaxTemplateData>(
+                                          popupProps: const PopupProps.menu(
+                                            showSelectedItems: false,
+                                            searchDelay:
+                                                Duration(microseconds: 500),
+                                            showSearchBox: true,
+                                          ),
+                                          itemAsString: (item) =>
+                                              item.itemTaxTemplate,
+                                          items: controller.taxTemplateList,
+                                          dropdownDecoratorProps:
+                                              DropDownDecoratorProps(
+                                            dropdownSearchDecoration: InputDecoration(
+                                                fillColor: Colors.white,
+                                                filled: true,
+                                                border: OutlineInputBorder(
+                                                    borderRadius: const BorderRadius.all(
+                                                        Radius.circular(80)),
+                                                    borderSide: BorderSide(
+                                                        color: Colors
+                                                            .grey.shade300)),
+                                                focusedBorder: OutlineInputBorder(
+                                                    borderRadius: const BorderRadius.all(
+                                                        Radius.circular(80)),
+                                                    borderSide: BorderSide(
+                                                        color: Colors
+                                                            .grey.shade300)),
+                                                errorBorder: OutlineInputBorder(
+                                                    borderRadius:
+                                                        const BorderRadius.all(Radius.circular(80)),
+                                                    borderSide: BorderSide(color: Colors.grey.shade300)),
+                                                focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                                enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                                hintText: Strings.tax,
+                                                label: RichText(text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.tax, children: [])),
+                                                contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
+                                          ),
+                                          validator: (value) {
+                                            if (value == null) {
+                                              return "Enter the ${Strings.tax}";
+                                            }
+                                            return null;
+                                          },
+                                          dropdownButtonProps:
+                                              DropdownButtonProps(
+                                            icon: Image.asset(
+                                              'lib/Assets/Images/upanddownarrow.png',
+                                              height: 14,
+                                              width: 14,
+                                              color: Colors.grey.shade900,
+                                            ),
+                                          ),
+                                          onChanged:
+                                              (TaxTemplateData? value) async {
+                                            controller.taxTemlate = value;
+                                            double totalTax = 0;
+                                            value!.items.forEach((element) {
+                                              totalTax =
+                                                  totalTax + element.taxRate;
+                                            });
+
+                                            controller.tax =
+                                                totalTax.toString();
+                                            double amountTotal =
+                                                controller.getTotalFromItem();
+
+                                            print('total tax amount:$totalTax');
+                                            print(
+                                                'total basic amount:$amountTotal');
+                                            controller.finalAmountController
+                                                .text = (amountTotal +
+                                                    ((amountTotal / 100) *
+                                                        totalTax))
+                                                .toStringAsFixed(2);
+                                            tax = value;
+                                            setState(() {});
+                                          },
+                                          selectedItem: controller.taxTemlate),
                                     ],
                                   ),
                                 ),
@@ -562,6 +643,9 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                               itemCode = null;
                                               itemName = null;
                                             });
+                                            controller.finalAmountController
+                                                    .text =
+                                                controller.getFinalAmount();
                                           }
                                         },
                                         height: 40,
@@ -578,84 +662,13 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                               ],
                             ),
                           ),
-                          SizedBox(height: 5),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 15),
-                            child: DropdownSearch<TaxTemplateData>(
-                                popupProps: const PopupProps.menu(
-                                  showSelectedItems: false,
-                                  searchDelay: Duration(microseconds: 500),
-                                  showSearchBox: true,
-                                ),
-                                itemAsString: (item) => item.taxTemplate,
-                                items: controller.taxTemplateList,
-                                dropdownDecoratorProps: DropDownDecoratorProps(
-                                  dropdownSearchDecoration: InputDecoration(
-                                      fillColor: Colors.white,
-                                      filled: true,
-                                      border: OutlineInputBorder(
-                                          borderRadius: const BorderRadius.all(
-                                              Radius.circular(80)),
-                                          borderSide: BorderSide(
-                                              color: Colors.grey.shade300)),
-                                      focusedBorder: OutlineInputBorder(
-                                          borderRadius: const BorderRadius.all(
-                                              Radius.circular(80)),
-                                          borderSide: BorderSide(
-                                              color: Colors.grey.shade300)),
-                                      errorBorder: OutlineInputBorder(
-                                          borderRadius: const BorderRadius.all(
-                                              Radius.circular(80)),
-                                          borderSide: BorderSide(
-                                              color: Colors.grey.shade300)),
-                                      focusedErrorBorder: OutlineInputBorder(
-                                          borderRadius: const BorderRadius.all(Radius.circular(80)),
-                                          borderSide: BorderSide(color: Colors.grey.shade300)),
-                                      enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
-                                      hintText: Strings.tax,
-                                      label: RichText(text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.tax, children: [])),
-                                      contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
-                                ),
-                                validator: (value) {
-                                  if (value == null) {
-                                    return "Enter the ${Strings.tax}";
-                                  }
-                                  return null;
-                                },
-                                dropdownButtonProps: DropdownButtonProps(
-                                  icon: Image.asset(
-                                    'lib/Assets/Images/upanddownarrow.png',
-                                    height: 14,
-                                    width: 14,
-                                    color: Colors.grey.shade900,
-                                  ),
-                                ),
-                                onChanged: (TaxTemplateData? value) async {
-                                  controller.tax = value!.taxTemplate;
-                                  double totalTax = 0;
-                                  value.items.forEach((element) {
-                                    // tax = double.parse(element.taxRate) + tax;
-                                    totalTax = element.taxRate + totalTax;
-                                  });
-                                  double amountTotal =
-                                      controller.getTotalFromItem();
 
-                                  print('total tax amount:$totalTax');
-                                  print('total basic amount:$amountTotal');
-                                  controller.finalAmountController.text =
-                                      (amountTotal +
-                                              ((amountTotal / 100) * totalTax))
-                                          .toStringAsFixed(2);
-                                  tax = value;
-                                  setState(() {});
-                                },
-                                selectedItem: tax),
-                          ),
                           SizedBox(height: 5),
                           CustomTextField(
+                            readOnly: true,
                             controller: controller.finalAmountController,
                             label: Strings.final_amount,
-                            fillColor: Colors.white,
+                            fillColor: Colors.grey[300]!,
                             textInputType: TextInputType.number,
                             validator: (value) {
                               if (value!.isEmpty) {

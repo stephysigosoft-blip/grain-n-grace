@@ -546,7 +546,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                 searchDelay: Duration(microseconds: 500),
                                 showSearchBox: true,
                               ),
-                              itemAsString: (item) => item.taxTemplate,
+                              itemAsString: (item) => item.itemTaxTemplate,
                               items: controller.taxTemplateList,
                               dropdownDecoratorProps: DropDownDecoratorProps(
                                 dropdownSearchDecoration: InputDecoration(
@@ -590,7 +590,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                 ),
                               ),
                               onChanged: (TaxTemplateData? value) async {
-                                controller.tax = value!.taxTemplate;
+                                // controller.tax = value!.taxTemplate;
                                 tax = value;
                                 setState(() {});
                               },

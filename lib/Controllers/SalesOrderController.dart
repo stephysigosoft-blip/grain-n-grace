@@ -67,13 +67,13 @@ class SalesOrderController extends GetxController {
   int startCount = 0;
   String tax = "";
   var loadMore = false.obs;
+  TaxTemplateData? taxTemlate;
   List<TaxTemplateData> taxTemplateList = [];
   List<ItemData> itemNameType = [];
   List<ItemData> itemCodeType = [];
 
   @override
   void onInit() {
-    getTaxAndItems();
     super.onInit();
   }
 
@@ -115,11 +115,14 @@ class SalesOrderController extends GetxController {
       "item_name": "$itemName",
       "qty": "${quantityController.text.trim()}",
       "rate": "${rateController.text.trim()}",
-      "amount": "${basicAmountController.text.trim()}"
+      "amount": "${basicAmountController.text.trim()}",
+      'total_taxes_and_charges': tax
     };
     orderitems.add(data);
     itemCode = null;
     itemName = null;
+    taxTemlate = null;
+    tax = '';
     itemNameController.clear();
     quantityController.clear();
     rateController.clear();
@@ -128,7 +131,7 @@ class SalesOrderController extends GetxController {
     update();
   }
 
-  getTaxAndItems() async {
+  getTaxAndItems(String itemCode) async {
     try {
       var token = await getSavedObject("token");
       print(token);
@@ -136,12 +139,24 @@ class SalesOrderController extends GetxController {
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
-        'filters': '{"limit":"50000","start":"0"}',
+        'filters': '{"limit":"50","start":"0","item": "$itemCode"}',
       });
       if (response.statusCode == 200) {
+        taxTemplateList.clear();
+        taxTemlate = null;
+        tax = '';
         print(jsonEncode(response.data));
         TaxTemplateModel result = TaxTemplateModel.fromJson(response.data);
         result.message.map((e) => taxTemplateList.add(e)).toList();
+        taxTemlate = taxTemplateList.first;
+        double totalTax = 0.0;
+        taxTemlate!.items.forEach((element) {
+          totalTax = totalTax + element.taxRate;
+        });
+
+        tax = totalTax.toString();
+        update();
+        // getTaxTemplateFromItemName
       }
     } catch (error) {
       if (error is DioException) {
@@ -152,21 +167,17 @@ class SalesOrderController extends GetxController {
     }
   }
 
-  TaxTemplateData? getTaxTemplateFromItemName(String item) {
+  TaxTemplateData? getTaxTemplateFromItemName(String itemTaxTemplate) {
     //taxrate = tax/100
     //final amount = amount + (amount * taxrate)
-    double tax = 0;
     for (var element in taxTemplateList) {
-      if (element.items.first.itemCode == item) {
+      if (element.itemTaxTemplate == itemTaxTemplate) {
+        double totalTax = 0.0;
         element.items.forEach((element) {
-          // tax = double.parse(element.taxRate) + tax;
-          tax = element.taxRate + tax;
+          totalTax = totalTax + element.taxRate;
         });
-        print('total tax :$tax');
-        double itemTotal = getTotalFromItem();
-        print('total amount ${itemTotal + ((itemTotal / 100) * tax)}');
-        finalAmountController.text =
-            (itemTotal + ((itemTotal / 100) * tax)).toStringAsFixed(2);
+
+        tax = totalTax.toString();
         return element;
       }
     }
@@ -179,6 +190,30 @@ class SalesOrderController extends GetxController {
       total = total + double.parse(element['amount']);
     });
     return total;
+  }
+
+  double getTotalTaxFromItem() {
+    double total = 0;
+    orderitems.forEach((element) {
+      total = total + double.parse(element['total_taxes_and_charges']);
+    });
+    return total;
+  }
+
+  double getTotalTax(Map<String, dynamic> item) {
+    print(item['amount']);
+    return double.parse(item['amount']) +
+        (double.parse(item['amount']) / 100) *
+            double.parse(item['total_taxes_and_charges']);
+  }
+
+  String getFinalAmount() {
+    double totalAmount = 0;
+    orderitems.forEach((element) {
+      totalAmount = totalAmount + getTotalTax(element);
+    });
+    print('total amount ${totalAmount}');
+    return totalAmount.toStringAsFixed(2);
   }
 
   createSaleOrderAPI() async {
@@ -440,7 +475,6 @@ class SalesOrderController extends GetxController {
         "secondary_sales_order":
             "0", //primary order creation value will be 0 and on secodary order careatin value will be 1
         "items": orderitems,
-        "total_taxes_and_charges": "${tax}",
         "base_grand_total": "${finalAmountController.text.trim()}"
       });
       print(body);

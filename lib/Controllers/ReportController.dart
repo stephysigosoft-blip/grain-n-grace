@@ -31,8 +31,8 @@ class ReportController extends GetxController {
   List<ChefData> chefsList = <ChefData>[].obs;
 
   String customer = '';
-  String fromDate = "";
-  String toData = "";
+  String fromDate = DateFormat('yyyy-MM-dd').format(DateTime.now());
+  String toData = DateFormat('yyyy-MM-dd').format(DateTime.now());
   String itemName = '';
   String chefName = '';
   String feedback = '';
@@ -87,6 +87,7 @@ class ReportController extends GetxController {
     );
     if (date != null) {
       String formattedDate = DateFormat('yyyy-MM-dd').format(date);
+      print(formattedDate);
       return formattedDate;
     } else {
       return "";
@@ -179,11 +180,12 @@ class ReportController extends GetxController {
     Dio dio = Dio();
     var body = {
       "filters":
-          '{ "from_date":"$fromDate","to_date": "$toData","limit":$itemCount,"start":$startCount}'
+          '{"from_date":"$fromDate","to_date": "$toData","limit":$itemCount,"start":$startCount}'
     };
     dio.options.headers["Authorization"] = "$token";
     var response = await dio.get(url, queryParameters: body);
     if (response.statusCode == 200) {
+      print(jsonEncode(response.data));
       TodaysVisitModel data = TodaysVisitModel.fromJson(response.data);
       return data.message;
     }

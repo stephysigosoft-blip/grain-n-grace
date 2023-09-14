@@ -103,13 +103,13 @@ class ApiEndPoints {
   static String getTerritory = "resource/Territory";
   static String getCustomerGroup = "resource/Customer Group";
   static String getRoute = "resource/Route";
-  static String todayVisit = "method/today_visit";
+  static String todayVisit = "method/new_today_visit";
   static String routeplan = "method/route_plan";
   // static String editPrimaryCustomers = "resource/Customer";
   static String editPrimaryCustomers = "method/edit_customer";
   static String getDistributors = "resource/Customer";
   static String viewPrimaryCustomer = "method/primary_customer";
-  static String createTodayVisit = "resource/Todays Visit";
+  static String createTodayVisit = "resource/Today Visit";
   static String getRoutes = "resource/Route";
   static String getItem = "resource/Item";
   static String piechart = "method/new_outlet_chart_secondary_sales_order";
@@ -152,6 +152,6 @@ class ApiEndPoints {
   static String viewCustomerList = "resource/Customer";
   static String primaryOrderList = "method/primary_order_list";
   static String secondaryOrderList = "method/secondary_order_list";
-  static String taxTemplate = "method/view_item_tax_template";
+  static String taxTemplate = "method/item_tax_list";
   static String getGstCategory = "method/list_gst_category";
 }

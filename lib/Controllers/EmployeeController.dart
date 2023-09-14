@@ -83,7 +83,8 @@ class EmployeeController extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.post(url, data: body);
       if (response.statusCode == 200) {
-        showToast('Date added successfully');
+        print(response.data);
+        showToast("Today's visit added successfully");
         Get.back();
       }
     } catch (error) {
