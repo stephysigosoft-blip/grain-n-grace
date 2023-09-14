@@ -30,7 +30,7 @@ class TodaysVisitModel {
 
 class TodayVisitData {
   String name;
-  DateTime date;
+  DateTime? date;
   String route;
   int single;
   int joint;
@@ -55,7 +55,7 @@ class TodayVisitData {
 
   factory TodayVisitData.fromJson(Map<String, dynamic> json) => TodayVisitData(
         name: json["name"] ?? "No result",
-        date: DateTime.parse(json["date"]),
+        date: json["date"] == null ? null : DateTime.parse(json["date"]),
         route: json["route"] ?? "No result",
         single: json["single"] ?? "No result",
         joint: json["joint"] ?? "No result",
@@ -72,7 +72,7 @@ class TodayVisitData {
   Map<String, dynamic> toJson() => {
         "name": name,
         "date":
-            "${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}",
+            "${date?.year.toString().padLeft(4, '0')}-${date?.month.toString().padLeft(2, '0')}-${date?.day.toString().padLeft(2, '0')}",
         "route": route,
         "single": single,
         "joint": joint,

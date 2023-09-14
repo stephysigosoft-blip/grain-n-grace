@@ -683,7 +683,7 @@ class _TodaysVisitView extends State<TodaysVisitView> {
                                                                                 null
                                                                             ? "Not result"
                                                                             : DateFormat('dd MMM yyyy').format(todayVisit
-                                                                                .date),
+                                                                                .date!),
                                                                         textAlign:
                                                                             TextAlign
                                                                                 .start,
