@@ -325,15 +325,12 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                 itemName?.itemName;
                                             await controller.getTaxAndItems(
                                                 controller.itemCode!);
-                                            print('tax $tax');
-                                            print('${value!.itemName}');
-                                            print('${value.itemCode}');
                                             PriceItem data = await Get.find<
                                                     HelperContrller>()
                                                 .priceList(
                                                     customerId: controller
                                                         .distributorName,
-                                                    itemCode: value.itemCode);
+                                                    itemCode: controller.itemCode!);
                                             print('rate ${data.rate}');
                                             controller.rateController.text =
                                                 double.parse(data.rate)
@@ -424,7 +421,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                               itemCode = value;
                                               controller.itemName =
                                                   itemCode?.itemName;
-                                              print('${value!.itemName}');
+                                              print('${value?.itemName}');
                                               controller.itemCode =
                                                   itemCode?.itemCode;
                                               await controller.getTaxAndItems(
@@ -434,7 +431,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                   .priceList(
                                                       customerId: controller
                                                           .distributorName,
-                                                      itemCode: value.itemCode);
+                                                      itemCode: controller.itemCode!);
                                               print('rate ${data.rate}');
                                               controller.rateController.text =
                                                   double.parse(data.rate)
