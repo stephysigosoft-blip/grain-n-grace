@@ -29,6 +29,8 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
   final itemForm = GlobalKey<FormState>();
   ItemData? itemName;
   TaxTemplateData? tax;
+  final itemCodedropDownKey = GlobalKey<DropdownSearchState>();
+  final itemNamedropDownKey = GlobalKey<DropdownSearchState>();
 
   @override
   Widget build(BuildContext context) {
@@ -254,6 +256,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                     child: Column(
                                       children: [
                                         DropdownSearch<ItemData>(
+                                          key: itemCodedropDownKey,
                                           popupProps: const PopupProps.menu(
                                             showSelectedItems: false,
                                             searchDelay:
@@ -356,6 +359,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                         ),
                                         SizedBox(height: 10),
                                         DropdownSearch<ItemData>(
+                                          key: itemNamedropDownKey,
                                             popupProps: const PopupProps.menu(
                                               showSelectedItems: false,
                                               searchDelay:
@@ -615,6 +619,8 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                             if (itemForm.currentState!
                                                 .validate()) {
                                               controller.addItems();
+                                              itemNamedropDownKey.currentState?.clear();
+                                              itemCodedropDownKey.currentState?.clear();
                                               setState(() {
                                                 itemCode = null;
                                                 itemName = null;

@@ -51,8 +51,8 @@ class SalesOrderController extends GetxController {
   List<Customer> customerIdAndName = [];
   List<Customer> secondaryCustomerIdAndName = [];
 
-  String? itemCode;
-  String? itemName;
+  String? itemCode = '';
+  String? itemName = '';
   String secondaryCustomer = "";
   String customer = "";
   String manufactureDate = "";
