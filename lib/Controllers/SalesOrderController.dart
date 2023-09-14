@@ -167,11 +167,17 @@ class SalesOrderController extends GetxController {
     }
   }
 
-  TaxTemplateData? getTaxTemplateFromItemName(String item) {
+  TaxTemplateData? getTaxTemplateFromItemName(String itemTaxTemplate) {
     //taxrate = tax/100
     //final amount = amount + (amount * taxrate)
     for (var element in taxTemplateList) {
-      if (element.item == item) {
+      if (element.itemTaxTemplate == itemTaxTemplate) {
+        double totalTax = 0.0;
+        element.items.forEach((element) {
+          totalTax = totalTax + element.taxRate;
+        });
+
+        tax = totalTax.toString();
         return element;
       }
     }

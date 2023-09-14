@@ -46,11 +46,13 @@ class _DailySalesState extends State<DailySales> {
 
   scrollControllerAction() async {
     if (scrollController.position.maxScrollExtent ==
-        scrollController.position.pixels) {
+            scrollController.position.pixels &&
+        Get.find<ReportController>().dailySalesList.isNotEmpty) {
       Get.find<ReportController>().itemCount =
           Get.find<ReportController>().itemCount + 10;
       Get.find<ReportController>().startCount =
           Get.find<ReportController>().startCount + 10;
+
       loadMoreItems();
     }
   }
@@ -520,7 +522,6 @@ class _DailySalesState extends State<DailySales> {
                                           : Column(
                                               children: [
                                                 ListView.builder(
-                                                  
                                                   itemCount: controller
                                                       .dailySalesList.length,
                                                   shrinkWrap: true,

@@ -1,13 +1,13 @@
 // To parse this JSON data, do
 //
-//     final viewSalesOrder = viewSalesOrderFromJson(jsonString);
+//     final viewSalesOrderModel = viewSalesOrderModelFromJson(jsonString);
 
 import 'dart:convert';
 
-ViewSalesOrderModel viewSalesOrderFromJson(String str) =>
+ViewSalesOrderModel viewSalesOrderModelFromJson(String str) =>
     ViewSalesOrderModel.fromJson(json.decode(str));
 
-String viewSalesOrderToJson(ViewSalesOrderModel data) =>
+String viewSalesOrderModelToJson(ViewSalesOrderModel data) =>
     json.encode(data.toJson());
 
 class ViewSalesOrderModel {
@@ -32,56 +32,67 @@ class SalesData {
   String name;
   String customer;
   String customerName;
+  DateTime transactionDate;
   String status;
   String itemCode;
   String itemName;
   String qty;
   String rate;
-  String amount;
-  String finalAmount;
+  String discountAmount;
+  String basicAmount;
+  String itemTaxTemplate;
   String tax;
-  String discount;
-  SalesData(
-      {required this.name,
-      required this.customer,
-      required this.customerName,
-      required this.status,
-      required this.itemCode,
-      required this.itemName,
-      required this.qty,
-      required this.rate,
-      required this.amount,
-      required this.finalAmount,
-      required this.tax,
-      required this.discount});
+  String finalAmount;
+
+  SalesData({
+    required this.name,
+    required this.customer,
+    required this.customerName,
+    required this.transactionDate,
+    required this.status,
+    required this.itemCode,
+    required this.itemName,
+    required this.qty,
+    required this.rate,
+    required this.discountAmount,
+    required this.basicAmount,
+    required this.itemTaxTemplate,
+    required this.tax,
+    required this.finalAmount,
+  });
 
   factory SalesData.fromJson(Map<String, dynamic> json) => SalesData(
-        name: json["name"].toString(),
-        customer: json["customer"].toString(),
-        customerName: json["customer_name"].toString(),
-        status: json["status"].toString(),
-        itemCode: json["item_code"].toString(),
-        itemName: json["item_name"].toString(),
+        name: json["name"],
+        customer: json["customer"],
+        customerName: json["customer_name"],
+        transactionDate: DateTime.parse(json["transaction_date"]),
+        status: json["status"],
+        itemCode: json["item_code"],
+        itemName: json["item_name"],
         qty: json["qty"].toString(),
         rate: json["rate"].toString(),
-        amount: json["basic_amount"].toString(),
-        finalAmount: json["final_amount"].toString(),
+        discountAmount: json["discount_amount"].toString(),
+        basicAmount: json["basic_amount"].toString(),
+        itemTaxTemplate: json["item_tax_template"].toString(),
         tax: json["tax"].toString(),
-        discount: json["discount_amount"].toString(),
+        finalAmount: json["final_amount"].toString(),
       );
 
   Map<String, dynamic> toJson() => {
         "name": name,
         "customer": customer,
         "customer_name": customerName,
+        "transaction_date":
+            "${transactionDate.year.toString().padLeft(4, '0')}-${transactionDate.month.toString().padLeft(2, '0')}-${transactionDate.day.toString().padLeft(2, '0')}",
         "status": status,
         "item_code": itemCode,
         "item_name": itemName,
         "qty": qty,
         "rate": rate,
-        "basic_amount": amount,
-        "final_amount": finalAmount,
+        "discount_amount": discountAmount,
+        "basic_amount": basicAmount,
+        "item_tax_template": itemTaxTemplate,
         "tax": tax,
-        "discount_amount": discount,
+        "final_amount": finalAmount,
       };
 }

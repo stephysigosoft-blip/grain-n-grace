@@ -63,10 +63,11 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
             double.parse(controller.quantityController.text.isEmpty
                 ? "0"
                 : controller.quantityController.text))
-        .toStringAsFixed(3);
+        .toStringAsFixed(2);
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await controller.getTaxAndItems(widget.salesData.itemCode);
+   controller.taxTemlate=   controller.getTaxTemplateFromItemName(widget.salesData.itemTaxTemplate);
       // controller.addItems();
     });
     setState(() {});
