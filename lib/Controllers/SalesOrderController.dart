@@ -194,12 +194,20 @@ class SalesOrderController extends GetxController {
     return total;
   }
 
+  double getTotalTax(Map<String, dynamic> item) {
+    print(item['amount']);
+    return double.parse(item['amount']) +
+        (double.parse(item['amount']) / 100) *
+            double.parse(item['total_taxes_and_charges']);
+  }
+
   String getFinalAmount() {
-    double tax = getTotalTaxFromItem();
-    print('total tax :$tax');
-    double itemTotal = getTotalFromItem();
-    print('total amount ${itemTotal + ((itemTotal / 100) * tax)}');
-    return (itemTotal + ((itemTotal / 100) * tax)).toStringAsFixed(2);
+    double totalAmount = 0;
+    orderitems.forEach((element) {
+      totalAmount = totalAmount + getTotalTax(element);
+    });
+    print('total amount ${totalAmount}');
+    return totalAmount.toStringAsFixed(2);
   }
 
   createSaleOrderAPI() async {
