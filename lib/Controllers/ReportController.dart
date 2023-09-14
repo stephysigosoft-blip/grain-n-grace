@@ -87,6 +87,7 @@ class ReportController extends GetxController {
     );
     if (date != null) {
       String formattedDate = DateFormat('yyyy-MM-dd').format(date);
+      print(formattedDate);
       return formattedDate;
     } else {
       return "";
@@ -179,7 +180,7 @@ class ReportController extends GetxController {
     Dio dio = Dio();
     var body = {
       "filters":
-          '{ "from_date":"$fromDate","to_date": "$toData","limit":$itemCount,"start":$startCount}'
+          '{"from_date":"$fromDate","to_date": "$toData","limit":$itemCount,"start":$startCount}'
     };
     dio.options.headers["Authorization"] = "$token";
     var response = await dio.get(url, queryParameters: body);
