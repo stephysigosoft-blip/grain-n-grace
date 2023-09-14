@@ -152,5 +152,5 @@ class ApiEndPoints {
   static String viewCustomerList = "resource/Customer";
   static String primaryOrderList = "method/primary_order_list";
   static String secondaryOrderList = "method/secondary_order_list";
-  static String taxTemplate = "method/view_item_tax_template";
+  static String taxTemplate = "method/item_tax_list";
 }
