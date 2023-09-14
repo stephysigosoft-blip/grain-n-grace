@@ -259,11 +259,78 @@ class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
                 SizedBox(
                   height: 10,
                 ),
-                 CustomTextField(
-                   controller: controller.gstCategoryController,
-                  label: Strings.GSTcategory,
-                   isRequired: true,
+                Padding(
+                  padding: const EdgeInsets.only(top: 5,left: 10,right: 10),
+                  child: SizedBox(
+                      height: 60,
+                      child: DropdownSearch<String>(
+                        popupProps: const PopupProps.menu(
+                          showSelectedItems: true,
+                          showSearchBox: true,
+                        ),
+                        items: controller.gstCategoryData,
+                        dropdownDecoratorProps: DropDownDecoratorProps(
+                          dropdownSearchDecoration: InputDecoration(
+                              fillColor: Colors.white,
+                              filled: true,
+                              border: OutlineInputBorder(
+                                  borderRadius: const BorderRadius.all(
+                                      Radius.circular(80)),
+                                  borderSide: BorderSide(
+                                      color: Colors.grey.shade300)),
+                              focusedBorder: OutlineInputBorder(
+                                  borderRadius: const BorderRadius.all(
+                                      Radius.circular(80)),
+                                  borderSide: BorderSide(
+                                      color: Colors.grey.shade300)),
+                              errorBorder: OutlineInputBorder(
+                                  borderRadius: const BorderRadius.all(
+                                      Radius.circular(80)),
+                                  borderSide: BorderSide(
+                                      color: Colors.grey.shade300)),
+                              focusedErrorBorder: OutlineInputBorder(
+                                  borderRadius: const BorderRadius.all(
+                                      Radius.circular(80)),
+                                  borderSide: BorderSide(
+                                      color: Colors.grey.shade300)),
+                              enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                              hintText: Strings.GSTcategory,
+                              label: RichText(
+                                  text: TextSpan(text: Strings.GSTcategory, style: TextStyle(color: Colors.black), children: [
+                                    TextSpan(
+                                      text: ' *',
+                                      style: TextStyle(color: Colors.red),
+                                    )
+                                  ])),
+                              // floatingLabelBehavior: FloatingLabelBehavior.never,
+                              hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
+                              contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
+                        ),
+                        autoValidateMode:
+                        AutovalidateMode.onUserInteraction,
+
+                        dropdownButtonProps: DropdownButtonProps(
+                          icon: Image.asset(
+                            'lib/Assets/Images/upanddownarrow.png',
+                            height: 14,
+                            width: 14,
+                            color: Colors.grey.shade900,
+                          ),
+                        ),
+                        onChanged: (value) {
+                          controller.gstCategoryController = value!;
+                        },
+                        selectedItem:
+                        controller.gstCategoryController.isEmpty
+                            ? null
+                            : controller.gstCategoryController,
+                      )),
                 ),
+                //  CustomTextField(
+                //    controller: controller.gstCategoryController,
+                //   label: Strings.GSTcategory,
+                //    isRequired: true,
+                // ),
                 SizedBox(
                   height: 10,
                 ),

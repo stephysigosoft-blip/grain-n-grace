@@ -153,4 +153,5 @@ class ApiEndPoints {
   static String primaryOrderList = "method/primary_order_list";
   static String secondaryOrderList = "method/secondary_order_list";
   static String taxTemplate = "method/item_tax_list";
+  static String getGstCategory = "method/list_gst_category";
 }
