@@ -31,8 +31,8 @@ class ReportController extends GetxController {
   List<ChefData> chefsList = <ChefData>[].obs;
 
   String customer = '';
-  String fromDate = "";
-  String toData = "";
+  String fromDate = DateFormat('yyyy-MM-dd').format(DateTime.now());
+  String toData = DateFormat('yyyy-MM-dd').format(DateTime.now());
   String itemName = '';
   String chefName = '';
   String feedback = '';
