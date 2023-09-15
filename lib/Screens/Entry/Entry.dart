@@ -6,6 +6,7 @@ import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:grain_n_grace/Controllers/PaymentController.dart';
 import 'package:grain_n_grace/Resource/Strings.dart';
 import 'package:grain_n_grace/Resource/colors.dart';
 import 'package:grain_n_grace/Screens/Entry/CustomEntryList.dart';
@@ -16,18 +17,24 @@ import 'package:sizer/sizer.dart';
 
 import '../Notifications/NotificationsListing.dart';
 
-void main(List<String> args) {
+/*void main(List<String> args) {
   runApp(MaterialApp(
     home: Entry(),
   ));
-}
+}*/
 
-class Entry extends StatelessWidget {
+class Entry extends StatefulWidget {
   const Entry({Key? key}) : super(key: key);
 
+  State<Entry> createState() => EntryState();
+}
+
+class EntryState extends State<Entry> {
   @override
   Widget build(BuildContext context) {
     EntryTabController entryTabController = Get.put(EntryTabController());
+    PaymentController paymentController = Get.put(PaymentController());
+
     return Sizer(
       builder: (context, orientation, deviceType) => Scaffold(
         appBar: AppBar(
@@ -69,7 +76,8 @@ class Entry extends StatelessWidget {
           ],
         ),
         backgroundColor: bgGray,
-        body: Container(
+        body:
+        Container(
           width: MediaQuery.of(context).size.width,
           height: MediaQuery.of(context).size.height,
           child: SingleChildScrollView(
@@ -83,60 +91,60 @@ class Entry extends StatelessWidget {
                         height: 10,
                       ),
                       Container(
-                        width: double.infinity,
-                        height: 65,
-                        margin: EdgeInsets.only(top: 1.h, left: 15, right: 15),
-                        padding: EdgeInsets.only(
-                          left: 15,
-                          right: 15,
-                        ),
-                        // margin: EdgeInsets.only(bottom:
-                        // 10),
-                        decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.all(Radius.circular(80)),
-                            border: Border.all(color: Colors.grey.shade300)),
-                        child: DropdownSearch<String>(
-                          popupProps: PopupProps.menu(
-                            showSelectedItems: true,
-                            showSearchBox: true,
-                            // textStyle: TextStyle(
-                            //     color: colorPrimary.withOpacity(0.5),
-                            //     fontSize: 12,
-                            //     fontFamily: 'Poppins-Regular',
-                            //     fontWeight: FontWeight.bold),
+                          width: double.infinity,
+                          height: 65,
+                          margin:
+                              EdgeInsets.only(top: 1.h, left: 15, right: 15),
+                          padding: EdgeInsets.only(
+                            left: 15,
+                            right: 15,
                           ),
-                          items: [
-                            "Territory A",
-                            "Territory B",
-                            "Territory C",
-                            'Territory D'
-                          ],
-                          dropdownDecoratorProps: DropDownDecoratorProps(
-                            dropdownSearchDecoration: InputDecoration(
-                              border: InputBorder.none,
-                              label: Text(
-                                Strings.distributor_name,
-                                style: TextStyle(
-                                    color: colorPrimary.withOpacity(0.5),
-                                    fontSize: 12,
-                                    fontFamily: 'Poppins-Regular',
-                                    fontWeight: FontWeight.bold),
-                              ),
+                          // margin: EdgeInsets.only(bottom:
+                          // 10),
+                          decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(80)),
+                              border: Border.all(color: Colors.grey.shade300)),
+                          child: DropdownButtonHideUnderline(
+                            child: DropdownButton(
+                              // Initial Value
+                              value: paymentController.customerNames.isEmpty
+                                  ? paymentController.customerName[0]
+                                  : paymentController.customerNames,
+                              style: TextStyle(
+                                  overflow: TextOverflow.ellipsis,
+                                  fontFamily: "Poppins-Regular",
+                                  fontSize: 12,
+                                  color: Colors.grey.shade800),
+                              // Down Arrow Icon
+                              icon: Container(
+                                  margin: EdgeInsets.only(left: 10),
+                                  child: const Icon(
+                                    Icons.keyboard_arrow_down,
+                                    size: 20,
+                                  )),
+                              items: paymentController.customerName
+                                  .map<DropdownMenuItem<String>>(
+                                      (String value3) {
+                                return DropdownMenuItem<String>(
+                                  value: value3,
+                                  child: Text(value3),
+                                );
+                              }).toList(),
+
+                              // Array list of items
+                              onChanged: (String? value3) {
+                                // This is called when the user selects an item.
+                                setState(() {
+                                  paymentController.customerNames = value3!;
+                                });
+                              },
+                              isExpanded: true,
+                              // After selecting the desired option,it will
+                              // change button value to selected value
                             ),
-                          ),
-                          dropdownButtonProps: DropdownButtonProps(
-                            icon: Image.asset(
-                              'lib/Assets/Images/upanddownarrow.png',
-                              height: 14,
-                              width: 14,
-                              color: Colors.grey.shade900,
-                            ),
-                          ),
-                          onChanged: print,
-                          selectedItem: Strings.distributerName1,
-                        ),
-                      ),
+                          )),
                       SizedBox(
                         height: 10,
                       ),

@@ -244,7 +244,8 @@ class SalesOrderController extends GetxController {
             '{"customer_name": "$distributorName", "status": "$deliveryStatus","limit":$itemCount,"start":$startCount}'
       };
       dio.options.headers["Authorization"] = "$token";
-      var response = await dio.get(url, queryParameters: body);
+      var response = await dio.get(url,
+          queryParameters: body);
       if (response.statusCode == 200) {
         ViewSalesOrderModel result =
             ViewSalesOrderModel.fromJson(response.data);

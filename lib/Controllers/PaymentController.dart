@@ -5,7 +5,10 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:get/get.dart';
+import 'package:get/get_instance/get_instance.dart';
+import 'package:get/get_navigation/get_navigation.dart';
+import 'package:get/get_state_manager/src/simple/get_controllers.dart';
+import 'package:get/state_manager.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -18,20 +21,13 @@ class PaymentController extends GetxController {
   TextEditingController remarksController = TextEditingController();
   TextEditingController clientNameController = TextEditingController();
   TextEditingController month_controller = TextEditingController();
-  File? profilepic = null;
   final ImagePicker picker = ImagePicker();
   List<String> customerName = [];
   String customerNames = '';
   String serverDate = '';
   bool mainLoading = false;
+  File? galleryFile;
 
-  //we can upload image from camera or from gallery based on parameter
-  Future getImage(ImageSource media) async {
-    var img = await picker.pickImage(source: media);
-    // image = img;
-    profilepic = File(img!.path);
-    update();
-  }
 
   @override
   void onInit() {
@@ -44,10 +40,8 @@ class PaymentController extends GetxController {
     mainLoading = true;
     await Get.put(HelperContrller()).getCustomerID().then((value) {
       customerName.clear();
+      customerNames = '';
       customerName.addAll(value);
-      print("Customer Name length : " + customerName.length.toString());
-
-      // customerName.insert(0, "All Distributors");
     });
     customerNames = customerName[0];
    mainLoading = false;
@@ -93,6 +87,8 @@ class PaymentController extends GetxController {
        if (response.statusCode == 200) {
          Get.back();
          showToast("Payment Added Successfully");
+         Get.delete<PaymentController>();
+
        }
      } catch (error) {
        if (error is DioError) {
@@ -127,28 +123,35 @@ class PaymentController extends GetxController {
     }
     else {
 
-      try {
+
+     try {
         var token = await getSavedObject("token") ?? "";
         var url = ApiConfigs.BASE_URL + ApiEndPoints.paymentEntry;
         Dio dio = Dio();
         var body = jsonEncode({
           "mode_of_payment" : "Cheque",
-          "party": "GNGI0083",
-          "posting_date" : month_controller.text,
+          "party": customerNames,
+          "posting_date" : serverDate,
           "receivers_email_address": emailAddressController.text,
           "remarks": remarksController.text,
-          "paid_amount": paymentAmtController.text,
-          "received_amount": paymentAmtController.text,
+          "paid_amount": int.parse(paymentAmtController.text),
+          "received_amount":int.parse(paymentAmtController.text) ,
           "source_exchange_rate": 1.0,
           "target_exchange_rate": 1.0,
+          "take_a_snapshot_of_cheque" : "",
         });
         print(body);
         dio.options.headers["Authorization"] = "$token";
-        var response = await dio.post(url, data: body);
+        var response = await dio.post(url,
+            options: Options(headers: {
+              HttpHeaders.contentTypeHeader: "application/json",
+            }),
+            data: body);
         print(response.data);
         if (response.statusCode == 200) {
           Get.back();
           showToast("Payment Added Successfully");
+          Get.delete<PaymentController>();
         }
       } catch (error) {
         if (error is DioError) {
@@ -167,4 +170,7 @@ class PaymentController extends GetxController {
     }
 
   }
+
+
+
 }

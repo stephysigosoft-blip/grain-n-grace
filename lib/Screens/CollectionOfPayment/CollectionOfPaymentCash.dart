@@ -26,67 +26,6 @@ class _CollectionOfPaymentCashState extends State<CollectionOfPaymentCash> {
   String month = '';
   PaymentController paymentController = Get.put(PaymentController());
 
-  void showDialouge(BuildContext context) {
-    showDialog(
-        context: context,
-        builder: (BuildContext context) {
-          return GetBuilder<PaymentController>(
-              builder: (controller) => AlertDialog(
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8)),
-                title: Text('Please choose media to select',
-                    style: TextStyle(
-                        color: Colors.black,
-                        fontSize: 14,
-                        fontFamily: 'Poppins-Regular',
-                        fontWeight: FontWeight.bold)),
-                content: Container(
-                  height: MediaQuery.of(context).size.height / 6,
-                  child: Column(
-                    children: [
-                      ElevatedButton(
-                        //if user click this button, user can upload image from gallery
-                        onPressed: () {
-                          Navigator.pop(context);
-                          controller.getImage(ImageSource.gallery);
-                        },
-                        child: Row(
-                          children: [
-                            Icon(Icons.image),
-                            Text('  From Gallery',
-                                style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 12,
-                                    fontFamily: 'Poppins-Regular',
-                                    fontWeight: FontWeight.bold)),
-                          ],
-                        ),
-                      ),
-                      ElevatedButton(
-                        //if user click this button. user can upload image from camera
-                        onPressed: () {
-                          Navigator.pop(context);
-                          controller.getImage(ImageSource.camera);
-                        },
-                        child: Row(
-                          children: [
-                            Icon(Icons.camera),
-                            Text('  From Camera',
-                                style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 12,
-                                    fontFamily: 'Poppins-Regular',
-                                    fontWeight: FontWeight.bold)),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ));
-        });
-  }
-
 
   Future<void> _selectMonth(BuildContext context) async {
     final DateTime? d = await showDatePicker(
