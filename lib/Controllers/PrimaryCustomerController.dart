@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:get/state_manager.dart';
+import 'package:grain_n_grace/Model/GstCategoryModel.dart';
 
 import 'package:grain_n_grace/Model/NewSalesOrderModel.dart';
 import 'package:image_cropper/image_cropper.dart';
@@ -28,7 +29,7 @@ class PrimaryCustomerController extends GetxController {
   TextEditingController nameController = TextEditingController();
   TextEditingController companyNameController = TextEditingController();
   TextEditingController taxIdController = TextEditingController();
-  TextEditingController gstCategoryController = TextEditingController();
+  // TextEditingController gstCategoryController = TextEditingController();
   TextEditingController mobileController = TextEditingController();
   TextEditingController emailIdController = TextEditingController();
   TextEditingController addressController1 = TextEditingController();
@@ -42,18 +43,19 @@ class PrimaryCustomerController extends GetxController {
   List<String> distributorsData = <String>[].obs;
   List<Message> customerList = <Message>[].obs;
   List<String> stateData = <String>[].obs;
+  List<String> gstCategoryData = <String>[].obs;
   // CroppedFile? croppedFile;
 
   // XFile? image;
   File? profilepic = null;
   final ImagePicker picker = ImagePicker();
   String route = '';
-  String territory = '';
   String customer_group = '';
   String distibutor_name = '';
+  String territory = '';
   String state = '';
   String image_url = '';
-
+  String gstCategoryController = '';
   Message? data;
 
   PrimaryCustomerController(this.data);
@@ -72,7 +74,7 @@ class PrimaryCustomerController extends GetxController {
     if (data != null) {
       nameController = TextEditingController(text: data?.customerName);
       taxIdController = TextEditingController(text: data?.taxId);
-      gstCategoryController = TextEditingController(text: data?.gstCategory);
+      // gstCategoryController = TextEditingController(text: data?.gstCategory);
       addressController1 =
           TextEditingController(text: data?.address_line1);
       addressController2 =
@@ -84,6 +86,7 @@ class PrimaryCustomerController extends GetxController {
     }
     getComapnyName();
     getTerritoryData();
+    getGstCategory();
     getCustomerGroup();
     getRoute();
     getStates();
@@ -99,7 +102,7 @@ class PrimaryCustomerController extends GetxController {
     }
     // else  if (taxIdController.text.trim().isEmpty) {
     //   showToast("Please enter your tax id");
-    else  if (gstCategoryController.text.trim().isEmpty) {
+    else  if (gstCategoryController=='') {
       showToast("Please enter your gst category");
     }
     else if (addressController1.text.trim().isEmpty) {
@@ -266,6 +269,46 @@ class PrimaryCustomerController extends GetxController {
     }
   }
 
+  Future<void> getGstCategory() async {
+    try {
+      isLoading(true);
+
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.getGstCategory;
+      Dio dio = new Dio();
+      dio.options.headers["Authorization"] = "$token";
+      print(url);
+      Response response = await dio.get(url);
+      GstCategoryModel requests = GstCategoryModel.fromJson(response.data);
+
+      if (response.statusCode == 200) {
+        for (int i = 0; i < requests.message.length; i++) {
+          gstCategoryData.add(requests.message.elementAt(i));
+        }
+        if (data != null) {
+          //from edit page
+          for (int i = 0; i < gstCategoryData.length; i++) {
+            if (data?.gstCategory != null &&
+                data?.gstCategory == gstCategoryData[i]) {
+              gstCategoryController = gstCategoryData[i];
+              update();
+            }
+          }
+        }
+        if (data?.gstCategory == null) {
+          gstCategoryController = '';
+        }
+        isLoading(false);
+        update();
+      } else {
+        isLoading(false);
+      }
+      // return requests;
+    } catch (error) {
+      isLoading(false);
+      showErrorMessage(error);
+    }
+  }
   Future<void> getCustomerGroup() async {
     try {
       isLoading(true);
@@ -373,7 +416,7 @@ class PrimaryCustomerController extends GetxController {
         "customer_group": customer_group.toString(),
         "territory": territory.toString(),
         "tax_id": taxIdController.text.trim().toString(),
-        "gst_category": gstCategoryController.text.trim().toString(),
+        "gst_category": gstCategoryController.trim().toString(),
         "address_line1": addressController1.text.trim().toString(),
         "address_line2": addressController2.text.trim().toString(),
         "city": city.text.trim().toString(),
@@ -406,7 +449,7 @@ class PrimaryCustomerController extends GetxController {
         nameController.clear();
         customer_group = '';
         territory = '';
-        gstCategoryController.clear();
+        gstCategoryController='';
         taxIdController.clear();
         addressController1.clear();
         addressController2.clear();
@@ -474,7 +517,7 @@ class PrimaryCustomerController extends GetxController {
         "customer_group": customer_group.toString(),
         "territory": territory.toString(),
         "tax_id": taxIdController.text.trim().toString(),
-        "gst_category": gstCategoryController.text.trim().toString(),
+        "gst_category": gstCategoryController.trim().toString(),
         "address_line1": addressController1.text.trim().toString(),
         "address_line2": addressController2.text.trim().toString(),
         "city": city.text.toString(),
@@ -508,7 +551,7 @@ class PrimaryCustomerController extends GetxController {
         nameController.clear();
         customer_group = '';
         territory = '';
-        gstCategoryController.clear();
+        gstCategoryController='';
         taxIdController.clear();
         addressController1.clear();
         addressController2.clear();

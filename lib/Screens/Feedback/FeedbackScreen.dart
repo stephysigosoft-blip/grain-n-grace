@@ -36,7 +36,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   Future<void> _selectArrangedOn(BuildContext context) async {
     final DateTime? d = await showDatePicker(
       context: context,
-      initialDate: DateTime.now().subtract(Duration(days: 1)),
+      initialDate: DateTime.now(),
       firstDate: DateTime(1900),
       lastDate: DateTime.now().add(Duration(days: 1000)),
     );
@@ -52,7 +52,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   Future<void> _selectSampleSendOn(BuildContext context) async {
     final DateTime? d = await showDatePicker(
       context: context,
-      initialDate: DateTime.now().subtract(Duration(days: 1)),
+      initialDate: DateTime.now(),
       firstDate: DateTime(1900),
       lastDate: DateTime.now().add(Duration(days: 1000)),
     );
@@ -69,7 +69,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   Future<void> _selectNextOrderDate(BuildContext context) async {
     final DateTime? d = await showDatePicker(
       context: context,
-      initialDate: DateTime.now().subtract(Duration(days: 1)),
+      initialDate: DateTime.now(),
       firstDate: DateTime(1900),
       lastDate: DateTime.now().add(Duration(days: 1000)),
     );

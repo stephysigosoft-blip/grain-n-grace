@@ -7,9 +7,12 @@ import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Controllers/SalesOrderController.dart';
 import 'package:grain_n_grace/Screens/Widgets/GradientButton.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
+import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Controllers/HelperController.dart';
+import '../../Model/PriceListModel.dart';
+import '../../Model/TaxTemplateModel.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
@@ -23,15 +26,14 @@ class NewSecondarySalesOrder extends StatefulWidget {
 }
 
 class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
-  String? selectedCountryCode;
-
-  final formKey = GlobalKey<FormState>();
-  final itemFormKey = GlobalKey<FormState>();
-
   Customer? customer;
-  Customer? secondarycustomers;
-  ItemData? itemName;
+  final formKey = GlobalKey<FormState>();
   ItemData? itemCode;
+  final itemFormKey = GlobalKey<FormState>();
+  ItemData? itemName;
+  Customer? secondarycustomers;
+  String? selectedCountryCode;
+  TaxTemplateData? tax;
 
   @override
   Widget build(BuildContext context) {
@@ -87,6 +89,9 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                   (value) => state.controller?.customerIdAndName.addAll(value));
               Get.put(HelperContrller()).itemNameAndCode().then(
                   (value) => state.controller?.itemCodeType.addAll(value));
+              state.controller?.dateController.text =
+                  DateFormat('dd MMM yyyy').format(DateTime.now());
+              state.controller?.update();
             },
             builder: (controller) {
               return SingleChildScrollView(
@@ -322,10 +327,33 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                       color: Colors.grey.shade900,
                                     ),
                                   ),
-                                  onChanged: (value) {
+                                  onChanged: (value) async {
                                     controller.itemCode = value?.itemCode;
                                     itemName = value;
                                     controller.itemName = value?.itemName;
+                                    print('${value!.itemName}');
+                                    print('${value.itemCode}');
+                                    PriceItem data =
+                                        await Get.find<HelperContrller>()
+                                            .priceList(
+                                                customerId:
+                                                    controller.distributorName,
+                                                itemCode: value.itemCode);
+                                    print('rate ${data.rate}');
+                                    controller.rateController.text =
+                                        double.parse(data.rate)
+                                            .toStringAsFixed(2);
+                                    controller
+                                        .quantityController.text = controller
+                                            .quantityController.text.isEmpty
+                                        ? "1"
+                                        : controller.quantityController.text;
+
+                                    controller.basicAmountController.text =
+                                        (double.parse(data.rate) *
+                                                double.parse(controller
+                                                    .quantityController.text))
+                                            .toStringAsFixed(2);
                                     setState(() {});
                                   },
                                   selectedItem: itemCode,
@@ -393,10 +421,31 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                       color: Colors.grey.shade900,
                                     ),
                                   ),
-                                  onChanged: (value) {
+                                  onChanged: (value) async {
                                     controller.itemName = value?.itemName;
                                     itemCode = value;
                                     controller.itemCode = value?.itemCode;
+                                    PriceItem data =
+                                        await Get.find<HelperContrller>()
+                                            .priceList(
+                                                customerId:
+                                                    controller.distributorName,
+                                                itemCode: value!.itemCode);
+                                    print('rate ${data.rate}');
+                                    controller.rateController.text =
+                                        double.parse(data.rate)
+                                            .toStringAsFixed(2);
+                                    controller
+                                        .quantityController.text = controller
+                                            .quantityController.text.isEmpty
+                                        ? "1"
+                                        : controller.quantityController.text;
+
+                                    controller.basicAmountController.text =
+                                        (double.parse(data.rate) *
+                                                double.parse(controller
+                                                    .quantityController.text))
+                                            .toStringAsFixed(2);
                                     setState(() {});
                                   },
                                   selectedItem: itemName,
@@ -408,6 +457,15 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                 controller: controller.quantityController,
                                 textInputType: TextInputType.number,
                                 label: Strings.quantity,
+                                onChanged: (value) {
+                                  controller.basicAmountController
+                                      .text = (double.parse(
+                                              controller.rateController.text) *
+                                          double.parse(
+                                              value == null ? "1" : value))
+                                      .toString();
+                                  setState(() {});
+                                },
                                 validator: (value) {
                                   if (value!.isEmpty) {
                                     return "Enter the quantity";
@@ -421,6 +479,15 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                 controller: controller.rateController,
                                 textInputType: TextInputType.number,
                                 label: Strings.rate,
+                                onChanged: (value) {
+                                  controller.basicAmountController.text =
+                                      (double.parse(controller
+                                                  .quantityController.text) *
+                                              double.parse(
+                                                  value == null ? "1" : value))
+                                          .toString();
+                                  setState(() {});
+                                },
                                 validator: (value) {
                                   if (value!.isEmpty) {
                                     return "Enter the rate";
@@ -471,22 +538,63 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                           ),
                         ),
                         SizedBox(height: 15),
-                        CustomTextField(
-                          readOnly:
-                              controller.orderitems.isEmpty ? true : false,
-                          fillColor: controller.orderitems.isEmpty
-                              ? Color.fromARGB(255, 200, 200, 200)
-                              : Colors.white,
-                          padding: EdgeInsets.symmetric(horizontal: 15),
-                          controller: controller.taxController,
-                          textInputType: TextInputType.number,
-                          label: Strings.tax,
-                          validator: (value) {
-                            if (value!.isEmpty) {
-                              return "Enter the tax";
-                            }
-                            return null;
-                          },
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 15),
+                          child: DropdownSearch<TaxTemplateData>(
+                              popupProps: const PopupProps.menu(
+                                showSelectedItems: false,
+                                searchDelay: Duration(microseconds: 500),
+                                showSearchBox: true,
+                              ),
+                              itemAsString: (item) => item.itemTaxTemplate,
+                              items: controller.taxTemplateList,
+                              dropdownDecoratorProps: DropDownDecoratorProps(
+                                dropdownSearchDecoration: InputDecoration(
+                                    fillColor: Colors.white,
+                                    filled: true,
+                                    border: OutlineInputBorder(
+                                        borderRadius: const BorderRadius.all(
+                                            Radius.circular(80)),
+                                        borderSide: BorderSide(
+                                            color: Colors.grey.shade300)),
+                                    focusedBorder: OutlineInputBorder(
+                                        borderRadius: const BorderRadius.all(
+                                            Radius.circular(80)),
+                                        borderSide: BorderSide(
+                                            color: Colors.grey.shade300)),
+                                    errorBorder: OutlineInputBorder(
+                                        borderRadius: const BorderRadius.all(
+                                            Radius.circular(80)),
+                                        borderSide: BorderSide(
+                                            color: Colors.grey.shade300)),
+                                    focusedErrorBorder: OutlineInputBorder(
+                                        borderRadius: const BorderRadius.all(Radius.circular(80)),
+                                        borderSide: BorderSide(color: Colors.grey.shade300)),
+                                    enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                    hintText: Strings.tax,
+                                    label: RichText(text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.tax, children: [])),
+                                    contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
+                              ),
+                              validator: (value) {
+                                if (value == null) {
+                                  return "Enter the ${Strings.tax}";
+                                }
+                                return null;
+                              },
+                              dropdownButtonProps: DropdownButtonProps(
+                                icon: Image.asset(
+                                  'lib/Assets/Images/upanddownarrow.png',
+                                  height: 14,
+                                  width: 14,
+                                  color: Colors.grey.shade900,
+                                ),
+                              ),
+                              onChanged: (TaxTemplateData? value) async {
+                                // controller.tax = value!.taxTemplate;
+                                tax = value;
+                                setState(() {});
+                              },
+                              selectedItem: tax),
                         ),
                         SizedBox(height: 15),
                         CustomTextField(

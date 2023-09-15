@@ -32,7 +32,7 @@ class _ChefPerformanceState extends State<ChefPerformance> {
   Future<DateTime?> selectMonth(BuildContext context) async {
     final DateTime? d = await showDatePicker(
       context: context,
-      initialDate: DateTime.now().subtract(Duration(days: 1)),
+      initialDate: DateTime.now(),
       firstDate: DateTime(1900),
       lastDate: DateTime.now().add(Duration(days: 1000)),
     );

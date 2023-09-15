@@ -15,7 +15,6 @@ import 'package:grain_n_grace/Screens/Home/NavigationDrawer/SalesOrderItems.dart
 import 'package:grain_n_grace/Screens/Home/NavigationDrawer/SettingsItems.dart';
 import 'package:grain_n_grace/Screens/Notifications/NotificationsListing.dart';
 
-
 import 'package:sizer/sizer.dart';
 
 import '../../Resource/Strings.dart';
@@ -201,7 +200,7 @@ class _HomeState extends State<Home> {
                           SalesOderItems()
                         ],
                       ),
-                     ExpansionTile(
+                      ExpansionTile(
                         leading: SvgPicture.asset(
                           "lib/Assets/Images/SVG/employee.svg",
                           width: 25,
@@ -224,7 +223,7 @@ class _HomeState extends State<Home> {
                           EmployeeItems()
                         ],
                       ),
-                    ExpansionTile(
+                      ExpansionTile(
                         leading: SvgPicture.asset(
                           "lib/Assets/Images/SVG/payment.svg",
                           width: 25,

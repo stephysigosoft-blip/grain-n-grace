@@ -228,7 +228,7 @@ class SalesOrderItem extends StatelessWidget {
                       ),
                       Expanded(
                         flex: 1,
-                        child: Text("₹${salesData.amount.toString()}",
+                        child: Text("₹${salesData.basicAmount.toString()}",
                             textAlign: TextAlign.start,
                             style: const TextStyle(
                                 color: Colors.black,
@@ -269,7 +269,10 @@ class SalesOrderItem extends StatelessWidget {
                       ),
                       Expanded(
                         flex: 1,
-                        child: Text("₹${salesData.tax}",
+                        child: Text(
+                            salesData.itemTaxTemplate != 'null'
+                                ? salesData.itemTaxTemplate
+                                : "Not provided",
                             textAlign: TextAlign.start,
                             style: const TextStyle(
                                 color: Colors.black,
@@ -351,7 +354,7 @@ class SalesOrderItem extends StatelessWidget {
                       ),
                       Expanded(
                         flex: 1,
-                        child: Text("₹${salesData.discount}",
+                        child: Text("₹${salesData.discountAmount}",
                             textAlign: TextAlign.start,
                             style: const TextStyle(
                                 color: Colors.black,

@@ -87,7 +87,7 @@ class PrimaryCustomerListingController extends GetxController {
       // return requests;
     } catch (error) {
       isLoading(false);
-      showErrorMessage(error);
+      // showErrorMessage(error);
     }
   }
 
@@ -108,7 +108,7 @@ class PrimaryCustomerListingController extends GetxController {
       // };
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
-      print("JII"+body.toString());
+      print("response "+body.toString());
       if (response.statusCode == 200) {
         ViewPrimaryCustomerModel result =
             ViewPrimaryCustomerModel.fromJson(response.data);

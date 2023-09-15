@@ -24,6 +24,7 @@ class MyApp extends StatelessWidget {
       title: 'Grain n Grace',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
+        dividerColor: Colors.transparent,
         scaffoldBackgroundColor: Colors.white,
         primaryColor: colorPrimary,
         fontFamily: "Poppins",

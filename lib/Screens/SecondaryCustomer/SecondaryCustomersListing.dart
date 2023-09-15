@@ -309,7 +309,7 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                     child: Column(
                                                       children: [
                                                         Text(
-                                                          "No Data Found",
+                                                          "No Result Found",
                                                           style: TextStyle(
                                                             color: Colors.black,
                                                             fontSize: 22,
@@ -323,7 +323,7 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                           height: 20,
                                                         ),
                                                         Text(
-                                                          "There is no data to show",
+                                                          "There is no result to show",
                                                           style: TextStyle(
                                                               fontFamily:
                                                               'Poppins-Regular',

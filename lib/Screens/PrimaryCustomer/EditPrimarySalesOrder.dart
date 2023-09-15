@@ -6,6 +6,8 @@ import 'package:grain_n_grace/Screens/Widgets/GradientButton.dart';
 import 'package:intl/intl.dart';
 
 import '../../Controllers/HelperController.dart';
+import '../../Model/PriceListModel.dart';
+import '../../Model/TaxTemplateModel.dart';
 import '../../Model/ViewSalesOrderModel.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
@@ -14,23 +16,25 @@ import '../Notifications/NotificationsListing.dart';
 import '../Widgets/CustomTextField.dart';
 
 class EditPrimarySalesOrder extends StatefulWidget {
-  final SalesData salesData;
   const EditPrimarySalesOrder({
     Key? key,
     required this.salesData,
   }) : super(key: key);
+
+  final SalesData salesData;
 
   @override
   State<EditPrimarySalesOrder> createState() => _EditPrimarySalesOrderState();
 }
 
 class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
-  final formKey = GlobalKey<FormState>();
-  final itemForm = GlobalKey<FormState>();
   SalesOrderController controller = Get.put(SalesOrderController());
   Customer? customer;
-  ItemData? itemName;
+  final formKey = GlobalKey<FormState>();
   ItemData? itemCode;
+  final itemForm = GlobalKey<FormState>();
+  ItemData? itemName;
+  TaxTemplateData? tax;
 
   @override
   void initState() {
@@ -59,11 +63,14 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
             double.parse(controller.quantityController.text.isEmpty
                 ? "0"
                 : controller.quantityController.text))
-        .toStringAsFixed(3);
-    controller.orderitems.clear();
+        .toStringAsFixed(2);
 
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await controller.getTaxAndItems(widget.salesData.itemCode);
+   controller.taxTemlate=   controller.getTaxTemplateFromItemName(widget.salesData.itemTaxTemplate);
+      // controller.addItems();
+    });
     setState(() {});
-
     super.initState();
   }
 
@@ -86,7 +93,7 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
             ),
           ),
           title: const Text(
-            Strings.newPrimarySalesOrder,
+            "Edit Primary Sales Order",
             style: TextStyle(
                 color: Colors.white,
                 fontSize: 18,
@@ -117,7 +124,6 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
             await Get.put(HelperContrller()).itemNameAndCode().then((value) {
               state.controller?.itemCodeType.addAll(value);
             });
-            state.controller?.orderitems.clear();
             state.controller?.update();
           },
           builder: (_) {
@@ -347,28 +353,29 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                               itemName?.itemName;
                                           print('${value!.itemName}');
                                           print('${value.itemCode}');
-                                          var data =
+                                          await controller.getTaxAndItems(
+                                              controller.itemCode!);
+                                          PriceItem data =
                                               await Get.find<HelperContrller>()
                                                   .priceList(
                                                       customerId: controller
                                                           .distributorName,
                                                       itemCode: value.itemCode);
+                                          print('rate ${data.rate}');
                                           controller.rateController.text =
                                               double.parse(data.rate)
                                                   .toStringAsFixed(2);
+                                          controller.quantityController.text =
+                                              controller.quantityController.text
+                                                      .isEmpty
+                                                  ? "1"
+                                                  : controller
+                                                      .quantityController.text;
+
                                           controller.basicAmountController
-                                              .text = (double.parse(
-                                                      data.rate.isEmpty
-                                                          ? "0"
-                                                          : data.rate) *
+                                              .text = (double.parse(data.rate) *
                                                   double.parse(controller
-                                                          .quantityController
-                                                          .text
-                                                          .isEmpty
-                                                      ? "0"
-                                                      : controller
-                                                          .quantityController
-                                                          .text))
+                                                      .quantityController.text))
                                               .toStringAsFixed(2);
                                           setState(() {});
                                         },
@@ -443,29 +450,33 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                             print('${value!.itemName}');
                                             controller.itemCode =
                                                 itemCode?.itemCode;
-                                            var data = await Get.find<
+                                            await controller.getTaxAndItems(
+                                                controller.itemCode!);
+                                            PriceItem data = await Get.find<
                                                     HelperContrller>()
                                                 .priceList(
                                                     customerId: controller
                                                         .distributorName,
                                                     itemCode: value.itemCode);
+                                            print('rate ${data.rate}');
                                             controller.rateController.text =
                                                 double.parse(data.rate)
                                                     .toStringAsFixed(2);
+                                            controller.quantityController.text =
+                                                controller.quantityController
+                                                        .text.isEmpty
+                                                    ? "1"
+                                                    : controller
+                                                        .quantityController
+                                                        .text;
+
                                             controller.basicAmountController
-                                                .text = (double.parse(
-                                                        data.rate.isEmpty
-                                                            ? "0"
-                                                            : data.rate) *
-                                                    double.parse(controller
-                                                            .quantityController
-                                                            .text
-                                                            .isEmpty
-                                                        ? "0"
-                                                        : controller
+                                                    .text =
+                                                (double.parse(data.rate) *
+                                                        double.parse(controller
                                                             .quantityController
                                                             .text))
-                                                .toStringAsFixed(2);
+                                                    .toStringAsFixed(2);
                                             setState(() {});
                                           },
                                           selectedItem: itemName),
@@ -486,18 +497,13 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                         onChanged: (value) {
                                           controller.basicAmountController
                                               .text = (double.parse(controller
-                                                          .rateController
-                                                          .text
-                                                          .isEmpty
-                                                      ? "0"
-                                                      : controller
-                                                          .rateController
-                                                          .text) *
+                                                      .rateController.text) *
                                                   double.parse(value == null
-                                                      ? "0"
+                                                      ? "1"
                                                       : value))
                                               .toString();
                                           setState(() {});
+                                          return null;
                                         },
                                       ),
                                       SizedBox(height: 10),
@@ -505,6 +511,18 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                         padding: EdgeInsets.zero,
                                         controller: controller.rateController,
                                         label: Strings.rate,
+                                        onChanged: (value) {
+                                          controller.basicAmountController
+                                              .text = (double.parse(controller
+                                                      .quantityController
+                                                      .text) *
+                                                  double.parse(value == null
+                                                      ? "1"
+                                                      : value))
+                                              .toString();
+                                          setState(() {});
+                                          return null;
+                                        },
                                         textInputType: TextInputType.number,
                                         validator: (value) {
                                           if (value!.isEmpty) {
@@ -516,6 +534,8 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                       SizedBox(height: 10),
                                       CustomTextField(
                                         padding: EdgeInsets.zero,
+                                        fillColor: Colors.grey[300]!,
+                                        readOnly: true,
                                         controller:
                                             controller.basicAmountController,
                                         label: Strings.basic_amount,
@@ -527,6 +547,85 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                           return null;
                                         },
                                       ),
+                                      SizedBox(height: 10),
+                                      DropdownSearch<TaxTemplateData>(
+                                          popupProps: const PopupProps.menu(
+                                            showSelectedItems: false,
+                                            searchDelay:
+                                                Duration(microseconds: 500),
+                                            showSearchBox: true,
+                                          ),
+                                          itemAsString: (item) =>
+                                              item.itemTaxTemplate,
+                                          items: controller.taxTemplateList,
+                                          dropdownDecoratorProps:
+                                              DropDownDecoratorProps(
+                                            dropdownSearchDecoration: InputDecoration(
+                                                fillColor: Colors.white,
+                                                filled: true,
+                                                border: OutlineInputBorder(
+                                                    borderRadius: const BorderRadius.all(
+                                                        Radius.circular(80)),
+                                                    borderSide: BorderSide(
+                                                        color: Colors
+                                                            .grey.shade300)),
+                                                focusedBorder: OutlineInputBorder(
+                                                    borderRadius: const BorderRadius.all(
+                                                        Radius.circular(80)),
+                                                    borderSide: BorderSide(
+                                                        color: Colors
+                                                            .grey.shade300)),
+                                                errorBorder: OutlineInputBorder(
+                                                    borderRadius:
+                                                        const BorderRadius.all(Radius.circular(80)),
+                                                    borderSide: BorderSide(color: Colors.grey.shade300)),
+                                                focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                                enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                                hintText: Strings.tax,
+                                                label: RichText(text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.tax, children: [])),
+                                                contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
+                                          ),
+                                          validator: (value) {
+                                            if (value == null) {
+                                              return "Enter the ${Strings.tax}";
+                                            }
+                                            return null;
+                                          },
+                                          dropdownButtonProps:
+                                              DropdownButtonProps(
+                                            icon: Image.asset(
+                                              'lib/Assets/Images/upanddownarrow.png',
+                                              height: 14,
+                                              width: 14,
+                                              color: Colors.grey.shade900,
+                                            ),
+                                          ),
+                                          onChanged:
+                                              (TaxTemplateData? value) async {
+                                            controller.taxTemlate = value;
+                                            double totalTax = 0;
+                                            value!.items.forEach((element) {
+                                              totalTax =
+                                                  totalTax + element.taxRate;
+                                            });
+
+                                            controller.tax =
+                                                totalTax.toString();
+                                            double amountTotal =
+                                                controller.getTotalFromItem();
+
+                                            print('total tax amount:$totalTax');
+                                            print(
+                                                'total basic amount:$amountTotal');
+                                            controller.finalAmountController
+                                                .text = (amountTotal +
+                                                    ((amountTotal / 100) *
+                                                        totalTax))
+                                                .toStringAsFixed(2);
+                                            tax = value;
+                                            setState(() {});
+                                          },
+                                          selectedItem: controller.taxTemlate),
                                     ],
                                   ),
                                 ),
@@ -544,6 +643,9 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                               itemCode = null;
                                               itemName = null;
                                             });
+                                            controller.finalAmountController
+                                                    .text =
+                                                controller.getFinalAmount();
                                           }
                                         },
                                         height: 40,
@@ -560,32 +662,13 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                               ],
                             ),
                           ),
+
                           SizedBox(height: 5),
                           CustomTextField(
-                            controller: controller.taxController,
-                            label: Strings.tax,
-                            readOnly:
-                                controller.orderitems.isEmpty ? true : false,
-                            fillColor: controller.orderitems.isEmpty
-                                ? Color.fromARGB(255, 200, 200, 200)
-                                : Colors.white,
-                            textInputType: TextInputType.number,
-                            validator: (value) {
-                              if (value!.isEmpty) {
-                                return "Enter the tax";
-                              }
-                              return null;
-                            },
-                          ),
-                          SizedBox(height: 5),
-                          CustomTextField(
+                            readOnly: true,
                             controller: controller.finalAmountController,
                             label: Strings.final_amount,
-                            readOnly:
-                                controller.orderitems.isEmpty ? true : false,
-                            fillColor: controller.orderitems.isEmpty
-                                ? Color.fromARGB(255, 200, 200, 200)
-                                : Colors.white,
+                            fillColor: Colors.grey[300]!,
                             textInputType: TextInputType.number,
                             validator: (value) {
                               if (value!.isEmpty) {
@@ -644,30 +727,17 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                 ),
                                 Expanded(
                                     child: GradientButton(
-                                        isButtonDisable:
-                                            controller.orderitems.isEmpty
-                                                ? true
-                                                : false,
                                         onPressed: () {
                                           if (formKey.currentState!
                                               .validate()) {
-                                            if (controller
-                                                .orderitems.isNotEmpty) {
-                                              controller
-                                                  .editPrimarySalesOrder();
-                                            } else {
-                                              showToast("Please add items");
-                                            }
+                                            controller.editPrimarySalesOrder();
                                           }
                                         },
                                         height: 40,
                                         borderRadius: BorderRadius.circular(20),
                                         child: Text(Strings.submit,
                                             style: TextStyle(
-                                                color: controller
-                                                        .orderitems.isNotEmpty
-                                                    ? Colors.white
-                                                    : Colors.black,
+                                                color: Colors.white,
                                                 fontSize: 14,
                                                 fontFamily: 'Poppins-Regular',
                                                 fontWeight:

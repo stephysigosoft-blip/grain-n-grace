@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:dio/dio.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 
@@ -118,6 +116,7 @@ class HelperContrller extends GetxController {
       rethrow;
     }
   }
+
   Future<List<String>> getCustomerID() async {
     List<String> customerList = [];
     try {
@@ -150,7 +149,6 @@ class HelperContrller extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url,
           queryParameters: {"fields": '["name"]', "limit_page_length": "500"});
-      print(response.data);
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
         customerList.clear();
@@ -253,9 +251,8 @@ class HelperContrller extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
         "fields": '["item_code","item_name","stock_uom"]',
-        "limit_page_length": "10000"
+        "limit_page_length": "50000"
       });
-      print(url);
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
         items.clear();
@@ -343,7 +340,7 @@ class HelperContrller extends GetxController {
 
   Future<PriceItem> priceList(
       {required String customerId, required String itemCode}) async {
-    PriceItem priceList = PriceItem(itemCode: "", name: "", rate: "");
+    PriceItem priceList = PriceItem(itemCode: itemCode, name: "", rate: "0.00");
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.priceList;
@@ -352,7 +349,6 @@ class HelperContrller extends GetxController {
       var body = {"filters": '{"customer": "${customerId}"}'};
       var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
-        print(jsonEncode(response.data));
         PriceListModel result = PriceListModel.fromJson(response.data);
         result.message.forEach((element) {
           if (element.itemCode == itemCode) {

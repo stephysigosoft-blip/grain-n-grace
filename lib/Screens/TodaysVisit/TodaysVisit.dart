@@ -23,8 +23,10 @@ class _TodaysVisitState extends State<TodaysVisit> {
   bool checkedValue = false;
   bool checkedValue1 = false;
 
-  final visitKey = GlobalKey<FormState>();
+  final customerDropDown = GlobalKey<DropdownSearchState>();
+  final secondaryCustomerDropDown = GlobalKey<DropdownSearchState>();
   final formKey = GlobalKey<FormState>();
+  final visitKey = GlobalKey<FormState>();
 
   Customer? customer;
   Customer? secondaryCustomer;
@@ -91,6 +93,8 @@ class _TodaysVisitState extends State<TodaysVisit> {
                     .then((value) => state
                         .controller?.secondaryCustomerIdAndName
                         .addAll(value));
+                state.controller?.dateController.text =
+                    DateFormat('dd MMM yyyy').format(DateTime.now());
                 state.controller?.update();
               },
               builder: (controller) {
@@ -116,7 +120,7 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                   margin: EdgeInsets.symmetric(horizontal: 15),
                                   width: MediaQuery.of(context).size.width,
                                   decoration: BoxDecoration(
-                                      color: Color(0xffD9D9D9),
+                                      color: Colors.white,
                                       borderRadius: BorderRadius.circular(100),
                                       border: Border.all(
                                         color: Colors.grey.shade400,
@@ -124,9 +128,16 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                   child: Padding(
                                     padding: const EdgeInsets.only(left: 20),
                                     child: TextFormField(
-                                      readOnly: true,
-                                      initialValue: DateFormat('dd MMM yyyy')
-                                          .format(DateTime.now()),
+                                      validator: (value) {
+                                        if (value!.isEmpty) {
+                                          return "Enter the Date";
+                                        }
+                                        return null;
+                                      },
+                                      onTap: () {
+                                        controller.selectDatePicker(context);
+                                      },
+                                      controller: controller.dateController,
                                       decoration: InputDecoration(
                                           border: InputBorder.none,
                                           hintText: "Today’s Date",
@@ -315,6 +326,7 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                         padding: const EdgeInsets.symmetric(
                                             horizontal: 15),
                                         child: DropdownSearch<Customer>(
+                                          key: customerDropDown,
                                           popupProps: const PopupProps.menu(
                                             showSearchBox: true,
                                           ),
@@ -359,10 +371,12 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                             ),
                                           ),
                                           onChanged: (Customer? value) {
-                                            controller.primaryCustomer =
-                                                value?.customerId ?? "";
-                                            customer = value;
-                                            print(controller.primaryCustomer);
+                                            if (value != null) {
+                                              controller.primaryCustomer =
+                                                  value?.customerId ?? "";
+                                              customer = value;
+                                              print(controller.primaryCustomer);
+                                            }
                                           },
                                           validator: (value) {
                                             if (value == null) {
@@ -378,6 +392,7 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                         padding: const EdgeInsets.symmetric(
                                             horizontal: 15),
                                         child: DropdownSearch<Customer>(
+                                          key: secondaryCustomerDropDown,
                                           popupProps: const PopupProps.menu(
                                             showSearchBox: true,
                                           ),
@@ -429,10 +444,13 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                             ),
                                           ),
                                           onChanged: (Customer? value) {
-                                            controller.secondaryCustomer =
-                                                value?.customerId ?? "";
-                                            secondaryCustomer = value;
-                                            print(controller.secondaryCustomer);
+                                            if (value != null) {
+                                              controller.secondaryCustomer =
+                                                  value?.customerId ?? "";
+                                              secondaryCustomer = value;
+                                              print(
+                                                  controller.secondaryCustomer);
+                                            }
                                           },
                                           selectedItem: secondaryCustomer,
                                         ),
@@ -606,6 +624,11 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                               controller
                                                   .addDataToTodaysVisitList(
                                                       data);
+                                              customerDropDown.currentState
+                                                  ?.clear();
+                                              secondaryCustomerDropDown
+                                                  .currentState
+                                                  ?.clear();
                                               setState(() {
                                                 customer = null;
                                                 secondaryCustomer = null;

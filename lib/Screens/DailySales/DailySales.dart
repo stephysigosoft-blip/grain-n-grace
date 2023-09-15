@@ -46,11 +46,13 @@ class _DailySalesState extends State<DailySales> {
 
   scrollControllerAction() async {
     if (scrollController.position.maxScrollExtent ==
-        scrollController.position.pixels) {
+            scrollController.position.pixels &&
+        Get.find<ReportController>().dailySalesList.isNotEmpty) {
       Get.find<ReportController>().itemCount =
           Get.find<ReportController>().itemCount + 10;
       Get.find<ReportController>().startCount =
           Get.find<ReportController>().startCount + 10;
+
       loadMoreItems();
     }
   }
@@ -133,419 +135,419 @@ class _DailySalesState extends State<DailySales> {
                 ? Center(
                     child: CircularProgressIndicator(),
                   )
-                : SingleChildScrollView(
-                    controller: scrollController,
-                    child: Container(
-                      color: bgGray,
-                      margin: const EdgeInsets.symmetric(
-                          horizontal: 15, vertical: 10),
-                      child: Form(
-                        key: formKey,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            const SizedBox(
-                              height: 10,
-                            ),
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: SizedBox(
-                                    height: 65,
-                                    child: TextFormField(
-                                      readOnly: true,
-                                      onTap: () async {
-                                        controller.fromDate = await controller
-                                            .selectMonth(context);
-                                        if (controller.fromDate.isNotEmpty) {
-                                          controller.fromDateController.text =
-                                              DateFormat('dd MMM yyyy').format(
-                                                  DateTime.tryParse(
-                                                      controller.fromDate)!);
-                                        }
-                                      },
-                                      validator: (value) {
-                                        if (value!.isEmpty) {
-                                          return "Enter from data";
-                                        }
-                                        return null;
-                                      },
-                                      autovalidateMode:
-                                          AutovalidateMode.onUserInteraction,
-                                      controller: controller.fromDateController,
-                                      decoration: InputDecoration(
-                                          fillColor: Colors.white,
-                                          filled: true,
-                                          border: OutlineInputBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(100),
-                                              borderSide: BorderSide(
-                                                  color: Colors.grey.shade400)),
-                                          enabledBorder: OutlineInputBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(100),
-                                              borderSide: BorderSide(
-                                                  color: Colors.grey.shade400)),
-                                          focusedBorder: OutlineInputBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(100),
-                                              borderSide: BorderSide(
-                                                  color: Colors.grey.shade400)),
-                                          focusedErrorBorder: OutlineInputBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(100),
-                                              borderSide: BorderSide(
-                                                  color: Colors.grey.shade400)),
-                                          errorBorder: OutlineInputBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(100),
-                                              borderSide: BorderSide(
-                                                  color: Colors.grey.shade400)),
-                                          contentPadding: const EdgeInsets.only(
-                                              left: 15, top: 8, bottom: 8),
-                                          label: Text(
-                                            Strings.fromdate,
-                                            style: TextStyle(
-                                                color: Colors.grey.shade600,
-                                                fontFamily: 'Poppins-Regular',
-                                                fontSize: 14),
-                                          ),
-                                          suffixIcon: Icon(
-                                            Icons.calendar_today_outlined,
-                                            color: Colors.grey.shade700,
-                                          )),
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                  child: SizedBox(
-                                    height: 65,
-                                    child: TextFormField(
-                                      readOnly: true,
-                                      autovalidateMode:
-                                          AutovalidateMode.onUserInteraction,
-                                      onTap: () async {
-                                        controller.toData = await controller
-                                            .selectMonth(context);
-                                        if (controller.toData.isNotEmpty) {
-                                          controller.toDateController.text =
-                                              DateFormat('dd MMM yyyy').format(
-                                                  DateTime.tryParse(
-                                                      controller.toData)!);
-                                        }
-                                      },
-                                      validator: (value) {
-                                        if (value!.isEmpty) {
-                                          return "Enter to data";
-                                        }
-                                        return null;
-                                      },
-                                      controller: controller.toDateController,
-                                      decoration: InputDecoration(
-                                          fillColor: Colors.white,
-                                          filled: true,
-                                          border: OutlineInputBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(100),
-                                              borderSide: BorderSide(
-                                                  color: Colors.grey.shade400)),
-                                          enabledBorder: OutlineInputBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(100),
-                                              borderSide: BorderSide(
-                                                  color: Colors.grey.shade400)),
-                                          focusedBorder: OutlineInputBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(100),
-                                              borderSide: BorderSide(
-                                                  color: Colors.grey.shade400)),
-                                          focusedErrorBorder: OutlineInputBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(100),
-                                              borderSide: BorderSide(
-                                                  color: Colors.grey.shade400)),
-                                          errorBorder: OutlineInputBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(100),
-                                              borderSide: BorderSide(
-                                                  color: Colors.grey.shade400)),
-                                          contentPadding: const EdgeInsets.only(
-                                              left: 15, top: 10, bottom: 10),
-                                          label: Text(
-                                            Strings.todate,
-                                            style: TextStyle(
-                                                color: Colors.grey.shade600,
-                                                fontFamily: 'Poppins-Regular',
-                                                fontSize: 14),
-                                          ),
-                                          suffixIcon: Icon(
-                                            Icons.calendar_today_outlined,
-                                            color: Colors.grey.shade700,
-                                          )),
-                                    ),
-                                  ),
-                                )
-                              ],
-                            ),
-                            SizedBox(
-                              height: 80,
-                              child: DropdownSearch<String>(
-                                popupProps: const PopupProps.menu(
-                                  showSelectedItems: true,
-                                  showSearchBox: true,
-                                ),
-                                items: controller.customerName,
-                                dropdownDecoratorProps: DropDownDecoratorProps(
-                                  dropdownSearchDecoration: InputDecoration(
-                                    fillColor: Colors.white,
-                                    filled: true,
-                                    border: OutlineInputBorder(
-                                        borderRadius: const BorderRadius.all(
-                                            Radius.circular(80)),
-                                        borderSide: BorderSide(
-                                            color: Colors.grey.shade300)),
-                                    focusedBorder: OutlineInputBorder(
-                                        borderRadius: const BorderRadius.all(
-                                            Radius.circular(80)),
-                                        borderSide: BorderSide(
-                                            color: Colors.grey.shade300)),
-                                    errorBorder: OutlineInputBorder(
-                                        borderRadius: const BorderRadius.all(
-                                            Radius.circular(80)),
-                                        borderSide: BorderSide(
-                                            color: Colors.grey.shade300)),
-                                    focusedErrorBorder: OutlineInputBorder(
-                                        borderRadius: const BorderRadius.all(
-                                            Radius.circular(80)),
-                                        borderSide: BorderSide(
-                                            color: Colors.grey.shade300)),
-                                    enabledBorder: OutlineInputBorder(
-                                        borderRadius: const BorderRadius.all(
-                                            Radius.circular(80)),
-                                        borderSide: BorderSide(
-                                            color: Colors.grey.shade300)),
-                                    label: Text(
-                                      Strings.customerName,
-                                      style: TextStyle(
-                                          color: colorPrimary.withOpacity(0.5),
-                                          fontSize: 12,
-                                          fontFamily: 'Poppins-Regular',
-                                          fontWeight: FontWeight.bold),
-                                    ),
-                                  ),
-                                ),
-                                autoValidateMode:
-                                    AutovalidateMode.onUserInteraction,
-                                validator: (value) {
-                                  if (value == null) {
-                                    return "Please select a customer";
-                                  }
-                                  return null;
-                                },
-                                dropdownButtonProps: DropdownButtonProps(
-                                  icon: Image.asset(
-                                    'lib/Assets/Images/upanddownarrow.png',
-                                    height: 14,
-                                    width: 14,
-                                    color: Colors.grey.shade900,
-                                  ),
-                                ),
-                                onChanged: (value) {
-                                  controller.customer = value!;
-                                },
-                                selectedItem: controller.customer.isEmpty
-                                    ? null
-                                    : controller.customer,
-                              ),
-                            ),
-                            SizedBox(
-                              height: 80,
-                              child: DropdownSearch<String>(
-                                popupProps: const PopupProps.menu(
-                                  showSelectedItems: true,
-                                  showSearchBox: true,
-                                ),
-                                items: controller.itemNameList,
-                                dropdownDecoratorProps: DropDownDecoratorProps(
-                                  dropdownSearchDecoration: InputDecoration(
-                                    fillColor: Colors.white,
-                                    filled: true,
-                                    border: OutlineInputBorder(
-                                        borderRadius: const BorderRadius.all(
-                                            Radius.circular(80)),
-                                        borderSide: BorderSide(
-                                            color: Colors.grey.shade300)),
-                                    focusedBorder: OutlineInputBorder(
-                                        borderRadius: const BorderRadius.all(
-                                            Radius.circular(80)),
-                                        borderSide: BorderSide(
-                                            color: Colors.grey.shade300)),
-                                    errorBorder: OutlineInputBorder(
-                                        borderRadius: const BorderRadius.all(
-                                            Radius.circular(80)),
-                                        borderSide: BorderSide(
-                                            color: Colors.grey.shade300)),
-                                    focusedErrorBorder: OutlineInputBorder(
-                                        borderRadius: const BorderRadius.all(
-                                            Radius.circular(80)),
-                                        borderSide: BorderSide(
-                                            color: Colors.grey.shade300)),
-                                    enabledBorder: OutlineInputBorder(
-                                        borderRadius: const BorderRadius.all(
-                                            Radius.circular(80)),
-                                        borderSide: BorderSide(
-                                            color: Colors.grey.shade300)),
-                                    label: Text(
-                                      Strings.item_name,
-                                      style: TextStyle(
-                                          color: colorPrimary.withOpacity(0.5),
-                                          fontSize: 12,
-                                          fontFamily: 'Poppins-Regular',
-                                          fontWeight: FontWeight.bold),
-                                    ),
-                                  ),
-                                ),
-                                autoValidateMode:
-                                    AutovalidateMode.onUserInteraction,
-                                validator: (value) {
-                                  if (value == null) {
-                                    return "Please select a item Name";
-                                  }
-                                  return null;
-                                },
-                                dropdownButtonProps: DropdownButtonProps(
-                                  icon: Image.asset(
-                                    'lib/Assets/Images/upanddownarrow.png',
-                                    height: 14,
-                                    width: 14,
-                                    color: Colors.grey.shade900,
-                                  ),
-                                ),
-                                onChanged: (value) {
-                                  controller.itemName = value!;
-                                },
-                                selectedItem: controller.itemName.isEmpty
-                                    ? null
-                                    : controller.itemName,
-                              ),
-                            ),
-                            const SizedBox(
-                              height: 10,
-                            ),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.end,
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                Container(
-                                  alignment: Alignment.topRight,
-                                  margin: const EdgeInsets.only(right: 10),
-                                  child: InkWell(
+                : Container(
+                    color: bgGray,
+                    margin: const EdgeInsets.symmetric(
+                        horizontal: 15, vertical: 10),
+                    child: Form(
+                      key: formKey,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          const SizedBox(
+                            height: 10,
+                          ),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: SizedBox(
+                                  height: 65,
+                                  child: TextFormField(
+                                    readOnly: true,
                                     onTap: () async {
-                                      var data = await controller.downloadPdf(
-                                          controller.dailySalesList,
-                                          title: <String>[
-                                            'Item Code',
-                                            'Item Name',
-                                            'Quantity',
-                                          ]);
-                                      if (data.isNotEmpty) {
-                                        Get.to(() => PdfPreviewPage(
-                                              title: "Daily Sales",
-                                              dataList: data,
-                                            ));
-                                      } else {
-                                        showToast(Strings.pdferror);
+                                      controller.fromDate =
+                                          await controller.selectMonth(context);
+                                      if (controller.fromDate.isNotEmpty) {
+                                        controller.fromDateController.text =
+                                            DateFormat('dd MMM yyyy').format(
+                                                DateTime.tryParse(
+                                                    controller.fromDate)!);
                                       }
                                     },
-                                    overlayColor:
-                                        MaterialStateProperty.all(Colors.grey),
-                                    child: Container(
-                                      width: 130,
-                                      height: 45,
-                                      decoration: BoxDecoration(
-                                        color: Colors.white,
-                                        borderRadius:
-                                            BorderRadius.circular(100),
-                                        border: Border.all(
-                                            color: const Color(0xff554625),
-                                            width: 2),
-                                      ),
-                                      child: const Center(
-                                        child: Text(
-                                          Strings.download,
+                                    validator: (value) {
+                                      if (value!.isEmpty) {
+                                        return "Enter from data";
+                                      }
+                                      return null;
+                                    },
+                                    autovalidateMode:
+                                        AutovalidateMode.onUserInteraction,
+                                    controller: controller.fromDateController,
+                                    decoration: InputDecoration(
+                                        fillColor: Colors.white,
+                                        filled: true,
+                                        border: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(100),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade400)),
+                                        enabledBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(100),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade400)),
+                                        focusedBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(100),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade400)),
+                                        focusedErrorBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(100),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade400)),
+                                        errorBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(100),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade400)),
+                                        contentPadding: const EdgeInsets.only(
+                                            left: 15, top: 8, bottom: 8),
+                                        label: Text(
+                                          Strings.fromdate,
                                           style: TextStyle(
-                                              fontFamily: "Poppins-Regular",
-                                              color: Color(0xff554625),
-                                              fontWeight: FontWeight.bold),
+                                              color: Colors.grey.shade600,
+                                              fontFamily: 'Poppins-Regular',
+                                              fontSize: 14),
                                         ),
+                                        suffixIcon: Icon(
+                                          Icons.calendar_today_outlined,
+                                          color: Colors.grey.shade700,
+                                        )),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: SizedBox(
+                                  height: 65,
+                                  child: TextFormField(
+                                    readOnly: true,
+                                    autovalidateMode:
+                                        AutovalidateMode.onUserInteraction,
+                                    onTap: () async {
+                                      controller.toData =
+                                          await controller.selectMonth(context);
+                                      if (controller.toData.isNotEmpty) {
+                                        controller.toDateController.text =
+                                            DateFormat('dd MMM yyyy').format(
+                                                DateTime.tryParse(
+                                                    controller.toData)!);
+                                      }
+                                    },
+                                    validator: (value) {
+                                      if (value!.isEmpty) {
+                                        return "Enter to data";
+                                      }
+                                      return null;
+                                    },
+                                    controller: controller.toDateController,
+                                    decoration: InputDecoration(
+                                        fillColor: Colors.white,
+                                        filled: true,
+                                        border: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(100),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade400)),
+                                        enabledBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(100),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade400)),
+                                        focusedBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(100),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade400)),
+                                        focusedErrorBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(100),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade400)),
+                                        errorBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(100),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade400)),
+                                        contentPadding: const EdgeInsets.only(
+                                            left: 15, top: 10, bottom: 10),
+                                        label: Text(
+                                          Strings.todate,
+                                          style: TextStyle(
+                                              color: Colors.grey.shade600,
+                                              fontFamily: 'Poppins-Regular',
+                                              fontSize: 14),
+                                        ),
+                                        suffixIcon: Icon(
+                                          Icons.calendar_today_outlined,
+                                          color: Colors.grey.shade700,
+                                        )),
+                                  ),
+                                ),
+                              )
+                            ],
+                          ),
+                          SizedBox(
+                            height: 80,
+                            child: DropdownSearch<String>(
+                              popupProps: const PopupProps.menu(
+                                showSelectedItems: true,
+                                showSearchBox: true,
+                              ),
+                              items: controller.customerName,
+                              dropdownDecoratorProps: DropDownDecoratorProps(
+                                dropdownSearchDecoration: InputDecoration(
+                                  fillColor: Colors.white,
+                                  filled: true,
+                                  border: OutlineInputBorder(
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(80)),
+                                      borderSide: BorderSide(
+                                          color: Colors.grey.shade300)),
+                                  focusedBorder: OutlineInputBorder(
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(80)),
+                                      borderSide: BorderSide(
+                                          color: Colors.grey.shade300)),
+                                  errorBorder: OutlineInputBorder(
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(80)),
+                                      borderSide: BorderSide(
+                                          color: Colors.grey.shade300)),
+                                  focusedErrorBorder: OutlineInputBorder(
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(80)),
+                                      borderSide: BorderSide(
+                                          color: Colors.grey.shade300)),
+                                  enabledBorder: OutlineInputBorder(
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(80)),
+                                      borderSide: BorderSide(
+                                          color: Colors.grey.shade300)),
+                                  label: Text(
+                                    Strings.customerName,
+                                    style: TextStyle(
+                                        color: colorPrimary.withOpacity(0.5),
+                                        fontSize: 12,
+                                        fontFamily: 'Poppins-Regular',
+                                        fontWeight: FontWeight.bold),
+                                  ),
+                                ),
+                              ),
+                              autoValidateMode:
+                                  AutovalidateMode.onUserInteraction,
+                              validator: (value) {
+                                if (value == null) {
+                                  return "Please select a customer";
+                                }
+                                return null;
+                              },
+                              dropdownButtonProps: DropdownButtonProps(
+                                icon: Image.asset(
+                                  'lib/Assets/Images/upanddownarrow.png',
+                                  height: 14,
+                                  width: 14,
+                                  color: Colors.grey.shade900,
+                                ),
+                              ),
+                              onChanged: (value) {
+                                controller.customer = value!;
+                              },
+                              selectedItem: controller.customer.isEmpty
+                                  ? null
+                                  : controller.customer,
+                            ),
+                          ),
+                          SizedBox(
+                            height: 80,
+                            child: DropdownSearch<String>(
+                              popupProps: const PopupProps.menu(
+                                showSelectedItems: true,
+                                showSearchBox: true,
+                              ),
+                              items: controller.itemNameList,
+                              dropdownDecoratorProps: DropDownDecoratorProps(
+                                dropdownSearchDecoration: InputDecoration(
+                                  fillColor: Colors.white,
+                                  filled: true,
+                                  border: OutlineInputBorder(
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(80)),
+                                      borderSide: BorderSide(
+                                          color: Colors.grey.shade300)),
+                                  focusedBorder: OutlineInputBorder(
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(80)),
+                                      borderSide: BorderSide(
+                                          color: Colors.grey.shade300)),
+                                  errorBorder: OutlineInputBorder(
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(80)),
+                                      borderSide: BorderSide(
+                                          color: Colors.grey.shade300)),
+                                  focusedErrorBorder: OutlineInputBorder(
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(80)),
+                                      borderSide: BorderSide(
+                                          color: Colors.grey.shade300)),
+                                  enabledBorder: OutlineInputBorder(
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(80)),
+                                      borderSide: BorderSide(
+                                          color: Colors.grey.shade300)),
+                                  label: Text(
+                                    Strings.item_name,
+                                    style: TextStyle(
+                                        color: colorPrimary.withOpacity(0.5),
+                                        fontSize: 12,
+                                        fontFamily: 'Poppins-Regular',
+                                        fontWeight: FontWeight.bold),
+                                  ),
+                                ),
+                              ),
+                              autoValidateMode:
+                                  AutovalidateMode.onUserInteraction,
+                              validator: (value) {
+                                if (value == null) {
+                                  return "Please select a item Name";
+                                }
+                                return null;
+                              },
+                              dropdownButtonProps: DropdownButtonProps(
+                                icon: Image.asset(
+                                  'lib/Assets/Images/upanddownarrow.png',
+                                  height: 14,
+                                  width: 14,
+                                  color: Colors.grey.shade900,
+                                ),
+                              ),
+                              onChanged: (value) {
+                                controller.itemName = value!;
+                              },
+                              selectedItem: controller.itemName.isEmpty
+                                  ? null
+                                  : controller.itemName,
+                            ),
+                          ),
+                          const SizedBox(
+                            height: 10,
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Container(
+                                alignment: Alignment.topRight,
+                                margin: const EdgeInsets.only(right: 10),
+                                child: InkWell(
+                                  onTap: () async {
+                                    var data = await controller.downloadPdf(
+                                        controller.dailySalesList,
+                                        title: <String>[
+                                          'Item Code',
+                                          'Item Name',
+                                          'Quantity',
+                                        ]);
+                                    if (data.isNotEmpty) {
+                                      Get.to(() => PdfPreviewPage(
+                                            title: "Daily Sales",
+                                            dataList: data,
+                                          ));
+                                    } else {
+                                      showToast(Strings.pdferror);
+                                    }
+                                  },
+                                  overlayColor:
+                                      MaterialStateProperty.all(Colors.grey),
+                                  child: Container(
+                                    width: 130,
+                                    height: 45,
+                                    decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      borderRadius: BorderRadius.circular(100),
+                                      border: Border.all(
+                                          color: const Color(0xff554625),
+                                          width: 2),
+                                    ),
+                                    child: const Center(
+                                      child: Text(
+                                        Strings.download,
+                                        style: TextStyle(
+                                            fontFamily: "Poppins-Regular",
+                                            color: Color(0xff554625),
+                                            fontWeight: FontWeight.bold),
                                       ),
                                     ),
                                   ),
                                 ),
-                                Container(
-                                  alignment: Alignment.topRight,
-                                  child: GradientButton(
-                                      height: 45,
-                                      width: 130,
-                                      onPressed: () {
-                                        if (formKey.currentState!.validate()) {
-                                          controller.itemCount = 10;
-                                          controller.startCount = 0;
-                                          controller.dailySalesList.clear();
-                                          controller.viewDailySalesOrder();
-                                        }
-                                      },
-                                      borderRadius: BorderRadius.circular(80),
-                                      child: Text(Strings.view.toUpperCase(),
-                                          style: const TextStyle(
-                                              color: Colors.white,
-                                              fontSize: 13,
-                                              fontFamily: 'Poppins-Regular',
-                                              fontWeight: FontWeight.w600))),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(
-                              height: 10,
-                            ),
-                            Obx(
-                              () => controller.isLoading.value
-                                  ? SizedBox(
-                                      height:
-                                          MediaQuery.of(context).size.height /
-                                              2,
-                                      child: const Center(
-                                          child: CircularProgressIndicator()))
-                                  : controller.dailySalesList.isEmpty
-                                      ? NoDataWidget()
-                                      : Column(
-                                          children: [
-                                            ListView.builder(
-                                              itemCount: controller
-                                                  .dailySalesList.length,
-                                              shrinkWrap: true,
-                                              physics:
-                                                  const NeverScrollableScrollPhysics(),
-                                              itemBuilder: (context, index) {
-                                                return ItemDailySale(
-                                                  data: controller
-                                                      .dailySalesList[index],
-                                                );
-                                              },
+                              ),
+                              Container(
+                                alignment: Alignment.topRight,
+                                child: GradientButton(
+                                    height: 45,
+                                    width: 130,
+                                    onPressed: () {
+                                      if (formKey.currentState!.validate()) {
+                                        controller.itemCount = 10;
+                                        controller.startCount = 0;
+                                        controller.dailySalesList.clear();
+                                        controller.viewDailySalesOrder();
+                                      }
+                                    },
+                                    borderRadius: BorderRadius.circular(80),
+                                    child: Text(Strings.view.toUpperCase(),
+                                        style: const TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 13,
+                                            fontFamily: 'Poppins-Regular',
+                                            fontWeight: FontWeight.w600))),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(
+                            height: 10,
+                          ),
+                          Obx(
+                            () => controller.isLoading.value
+                                ? Expanded(
+                                    child: const Center(
+                                        child: CircularProgressIndicator()))
+                                : Expanded(
+                                    child: SingleChildScrollView(
+                                      controller: scrollController,
+                                      child: controller.dailySalesList.isEmpty
+                                          ? NoDataWidget()
+                                          : Column(
+                                              children: [
+                                                ListView.builder(
+                                                  itemCount: controller
+                                                      .dailySalesList.length,
+                                                  shrinkWrap: true,
+                                                  physics:
+                                                      const NeverScrollableScrollPhysics(),
+                                                  itemBuilder:
+                                                      (context, index) {
+                                                    return ItemDailySale(
+                                                      data: controller
+                                                              .dailySalesList[
+                                                          index],
+                                                    );
+                                                  },
+                                                ),
+                                                controller.loadMore.value
+                                                    ? const Center(
+                                                        child:
+                                                            CircularProgressIndicator(),
+                                                      )
+                                                    : const SizedBox()
+                                              ],
                                             ),
-                                            controller.loadMore.value
-                                                ? const Center(
-                                                    child:
-                                                        CircularProgressIndicator(),
-                                                  )
-                                                : const SizedBox()
-                                          ],
-                                        ),
-                            )
-                          ],
-                        ),
+                                    ),
+                                  ),
+                          )
+                        ],
                       ),
                     ),
                   );
