@@ -23,8 +23,10 @@ class _TodaysVisitState extends State<TodaysVisit> {
   bool checkedValue = false;
   bool checkedValue1 = false;
 
-  final visitKey = GlobalKey<FormState>();
+  final customerDropDown = GlobalKey<DropdownSearchState>();
+  final secondaryCustomerDropDown = GlobalKey<DropdownSearchState>();
   final formKey = GlobalKey<FormState>();
+  final visitKey = GlobalKey<FormState>();
 
   Customer? customer;
   Customer? secondaryCustomer;
@@ -324,6 +326,7 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                         padding: const EdgeInsets.symmetric(
                                             horizontal: 15),
                                         child: DropdownSearch<Customer>(
+                                          key: customerDropDown,
                                           popupProps: const PopupProps.menu(
                                             showSearchBox: true,
                                           ),
@@ -368,10 +371,12 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                             ),
                                           ),
                                           onChanged: (Customer? value) {
-                                            controller.primaryCustomer =
-                                                value?.customerId ?? "";
-                                            customer = value;
-                                            print(controller.primaryCustomer);
+                                            if (value != null) {
+                                              controller.primaryCustomer =
+                                                  value?.customerId ?? "";
+                                              customer = value;
+                                              print(controller.primaryCustomer);
+                                            }
                                           },
                                           validator: (value) {
                                             if (value == null) {
@@ -387,6 +392,7 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                         padding: const EdgeInsets.symmetric(
                                             horizontal: 15),
                                         child: DropdownSearch<Customer>(
+                                          key: secondaryCustomerDropDown,
                                           popupProps: const PopupProps.menu(
                                             showSearchBox: true,
                                           ),
@@ -438,10 +444,13 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                             ),
                                           ),
                                           onChanged: (Customer? value) {
-                                            controller.secondaryCustomer =
-                                                value?.customerId ?? "";
-                                            secondaryCustomer = value;
-                                            print(controller.secondaryCustomer);
+                                            if (value != null) {
+                                              controller.secondaryCustomer =
+                                                  value?.customerId ?? "";
+                                              secondaryCustomer = value;
+                                              print(
+                                                  controller.secondaryCustomer);
+                                            }
                                           },
                                           selectedItem: secondaryCustomer,
                                         ),
@@ -615,6 +624,11 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                               controller
                                                   .addDataToTodaysVisitList(
                                                       data);
+                                              customerDropDown.currentState
+                                                  ?.clear();
+                                              secondaryCustomerDropDown
+                                                  .currentState
+                                                  ?.clear();
                                               setState(() {
                                                 customer = null;
                                                 secondaryCustomer = null;

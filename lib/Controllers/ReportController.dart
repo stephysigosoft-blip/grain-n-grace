@@ -422,37 +422,50 @@ List<String> getListItems(data) {
   List<String> item = [];
   switch (data.runtimeType) {
     case TodayVisitData:
-      item.add(DateFormat('dd MMM yyyy').format(data.date));
-      item.add(data.route);
-      item.add(data.customer);
-      item.add(data.endcustomer);
-      item.add(DateFormat('hh:mm a').format(data.starttime));
-      item.add(DateFormat('hh:mm a').format(data.endtime));
+      item.add(DateFormat(data.date == null ? "No result" : 'dd MMM yyyy')
+          .format(data.date));
+      item.add(data.route ?? "No result");
+      item.add(data.customer ?? "No result");
+      item.add(data.endcustomer ?? "No result");
+      item.add(data.starttime == null
+          ? "No result"
+          : DateFormat('hh:mm a').format(data.starttime));
+      item.add(data.endtime == null
+          ? "No result"
+          : DateFormat('hh:mm a').format(data.endtime));
       break;
     case DailySalesData:
-      item.add(data.itemCode);
-      item.add(data.itemName);
-      item.add(data.qty);
+      item.add(data.itemCode ?? "No result");
+      item.add(data.itemName ?? "No result");
+      item.add(data.qty ?? "No result");
       break;
     case Datum:
-      item.add(DateFormat('dd MMM yyyy').format(data.attendanceDate));
-      item.add(data.status);
+      item.add(data.attendanceDate == null
+          ? "No result"
+          : DateFormat('dd MMM yyyy').format(data.attendanceDate));
+      item.add(data.status ?? "No result");
       break;
     case Message:
-      item.add(data.name);
-      item.add(data.employeeId);
-      item.add(data.employeeName);
-      item.add(data.leaveType);
-      item.add(DateFormat('dd MMM yyyy').format(data.fromDate));
-      item.add(DateFormat('dd MMM yyyy').format(data.toDate));
-      item.add(data.status);
-      item.add(data.totalLeaveDays.toString());
+      item.add(data.name ?? "No result");
+      item.add(data.employeeId ?? "No result");
+      item.add(data.employeeName ?? "No result");
+      item.add(data.leaveType ?? "No result");
+      item.add(data.fromDate == null
+          ? "No result"
+          : DateFormat('dd MMM yyyy').format(data.fromDate));
+      item.add(data.toDate == null
+          ? "No result"
+          : DateFormat('dd MMM yyyy').format(data.toDate));
+      item.add(data.status ?? "No result");
+      item.add(data.totalLeaveDays.toString() ?? "No result");
       break;
     case PrimaryOrderListData:
-      item.add(data.name);
-      item.add(data.customerName);
-      item.add(data.DateFormat('dd MMM yyyy').format(data.transactionDate));
-      item.add(data.finalAmount);
+      item.add(data.name ?? "No result");
+      item.add(data.customerName ?? "No result");
+      item.add(data.transactionData == null
+          ? "No result"
+          : data.DateFormat('dd MMM yyyy').format(data.transactionDate));
+      item.add(data.finalAmount ?? "No result");
       break;
   }
   return item;
