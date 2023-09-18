@@ -55,7 +55,6 @@ class SalesOrderController extends GetxController {
   String? itemName = '';
   String secondaryCustomer = "";
   String customer = "";
-  String manufactureDate = "";
   List<SecondarySalesOrder> secondarySalesOrderList = <SecondarySalesOrder>[];
 
   List<StockReturn> stockReturnList = <StockReturn>[];
@@ -693,13 +692,15 @@ class SalesOrderController extends GetxController {
             '{"customer_name": "$customer","limit":$itemCount,"start":$startCount}'
       });
       if (response.statusCode == 200) {
+        print(response.data);
+        print(response.data.runtimeType);
         ViewStockReturnModel result =
             ViewStockReturnModel.fromJson(response.data);
         return result.message;
       }
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print('error on view live stock:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
@@ -811,7 +812,7 @@ class SalesOrderController extends GetxController {
   }
 
   createStockReturnAPI(
-      {required String date, required String manufactureData}) async {
+      {required String date, required String manufactureDate}) async {
     showDialog(
         context: Get.context!,
         builder: (context) {

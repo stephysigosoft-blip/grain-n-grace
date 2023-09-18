@@ -2,6 +2,7 @@ import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Screens/Widgets/GradientButton.dart';
+import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
@@ -24,8 +25,8 @@ class _NewStockReturnState extends State<NewStockReturn> {
   TextEditingController dateController = TextEditingController();
   TextEditingController manufactureDateController = TextEditingController();
 
-  String date = '';
-  String manufactureDate = '';
+  String date = DateFormat('yyyy-MM-dd').format(DateTime.now());
+  String manufactureDate = DateFormat('yyyy-MM-dd').format(DateTime.now());
 
   Future<DateTime?> _selectMonth(BuildContext context) async {
     final DateTime? d = await showDatePicker(
@@ -35,6 +36,14 @@ class _NewStockReturnState extends State<NewStockReturn> {
       lastDate: DateTime.now().add(Duration(days: 1000)),
     );
     return d;
+  }
+
+  @override
+  void initState() {
+    dateController.text = DateFormat('dd MMM yyyy').format(DateTime.now());
+    manufactureDateController.text =
+        DateFormat('dd MMM yyyy').format(DateTime.now());
+    super.initState();
   }
 
   final formKey = GlobalKey<FormState>();
@@ -90,6 +99,9 @@ class _NewStockReturnState extends State<NewStockReturn> {
             init: SalesOrderController(),
             initState: (_) {},
             didChangeDependencies: (state) async {
+              await getSavedObject('fullName').then((value) {
+                state.controller?.salePersonController.text = value ?? "";
+              });
               await Get.put(HelperContrller()).customerIdAndName().then(
                   (value) => state.controller?.customerIdAndName.addAll(value));
               await Get.put(HelperContrller()).itemNameAndCode().then((value) {
@@ -111,7 +123,6 @@ class _NewStockReturnState extends State<NewStockReturn> {
                       CustomTextField(
                           controller: controller.salePersonController,
                           label: Strings.salesPersonName,
-                          fillColor: textfieldGrey,
                           validator: (value) {
                             if (value!.isEmpty) {
                               return "Enter sales person name";
@@ -386,7 +397,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
                           autocorrect: true,
                           onTap: () async {
                             var dateTime = await _selectMonth(context);
-                            controller.manufactureDate =
+                            manufactureDate =
                                 DateFormat('yyyy-MM-dd').format(dateTime!);
                             manufactureDateController.text =
                                 DateFormat('dd MMM yyyy').format(dateTime);
@@ -421,7 +432,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
                           ),
                         ),
                       ),
-                      SizedBox(height: 15),
+                      // SizedBox(height: 15),
                       CustomTextField(
                         controller: controller.qualityIssueController,
                         label: Strings.qualityIssue,
@@ -494,7 +505,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
                                       if (formKey.currentState!.validate()) {
                                         controller.createStockReturnAPI(
                                             date: date,
-                                            manufactureData: manufactureDate);
+                                            manufactureDate: manufactureDate);
                                       }
                                     },
                                     height: 40,

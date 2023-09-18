@@ -280,6 +280,12 @@ class _DailyConsolidationState extends State<DailyConsolidation> {
                               color: Colors.grey.shade900,
                             ),
                           ),
+                          validator: (value) {
+                            if (value == null) {
+                              return "Enter a customer";
+                            }
+                            return null;
+                          },
                           onChanged: (Customer? value) {
                             controller.customer = value!.customerId;
                             customer = value;
@@ -294,7 +300,14 @@ class _DailyConsolidationState extends State<DailyConsolidation> {
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
                             InkWell(
-                              onTap: () => controller.viewDailyConsolidation(),
+                              onTap: () {
+                                if (formKey.currentState!.validate()) {
+                                  controller.dailyConsolidationList.clear();
+                                  controller.startCount = 0;
+                                  controller.itemCount = 10;
+                                  controller.viewDailyConsolidation();
+                                }
+                              },
                               child: Container(
                                 height: 35,
                                 width: 120,
@@ -332,6 +345,7 @@ class _DailyConsolidationState extends State<DailyConsolidation> {
                                     ? NoDataWidget()
                                     : Column(
                                         children: [
+                                          SizedBox(height: 10),
                                           ListView.separated(
                                             separatorBuilder: (_, i) {
                                               return SizedBox(height: 15);
