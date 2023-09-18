@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import '../../../Resource/Strings.dart';
 
 import 'package:cookie_jar/cookie_jar.dart';
 import 'package:dio/dio.dart';
@@ -66,8 +67,9 @@ class LoginController extends GetxController {
       if (network) {
         var result = await dio.post(url, data: formData);
         if (result.statusCode == 200) {
-          await getToken(userNameController.text.trim());
-          await savename('fullName', result.data['full_name']);
+          print(result.data);
+          getToken(userNameController.text.trim());
+          await savename('fullName', result.data['full_name'] ?? 'Hi user');
           await savename('employeeCode', userNameController.text.trim());
           await savename('designation', "");
           userNameController.clear();
@@ -80,7 +82,8 @@ class LoginController extends GetxController {
     } catch (error) {
       if (error is DioError) {
         print(error.response!.data);
-        showToast(error.response?.data['message']);
+        showToast(error.response?.data['message'] ??
+            'Oops Something went wrong try again !');
       } else {
         showToast("login${error.toString()}");
       }
@@ -123,11 +126,14 @@ class LoginController extends GetxController {
         var body = {'filters': '{"user": "$email"}'};
         var result = await dio.get(url, queryParameters: body);
         if (result.statusCode == 200) {
-          await savename('token',
-              'token ${result.data['message'][0]['token_key']}:${result.data['message'][0]['secret_code']}');
+          print(result.data);
+          if (result.data['message'] != null) {
+            await savename('token',
+                'token ${result.data['message'][0]['token_key']}:${result.data['message'][0]['secret_code']}');
 
-          print('token${await getSavedObject('token')}');
-          print('api success');
+            print('token${await getSavedObject('token')}');
+            print('api success');
+          }
         }
       } else {
         showToast("No internet");
@@ -135,10 +141,12 @@ class LoginController extends GetxController {
     } catch (error) {
       if (error is DioError) {
         print('getToken dio ${error.response!.data['exception']}');
+        showToast(error.response!.data['exception'] ??
+            "Oops Something went wrong try again !");
       } else {
         print('getToken ${error.toString()}');
       }
-      throw error;
+      rethrow;
     }
   }
 

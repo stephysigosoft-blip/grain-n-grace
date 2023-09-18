@@ -131,6 +131,28 @@ class SalesOrderController extends GetxController {
     update();
   }
 
+  secondaryOrderAddItems() {
+    Map<String, dynamic> data = {
+      "item_code": "$itemCode",
+      "item_name": "$itemName",
+      "qty": "${quantityController.text.trim()}",
+      "base_rate": "${rateController.text.trim()}",
+      "base_amount": "${basicAmountController.text.trim()}",
+      'total_taxes_and_charges': tax
+    };
+    orderitems.add(data);
+    itemCode = null;
+    itemName = null;
+    taxTemlate = null;
+    tax = '';
+    itemNameController.clear();
+    quantityController.clear();
+    rateController.clear();
+    basicAmountController.clear();
+    print(orderitems);
+    update();
+  }
+
   getTaxAndItems(String itemCode) async {
     try {
       var token = await getSavedObject("token");
@@ -148,13 +170,14 @@ class SalesOrderController extends GetxController {
         print(jsonEncode(response.data));
         TaxTemplateModel result = TaxTemplateModel.fromJson(response.data);
         result.message.map((e) => taxTemplateList.add(e)).toList();
-        taxTemlate = taxTemplateList.first;
-        double totalTax = 0.0;
-        taxTemlate!.items.forEach((element) {
-          totalTax = totalTax + element.taxRate;
-        });
-
-        tax = totalTax.toString();
+        if (taxTemplateList.isNotEmpty) {
+          taxTemlate = taxTemplateList.first;
+          double totalTax = 0.0;
+          taxTemlate!.items.forEach((element) {
+            totalTax = totalTax + element.taxRate;
+          });
+          tax = totalTax.toString();
+        }
         update();
         // getTaxTemplateFromItemName
       }
@@ -415,7 +438,6 @@ class SalesOrderController extends GetxController {
         "secondary_sales_order":
             "1", //primary order creation value will be 0 and on secodary order careatin value will be 1
         "items": orderitems,
-        "total_taxes_and_charges": "${taxController.text.trim()}",
         "base_grand_total": "${finalAmountController.text.trim()}"
       });
       print(body);
@@ -535,7 +557,6 @@ class SalesOrderController extends GetxController {
         "secondary_sales_order":
             "1", //primary order creation value will be 0 and on secodary order careatin value will be 1
         "items": orderitems,
-        "total_taxes_and_charges": "${taxController.text.trim()}",
         "base_grand_total": "${finalAmountController.text.trim()}"
       });
       print(body);
@@ -698,8 +719,9 @@ class SalesOrderController extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
         "filters":
-            '{"customer":"GNGE0004","limit":$itemCount,"start":$startCount}'
+            '{"customer":"$customer","limit":$itemCount,"start":$startCount}'
       });
+      print('{"customer":"$customer","limit":$itemCount,"start":$startCount}');
       if (response.statusCode == 200) {
         print(response.data);
         DailyConsolidationModel result =
@@ -709,7 +731,7 @@ class SalesOrderController extends GetxController {
     } catch (error) {
       if (error is DioError) {
         DioError e = error;
-        print('error on view live stock:${e.response!.data}');
+        print('error on view daily consolidation:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         } else {
