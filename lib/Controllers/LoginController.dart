@@ -68,10 +68,10 @@ class LoginController extends GetxController {
         var result = await dio.post(url, data: formData);
         if (result.statusCode == 200) {
           print(result.data);
-          getToken(userNameController.text.trim());
           await savename('fullName', result.data['full_name'] ?? 'Hi user');
           await savename('employeeCode', userNameController.text.trim());
           await savename('designation', "");
+          await getToken(userNameController.text.trim());
           userNameController.clear();
           passwordController.clear();
           Get.offAll(() => const Home());
@@ -127,12 +127,19 @@ class LoginController extends GetxController {
         var result = await dio.get(url, queryParameters: body);
         if (result.statusCode == 200) {
           print(result.data);
-          if (result.data['message'] != null) {
+          print(result.data['message'].runtimeType);
+          if (result.data['message'] != null &&
+              result.data['message'].runtimeType == List<dynamic>) {
             await savename('token',
                 'token ${result.data['message'][0]['token_key']}:${result.data['message'][0]['secret_code']}');
 
             print('token${await getSavedObject('token')}');
             print('api success');
+          } else {
+            // showToast(
+            //     'Token generation failed. Please visit the ERP website and enable permissions.');
+            throw Exception(
+                'Token generation failed. Please visit the ERPNext website and enable permissions.');
           }
         }
       } else {

@@ -67,21 +67,24 @@ class _PrimaryOrderListsState extends State<PrimaryOrderLists> {
 
   Future<void> loadMoreItems() async {
     try {
-      Get.find<ReportController>().loadMore(true);
-      List<PrimaryOrderListData> data =
-          await Get.find<ReportController>().viewPrimaryOrderListAPICall();
-      if (data.isNotEmpty) {
-        Get.find<ReportController>().primaryOrderList.addAll(data);
-        Get.find<ReportController>().update();
+      if (Get.find<ReportController>().primaryOrderList.isNotEmpty) {
+        Get.find<ReportController>().loadMore(true);
+        List<PrimaryOrderListData> data =
+            await Get.find<ReportController>().viewPrimaryOrderListAPICall();
+        if (data.isNotEmpty) {
+          Get.find<ReportController>().primaryOrderList.addAll(data);
+          Get.find<ReportController>().update();
+        }
+        print(
+            'array length:${Get.find<ReportController>().primaryOrderList.length}');
+        Get.find<ReportController>().loadMore(false);
       }
-      print(
-          'array length:${Get.find<ReportController>().primaryOrderList.length}');
-      Get.find<ReportController>().loadMore(false);
     } catch (error) {
       print(error.toString());
     }
   }
 
+  final formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
     return Sizer(builder: (context, orientation, deviceType) {
@@ -133,209 +136,246 @@ class _PrimaryOrderListsState extends State<PrimaryOrderLists> {
                   (value) => state.controller?.customerNameAndId.addAll(value));
             },
             builder: (controller) {
-              return Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  SizedBox(
-                    height: 10,
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 15),
-                    child: TextFormField(
-                      onTap: () async {
-                        controller.fromDateController.text =
-                            await controller.monthPicker(context);
-                        print(controller.fromDateController.text);
-                        controller.update();
-                      },
-                      controller: controller.fromDateController,
-                      readOnly: true,
-                      decoration: InputDecoration(
-                        fillColor: Colors.white,
-                        filled: true,
-                        border: InputBorder.none,
-                        hintText: Strings.demonstratedate,
-                        label: Text(
-                          Strings.demonstratedate,
-                          style: TextStyle(
-                              color: colorPrimary,
-                              fontFamily: "Poppins-Regular",
-                              fontSize: 14),
-                        ),
-                        hintStyle: TextStyle(
-                            color: colorPrimary,
-                            fontFamily: "Poppins-Regular",
-                            fontSize: 14),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(75),
-                          borderSide: BorderSide(color: Colors.grey.shade300),
-                        ),
-                        focusedErrorBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(75),
-                            borderSide:
-                                BorderSide(color: Colors.grey.shade300)),
-                        errorBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(75),
-                          borderSide: BorderSide(color: Colors.grey.shade300),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(75),
-                            borderSide:
-                                BorderSide(color: Colors.grey.shade300)),
-                      ),
+              return Form(
+                key: formKey,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SizedBox(
+                      height: 20,
                     ),
-                  ),
-                  Container(
-                    width: double.infinity,
-                    height: 60,
-                    margin: EdgeInsets.only(
-                        top: 1.h, left: 15, right: 15, bottom: 15),
-                    padding: EdgeInsets.only(
-                      left: 15,
-                      right: 15,
-                    ),
-                    decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.all(Radius.circular(80)),
-                        border: Border.all(color: Colors.grey.shade300)),
-                    child: DropdownSearch<Customer>(
-                      popupProps: PopupProps.menu(
-                        showSearchBox: true,
-                      ),
-                      itemAsString: (Customer customer) =>
-                          customer.customerName,
-                      items: controller.customerNameAndId,
-                      dropdownDecoratorProps: DropDownDecoratorProps(
-                        dropdownSearchDecoration: InputDecoration(
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 15),
+                      child: TextFormField(
+                        onTap: () async {
+                          controller.fromDateController.text =
+                              await controller.monthPicker(context);
+                          print(controller.fromDateController.text);
+                          controller.update();
+                        },
+                        controller: controller.fromDateController,
+                        readOnly: true,
+                        validator: (value) {
+                          if (value!.isEmpty) {
+                            return 'select a ${Strings.demonstratedate}';
+                          }
+                          return null;
+                        },
+                        decoration: InputDecoration(
+                          fillColor: Colors.white,
+                          filled: true,
                           border: InputBorder.none,
+                          hintText: Strings.demonstratedate,
                           label: Text(
-                            Strings.distributor_name,
+                            Strings.demonstratedate,
                             style: TextStyle(
-                                color: colorPrimary.withOpacity(0.5),
+                                color: Colors.black,
+                                fontFamily: "Poppins-Regular",
+                                fontSize: 12),
+                          ),
+                          hintStyle: TextStyle(
+                              color: Colors.black,
+                              fontFamily: "Poppins-Regular",
+                              fontSize: 12),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(75),
+                            borderSide: BorderSide(color: Colors.grey.shade300),
+                          ),
+                          focusedErrorBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(75),
+                              borderSide:
+                                  BorderSide(color: Colors.grey.shade300)),
+                          errorBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(75),
+                            borderSide: BorderSide(color: Colors.grey.shade300),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(75),
+                              borderSide:
+                                  BorderSide(color: Colors.grey.shade300)),
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 15),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 15),
+                      child: DropdownSearch<Customer>(
+                        popupProps: PopupProps.menu(
+                          showSearchBox: true,
+                        ),
+                        itemAsString: (Customer customer) =>
+                            customer.customerName,
+                        items: controller.customerNameAndId,
+                        dropdownDecoratorProps: DropDownDecoratorProps(
+                          dropdownSearchDecoration: InputDecoration(
+                            fillColor: Colors.white,
+                            filled: true,
+                            border: OutlineInputBorder(
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(80)),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade300)),
+                            focusedBorder: OutlineInputBorder(
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(80)),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade300)),
+                            errorBorder: OutlineInputBorder(
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(80)),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade300)),
+                            focusedErrorBorder: OutlineInputBorder(
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(80)),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade300)),
+                            enabledBorder: OutlineInputBorder(
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(80)),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade300)),
+                            label: Text(
+                              Strings.distributor_name,
+                              style: TextStyle(
+                                color: Colors.black,
                                 fontSize: 12,
                                 fontFamily: 'Poppins-Regular',
-                                fontWeight: FontWeight.bold),
-                          ),
-                        ),
-                      ),
-                      dropdownButtonProps: DropdownButtonProps(
-                        icon: Image.asset(
-                          'lib/Assets/Images/upanddownarrow.png',
-                          height: 14,
-                          width: 14,
-                          color: Colors.grey.shade900,
-                        ),
-                      ),
-                      onChanged: (value) {
-                        controller.customer = value?.customerName ?? "";
-                      },
-                    ),
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Container(
-                        alignment: Alignment.topRight,
-                        margin: EdgeInsets.only(right: 10),
-                        child: InkWell(
-                          onTap: () async {
-                            var data = await controller.downloadPdf(
-                                controller.primaryOrderList,
-                                title: [
-                                  "Series",
-                                  "Customer Name",
-                                  "Delivery Data",
-                                  "Total Amount",
-                                  "Status"
-                                ]);
-                            if (data.isNotEmpty) {
-                              Get.to(() => PdfPreviewPage(
-                                    title: "Todays Visit",
-                                    dataList: data,
-                                  ));
-                            } else {
-                              showToast(Strings.pdferror);
-                            }
-                          },
-                          overlayColor: MaterialStateProperty.all(Colors.grey),
-                          child: Container(
-                            width: 175,
-                            height: 45,
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(100),
-                              border: Border.all(
-                                  color: Color(0xff554625), width: 2),
-                            ),
-                            child: Center(
-                              child: Text(
-                                Strings.download,
-                                style: TextStyle(
-                                    fontFamily: "Poppins-Regular",
-                                    color: Color(0xff554625),
-                                    fontWeight: FontWeight.bold),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                      Container(
-                        alignment: Alignment.topRight,
-                        margin: EdgeInsets.only(right: 15),
-                        child: GradientButton(
-                            height: 45,
-                            width: 130,
-                            onPressed: () {
-                              controller.viewPrimaryList();
-                            },
-                            borderRadius: BorderRadius.circular(80),
-                            child: Text(Strings.view.toUpperCase(),
-                                style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 13,
-                                    fontFamily: 'Poppins-Regular',
-                                    fontWeight: FontWeight.w600))),
-                      ),
-                    ],
-                  ),
-                  controller.isLoading.value
-                      ? Expanded(
-                          child:
-                              const Center(child: CircularProgressIndicator()))
-                      : Expanded(
-                          child: SingleChildScrollView(
-                            controller: scrollController,
-                            child: controller.primaryOrderList.isEmpty
-                                ? NoDataWidget()
-                                : Column(
-                                    children: [
-                                      ListView.builder(
-                                        physics: NeverScrollableScrollPhysics(),
-                                        shrinkWrap: true,
-                                        itemBuilder:
-                                            (BuildContext context, int index) {
-                                          return PrimaryListItem(
-                                            data: controller
-                                                .primaryOrderList[index],
-                                          );
-                                        },
-                                        itemCount:
-                                            controller.primaryOrderList.length,
-                                      ),
-                                      controller.loadMore.value
-                                          ? const Center(
-                                              child:
-                                                  CircularProgressIndicator(),
-                                            )
-                                          : const SizedBox()
-                                    ],
-                                  ),
+                        dropdownButtonProps: DropdownButtonProps(
+                          icon: Image.asset(
+                            'lib/Assets/Images/upanddownarrow.png',
+                            height: 14,
+                            width: 14,
+                            color: Colors.grey.shade900,
                           ),
-                        )
-                ],
+                        ),
+                        onChanged: (value) {
+                          controller.customer = value?.customerName ?? "";
+                        },
+                        validator: (value) {
+                          if (value == null) {
+                            return 'select a ${Strings.distributor_name}';
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                    SizedBox(height: 10),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Container(
+                          alignment: Alignment.topRight,
+                          margin: EdgeInsets.only(right: 10),
+                          child: InkWell(
+                            onTap: () async {
+                              var data = await controller.downloadPdf(
+                                  controller.primaryOrderList,
+                                  title: [
+                                    "Series",
+                                    "Customer Name",
+                                    "Delivery Data",
+                                    "Total Amount",
+                                    "Status"
+                                  ]);
+                              if (data.isNotEmpty) {
+                                Get.to(() => PdfPreviewPage(
+                                      title: "Todays Visit",
+                                      dataList: data,
+                                    ));
+                              } else {
+                                showToast(Strings.pdferror);
+                              }
+                            },
+                            overlayColor:
+                                MaterialStateProperty.all(Colors.grey),
+                            child: Container(
+                              width: 175,
+                              height: 45,
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(100),
+                                border: Border.all(
+                                    color: Color(0xff554625), width: 2),
+                              ),
+                              child: Center(
+                                child: Text(
+                                  Strings.download,
+                                  style: TextStyle(
+                                      fontFamily: "Poppins-Regular",
+                                      color: Color(0xff554625),
+                                      fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        Container(
+                          alignment: Alignment.topRight,
+                          margin: EdgeInsets.only(right: 15),
+                          child: GradientButton(
+                              height: 45,
+                              width: 130,
+                              onPressed: () {
+                                if (formKey.currentState!.validate()) {
+                                  controller.viewPrimaryList();
+                                }
+                              },
+                              borderRadius: BorderRadius.circular(80),
+                              child: Text(Strings.view.toUpperCase(),
+                                  style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 13,
+                                      fontFamily: 'Poppins-Regular',
+                                      fontWeight: FontWeight.w600))),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 20),
+                    controller.isLoading.value
+                        ? Expanded(
+                            child: const Center(
+                                child: CircularProgressIndicator()))
+                        : Expanded(
+                            child: SingleChildScrollView(
+                              controller: scrollController,
+                              child: controller.primaryOrderList.isEmpty
+                                  ? NoDataWidget()
+                                  : Column(
+                                      children: [
+                                        ListView.builder(
+                                          physics:
+                                              NeverScrollableScrollPhysics(),
+                                          shrinkWrap: true,
+                                          itemBuilder: (BuildContext context,
+                                              int index) {
+                                            return PrimaryListItem(
+                                              data: controller
+                                                  .primaryOrderList[index],
+                                            );
+                                          },
+                                          itemCount: controller
+                                              .primaryOrderList.length,
+                                        ),
+                                        controller.loadMore.value
+                                            ? const Center(
+                                                child:
+                                                    CircularProgressIndicator(),
+                                              )
+                                            : const SizedBox()
+                                      ],
+                                    ),
+                            ),
+                          )
+                  ],
+                ),
               );
             },
           ));

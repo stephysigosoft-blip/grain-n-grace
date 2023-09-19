@@ -30,7 +30,7 @@ class MyApp extends StatelessWidget {
         dividerColor: Colors.transparent,
         scaffoldBackgroundColor: Colors.white,
         primaryColor: colorPrimary,
-        fontFamily: "Poppins",
+        fontFamily: "Poppins-Regular",
         colorScheme: ColorScheme.fromSwatch(
                 primarySwatch: getMaterialColor(colorPrimary))
             .copyWith(background: Colors.white),
