@@ -304,7 +304,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
                             itemName = value;
                             controller.itemName = value?.itemName;
                             controller.skuController.text =
-                                value!.stockUom ?? "";
+                                value?.stockUom ?? "";
                             print('${value!.stockUom}');
                             setState(() {});
                           },

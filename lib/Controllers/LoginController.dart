@@ -1,7 +1,5 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
-import '../../../Resource/Strings.dart';
 
 import 'package:cookie_jar/cookie_jar.dart';
 import 'package:dio/dio.dart';
@@ -68,13 +66,19 @@ class LoginController extends GetxController {
         var result = await dio.post(url, data: formData);
         if (result.statusCode == 200) {
           print(result.data);
-          await savename('fullName', result.data['full_name'] ?? 'Hi user');
-          await savename('employeeCode', userNameController.text.trim());
-          await savename('designation', "");
-          await getToken(userNameController.text.trim());
-          userNameController.clear();
-          passwordController.clear();
-          Get.offAll(() => const Home());
+          if (result.data['redirect_to'] == null) {
+            await savename('fullName', result.data['full_name'] ?? 'Hi user');
+            await savename('employeeCode', userNameController.text.trim());
+            await savename('designation', "");
+            await getToken(userNameController.text.trim());
+            userNameController.clear();
+            passwordController.clear();
+            Get.offAll(() => const Home());
+          } else {
+            // await launchUrl(Uri.parse(result.data['redirect_to']),);
+            showToast(
+                "Your password has been changed the by admin. Please contact admin for more details.");
+          }
         }
       } else {
         showToast("No internet");
@@ -82,8 +86,9 @@ class LoginController extends GetxController {
     } catch (error) {
       if (error is DioError) {
         print(error.response!.data);
-        showToast(error.response?.data['message'] ??
-            'Oops Something went wrong try again !');
+        showToast(error.response?.data['message'].runtimeType == String
+            ? error.response?.data['message']
+            : 'Oops Something went wrong try again !');
       } else {
         showToast("login${error.toString()}");
       }
@@ -136,8 +141,9 @@ class LoginController extends GetxController {
             print('token${await getSavedObject('token')}');
             print('api success');
           } else {
+            print('else condition');
             // showToast(
-            //     'Token generation failed. Please visit the ERP website and enable permissions.');
+            //     'Token generation failed. Please visit the ERPNext website and enable permissions.');
             throw Exception(
                 'Token generation failed. Please visit the ERPNext website and enable permissions.');
           }
@@ -148,8 +154,9 @@ class LoginController extends GetxController {
     } catch (error) {
       if (error is DioError) {
         print('getToken dio ${error.response!.data['exception']}');
-        showToast(error.response!.data['exception'] ??
-            "Oops Something went wrong try again !");
+        showToast(error.response!.data['exception'].runtimeType == String
+            ? error.response!.data['exception']
+            : "Oops Something went wrong try again !");
       } else {
         print('getToken ${error.toString()}');
       }

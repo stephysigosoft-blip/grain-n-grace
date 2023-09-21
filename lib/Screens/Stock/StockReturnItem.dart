@@ -51,7 +51,7 @@ class StockReturnItem extends StatelessWidget {
                       ),
                       Expanded(
                         flex: 1,
-                        child: Text(data.customer,
+                        child: Text(data.customerId,
                             textAlign: TextAlign.start,
                             style: TextStyle(
                                 color: Colors.black,
@@ -174,7 +174,7 @@ class StockReturnItem extends StatelessWidget {
                       ),
                       Expanded(
                         flex: 1,
-                        child: Text(data.quantity,
+                        child: Text(data.itemQuantity,
                             textAlign: TextAlign.start,
                             style: TextStyle(
                                 color: Colors.black,
@@ -214,7 +214,7 @@ class StockReturnItem extends StatelessWidget {
                       ),
                       Expanded(
                         flex: 1,
-                        child: Text(data.uom,
+                        child: Text(data.sku,
                             textAlign: TextAlign.start,
                             style: TextStyle(
                                 color: Colors.black,
@@ -341,7 +341,7 @@ class StockReturnItem extends StatelessWidget {
                       ),
                       Expanded(
                         flex: 1,
-                        child: Text(data.description,
+                        child: Text(data.qualityIssue,
                             textAlign: TextAlign.start,
                             style: TextStyle(
                                 color: Colors.black,
@@ -427,7 +427,7 @@ class StockReturnItem extends StatelessWidget {
                   ),
                   Expanded(
                     flex: 3,
-                    child: Text(data.salesPerson,
+                    child: Text(data.salesPersonName,
                         textAlign: TextAlign.start,
                         style: TextStyle(
                             color: Colors.black,

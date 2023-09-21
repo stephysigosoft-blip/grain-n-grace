@@ -24,7 +24,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: 'Grain n Grace',
+      title: 'Grain N Grace',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         dividerColor: Colors.transparent,

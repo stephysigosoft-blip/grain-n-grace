@@ -46,7 +46,7 @@ class GrainAndGrace implements BaseUrlConfig {
   }
 
   @override
-  String get companyName => "Grain and Grace";
+  String get companyName => "Grain N Grace";
 
   @override
   set baseUrl(String baseUrl) {
@@ -55,7 +55,7 @@ class GrainAndGrace implements BaseUrlConfig {
 
   @override
   set companyName(String companyName) {
-    companyName = "Grain and Grace";
+    companyName = "Grain N Grace";
   }
 }
 
@@ -121,7 +121,7 @@ class ApiEndPoints {
   static String attendance = "resource/Attendance Request";
   static String getattendance = "method/monthly_attendance";
   static String viewSecondarySalesOrder = "method/new_secondary_sales_order";
-  static String viewStockReturn = "method/stock_return";
+  static String viewStockReturn = "method/view_daily_stock_entry";
   static String viewExpense = "method/expense_view";
   static String leavereport = "method/leave_report";
   static String leaveapplication = "resource/Leave Application";

@@ -281,13 +281,13 @@ class _PrimaryOrderListsState extends State<PrimaryOrderLists> {
                                   title: [
                                     "Series",
                                     "Customer Name",
-                                    "Delivery Data",
+                                    "Delivery Date",
                                     "Total Amount",
                                     "Status"
                                   ]);
                               if (data.isNotEmpty) {
                                 Get.to(() => PdfPreviewPage(
-                                      title: "Todays Visit",
+                                      title: "Primary Order List",
                                       dataList: data,
                                     ));
                               } else {
@@ -325,6 +325,9 @@ class _PrimaryOrderListsState extends State<PrimaryOrderLists> {
                               width: 130,
                               onPressed: () {
                                 if (formKey.currentState!.validate()) {
+                                  controller.primaryOrderList.clear();
+                                  controller.itemCount = 10;
+                                  controller.startCount = 0;
                                   controller.viewPrimaryList();
                                 }
                               },
@@ -369,7 +372,10 @@ class _PrimaryOrderListsState extends State<PrimaryOrderLists> {
                                                 child:
                                                     CircularProgressIndicator(),
                                               )
-                                            : const SizedBox()
+                                            : const SizedBox(),
+                                        SizedBox(
+                                          height: 10,
+                                        ),
                                       ],
                                     ),
                             ),
@@ -517,10 +523,12 @@ class PrimaryListItem extends StatelessWidget {
                             margin: EdgeInsets.only(right: 35),
                             padding: EdgeInsets.only(top: 5, bottom: 5),
                             decoration: BoxDecoration(
-                                color: lightgreen,
+                                color: data.status == "Draft"
+                                    ? lightred
+                                    : lightgreen,
                                 borderRadius:
                                     BorderRadius.all(Radius.circular(20))),
-                            child: Text(Strings.complete.toUpperCase(),
+                            child: Text(data.status,
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                     color: Colors.black,

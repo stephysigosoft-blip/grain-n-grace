@@ -155,110 +155,110 @@ class _DailyConsolidationState extends State<DailyConsolidation> {
                             SizedBox(
                               height: 20,
                             ),
-                            Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 15),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceEvenly,
-                                children: [
-                                  SizedBox(
-                                    height: 65,
-                                    width: 160,
-                                    child: TextFormField(
-                                      readOnly: true,
-                                      // expands: true,
-                                      maxLines: 1,
-                                      minLines: 1,
-                                      controller: fromDateController,
-                                      onTap: () async {
-                                        DateTime? date =
-                                            await selectDatePicker(context);
-                                        if (date != null) {
-                                          fromDateController.text =
-                                              DateFormat('dd MMM yyyy')
-                                                  .format(date);
-                                        }
-                                      },
-                                      validator: (value) {
-                                        if (value!.isEmpty) {
-                                          return "Enter from date";
-                                        }
-                                        return null;
-                                      },
-                                      decoration: InputDecoration(
-                                        isCollapsed: true,
-                                        contentPadding: EdgeInsets.symmetric(
-                                            vertical: 10.0, horizontal: 15),
-                                        fillColor: Colors.white,
-                                        filled: true,
-                                        border: OutlineInputBorder(
-                                            borderRadius: BorderRadius.all(
-                                                Radius.circular(80))),
-                                        label: Text(
-                                          "From Date",
-                                          style: TextStyle(
-                                              fontWeight: FontWeight.w600,
-                                              color: Colors.grey.shade600,
-                                              fontFamily: 'Poppins-Regular',
-                                              fontSize: 14),
-                                        ),
-                                        suffixIcon: Icon(
-                                          Icons.calendar_today_outlined,
-                                          color: Colors.grey.shade700,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  SizedBox(width: 30),
-                                  SizedBox(
-                                    height: 65,
-                                    width: 160,
-                                    child: TextFormField(
-                                      controller: toDateController,
-                                      readOnly: true,
-                                      onTap: () async {
-                                        DateTime? date =
-                                            await selectDatePicker(context);
-                                        if (date != null) {
-                                          toDateController.text =
-                                              DateFormat('dd MMM yyyy')
-                                                  .format(date);
-                                        }
-                                      },
-                                      validator: (value) {
-                                        if (value!.isEmpty) {
-                                          return "Enter tp date";
-                                        }
-                                        return null;
-                                      },
-                                      decoration: InputDecoration(
-                                          isCollapsed: true,
-                                          contentPadding: EdgeInsets.symmetric(
-                                              vertical: 10.0, horizontal: 15),
-                                          fillColor: Colors.white,
-                                          filled: true,
-                                          border: OutlineInputBorder(
-                                              borderRadius: BorderRadius.all(
-                                                  Radius.circular(80))),
-                                          label: Text(
-                                            "To Date",
-                                            style: TextStyle(
-                                                color: Colors.grey.shade600,
-                                                fontWeight: FontWeight.w600,
-                                                fontFamily: 'Poppins-Regular',
-                                                fontSize: 14),
-                                          ),
-                                          suffixIcon: Icon(
-                                            Icons.calendar_today_outlined,
-                                            color: Colors.grey.shade700,
-                                          )),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            SizedBox(height: 10),
+                            // Padding(
+                            //   padding:
+                            //       const EdgeInsets.symmetric(horizontal: 15),
+                            //   child: Row(
+                            //     mainAxisAlignment:
+                            //         MainAxisAlignment.spaceEvenly,
+                            //     children: [
+                            //       SizedBox(
+                            //         height: 65,
+                            //         width: 160,
+                            //         child: TextFormField(
+                            //           readOnly: true,
+                            //           // expands: true,
+                            //           maxLines: 1,
+                            //           minLines: 1,
+                            //           controller: fromDateController,
+                            //           onTap: () async {
+                            //             DateTime? date =
+                            //                 await selectDatePicker(context);
+                            //             if (date != null) {
+                            //               fromDateController.text =
+                            //                   DateFormat('dd MMM yyyy')
+                            //                       .format(date);
+                            //             }
+                            //           },
+                            //           validator: (value) {
+                            //             if (value!.isEmpty) {
+                            //               return "Enter from date";
+                            //             }
+                            //             return null;
+                            //           },
+                            //           decoration: InputDecoration(
+                            //             isCollapsed: true,
+                            //             contentPadding: EdgeInsets.symmetric(
+                            //                 vertical: 10.0, horizontal: 15),
+                            //             fillColor: Colors.white,
+                            //             filled: true,
+                            //             border: OutlineInputBorder(
+                            //                 borderRadius: BorderRadius.all(
+                            //                     Radius.circular(80))),
+                            //             label: Text(
+                            //               "From Date",
+                            //               style: TextStyle(
+                            //                   fontWeight: FontWeight.w600,
+                            //                   color: Colors.grey.shade600,
+                            //                   fontFamily: 'Poppins-Regular',
+                            //                   fontSize: 14),
+                            //             ),
+                            //             suffixIcon: Icon(
+                            //               Icons.calendar_today_outlined,
+                            //               color: Colors.grey.shade700,
+                            //             ),
+                            //           ),
+                            //         ),
+                            //       ),
+                            //       SizedBox(width: 30),
+                            //       SizedBox(
+                            //         height: 65,
+                            //         width: 160,
+                            //         child: TextFormField(
+                            //           controller: toDateController,
+                            //           readOnly: true,
+                            //           onTap: () async {
+                            //             DateTime? date =
+                            //                 await selectDatePicker(context);
+                            //             if (date != null) {
+                            //               toDateController.text =
+                            //                   DateFormat('dd MMM yyyy')
+                            //                       .format(date);
+                            //             }
+                            //           },
+                            //           validator: (value) {
+                            //             if (value!.isEmpty) {
+                            //               return "Enter tp date";
+                            //             }
+                            //             return null;
+                            //           },
+                            //           decoration: InputDecoration(
+                            //               isCollapsed: true,
+                            //               contentPadding: EdgeInsets.symmetric(
+                            //                   vertical: 10.0, horizontal: 15),
+                            //               fillColor: Colors.white,
+                            //               filled: true,
+                            //               border: OutlineInputBorder(
+                            //                   borderRadius: BorderRadius.all(
+                            //                       Radius.circular(80))),
+                            //               label: Text(
+                            //                 "To Date",
+                            //                 style: TextStyle(
+                            //                     color: Colors.grey.shade600,
+                            //                     fontWeight: FontWeight.w600,
+                            //                     fontFamily: 'Poppins-Regular',
+                            //                     fontSize: 14),
+                            //               ),
+                            //               suffixIcon: Icon(
+                            //                 Icons.calendar_today_outlined,
+                            //                 color: Colors.grey.shade700,
+                            //               )),
+                            //         ),
+                            //       ),
+                            //     ],
+                            //   ),
+                            // ),
+                            // SizedBox(height: 10),
                             Container(
                               padding: EdgeInsets.symmetric(horizontal: 15),
                               child: DropdownSearch<Customer>(
@@ -370,7 +370,7 @@ class _DailyConsolidationState extends State<DailyConsolidation> {
                             //     ? NoDataWidget()
                             //     :
                             SizedBox(height: 15),
-                            Obx(() => controller.isLoading.value
+                            controller.isLoading.value
                                 ? const Expanded(
                                     child: Center(
                                       child: CircularProgressIndicator(),
@@ -416,7 +416,7 @@ class _DailyConsolidationState extends State<DailyConsolidation> {
                                               ],
                                             ),
                                     ),
-                                  ))
+                                  )
                           ],
                         ),
                       ),

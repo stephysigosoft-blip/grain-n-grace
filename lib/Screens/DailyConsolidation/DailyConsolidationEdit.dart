@@ -24,19 +24,27 @@ class DailyConsolidationEdit extends StatefulWidget {
 class _DailyConsolidationEditState extends State<DailyConsolidationEdit> {
   @override
   void initState() {
-    customer = Customer(
-      customerName: widget.data.customerName,
-      customerId: widget.data.customer,
-    );
-    secondaryCustomer = Customer(
-        customerId: widget.data.endCustomer, customerName: 'customerName');
-    itemName = ItemData(itemName: widget.data.itemName, itemCode: "");
+    if (widget.data.customerName != "No result" &&
+        widget.data.customer != "No result") {
+      customer = Customer(
+        customerName: widget.data.customerName,
+        customerId: widget.data.customer,
+      );
+    }
+    if (widget.data.endCustomer != "No result") {
+      secondaryCustomer = Customer(
+          customerId: widget.data.endCustomer, customerName: 'customerName');
+    }
+    if (widget.data.itemName != "No result") {
+      itemName = ItemData(itemName: widget.data.itemName, itemCode: "");
+    }
+
     super.initState();
   }
 
-  late Customer customer;
-  late Customer secondaryCustomer;
-  late ItemData itemName;
+  Customer? customer;
+  Customer? secondaryCustomer;
+  ItemData? itemName;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -83,7 +91,8 @@ class _DailyConsolidationEditState extends State<DailyConsolidationEdit> {
         init: SalesOrderController(),
         initState: (_) {},
         didChangeDependencies: (state) async {
-          state.controller?.quantityController.text = widget.data.quantity;
+          state.controller?.quantityController.text =
+              widget.data.quantity != "No result" ? widget.data.quantity : "";
           await Get.put(HelperContrller()).customerIdAndName().then(
               (value) => state.controller?.customerIdAndName.addAll(value));
 
@@ -92,20 +101,19 @@ class _DailyConsolidationEditState extends State<DailyConsolidationEdit> {
               .then((value) {
             state.controller?.secondaryCustomerIdAndName.addAll(value);
             value.forEach((element) {
-              if (element.customerId == secondaryCustomer.customerId) {
+              if (secondaryCustomer != null &&
+                  element.customerId == secondaryCustomer!.customerId) {
                 state.controller?.secondaryCustomer = element.customerId;
-                secondaryCustomer.customerName = element.customerName;
-                setState(() {});
+                secondaryCustomer!.customerName = element.customerName;
               }
             });
           });
           await Get.put(HelperContrller()).itemNameAndCode().then((value) {
             state.controller?.itemCodeType.addAll(value);
             value.forEach((element) {
-              if (element.itemName == itemName.itemName) {
-                state.controller?.itemName = itemName.itemName;
-                itemName.itemCode = element.itemCode;
-                setState(() {});
+              if (itemName != null && element.itemName == itemName!.itemName) {
+                state.controller?.itemName = itemName!.itemName;
+                itemName!.itemCode = element.itemCode;
               }
             });
           });
@@ -304,7 +312,7 @@ class _DailyConsolidationEditState extends State<DailyConsolidationEdit> {
                           ),
                           onChanged: (value) async {
                             itemName = value!;
-                            controller.itemName = itemName.itemName;
+                            controller.itemName = value.itemName;
                           },
                           selectedItem: itemName),
                       SizedBox(height: 15),
