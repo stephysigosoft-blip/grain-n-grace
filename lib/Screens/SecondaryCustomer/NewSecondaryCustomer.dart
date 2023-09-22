@@ -228,7 +228,7 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                       controller.distributor_name = value.customerName;
                       print(controller.customer);
                     },
-                    selectedItem: controller.customerIdAndName.isNotEmpty?controller.customerIdAndName.first:null,
+                    selectedItem: controller.customerIdAndName.isNotEmpty?null:null,
                   ),
                 ),
                  CustomTextField(
