@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Model/DistributorModel.dart';
+import 'package:grain_n_grace/Model/ProductdemolistingModel.dart';
 import 'package:grain_n_grace/Model/ViewProductDemoFeedbackModel.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -22,31 +23,30 @@ class ChefController extends GetxController {
   String itemName = "";
   String itemCode = "";
   String fromDate = "";
+  String productdemo = "";
   String toDate = "";
   int itemCount = 0;
   int startCount = 0;
   String secondaryCustomer = "";
   String radioButtonItem = 'Approved';
-  String dates="";
-
+  String dates = "";
 
   List<Customer> customerList = [];
   List<Customer> secondaryCustomerList = [];
   List<ItemData> itemList = [];
   List<Message> viewproductdemofeedbacklist = [];
   List<Map<String, dynamic>> demoitems = [];
-  List<String>chefs =  <String>[].obs;
+  List<String> chefs = <String>[].obs;
   List<String> distributorList = <String>[].obs;
   List<Map<String, dynamic>> itemfeedback = [];
+  List<String> productdemoitem = <String>[].obs;
 
   File? selectedImage;
 
   TextEditingController feedbackfromdate = TextEditingController();
   TextEditingController feedbacktodate = TextEditingController();
   TextEditingController date = TextEditingController();
-  TextEditingController feedback= TextEditingController();
-
-
+  TextEditingController feedback = TextEditingController();
 
   Future<String> selectMonths(BuildContext context) async {
     DateTime? date = await showDatePicker(
@@ -209,8 +209,8 @@ class ChefController extends GetxController {
     demoitems.add(data);
     selectedImage = null;
     date.clear();
-    itemName == "";
-    itemCode == "";
+    itemName = "";
+    itemCode = "";
     update();
   }
 
@@ -226,13 +226,18 @@ class ChefController extends GetxController {
         "end_customer": '${secondaryCustomer}',
         "items": demoitems,
       });
+      print(body);
       print(Chefname);
+      print(distributorName);
       print(date.text);
+      print(secondaryCustomer);
+      print(demoitems);
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.post(url, data: body);
       print(response.data);
       if (response.statusCode == 200) {
         showToast("product Added Successfully");
+        Get.back();
       }
     } catch (error) {
       if (error is DioError) {
@@ -249,7 +254,6 @@ class ChefController extends GetxController {
     } finally {}
     return null;
   }
-
 
   Viewdemofeedback() async {
     try {
@@ -290,18 +294,16 @@ class ChefController extends GetxController {
     return null;
   }
 
-
-
   addItem() {
     Map<String, dynamic> data = {
       "item": "$itemCode",
       "item_name": "$itemName",
       "status": "$radioButtonItem",
-      "feedback":"${feedback.text}",
+      "feedback": "${feedback.text}",
     };
     itemfeedback.add(data);
-    itemName == "";
-    itemCode == "";
+    itemName = "";
+    itemCode = "";
     feedback.clear();
     update();
   }
@@ -312,20 +314,24 @@ class ChefController extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.productdemofeedback;
       Dio dio = Dio();
       var body = jsonEncode({
-        "chef_name":Chefname,
-        "demonstrated_date":date.text,
+        "product_demo":productdemo,
+        "chef_name": Chefname,
+        "demonstrated_date": date.text,
         "primary_customer": "${distributorName}",
         "end_customer": '${secondaryCustomer}',
         "item_feedback": itemfeedback,
       });
+      print("bodyy${body}");
       print(Chefname);
-      print(body);
+      print(date.text);
+      print(productdemo);
+      print(itemfeedback);
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.post(url, data: body);
-     print(response.data);
-     if (response.statusCode == 200) {
-       showToast("product Demo Added Successfully");
-     }
+      print(response.data);
+      if (response.statusCode == 200) {
+        showToast("product Demo Added Successfully");
+      }
     } catch (error) {
       if (error is DioError) {
         DioError e = error;
@@ -342,4 +348,29 @@ class ChefController extends GetxController {
     return null;
   }
 
+  Future<List<String>> fetchproductdemoitems() async {
+    try {
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.productdemoitem;
+      print(url);
+      Dio dio = Dio();
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url, queryParameters: {
+        "fields": '["name"]',
+        'filters': '[["docstatus","=","1"]]',
+        "limit_page_length": "10000"
+      });
+      print(url);
+      if (response.statusCode == 200) {
+        List<dynamic> jsonData = response.data['data'];
+        print(response.data);
+        productdemoitem.clear();
+        jsonData.map((e) => productdemoitem.add(e['name'])).toList();
+      }
+      return productdemoitem;
+    } catch (error) {
+      showErrorMessage(error);
+      rethrow;
+    }
+  }
 }

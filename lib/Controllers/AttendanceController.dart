@@ -8,6 +8,7 @@ import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:grain_n_grace/Configs/ApiConfigs.dart';
 import 'package:grain_n_grace/Model/AttendanceModel.dart';
+import 'package:grain_n_grace/Model/LeaveApproverModel.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:intl/intl.dart';
 
@@ -16,44 +17,49 @@ class AttendanceController extends GetxController {
   DateTime today = DateTime.now();
   RxBool isLoading = false.obs;
   List<Datum> attendlist = [];
+  // List<employeeData> employeelist = <employeeData>[].obs;
+
   DateTime? startdateformat;
   var loadMore = false.obs;
-   int itemCount = 10;
-   int startCount = 0;
-   int first_half = 1;
-   int second_half =0;
+  int itemCount = 10;
+  int startCount = 0;
+  int first_half = 1;
+  int second_half = 0;
   bool checkbox1 = true;
   bool checkbox11 = false;
-  
+  String employee = "";
+  String employeecode = "";
+
+  @override
+  void onInit() {
+    employeecodefetching();
+    super.onInit();
+  }
 
   Addattendance() async {
+    print(employeecode);
     try {
       var token = await getSavedObject("token") ?? "";
-      var code = await getSavedObject('employeeCode');
       var url = ApiConfigs.BASE_URL + ApiEndPoints.attendance;
       Dio dio = Dio();
-      print("data${code}");
       var body = jsonEncode({
-        "employee": "HRG-00370",
+        "employee": "${employeecode}",
         "from_date": "${today}",
         "to_date": "${today}",
         "first_half": first_half,
-        "second_half":second_half,
+        "second_half": second_half,
         "explanation": "${commentcontroller.text}"
       });
-      print("rrrr${first_half}");
-      print("sss${second_half}");
-      print(body);
+
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.post(url, data: body);
       print(response.data);
       if (response.statusCode == 200) {
         showToast("Attendance Added");
-        if(checkbox1==true && checkbox11== false){
-        savename('attendance',"firsthalf");
-        }else if(checkbox11== true){
-        removename('attendance');
+        if (checkbox1 == true && checkbox11 == false) {
+          savename('attendance', "firsthalf");
         }
+        Get.back();
       }
     } catch (error) {
       if (error is DioError) {
@@ -85,7 +91,7 @@ class AttendanceController extends GetxController {
             '{"month":"${DateFormat("MMMM").format(month!)}","year":"${DateFormat("yyyy").format(month)}","limit":"${itemCount}","start":"${startCount}"}',
         //     '[["attendance_date","between",["${startdate}" ,"${endDate}"]]]',
         // "fields": '["name", "attendance_date", "status"]',
-       //  "limit_page_length": 50,
+        //  "limit_page_length": 50,
       };
       print(body);
       dio.options.headers["Authorization"] = "$token";
@@ -109,4 +115,80 @@ class AttendanceController extends GetxController {
     }
     return null;
   }
+
+  employeecodefetching() async {
+    try {
+      isLoading(true);
+      var token = await getSavedObject("token");
+      var empid = await getSavedObject("employeeCode");
+      print(empid);
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.LeaveApprover;
+      Dio dio = Dio();
+      var body = {
+        "filters": '{"user_id": "${empid}","limit":"15","start":"0"}'
+      };
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(
+        url,
+        queryParameters: body,
+      );
+      if (response.statusCode == 200) {
+        print(response.data);
+        LeaveApproverModel res = LeaveApproverModel.fromJson(response.data);
+        employeecode = res.message.first.employee;
+      }
+    } catch (error) {
+      if (error is DioException) {
+        DioException e = error;
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        }
+      }
+      throw Exception(error);
+    } finally {
+      isLoading(false);
+    }
+    return null;
+  }
+
+//   Future<List<employeeData>> fetchemployee() async {
+//     try {
+//       var token = await getSavedObject("token");
+//       var url = ApiConfigs.BASE_URL + ApiEndPoints.employee;
+//       print(url);
+//       Dio dio = Dio();
+//       dio.options.headers["Authorization"] = "$token";
+//       var response = await dio.get(url, queryParameters: {
+//         "fields": '["name","employee_name"]',
+//         "limit_page_length": "10000"
+//       });
+//       print(url);
+//       List<dynamic> jsonData = response.data['data'];
+//       print(response.data);
+//       if (response.statusCode == 200) {
+//         employeelist.clear();
+//         jsonData
+//             .map((e) => employeelist.add(employeeData(
+//                   Code: e['name'],
+//                   Name: e['employee_name'],
+//                 )))
+//             .toList();
+//         print(employeelist);
+//       }
+
+//       return employeelist;
+//     } catch (error) {
+//       showErrorMessage(error);
+//       rethrow;
+//     }
+//   }
+// }
+
+// class employeeData {
+//   String Name;
+//   String Code;
+//   employeeData({
+//     required this.Name,
+//     required this.Code,
+//   });
 }

@@ -112,7 +112,7 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                             MainAxisAlignment.center,
                                         children: [
                                           Text(
-                                            "Employee Code: 12345",
+                                            "Employee Code: ${controller.leaveApproverModel!.message.first.employee}",
                                             style: TextStyle(
                                                 fontFamily: "Poppins-Regular",
                                                 fontWeight: FontWeight.bold,
@@ -120,26 +120,28 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                                 color: Colors.grey.shade900),
                                           ),
                                           Text(
-                                            "Employee Name",
-                                            style: TextStyle(
-                                                fontFamily: "Poppins-Regular",
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 14,
-                                                color: Colors.grey.shade900),
-                                          ),
-                                          Text(
-                                            "Department name",
+                                            "Employee Name: ${controller.leaveApproverModel!.message.first.employeeName}",
                                             style: TextStyle(
                                                 fontFamily: "Poppins-Regular",
                                                 fontWeight: FontWeight.bold,
                                                 fontSize: 11,
                                                 color: Colors.grey.shade900),
-                                          )
+                                          ),
+                                          Text(
+                                            "Department Name: ${controller.leaveApproverModel!.message.first.department}",
+                                            style: TextStyle(
+                                                fontFamily: "Poppins-Regular",
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: 11,
+                                                color: Colors.grey.shade900),
+                                          ),
                                         ],
                                       ),
                                     ),
                                   ),
-                                  SizedBox(height: 8,),
+                                  SizedBox(
+                                    height: 8,
+                                  ),
                                   Padding(
                                     padding: const EdgeInsets.all(8.0),
                                     child: DropdownSearch<String>(
@@ -286,7 +288,7 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                         if (value!.isEmpty) {
                                           return "Please enter your Leave Balance";
                                         }
-                                        
+
                                         return null;
                                       },
                                       textInputAction: TextInputAction.next,
@@ -317,7 +319,9 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                                       .format(pickedDate);
                                               setState(() {
                                                 controller.dateinput.text =
-                                                    formattedDate; //set output date to TextField value.
+                                                    formattedDate;
+                                                  controller.calculateTotalDays();
+ //set output date to TextField value.
                                               });
                                             } else {
                                               print("Date is not selected");
@@ -401,6 +405,7 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                               setState(() {
                                                 controller.dateinput1.text =
                                                     formattedDate; //set output date to TextField value.
+                                                    controller.calculateTotalDays();
                                               });
                                             } else {
                                               print("Date is not selected");
@@ -465,8 +470,8 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                         activeColor: Colors.amber,
                                         value: controller.dayleave.value,
                                         onChanged: (value) {
-                                            controller.dayleave.value = value!;
-                                       controller.update();
+                                          controller.dayleave.value = value!;
+                                          controller.update();
                                         },
                                       ),
                                       Text(
@@ -481,7 +486,8 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                     padding: const EdgeInsets.all(8.0),
                                     child: TextFormField(
                                       controller: controller.leavereason,
-                                      style: const TextStyle(color: colorPrimary),
+                                      style:
+                                          const TextStyle(color: colorPrimary),
                                       cursorColor: Colors.black,
                                       decoration: InputDecoration(
                                         fillColor: Colors.white,
@@ -524,7 +530,7 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                       ),
                                       validator: (value) {
                                         if (value!.isEmpty) {
-                                          return "Please enter leave balance";
+                                          return "Please enter leave reason";
                                         }
                                         return null;
                                       },
@@ -534,7 +540,21 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                   SizedBox(
                                     height: 5,
                                   ),
-                                  DeatailsPage(),
+                                  DeatailsPage(LeaveApproverid:controller
+                                        .leaveApproverModel!
+                                        .message
+                                        .first
+                                        .leaveApproverId, approver_name: controller
+                                        .leaveApproverModel!
+                                        .message
+                                        .first
+                                        .leaveApproverName, employeename:controller
+                                        .leaveApproverModel!
+                                        .message
+                                        .first
+                                        .leaveApproverName, Date: controller.date, totaldays: controller.totalDays.toString(), 
+                                  
+                                  ),
                                   SizedBox(
                                     height: 3,
                                   ),
