@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 
@@ -11,6 +12,8 @@ import 'Screens/Splash/Splash.dart';
 import 'Utils/Utils.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   runApp(const MyApp());
 }
 
@@ -21,13 +24,13 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: 'Grain n Grace',
+      title: 'Grain N Grace',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         dividerColor: Colors.transparent,
         scaffoldBackgroundColor: Colors.white,
         primaryColor: colorPrimary,
-        fontFamily: "Poppins",
+        fontFamily: "Poppins-Regular",
         colorScheme: ColorScheme.fromSwatch(
                 primarySwatch: getMaterialColor(colorPrimary))
             .copyWith(background: Colors.white),

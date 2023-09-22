@@ -29,66 +29,59 @@ class ViewStockReturnModel {
 }
 
 class StockReturn {
-  String name;
-  String customer;
+  String customerId;
   String customerName;
-  DateTime date;
-  int isReturn;
-  String salesPerson;
-  String itemCode;
+  String salesPersonName;
+  DateTime? date;
   String itemName;
-  String quantity;
+  String itemQuantity;
+  String sku;
   String batchNo;
-  String description;
-  String uom;
-  dynamic manufacturingDate;
+  DateTime? manufacturingDate;
+  String qualityIssue;
 
   StockReturn({
-    required this.name,
-    required this.customer,
+    required this.customerId,
     required this.customerName,
+    required this.salesPersonName,
     required this.date,
-    required this.isReturn,
-    required this.salesPerson,
-    required this.itemCode,
     required this.itemName,
-    required this.quantity,
+    required this.itemQuantity,
+    required this.sku,
     required this.batchNo,
-    required this.description,
-    required this.uom,
     required this.manufacturingDate,
+    required this.qualityIssue,
   });
 
   factory StockReturn.fromJson(Map<String, dynamic> json) => StockReturn(
-        name: json["name"],
-        customer: json["customer"],
-        customerName: json["customer_name"],
-        date: DateTime.parse(json["date"]),
-        isReturn: json["is_return"],
-        salesPerson: json["sales_person"] ?? "",
-        itemCode: json["item_code"],
-        itemName: json["item_name"],
-        quantity: json["quantity"].toString(),
-        batchNo: json["batch_no"],
-        description: json["description"],
-        uom: json["uom"],
-        manufacturingDate: json["manufacturing_date"],
+        customerId: json["customer_id"] ?? "No result",
+        customerName: json["customer_name"] ?? "No result",
+        salesPersonName: json["sales_person_name"] ?? "No result",
+        date: json["date"] == null ? null : DateTime.parse(json["date"]),
+        itemName: json["item_name"] ?? "No result",
+        itemQuantity: json["item_quantity"] == null
+            ? "No result"
+            : json["item_quantity"].toString(),
+        sku: json["sku"] ?? "No result",
+        batchNo: json["batch_no"] ?? "No result",
+        manufacturingDate: json["manufacturing_date"] == null
+            ? null
+            : DateTime.parse(json["manufacturing_date"]),
+        qualityIssue: json["quality_issue"] ?? "No result",
       );
 
   Map<String, dynamic> toJson() => {
-        "name": name,
-        "customer": customer,
+        "customer_id": customerId,
         "customer_name": customerName,
+        "sales_person_name": salesPersonName,
         "date":
-            "${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}",
-        "is_return": isReturn,
-        "sales_person": salesPerson,
-        "item_code": itemCode,
+            "${date!.year.toString().padLeft(4, '0')}-${date!.month.toString().padLeft(2, '0')}-${date!.day.toString().padLeft(2, '0')}",
         "item_name": itemName,
-        "quantity": quantity,
+        "item_quantity": itemQuantity,
+        "sku": sku,
         "batch_no": batchNo,
-        "description": description,
-        "uom": uom,
-        "manufacturing_date": manufacturingDate,
+        "manufacturing_date":
+            "${manufacturingDate!.year.toString().padLeft(4, '0')}-${manufacturingDate!.month.toString().padLeft(2, '0')}-${manufacturingDate!.day.toString().padLeft(2, '0')}",
+        "quality_issue": qualityIssue,
       };
 }
