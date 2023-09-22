@@ -21,8 +21,10 @@ class HelperContrller extends GetxController {
         jsonData.map((e) => distributorList.add(e['name'])).toList();
       }
       return distributorList;
-    } catch (error) {
-      showErrorMessage(error);
+    } on DioException catch (error) {
+      showToast(error.response!.data['exception'].runtimeType == String
+          ? error.response!.data['exception']
+          : "Oops Something went wrong try again !!");
       rethrow;
     }
   }
@@ -42,8 +44,10 @@ class HelperContrller extends GetxController {
         jsonData.map((e) => routeList.add(e['name'])).toList();
       }
       return routeList;
-    } catch (error) {
-      showErrorMessage(error);
+    } on DioException catch (error) {
+      showToast(error.response!.data['exception'].runtimeType == String
+          ? error.response!.data['exception']
+          : "Oops Something went wrong try again !!");
       rethrow;
     }
   }
@@ -65,8 +69,10 @@ class HelperContrller extends GetxController {
         jsonData.map((e) => itemCodeList.add(e['item_code'])).toList();
       }
       return itemCodeList;
-    } catch (error) {
-      showErrorMessage(error);
+    } on DioException catch (error) {
+      showToast(error.response!.data['exception'].runtimeType == String
+          ? error.response!.data['exception']
+          : "Oops Something went wrong try again !!");
       rethrow;
     }
   }
@@ -88,8 +94,10 @@ class HelperContrller extends GetxController {
         jsonData.map((e) => itemName.add(e['item_name'])).toList();
       }
       return itemName;
-    } catch (error) {
-      showErrorMessage(error);
+    } on DioException catch (error) {
+      showToast(error.response!.data['exception'].runtimeType == String
+          ? error.response!.data['exception']
+          : "Oops Something went wrong try again !!");
       rethrow;
     }
   }
@@ -111,8 +119,10 @@ class HelperContrller extends GetxController {
         jsonData.map((e) => customerList.add(e['customer_name'])).toList();
       }
       return customerList;
-    } catch (error) {
-      showErrorMessage(error);
+    } on DioException catch (error) {
+      showToast(error.response!.data['exception'].runtimeType == String
+          ? error.response!.data['exception']
+          : "Oops Something went wrong try again !!");
       rethrow;
     }
   }
@@ -135,8 +145,10 @@ class HelperContrller extends GetxController {
 
       }
       return customerList;
-    } catch (error) {
-      showErrorMessage(error);
+    } on DioException catch (error) {
+      showToast(error.response!.data['exception'].runtimeType == String
+          ? error.response!.data['exception']
+          : "Oops Something went wrong try again !!");
       rethrow;
     }
   }
@@ -156,8 +168,10 @@ class HelperContrller extends GetxController {
         jsonData.map((e) => customerList.add(e['name'])).toList();
       }
       return customerList;
-    } catch (error) {
-      showErrorMessage(error);
+    } on DioException catch (error) {
+      showToast(error.response!.data['exception'].runtimeType == String
+          ? error.response!.data['exception']
+          : "Oops Something went wrong try again !!");
       rethrow;
     }
   }
@@ -180,8 +194,10 @@ class HelperContrller extends GetxController {
         jsonData.map((e) => customerList.add(e['end_customer'])).toList();
       }
       return customerList;
-    } catch (error) {
-      showErrorMessage(error);
+    } on DioException catch (error) {
+      showToast(error.response!.data['exception'].runtimeType == String
+          ? error.response!.data['exception']
+          : "Oops Something went wrong try again !!");
       rethrow;
     }
   }
@@ -202,14 +218,19 @@ class HelperContrller extends GetxController {
       if (response.statusCode == 200) {
         List<dynamic> jsonData = response.data['data'];
         customerList.clear();
-        jsonData
-            .map((e) => customerList.add(Customer(
-                customerId: e['name'], customerName: e['customer_name'])))
-            .toList();
+        jsonData.map((e) {
+          if (e['name'] == 'GNGE0004') {
+            print(e['customer_name']);
+          }
+          customerList.add(Customer(
+              customerId: e['name'], customerName: e['customer_name']));
+        }).toList();
       }
       return customerList;
-    } catch (error) {
-      showErrorMessage(error);
+    } on DioException catch (error) {
+      showToast(error.response!.data['exception'].runtimeType == String
+          ? error.response!.data['exception']
+          : "Oops Something went wrong try again !!");
       rethrow;
     }
   }
@@ -236,8 +257,10 @@ class HelperContrller extends GetxController {
             .toList();
       }
       return customerList;
-    } catch (error) {
-      showErrorMessage(error);
+    } on DioException catch (error) {
+      showToast(error.response!.data['exception'].runtimeType == String
+          ? error.response!.data['exception']
+          : "Oops Something went wrong try again !!");
       rethrow;
     }
   }
@@ -265,8 +288,10 @@ class HelperContrller extends GetxController {
             .toList();
       }
       return items;
-    } catch (error) {
-      showErrorMessage(error);
+    } on DioException catch (error) {
+      showToast(error.response!.data['exception'].runtimeType == String
+          ? error.response!.data['exception']
+          : "Oops Something went wrong try again !!");
       rethrow;
     }
   }
@@ -290,8 +315,10 @@ class HelperContrller extends GetxController {
             .toList();
       }
       return modesList;
-    } catch (error) {
-      showErrorMessage(error);
+    } on DioException catch (error) {
+      showToast(error.response!.data['exception'].runtimeType == String
+          ? error.response!.data['exception']
+          : "Oops Something went wrong try again !!");
       rethrow;
     }
   }
@@ -313,8 +340,10 @@ class HelperContrller extends GetxController {
         jsonData.map((e) => nameList.add(e['competitor_name'])).toList();
       }
       return nameList;
-    } catch (error) {
-      showErrorMessage(error);
+    } on DioException catch (error) {
+      showToast(error.response!.data['exception'].runtimeType == String
+          ? error.response!.data['exception']
+          : "Oops Something went wrong try again !!");
       rethrow;
     }
   }
@@ -333,8 +362,10 @@ class HelperContrller extends GetxController {
         jsonData.map((e) => nameList.add(e['name'])).toList();
       }
       return nameList;
-    } catch (error) {
-      showErrorMessage(error);
+    } on DioException catch (error) {
+      showToast(error.response!.data['exception'].runtimeType == String
+          ? error.response!.data['exception']
+          : "Oops Something went wrong try again !!");
       rethrow;
     }
   }
@@ -358,8 +389,10 @@ class HelperContrller extends GetxController {
         });
       }
       return priceList;
-    } catch (error) {
-      showErrorMessage(error);
+    } on DioException catch (error) {
+      showToast(error.response!.data['exception'].runtimeType == String
+          ? error.response!.data['exception']
+          : "Oops Something went wrong try again !!");
       rethrow;
     }
   }
@@ -383,8 +416,10 @@ class HelperContrller extends GetxController {
         jsonData.map((e) => chefList.add(e['chef_name'])).toList();
       }
       return chefList;
-    } catch (error) {
-      showErrorMessage(error);
+    } on DioException catch (error) {
+      showToast(error.response!.data['exception'].runtimeType == String
+          ? error.response!.data['exception']
+          : "Oops Something went wrong try again !!");
       rethrow;
     }
   }

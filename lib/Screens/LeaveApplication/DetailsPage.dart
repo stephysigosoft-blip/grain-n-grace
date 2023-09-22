@@ -8,7 +8,13 @@ import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
 
 class DeatailsPage extends StatefulWidget {
-  const DeatailsPage({Key? key}) : super(key: key);
+    final String approver_name;
+  final String LeaveApproverid;
+  final String employeename;
+  final String Date;
+    final String totaldays;
+
+  const DeatailsPage({Key? key, required this.approver_name, required this.LeaveApproverid, required this.employeename, required this.Date, required this.totaldays}) : super(key: key);
 
   @override
   State<DeatailsPage> createState() => _DeatailsPageState();
@@ -51,7 +57,7 @@ class _DeatailsPageState extends State<DeatailsPage> {
                     width: 20,
                   ),
                   Text(
-                    '1',
+                  widget.totaldays,
                     style: TextStyle(
                         fontSize: 12,
                         fontFamily: 'Poppins-Regular',
@@ -85,7 +91,7 @@ class _DeatailsPageState extends State<DeatailsPage> {
                     width: 20,
                   ),
                   Text(
-                    'Name',
+                    widget.approver_name,
                     style: TextStyle(
                         fontSize: 12,
                         fontFamily: 'Poppins-Regular',
@@ -118,7 +124,7 @@ class _DeatailsPageState extends State<DeatailsPage> {
                     width: 20,
                   ),
                   Text(
-                    'name@email.com',
+                   widget.LeaveApproverid,
                     style: TextStyle(
                         fontSize: 12,
                         fontFamily: 'Poppins-Regular',
@@ -151,7 +157,7 @@ class _DeatailsPageState extends State<DeatailsPage> {
                     width: 20,
                   ),
                   Text(
-                    '06 Julay 2023',
+                  widget.Date,
                     style: TextStyle(
                         fontSize: 12,
                         fontFamily: 'Poppins-Regular',

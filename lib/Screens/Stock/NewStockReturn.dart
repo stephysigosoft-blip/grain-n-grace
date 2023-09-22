@@ -2,6 +2,7 @@ import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Screens/Widgets/GradientButton.dart';
+import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
@@ -24,8 +25,8 @@ class _NewStockReturnState extends State<NewStockReturn> {
   TextEditingController dateController = TextEditingController();
   TextEditingController manufactureDateController = TextEditingController();
 
-  String date = '';
-  String manufactureDate = '';
+  String date = DateFormat('yyyy-MM-dd').format(DateTime.now());
+  String manufactureDate = DateFormat('yyyy-MM-dd').format(DateTime.now());
 
   Future<DateTime?> _selectMonth(BuildContext context) async {
     final DateTime? d = await showDatePicker(
@@ -35,6 +36,14 @@ class _NewStockReturnState extends State<NewStockReturn> {
       lastDate: DateTime.now().add(Duration(days: 1000)),
     );
     return d;
+  }
+
+  @override
+  void initState() {
+    dateController.text = DateFormat('dd MMM yyyy').format(DateTime.now());
+    manufactureDateController.text =
+        DateFormat('dd MMM yyyy').format(DateTime.now());
+    super.initState();
   }
 
   final formKey = GlobalKey<FormState>();
@@ -90,6 +99,9 @@ class _NewStockReturnState extends State<NewStockReturn> {
             init: SalesOrderController(),
             initState: (_) {},
             didChangeDependencies: (state) async {
+              await getSavedObject('fullName').then((value) {
+                state.controller?.salePersonController.text = value ?? "";
+              });
               await Get.put(HelperContrller()).customerIdAndName().then(
                   (value) => state.controller?.customerIdAndName.addAll(value));
               await Get.put(HelperContrller()).itemNameAndCode().then((value) {
@@ -111,7 +123,6 @@ class _NewStockReturnState extends State<NewStockReturn> {
                       CustomTextField(
                           controller: controller.salePersonController,
                           label: Strings.salesPersonName,
-                          fillColor: textfieldGrey,
                           validator: (value) {
                             if (value!.isEmpty) {
                               return "Enter sales person name";
@@ -181,16 +192,85 @@ class _NewStockReturnState extends State<NewStockReturn> {
                             controller.customerIdController.text =
                                 customer!.customerId;
                             print(controller.distributorName);
+                            setState(() {});
                           },
                           selectedItem: customer,
                         ),
                       ),
                       SizedBox(height: 15),
-                      CustomTextField(
+                      Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 15),
-                        controller: controller.customerIdController,
-                        label: Strings.customerId,
+                        child: DropdownSearch<Customer>(
+                          popupProps: PopupProps.menu(
+                            showSelectedItems: false,
+                            showSearchBox: true,
+                            searchDelay: Duration(microseconds: 500),
+                          ),
+                          itemAsString: (Customer customer) =>
+                              customer.customerId,
+                          items: controller.customerIdAndName,
+                          dropdownDecoratorProps: DropDownDecoratorProps(
+                            dropdownSearchDecoration: InputDecoration(
+                                fillColor: Colors.white,
+                                filled: true,
+                                border: OutlineInputBorder(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(80)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
+                                focusedBorder: OutlineInputBorder(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(80)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
+                                errorBorder: OutlineInputBorder(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(80)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
+                                focusedErrorBorder: OutlineInputBorder(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(80)),
+                                    borderSide:
+                                        BorderSide(color: Colors.grey.shade300)),
+                                enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                hintText: Strings.customerId,
+                                label: RichText(text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.customerId, children: [])),
+                                contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
+                          ),
+                          autoValidateMode: AutovalidateMode.onUserInteraction,
+                          dropdownButtonProps: DropdownButtonProps(
+                            icon: Image.asset(
+                              'lib/Assets/Images/upanddownarrow.png',
+                              height: 14,
+                              width: 14,
+                              color: Colors.grey.shade900,
+                            ),
+                          ),
+                          validator: (value) {
+                            if (value == null) {
+                              return "Enter ${Strings.customerId}";
+                            }
+                            return null;
+                          },
+                          onChanged: (Customer? value) {
+                            controller.distributorName = value!.customerName;
+                            customer = value;
+                            controller.customer = customer!.customerId;
+                            // controller.customerIdController.text =
+                            //     customer!.customerId;
+                            // print(controller.distributorName);
+                            setState(() {});
+                          },
+                          selectedItem: customer,
+                        ),
                       ),
+                      // SizedBox(height: 15),
+                      // CustomTextField(
+                      //   padding: const EdgeInsets.symmetric(horizontal: 15),
+                      //   controller: controller.customerIdController,
+                      //   label: Strings.customerId,
+                      // ),
                       SizedBox(height: 15),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -293,7 +373,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
                             itemName = value;
                             controller.itemName = value?.itemName;
                             controller.skuController.text =
-                                value!.stockUom ?? "";
+                                value?.stockUom ?? "";
                             print('${value!.stockUom}');
                             setState(() {});
                           },
@@ -386,7 +466,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
                           autocorrect: true,
                           onTap: () async {
                             var dateTime = await _selectMonth(context);
-                            controller.manufactureDate =
+                            manufactureDate =
                                 DateFormat('yyyy-MM-dd').format(dateTime!);
                             manufactureDateController.text =
                                 DateFormat('dd MMM yyyy').format(dateTime);
@@ -421,13 +501,13 @@ class _NewStockReturnState extends State<NewStockReturn> {
                           ),
                         ),
                       ),
-                      SizedBox(height: 15),
+                      // SizedBox(height: 15),
                       CustomTextField(
                         controller: controller.qualityIssueController,
                         label: Strings.qualityIssue,
                         validator: (value) {
                           if (value!.isEmpty) {
-                            return "Enter Issue";
+                            return "Enter your Issues";
                           }
                           return null;
                         },
@@ -439,8 +519,8 @@ class _NewStockReturnState extends State<NewStockReturn> {
                         controller: controller.quantityController,
                         textInputType: TextInputType.number,
                         validator: (value) {
-                          if (!int.parse(value!).isNegative) {
-                            return "quantity must be negative number";
+                          if (value!.isEmpty) {
+                            return "Enter quantity";
                           }
                           return null;
                         },
@@ -494,7 +574,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
                                       if (formKey.currentState!.validate()) {
                                         controller.createStockReturnAPI(
                                             date: date,
-                                            manufactureData: manufactureDate);
+                                            manufactureDate: manufactureDate);
                                       }
                                     },
                                     height: 40,

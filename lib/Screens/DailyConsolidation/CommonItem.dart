@@ -18,14 +18,13 @@ class DailyConsolidatinoItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-        margin: EdgeInsets.symmetric(horizontal: 15),
-        width: MediaQuery.of(context).size.width,
-        height: 155,
-        decoration: BoxDecoration(
-            color: Colors.white, borderRadius: BorderRadius.circular(10)),
+    return Padding(
+        padding: EdgeInsets.symmetric(horizontal: 15),
         child: Container(
-          margin: EdgeInsets.symmetric(horizontal: 20),
+          padding: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+          width: MediaQuery.of(context).size.width,
+          decoration: BoxDecoration(
+              color: Colors.white, borderRadius: BorderRadius.circular(10)),
           child: Column(
             children: [
               SizedBox(

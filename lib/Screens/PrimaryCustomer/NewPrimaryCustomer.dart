@@ -325,13 +325,13 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                                     //   label: Strings.GSTcategory,
                                     //   isRequired: true,
                                     // ),
-                                    SizedBox(height: 10),
-                                    CustomTextField(
-                                      controller: controller.gstin,
-                                      label: Strings.partygstin,
-                                      isRequired: false,
-                                      length: 15,
-                                    ),
+                                    // SizedBox(height: 10),
+                                    // CustomTextField(
+                                    //   controller: controller.gstin,
+                                    //   label: Strings.partygstin,
+                                    //   isRequired: false,
+                                    //   length: 15,
+                                    // ),
                                     SizedBox(height: 10),
                                     CustomTextField(
                                       controller: controller.addressController1,

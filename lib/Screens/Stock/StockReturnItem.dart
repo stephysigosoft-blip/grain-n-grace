@@ -51,7 +51,7 @@ class StockReturnItem extends StatelessWidget {
                       ),
                       Expanded(
                         flex: 1,
-                        child: Text(data.customer,
+                        child: Text(data.customerId,
                             textAlign: TextAlign.start,
                             style: TextStyle(
                                 color: Colors.black,
@@ -91,7 +91,10 @@ class StockReturnItem extends StatelessWidget {
                       ),
                       Expanded(
                         flex: 1,
-                        child: Text(DateFormat("dd MMM yyyy").format(data.date),
+                        child: Text(
+                            data.date == null
+                                ? "No result"
+                                : DateFormat("dd MMM yyyy").format(data.date!),
                             textAlign: TextAlign.start,
                             style: TextStyle(
                                 color: Colors.black,
@@ -171,7 +174,7 @@ class StockReturnItem extends StatelessWidget {
                       ),
                       Expanded(
                         flex: 1,
-                        child: Text(data.quantity,
+                        child: Text(data.itemQuantity,
                             textAlign: TextAlign.start,
                             style: TextStyle(
                                 color: Colors.black,
@@ -211,7 +214,7 @@ class StockReturnItem extends StatelessWidget {
                       ),
                       Expanded(
                         flex: 1,
-                        child: Text(data.uom,
+                        child: Text(data.sku,
                             textAlign: TextAlign.start,
                             style: TextStyle(
                                 color: Colors.black,
@@ -292,10 +295,13 @@ class StockReturnItem extends StatelessWidget {
                       Expanded(
                         flex: 1,
                         child: Text(
+                            // data.manufacturingDate == null
+                            //     ? "No result"
+                            //     : data.manufacturingDate,
                             data.manufacturingDate == null
-                                ? "Not provided"
+                                ? "No result"
                                 : DateFormat("dd MMM yyyy")
-                                    .format(data.manufacturingDate),
+                                    .format(data.manufacturingDate!),
                             textAlign: TextAlign.start,
                             style: TextStyle(
                                 color: Colors.black,
@@ -335,7 +341,7 @@ class StockReturnItem extends StatelessWidget {
                       ),
                       Expanded(
                         flex: 1,
-                        child: Text(data.description,
+                        child: Text(data.qualityIssue,
                             textAlign: TextAlign.start,
                             style: TextStyle(
                                 color: Colors.black,
@@ -421,7 +427,7 @@ class StockReturnItem extends StatelessWidget {
                   ),
                   Expanded(
                     flex: 3,
-                    child: Text(data.customer,
+                    child: Text(data.salesPersonName,
                         textAlign: TextAlign.start,
                         style: TextStyle(
                             color: Colors.black,
