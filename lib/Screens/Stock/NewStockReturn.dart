@@ -438,7 +438,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
                         label: Strings.qualityIssue,
                         validator: (value) {
                           if (value!.isEmpty) {
-                            return "Enter Issue";
+                            return "Enter your Issues";
                           }
                           return null;
                         },
@@ -450,8 +450,8 @@ class _NewStockReturnState extends State<NewStockReturn> {
                         controller: controller.quantityController,
                         textInputType: TextInputType.number,
                         validator: (value) {
-                          if (!int.parse(value!).isNegative) {
-                            return "quantity must be negative number";
+                          if (value!.isEmpty) {
+                            return "Enter quantity";
                           }
                           return null;
                         },

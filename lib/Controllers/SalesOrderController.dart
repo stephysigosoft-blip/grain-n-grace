@@ -618,7 +618,7 @@ class SalesOrderController extends GetxController {
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response!.data['message']);
+          showToast(e.response!.data['exception']);
         }
       }
       throw Exception(error);
@@ -646,7 +646,7 @@ class SalesOrderController extends GetxController {
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response!.data['message']);
+          showToast(e.response!.data['exception']);
         }
       }
       throw Exception(error);
@@ -671,7 +671,7 @@ class SalesOrderController extends GetxController {
         if (e.response?.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response?.data['message']);
+          showToast(e.response?.data['exception']);
         }
       }
       throw Exception(error);
@@ -701,15 +701,16 @@ class SalesOrderController extends GetxController {
     } catch (error) {
       if (error is DioException) {
         DioException e = error;
-        print('error on view live stock:${e.response!.data}');
+        print('error on view  stock return:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response!.data['message']);
+          showToast(e.response!.data['exception']);
         }
       }
       throw Exception(error);
     }
+    return [];
   }
 
   viewDailyConsolidationAPICall() async {
@@ -736,7 +737,7 @@ class SalesOrderController extends GetxController {
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response!.data['message']);
+          showToast(e.response!.data['exception']);
         }
       }
       throw Exception(error);
@@ -749,8 +750,8 @@ class SalesOrderController extends GetxController {
       List<DailyConsolidationData> data = await viewDailyConsolidationAPICall();
       if (data.isNotEmpty) {
         dailyConsolidationList.addAll(data);
-        update();
       }
+      update();
     } catch (error) {
       if (error is DioError) {
         DioError e = error;
@@ -758,7 +759,7 @@ class SalesOrderController extends GetxController {
         if (e.response?.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response?.data['message']);
+          showToast(e.response?.data['exception']);
         }
       }
       throw Exception(error);
@@ -804,10 +805,12 @@ class SalesOrderController extends GetxController {
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response!.data['message']);
+          showToast(e.response!.data['exception']);
         }
       }
       throw Exception(error);
+    } finally {
+      Get.back();
     }
   }
 
@@ -831,22 +834,31 @@ class SalesOrderController extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.stockReturns;
       Dio dio = Dio();
       var body = jsonEncode({
-        "customer": "$customer",
-        "sales_person": "${salePersonController.text.trim()}",
-        "customer_name": "$distributorName",
-        "posting_date": "$date",
-        "is_return": 1,
-        "items": [
-          {
-            "item_code": "$itemCode",
-            "item_name": "$itemName",
-            "qty": "${quantityController.text.trim()}",
-            "batch_no": "${batchNumberController.text.trim()}",
-            "manufacturing_date": "$manufactureDate",
-            "description": "${qualityIssueController.text.trim()}",
-            "uom": "${skuController.text.trim()}"
-          }
-        ]
+        // "customer": "$customer",
+        // "sales_person": "${salePersonController.text.trim()}",
+        // "customer_name": "$distributorName",
+        // "posting_date": "$date",
+        // "is_return": 1,
+        // "items": [
+        //   {
+        //     "item_code": "$itemCode",
+        //     "item_name": "$itemName",
+        //     "qty": "${quantityController.text.trim()}",
+        //     "batch_no": "${batchNumberController.text.trim()}",
+        //     "manufacturing_date": "$manufactureDate",
+        //     "description": "${qualityIssueController.text.trim()}",
+        //     "uom": "${skuController.text.trim()}"
+        //   }
+        // ]
+        "sales_person_name": "${salePersonController.text.trim()}",
+        "customer_id": "$customer",
+        "date": "$date",
+        "item_name": "$itemCode",
+        "item_quantity": "${quantityController.text.trim()}",
+        "manufacturing_date": "$manufactureDate",
+        "batch_no": "${batchNumberController.text.trim()}",
+        "sku": "${skuController.text.trim()}",
+        "quality_issue": "${qualityIssueController.text.trim()}"
       });
       print(body);
       dio.options.headers["Authorization"] = "$token";
