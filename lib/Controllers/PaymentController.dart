@@ -11,8 +11,10 @@ import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:get/state_manager.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
 
 import '../Configs/ApiConfigs.dart';
+import '../Model/EntryModel.dart';
 import 'HelperController.dart';
 
 class PaymentController extends GetxController {
@@ -27,6 +29,7 @@ class PaymentController extends GetxController {
   String serverDate = '';
   bool mainLoading = false;
   File? galleryFile;
+  List<Message> message = [];
 
 
   @override
@@ -38,12 +41,13 @@ class PaymentController extends GetxController {
 
   assignName() async {
     mainLoading = true;
-    await Get.put(HelperContrller()).getCustomerID().then((value) {
+    await Get.put(HelperContrller()).getCustomerName().then((value) {
       customerName.clear();
       customerNames = '';
       customerName.addAll(value);
     });
     customerNames = customerName[0];
+    getEntry("1");
    mainLoading = false;
     update();
   }
@@ -170,6 +174,71 @@ class PaymentController extends GetxController {
     }
 
   }
+   getEntry(String month) async  {
+     String toDate = '',fromDate = '';
+    if(month == "1") {
+      var now = new DateTime.now();
+      var formatter = new DateFormat('yyyy-MM-dd');
+       toDate = formatter.format(now);
+
+      var newDate = DateTime(now.year, now.month - 1, now.day);
+       fromDate = formatter.format(newDate);
+    }
+    else if(month == "3") {
+      var now = new DateTime.now();
+      var formatter = new DateFormat('yyyy-MM-dd');
+       toDate = formatter.format(now);
+
+      var newDate = DateTime(now.year, now.month - 3, now.day);
+       fromDate = formatter.format(newDate);
+    }
+    else if(month == "12") {
+      var now = new DateTime.now();
+      var formatter = new DateFormat('yyyy-MM-dd');
+       toDate = formatter.format(now);
+
+      var newDate = DateTime(now.year-1, now.month, now.day);
+       fromDate = formatter.format(newDate);
+    }
+
+
+     try {
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.viewPaymentEntry;
+
+      var body = {
+        'filters': '{"from_date":"$fromDate","to_date":"$toDate","customer_name":"${customerNames}","limit":"15","start":"0"}'
+      };
+      print(body);
+
+      Dio dio = new Dio();
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url,queryParameters: body);
+      print("Response Status Code :" + response.statusCode.toString());
+      EntryModel paymentEntryModel = EntryModel.fromJson(response.data);
+      if(response.statusCode == 200) {
+        message = paymentEntryModel.message;
+        update();
+
+      }
+      else {
+
+      }
+      return paymentEntryModel;
+
+    }
+    catch(error) {
+      if (error is DioError) {
+        DioError e = error;
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        }
+      }
+      throw Exception(error);
+    }
+
+  }
+
 
 
 

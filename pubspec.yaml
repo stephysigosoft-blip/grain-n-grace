@@ -70,6 +70,8 @@ dependencies:
   flutter_svg: any
   month_picker_dialog: ^2.0.2
   device_info_plus: ^9.0.2
+  flutter_local_notifications: ^15.1.1
+  rxdart: ^0.27.5
 
 dev_dependencies:
   flutter_test:

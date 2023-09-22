@@ -237,6 +237,7 @@ class _MonthlyAttendanceState extends State<MonthlyAttendance> {
                                       'Attendance',
                                     ]);
                                 if (data.isNotEmpty) {
+
                                   Get.to(() => PdfPreviewPage(
                                         title: "Monthly Attendance",
                                         dataList: data,

@@ -132,6 +132,7 @@ class HelperContrller extends GetxController {
       if (response.statusCode == 200) {
         customerList.clear();
         jsonData.map((e) => customerList.add(e['name'])).toList();
+
       }
       return customerList;
     } catch (error) {
