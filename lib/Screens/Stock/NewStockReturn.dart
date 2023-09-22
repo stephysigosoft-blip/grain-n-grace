@@ -192,16 +192,85 @@ class _NewStockReturnState extends State<NewStockReturn> {
                             controller.customerIdController.text =
                                 customer!.customerId;
                             print(controller.distributorName);
+                            setState(() {});
                           },
                           selectedItem: customer,
                         ),
                       ),
                       SizedBox(height: 15),
-                      CustomTextField(
+                      Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 15),
-                        controller: controller.customerIdController,
-                        label: Strings.customerId,
+                        child: DropdownSearch<Customer>(
+                          popupProps: PopupProps.menu(
+                            showSelectedItems: false,
+                            showSearchBox: true,
+                            searchDelay: Duration(microseconds: 500),
+                          ),
+                          itemAsString: (Customer customer) =>
+                              customer.customerId,
+                          items: controller.customerIdAndName,
+                          dropdownDecoratorProps: DropDownDecoratorProps(
+                            dropdownSearchDecoration: InputDecoration(
+                                fillColor: Colors.white,
+                                filled: true,
+                                border: OutlineInputBorder(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(80)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
+                                focusedBorder: OutlineInputBorder(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(80)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
+                                errorBorder: OutlineInputBorder(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(80)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
+                                focusedErrorBorder: OutlineInputBorder(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(80)),
+                                    borderSide:
+                                        BorderSide(color: Colors.grey.shade300)),
+                                enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                hintText: Strings.customerId,
+                                label: RichText(text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.customerId, children: [])),
+                                contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
+                          ),
+                          autoValidateMode: AutovalidateMode.onUserInteraction,
+                          dropdownButtonProps: DropdownButtonProps(
+                            icon: Image.asset(
+                              'lib/Assets/Images/upanddownarrow.png',
+                              height: 14,
+                              width: 14,
+                              color: Colors.grey.shade900,
+                            ),
+                          ),
+                          validator: (value) {
+                            if (value == null) {
+                              return "Enter ${Strings.customerId}";
+                            }
+                            return null;
+                          },
+                          onChanged: (Customer? value) {
+                            controller.distributorName = value!.customerName;
+                            customer = value;
+                            controller.customer = customer!.customerId;
+                            // controller.customerIdController.text =
+                            //     customer!.customerId;
+                            // print(controller.distributorName);
+                            setState(() {});
+                          },
+                          selectedItem: customer,
+                        ),
                       ),
+                      // SizedBox(height: 15),
+                      // CustomTextField(
+                      //   padding: const EdgeInsets.symmetric(horizontal: 15),
+                      //   controller: controller.customerIdController,
+                      //   label: Strings.customerId,
+                      // ),
                       SizedBox(height: 15),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 15),
