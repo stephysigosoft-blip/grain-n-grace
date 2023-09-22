@@ -61,14 +61,14 @@ showErrorMessage(error) {
     if (error is DioError) {
       DioError e = error;
       print("Error is :" + error.response!.data.toString());
-      var message = e.response!.data["message"];
+      var message = e.response!.data["exception"];
       if (message == null) {
-        message = e.response!.data["message"];
+        message = e.response!.data["exception"];
         if (message == null) {
           message = "Oops Something went wrong try again !!";
         }
       } else {
-        message = e.response!.data["message"];
+        message = e.response!.data["exception"];
       }
       Fluttertoast.showToast(
         msg: message.toString(),

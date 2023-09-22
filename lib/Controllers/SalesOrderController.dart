@@ -14,12 +14,13 @@ import '../Configs/ApiConfigs.dart';
 import '../Model/DailyConsolidationModel.dart';
 import '../Model/LiveStocksModel.dart';
 import '../Model/SecondarySalesOrderModel.dart';
+import '../Model/TaxTemplateModel.dart';
 import '../Model/ViewStockReturnModel.dart';
 import '../Utils/Utils.dart';
 
 class SalesOrderController extends GetxController {
   String? selectedCountryCode;
-  String selectedDate = '';
+  String selectedDate = DateFormat('yyyy-MM-dd').format(DateTime.now());
   String orderStatus = "";
   TextEditingController dateController = TextEditingController();
   TextEditingController itemNameController = TextEditingController();
@@ -50,11 +51,10 @@ class SalesOrderController extends GetxController {
   List<Customer> customerIdAndName = [];
   List<Customer> secondaryCustomerIdAndName = [];
 
-  String? itemCode;
-  String? itemName;
+  String? itemCode = '';
+  String? itemName = '';
   String secondaryCustomer = "";
   String customer = "";
-  String manufactureDate = "";
   List<SecondarySalesOrder> secondarySalesOrderList = <SecondarySalesOrder>[];
 
   List<StockReturn> stockReturnList = <StockReturn>[];
@@ -64,10 +64,17 @@ class SalesOrderController extends GetxController {
   int i = 0;
   int itemCount = 10;
   int startCount = 0;
+  String tax = "";
   var loadMore = false.obs;
-
+  TaxTemplateData? taxTemlate;
+  List<TaxTemplateData> taxTemplateList = [];
   List<ItemData> itemNameType = [];
   List<ItemData> itemCodeType = [];
+
+  @override
+  void onInit() {
+    super.onInit();
+  }
 
   @override
   void dispose() {
@@ -107,16 +114,128 @@ class SalesOrderController extends GetxController {
       "item_name": "$itemName",
       "qty": "${quantityController.text.trim()}",
       "rate": "${rateController.text.trim()}",
-      "amount": "${basicAmountController.text.trim()}"
+      "amount": "${basicAmountController.text.trim()}",
+      'total_taxes_and_charges': tax
     };
     orderitems.add(data);
     itemCode = null;
     itemName = null;
+    taxTemlate = null;
+    tax = '';
     itemNameController.clear();
     quantityController.clear();
     rateController.clear();
     basicAmountController.clear();
+    print(orderitems);
     update();
+  }
+
+  secondaryOrderAddItems() {
+    Map<String, dynamic> data = {
+      "item_code": "$itemCode",
+      "item_name": "$itemName",
+      "qty": "${quantityController.text.trim()}",
+      "base_rate": "${rateController.text.trim()}",
+      "base_amount": "${basicAmountController.text.trim()}",
+      'total_taxes_and_charges': tax
+    };
+    orderitems.add(data);
+    itemCode = null;
+    itemName = null;
+    taxTemlate = null;
+    tax = '';
+    itemNameController.clear();
+    quantityController.clear();
+    rateController.clear();
+    basicAmountController.clear();
+    print(orderitems);
+    update();
+  }
+
+  getTaxAndItems(String itemCode) async {
+    try {
+      var token = await getSavedObject("token");
+      print(token);
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.taxTemplate;
+      Dio dio = Dio();
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url, queryParameters: {
+        'filters': '{"limit":"50","start":"0","item": "$itemCode"}',
+      });
+      if (response.statusCode == 200) {
+        taxTemplateList.clear();
+        taxTemlate = null;
+        tax = '';
+        print(jsonEncode(response.data));
+        TaxTemplateModel result = TaxTemplateModel.fromJson(response.data);
+        result.message.map((e) => taxTemplateList.add(e)).toList();
+        if (taxTemplateList.isNotEmpty) {
+          taxTemlate = taxTemplateList.first;
+          double totalTax = 0.0;
+          taxTemlate!.items.forEach((element) {
+            totalTax = totalTax + element.taxRate;
+          });
+          tax = totalTax.toString();
+        }
+        update();
+        // getTaxTemplateFromItemName
+      }
+    } catch (error) {
+      if (error is DioException) {
+        print(error.response?.data);
+      }
+      // showErrorMessage(error);
+      rethrow;
+    }
+  }
+
+  TaxTemplateData? getTaxTemplateFromItemName(String itemTaxTemplate) {
+    //taxrate = tax/100
+    //final amount = amount + (amount * taxrate)
+    for (var element in taxTemplateList) {
+      if (element.itemTaxTemplate == itemTaxTemplate) {
+        double totalTax = 0.0;
+        element.items.forEach((element) {
+          totalTax = totalTax + element.taxRate;
+        });
+
+        tax = totalTax.toString();
+        return element;
+      }
+    }
+    return null;
+  }
+
+  double getTotalFromItem() {
+    double total = 0;
+    orderitems.forEach((element) {
+      total = total + double.parse(element['amount']);
+    });
+    return total;
+  }
+
+  double getTotalTaxFromItem() {
+    double total = 0;
+    orderitems.forEach((element) {
+      total = total + double.parse(element['total_taxes_and_charges']);
+    });
+    return total;
+  }
+
+  double getTotalTax(Map<String, dynamic> item) {
+    print(item['amount']);
+    return double.parse(item['amount']) +
+        (double.parse(item['amount']) / 100) *
+            double.parse(item['total_taxes_and_charges']);
+  }
+
+  String getFinalAmount() {
+    double totalAmount = 0;
+    orderitems.forEach((element) {
+      totalAmount = totalAmount + getTotalTax(element);
+    });
+    print('total amount ${totalAmount}');
+    return totalAmount.toStringAsFixed(2);
   }
 
   createSaleOrderAPI() async {
@@ -143,7 +262,7 @@ class SalesOrderController extends GetxController {
         "secondary_sales_order":
             "0", //primary order creation value will be 0 and on secodary order careatin value will be 1
         "items": orderitems,
-        "total_taxes_and_charges": "${taxController.text.trim()}",
+        "total_taxes_and_charges": "$tax",
         "grand_total": "${finalAmountController.text.trim()}"
       });
       print(body);
@@ -161,8 +280,8 @@ class SalesOrderController extends GetxController {
         Get.back();
       }
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print(e.response?.data);
         if (e.response?.statusCode == 404) {
           showToast("Error 404");
@@ -193,8 +312,8 @@ class SalesOrderController extends GetxController {
       }
       print('array length:${salesData.length}');
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print('error on view salesorder:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
@@ -218,8 +337,8 @@ class SalesOrderController extends GetxController {
         update();
       }
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print('error on livestock:${e.response!.data}');
         if (e.response?.statusCode == 404) {
           showToast("Error 404");
@@ -251,8 +370,8 @@ class SalesOrderController extends GetxController {
         return result.message;
       }
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print('error on view salesorder:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
@@ -318,7 +437,6 @@ class SalesOrderController extends GetxController {
         "secondary_sales_order":
             "1", //primary order creation value will be 0 and on secodary order careatin value will be 1
         "items": orderitems,
-        "total_taxes_and_charges": "${taxController.text.trim()}",
         "base_grand_total": "${finalAmountController.text.trim()}"
       });
       print(body);
@@ -378,7 +496,6 @@ class SalesOrderController extends GetxController {
         "secondary_sales_order":
             "0", //primary order creation value will be 0 and on secodary order careatin value will be 1
         "items": orderitems,
-        "total_taxes_and_charges": "${taxController.text.trim()}",
         "base_grand_total": "${finalAmountController.text.trim()}"
       });
       print(body);
@@ -439,7 +556,6 @@ class SalesOrderController extends GetxController {
         "secondary_sales_order":
             "1", //primary order creation value will be 0 and on secodary order careatin value will be 1
         "items": orderitems,
-        "total_taxes_and_charges": "${taxController.text.trim()}",
         "base_grand_total": "${finalAmountController.text.trim()}"
       });
       print(body);
@@ -502,7 +618,7 @@ class SalesOrderController extends GetxController {
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response!.data['message']);
+          showToast(e.response!.data['exception']);
         }
       }
       throw Exception(error);
@@ -530,7 +646,7 @@ class SalesOrderController extends GetxController {
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response!.data['message']);
+          showToast(e.response!.data['exception']);
         }
       }
       throw Exception(error);
@@ -555,7 +671,7 @@ class SalesOrderController extends GetxController {
         if (e.response?.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response?.data['message']);
+          showToast(e.response?.data['exception']);
         }
       }
       throw Exception(error);
@@ -576,22 +692,25 @@ class SalesOrderController extends GetxController {
             '{"customer_name": "$customer","limit":$itemCount,"start":$startCount}'
       });
       if (response.statusCode == 200) {
+        print(response.data);
+        print(response.data.runtimeType);
         ViewStockReturnModel result =
             ViewStockReturnModel.fromJson(response.data);
         return result.message;
       }
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
-        print('error on view live stock:${e.response!.data}');
+      if (error is DioException) {
+        DioException e = error;
+        print('error on view  stock return:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response!.data['message']);
+          showToast(e.response!.data['exception']);
         }
       }
       throw Exception(error);
     }
+    return [];
   }
 
   viewDailyConsolidationAPICall() async {
@@ -602,8 +721,9 @@ class SalesOrderController extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
         "filters":
-            '{"customer":"GNGE0004","limit":$itemCount,"start":$startCount}'
+            '{"customer":"$customer","limit":$itemCount,"start":$startCount}'
       });
+      print('{"customer":"$customer","limit":$itemCount,"start":$startCount}');
       if (response.statusCode == 200) {
         print(response.data);
         DailyConsolidationModel result =
@@ -613,11 +733,11 @@ class SalesOrderController extends GetxController {
     } catch (error) {
       if (error is DioError) {
         DioError e = error;
-        print('error on view live stock:${e.response!.data}');
+        print('error on view daily consolidation:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response!.data['message']);
+          showToast(e.response!.data['exception']);
         }
       }
       throw Exception(error);
@@ -630,8 +750,8 @@ class SalesOrderController extends GetxController {
       List<DailyConsolidationData> data = await viewDailyConsolidationAPICall();
       if (data.isNotEmpty) {
         dailyConsolidationList.addAll(data);
-        update();
       }
+      update();
     } catch (error) {
       if (error is DioError) {
         DioError e = error;
@@ -639,7 +759,7 @@ class SalesOrderController extends GetxController {
         if (e.response?.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response?.data['message']);
+          showToast(e.response?.data['exception']);
         }
       }
       throw Exception(error);
@@ -685,15 +805,17 @@ class SalesOrderController extends GetxController {
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response!.data['message']);
+          showToast(e.response!.data['exception']);
         }
       }
       throw Exception(error);
+    } finally {
+      Get.back();
     }
   }
 
   createStockReturnAPI(
-      {required String date, required String manufactureData}) async {
+      {required String date, required String manufactureDate}) async {
     showDialog(
         context: Get.context!,
         builder: (context) {
@@ -712,22 +834,31 @@ class SalesOrderController extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.stockReturns;
       Dio dio = Dio();
       var body = jsonEncode({
-        "customer": "$customer",
-        "sales_person": "${salePersonController.text.trim()}",
-        "customer_name": "$distributorName",
-        "posting_date": "$date",
-        "is_return": 1,
-        "items": [
-          {
-            "item_code": "$itemCode",
-            "item_name": "$itemName",
-            "qty": "${quantityController.text.trim()}",
-            "batch_no": "${batchNumberController.text.trim()}",
-            "manufacturing_date": "$manufactureDate",
-            "description": "${qualityIssueController.text.trim()}",
-            "uom": "${skuController.text.trim()}"
-          }
-        ]
+        // "customer": "$customer",
+        // "sales_person": "${salePersonController.text.trim()}",
+        // "customer_name": "$distributorName",
+        // "posting_date": "$date",
+        // "is_return": 1,
+        // "items": [
+        //   {
+        //     "item_code": "$itemCode",
+        //     "item_name": "$itemName",
+        //     "qty": "${quantityController.text.trim()}",
+        //     "batch_no": "${batchNumberController.text.trim()}",
+        //     "manufacturing_date": "$manufactureDate",
+        //     "description": "${qualityIssueController.text.trim()}",
+        //     "uom": "${skuController.text.trim()}"
+        //   }
+        // ]
+        "sales_person_name": "${salePersonController.text.trim()}",
+        "customer_id": "$customer",
+        "date": "$date",
+        "item_name": "$itemCode",
+        "item_quantity": "${quantityController.text.trim()}",
+        "manufacturing_date": "$manufactureDate",
+        "batch_no": "${batchNumberController.text.trim()}",
+        "sku": "${skuController.text.trim()}",
+        "quality_issue": "${qualityIssueController.text.trim()}"
       });
       print(body);
       dio.options.headers["Authorization"] = "$token";

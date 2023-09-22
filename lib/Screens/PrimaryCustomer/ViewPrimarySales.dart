@@ -197,7 +197,12 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                           showSelectedItems: true,
                           showSearchBox: false,
                         ),
-                        items: const ["Pending", "Confirmed", "Completed"],
+                        items: const [
+                          "Pending",
+                          "Confirmed",
+                          "Completed",
+                          'To Deliver and Bill'
+                        ],
                         dropdownDecoratorProps: DropDownDecoratorProps(
                           dropdownSearchDecoration: InputDecoration(
                             border: InputBorder.none,

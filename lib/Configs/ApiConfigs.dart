@@ -38,6 +38,7 @@ abstract class BaseUrlConfig {
 class GrainAndGrace implements BaseUrlConfig {
   @override
   String get baseUrl => "https://fimuat.grainngrace.co/api/";
+  //https://fim.grainngrace.co (live url)
 
   @override
   saveBaseUrl() async {
@@ -45,7 +46,7 @@ class GrainAndGrace implements BaseUrlConfig {
   }
 
   @override
-  String get companyName => "Grain and Grace";
+  String get companyName => "Grain N Grace";
 
   @override
   set baseUrl(String baseUrl) {
@@ -54,7 +55,7 @@ class GrainAndGrace implements BaseUrlConfig {
 
   @override
   set companyName(String companyName) {
-    companyName = "Grain and Grace";
+    companyName = "Grain N Grace";
   }
 }
 
@@ -102,13 +103,13 @@ class ApiEndPoints {
   static String getTerritory = "resource/Territory";
   static String getCustomerGroup = "resource/Customer Group";
   static String getRoute = "resource/Route";
-  static String todayVisit = "method/today_visit";
+  static String todayVisit = "method/new_today_visit";
   static String routeplan = "method/route_plan";
   // static String editPrimaryCustomers = "resource/Customer";
   static String editPrimaryCustomers = "method/edit_customer";
   static String getDistributors = "resource/Customer";
   static String viewPrimaryCustomer = "method/primary_customer";
-  static String createTodayVisit = "resource/Todays Visit";
+  static String createTodayVisit = "resource/Today Visit";
   static String getRoutes = "resource/Route";
   static String getItem = "resource/Item";
   static String piechart = "method/new_outlet_chart_secondary_sales_order";
@@ -120,7 +121,7 @@ class ApiEndPoints {
   static String attendance = "resource/Attendance Request";
   static String getattendance = "method/monthly_attendance";
   static String viewSecondarySalesOrder = "method/new_secondary_sales_order";
-  static String viewStockReturn = "method/stock_return";
+  static String viewStockReturn = "method/view_daily_stock_return";
   static String viewExpense = "method/expense_view";
   static String leavereport = "method/leave_report";
   static String leaveapplication = "resource/Leave Application";
@@ -131,7 +132,7 @@ class ApiEndPoints {
   static String getClaimTypes = "resource/Expense Claim Type";
   static String getModes = "resource/Expense Mode";
   static String createExpenseReimbursement = "resource/Expense Claim";
-  static String stockReturns = "resource/Sales Invoice";
+  static String stockReturns = "resource/Daily Stock Return";
   static String viewBudget = "method/expense_view";
   static String getNameAndDesignation = "method/employee_designation";
   static String priceList = "method/latest_item_price";
@@ -150,4 +151,9 @@ class ApiEndPoints {
   static String productdemofeedback = "method/create_product_demo_feedback";
   static String productdemoitem = "resource/Product Demo";
   static String LeaveApprover = "method/view_employee_user_leave_approver";
+  static String viewCustomerList = "resource/Customer";
+  static String primaryOrderList = "method/primary_order_list";
+  static String secondaryOrderList = "method/secondary_order_list";
+  static String taxTemplate = "method/item_tax_list";
+  static String getGstCategory = "method/list_gst_category";
 }

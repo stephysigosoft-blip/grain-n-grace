@@ -3,16 +3,23 @@
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
-import 'package:grain_n_grace/Screens/PrimaryCustomer/Person.dart';
 import 'package:intl/intl.dart';
+import 'package:month_picker_dialog/month_picker_dialog.dart';
 import 'package:sizer/sizer.dart';
 
-import '../../../Resource/Strings.dart';
-import '../../Resource/colors.dart';
+import 'package:grain_n_grace/Controllers/HelperController.dart';
+import 'package:grain_n_grace/Controllers/ReportController.dart';
+import 'package:grain_n_grace/Screens/PrimaryCustomer/Person.dart';
 
+import '../../../Resource/Strings.dart';
+import '../../Model/PrimaryOrderListModel.dart';
+import '../../Resource/colors.dart';
+import '../../Utils/Utils.dart';
 import '../Notifications/NotificationsListing.dart';
+import '../Pdf Viewer/PdfViewer.dart';
 import '../PrimaryCustomer/ExpansionTileCustom.dart';
 import '../Widgets/GradientButton.dart';
 import '../Widgets/MySeperator.dart';
@@ -32,41 +39,52 @@ class _PrimaryOrderListsState extends State<PrimaryOrderLists> {
   String month_Controller = "Jan 2023";
   bool loading = true;
 
-  String month = '';
+  ScrollController scrollController = ScrollController();
 
-  Future<void> _selectMonth(BuildContext context) async {
-    final DateTime? d = await showDatePicker(
-      context: context,
-      initialDate: DateTime.now().subtract(Duration(days: 1)),
-      firstDate: DateTime(1900),
-      lastDate: DateTime.now().add(Duration(days: 1000)),
-    );
-    if (d != null) {
-      setState(() {
-        month = DateFormat('yyyy-MM').format(d);
-        // _dateOfRegistration = new DateFormat.yMMMMd("en_US").format(d);
-        month_Controller = DateFormat('MMM yyyy').format(d);
-        print(month);
-      });
-    }
+  @override
+  void dispose() {
+    scrollController.removeListener(scrollControllerAction);
+    scrollController.dispose();
+    super.dispose();
   }
 
   @override
   void initState() {
+    scrollController.addListener(scrollControllerAction);
     super.initState();
-
-    persons.add(Person(
-        id: "1",
-        name: "Hari Prasad Chaudhary",
-        phone: "9812122233",
-        address: "Kathmandu, Nepal"));
-    persons.add(Person(
-        id: "2",
-        name: "Krishna Karki",
-        phone: "9812122244",
-        address: "Pokhara, Nepal"));
   }
 
+  scrollControllerAction() async {
+    if (scrollController.position.maxScrollExtent ==
+        scrollController.position.pixels) {
+      Get.find<ReportController>().itemCount =
+          Get.find<ReportController>().itemCount + 10;
+      Get.find<ReportController>().startCount =
+          Get.find<ReportController>().startCount + 10;
+      loadMoreItems();
+    }
+  }
+
+  Future<void> loadMoreItems() async {
+    try {
+      if (Get.find<ReportController>().primaryOrderList.isNotEmpty) {
+        Get.find<ReportController>().loadMore(true);
+        List<PrimaryOrderListData> data =
+            await Get.find<ReportController>().viewPrimaryOrderListAPICall();
+        if (data.isNotEmpty) {
+          Get.find<ReportController>().primaryOrderList.addAll(data);
+          Get.find<ReportController>().update();
+        }
+        print(
+            'array length:${Get.find<ReportController>().primaryOrderList.length}');
+        Get.find<ReportController>().loadMore(false);
+      }
+    } catch (error) {
+      print(error.toString());
+    }
+  }
+
+  final formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
     return Sizer(builder: (context, orientation, deviceType) {
@@ -110,540 +128,511 @@ class _PrimaryOrderListsState extends State<PrimaryOrderLists> {
               )
             ],
           ),
-          body: Container(
-            color: bgGray,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                SizedBox(
-                  height: 10,
-                ),
-                InkWell(
-                  onTap: () {
-                    _selectMonth(context);
-                  },
-                  child: Container(
-                    width: double.infinity,
-                    margin: EdgeInsets.only(top: 2.h, left: 15, right: 15),
-                    height: 50,
-                    decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(100),
-                        border: Border.all(color: Colors.grey.shade400)),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(left: 15),
-                              child: Text(
-                                Strings.month,
-                                style: TextStyle(
-                                    color: Colors.grey.shade600,
-                                    fontFamily: 'Poppins-Regular',
-                                    fontSize: 12),
-                              ),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.only(left: 15),
-                              child: Text(
-                                month_Controller,
-                                style: TextStyle(
-                                    fontFamily: 'Poppins-Regular',
-                                    fontSize: 13,
-                                    color: Colors.grey.shade800,
-                                    fontWeight: FontWeight.bold),
-                              ),
-                            ),
-                          ],
+          body: GetBuilder<ReportController>(
+            init: ReportController(),
+            initState: (_) {},
+            didChangeDependencies: (state) async {
+              await Get.put(HelperContrller()).customerIdAndName().then(
+                  (value) => state.controller?.customerNameAndId.addAll(value));
+            },
+            builder: (controller) {
+              return Form(
+                key: formKey,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SizedBox(
+                      height: 20,
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 15),
+                      child: TextFormField(
+                        onTap: () async {
+                          controller.fromDateController.text =
+                              await controller.monthPicker(context);
+                          print(controller.fromDateController.text);
+                          controller.update();
+                        },
+                        controller: controller.fromDateController,
+                        readOnly: true,
+                        validator: (value) {
+                          if (value!.isEmpty) {
+                            return 'select a ${Strings.demonstratedate}';
+                          }
+                          return null;
+                        },
+                        decoration: InputDecoration(
+                          fillColor: Colors.white,
+                          filled: true,
+                          border: InputBorder.none,
+                          hintText: Strings.demonstratedate,
+                          label: Text(
+                            Strings.demonstratedate,
+                            style: TextStyle(
+                                color: Colors.black,
+                                fontFamily: "Poppins-Regular",
+                                fontSize: 12),
+                          ),
+                          hintStyle: TextStyle(
+                              color: Colors.black,
+                              fontFamily: "Poppins-Regular",
+                              fontSize: 12),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(75),
+                            borderSide: BorderSide(color: Colors.grey.shade300),
+                          ),
+                          focusedErrorBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(75),
+                              borderSide:
+                                  BorderSide(color: Colors.grey.shade300)),
+                          errorBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(75),
+                            borderSide: BorderSide(color: Colors.grey.shade300),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(75),
+                              borderSide:
+                                  BorderSide(color: Colors.grey.shade300)),
                         ),
-                        IconButton(
-                            onPressed: () {
-                              _selectMonth(context);
+                      ),
+                    ),
+                    SizedBox(height: 15),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 15),
+                      child: DropdownSearch<Customer>(
+                        popupProps: PopupProps.menu(
+                          showSearchBox: true,
+                        ),
+                        itemAsString: (Customer customer) =>
+                            customer.customerName,
+                        items: controller.customerNameAndId,
+                        dropdownDecoratorProps: DropDownDecoratorProps(
+                          dropdownSearchDecoration: InputDecoration(
+                            fillColor: Colors.white,
+                            filled: true,
+                            border: OutlineInputBorder(
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(80)),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade300)),
+                            focusedBorder: OutlineInputBorder(
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(80)),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade300)),
+                            errorBorder: OutlineInputBorder(
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(80)),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade300)),
+                            focusedErrorBorder: OutlineInputBorder(
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(80)),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade300)),
+                            enabledBorder: OutlineInputBorder(
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(80)),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade300)),
+                            label: Text(
+                              Strings.distributor_name,
+                              style: TextStyle(
+                                color: Colors.black,
+                                fontSize: 12,
+                                fontFamily: 'Poppins-Regular',
+                              ),
+                            ),
+                          ),
+                        ),
+                        dropdownButtonProps: DropdownButtonProps(
+                          icon: Image.asset(
+                            'lib/Assets/Images/upanddownarrow.png',
+                            height: 14,
+                            width: 14,
+                            color: Colors.grey.shade900,
+                          ),
+                        ),
+                        onChanged: (value) {
+                          controller.customer = value?.customerName ?? "";
+                        },
+                        validator: (value) {
+                          if (value == null) {
+                            return 'select a ${Strings.distributor_name}';
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                    SizedBox(height: 10),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Container(
+                          alignment: Alignment.topRight,
+                          margin: EdgeInsets.only(right: 10),
+                          child: InkWell(
+                            onTap: () async {
+                              var data = await controller.downloadPdf(
+                                  controller.primaryOrderList,
+                                  title: [
+                                    "Series",
+                                    "Customer Name",
+                                    "Delivery Date",
+                                    "Total Amount",
+                                    "Status"
+                                  ]);
+                              if (data.isNotEmpty) {
+                                Get.to(() => PdfPreviewPage(
+                                      title: "Primary Order List",
+                                      dataList: data,
+                                    ));
+                              } else {
+                                showToast(Strings.pdferror);
+                              }
                             },
-                            icon: Icon(
-                              Icons.calendar_today_outlined,
-                              color: Colors.grey.shade700,
-                            ))
+                            overlayColor:
+                                MaterialStateProperty.all(Colors.grey),
+                            child: Container(
+                              width: 175,
+                              height: 45,
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(100),
+                                border: Border.all(
+                                    color: Color(0xff554625), width: 2),
+                              ),
+                              child: Center(
+                                child: Text(
+                                  Strings.download,
+                                  style: TextStyle(
+                                      fontFamily: "Poppins-Regular",
+                                      color: Color(0xff554625),
+                                      fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        Container(
+                          alignment: Alignment.topRight,
+                          margin: EdgeInsets.only(right: 15),
+                          child: GradientButton(
+                              height: 45,
+                              width: 130,
+                              onPressed: () {
+                                if (formKey.currentState!.validate()) {
+                                  controller.primaryOrderList.clear();
+                                  controller.itemCount = 10;
+                                  controller.startCount = 0;
+                                  controller.viewPrimaryList();
+                                }
+                              },
+                              borderRadius: BorderRadius.circular(80),
+                              child: Text(Strings.view.toUpperCase(),
+                                  style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 13,
+                                      fontFamily: 'Poppins-Regular',
+                                      fontWeight: FontWeight.w600))),
+                        ),
                       ],
                     ),
-                  ),
-                ),
-                Container(
-                  width: double.infinity,
-                  height: 60,
-                  margin: EdgeInsets.only(
-                      top: 1.h, left: 15, right: 15, bottom: 15),
-                  padding: EdgeInsets.only(
-                    left: 15,
-                    right: 15,
-                  ),
-                  // margin: EdgeInsets.only(bottom:
-                  // 10),
-                  decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.all(Radius.circular(80)),
-                      border: Border.all(color: Colors.grey.shade300)),
-                  child: DropdownSearch<String>(
-                    popupProps: PopupProps.menu(
-                      showSelectedItems: true,
-                      showSearchBox: true,
-                      // textStyle: TextStyle(
-                      //     color: colorPrimary.withOpacity(0.5),
-                      //     fontSize: 12,
-                      //     fontFamily: 'Poppins-Regular',
-                      //     fontWeight: FontWeight.bold),
-                    ),
-                    items: [
-                      "Distributor A",
-                      "Distributor B",
-                      "Distributor C",
-                      'Distributor D'
-                    ],
-                    dropdownDecoratorProps: DropDownDecoratorProps(
-                      dropdownSearchDecoration: InputDecoration(
-                        border: InputBorder.none,
-                        label: Text(
-                          Strings.distributor_name,
-                          style: TextStyle(
-                              color: colorPrimary.withOpacity(0.5),
-                              fontSize: 12,
-                              fontFamily: 'Poppins-Regular',
-                              fontWeight: FontWeight.bold),
-                        ),
-                      ),
-                    ),
-                    dropdownButtonProps: DropdownButtonProps(
-                      icon: Image.asset(
-                        'lib/Assets/Images/upanddownarrow.png',
-                        height: 14,
-                        width: 14,
-                        color: Colors.grey.shade900,
-                      ),
-                    ),
-                    onChanged: print,
-                    selectedItem: "Distributor A",
-                  ),
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Container(
-                      alignment: Alignment.topRight,
-                      margin: EdgeInsets.only(right: 10),
-                      child: InkWell(
-                        onTap: () {},
-                        overlayColor: MaterialStateProperty.all(Colors.grey),
-                        child: Container(
-                          width: 175,
-                          height: 45,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(100),
-                            border:
-                                Border.all(color: Color(0xff554625), width: 2),
-                          ),
-                          child: Center(
-                            child: Text(
-                              Strings.download,
-                              style: TextStyle(
-                                  fontFamily: "Poppins-Regular",
-                                  color: Color(0xff554625),
-                                  fontWeight: FontWeight.bold),
+                    SizedBox(height: 20),
+                    controller.isLoading.value
+                        ? Expanded(
+                            child: const Center(
+                                child: CircularProgressIndicator()))
+                        : Expanded(
+                            child: SingleChildScrollView(
+                              controller: scrollController,
+                              child: controller.primaryOrderList.isEmpty
+                                  ? NoDataWidget()
+                                  : Column(
+                                      children: [
+                                        ListView.builder(
+                                          physics:
+                                              NeverScrollableScrollPhysics(),
+                                          shrinkWrap: true,
+                                          itemBuilder: (BuildContext context,
+                                              int index) {
+                                            return PrimaryListItem(
+                                              data: controller
+                                                  .primaryOrderList[index],
+                                            );
+                                          },
+                                          itemCount: controller
+                                              .primaryOrderList.length,
+                                        ),
+                                        controller.loadMore.value
+                                            ? const Center(
+                                                child:
+                                                    CircularProgressIndicator(),
+                                              )
+                                            : const SizedBox(),
+                                        SizedBox(
+                                          height: 10,
+                                        ),
+                                      ],
+                                    ),
                             ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Container(
-                      alignment: Alignment.topRight,
-                      margin: EdgeInsets.only(right: 15),
-                      child: GradientButton(
-                          height: 45,
-                          width: 130,
-                          onPressed: () {
-                            /* Navigator.push(
-                      context, MaterialPageRoute(builder: (context) => Home()));*/
-                          },
-                          borderRadius: BorderRadius.circular(80),
-                          child: Text(Strings.view.toUpperCase(),
-                              style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 13,
-                                  fontFamily: 'Poppins-Regular',
-                                  fontWeight: FontWeight.w600))),
-                    ),
+                          )
                   ],
                 ),
-                Expanded(
-                  child: SingleChildScrollView(
-                    child: persons.isEmpty
-                        ? NoDataWidget()
-                        : Column(
-                            children: [
-                              ListView.builder(
-                                physics: NeverScrollableScrollPhysics(),
-                                shrinkWrap: true,
-                                itemBuilder: (BuildContext context, int index) {
-                                  // List<Images> prescriptions =
-                                  //     previousPrescriptionsList[index].images;
-                                  // if (persons[index].id == "") {
-                                  //   visible = false;
-                                  // } else {
-                                  //   visible = true;
-                                  // }
-                                  final DateFormat formatter =
-                                      DateFormat('dd MMM yyy');
-                                  // final String bookingDateFormated =
-                                  // formatter.format(previousPrescriptionsList[index].createdAt);
-                                  return OrderExpansionTile(
-                                      headerBackgroundColor: Colors.white,
-                                      iconColor: Colors.black,
-                                      // ignore: sort_child_properties_last
-                                      children: [
-                                        Container(
-                                          alignment: Alignment.topLeft,
-                                          color: Colors.white,
-                                          padding: EdgeInsets.only(
-                                              bottom: 10, top: 10),
-                                          child: Column(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.start,
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Container(
-                                                padding: EdgeInsets.only(
-                                                    left: 10,
-                                                    right: 10,
-                                                    bottom: 0),
-                                                child: Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Expanded(
-                                                      flex: 1,
-                                                      child: Text(
-                                                          Strings.deliverydate,
-                                                          style: TextStyle(
-                                                              color: Colors.grey
-                                                                  .shade600,
-                                                              fontSize: 13,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .normal,
-                                                              fontFamily:
-                                                                  "Poppins-Regular")),
-                                                    ),
-                                                    Text(" : ",
-                                                        style: TextStyle(
-                                                            color: Colors.black,
-                                                            fontSize: 13,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .normal,
-                                                            fontFamily:
-                                                                "Poppins-Regular")),
-                                                    SizedBox(
-                                                      width: 5,
-                                                    ),
-                                                    Expanded(
-                                                      flex: 1,
-                                                      child: Text(
-                                                          "06 July 2022",
-                                                          textAlign:
-                                                              TextAlign.start,
-                                                          style: TextStyle(
-                                                              color:
-                                                                  Colors.black,
-                                                              fontSize: 13,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .bold,
-                                                              fontFamily:
-                                                                  "Poppins-Regular")),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                              SizedBox(
-                                                height: 15,
-                                              ),
-                                              Container(
-                                                padding: EdgeInsets.only(
-                                                    left: 10,
-                                                    right: 10,
-                                                    bottom: 0),
-                                                child: Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Expanded(
-                                                      flex: 1,
-                                                      child: Text(
-                                                          Strings.totalamount,
-                                                          style: TextStyle(
-                                                              color: Colors.grey
-                                                                  .shade600,
-                                                              fontSize: 13,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .normal,
-                                                              fontFamily:
-                                                                  "Poppins-Regular")),
-                                                    ),
-                                                    Text(" : ",
-                                                        style: TextStyle(
-                                                            color: Colors.black,
-                                                            fontSize: 13,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .normal,
-                                                            fontFamily:
-                                                                "Poppins-Regular")),
-                                                    SizedBox(
-                                                      width: 5,
-                                                    ),
-                                                    Expanded(
-                                                      flex: 1,
-                                                      child: Text("₹100",
-                                                          textAlign:
-                                                              TextAlign.start,
-                                                          style: TextStyle(
-                                                              color:
-                                                                  Colors.black,
-                                                              fontSize: 13,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .bold,
-                                                              fontFamily:
-                                                                  "Poppins-Regular")),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                              SizedBox(
-                                                height: 15,
-                                              ),
-                                              Container(
-                                                padding: EdgeInsets.only(
-                                                    left: 10,
-                                                    right: 10,
-                                                    bottom: 0),
-                                                child: Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Expanded(
-                                                      flex: 1,
-                                                      child: Text(
-                                                          Strings.status,
-                                                          style: TextStyle(
-                                                              color: Colors.grey
-                                                                  .shade600,
-                                                              fontSize: 13,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .normal,
-                                                              fontFamily:
-                                                                  "Poppins-Regular")),
-                                                    ),
-                                                    Text(" : ",
-                                                        style: TextStyle(
-                                                            color: Colors.black,
-                                                            fontSize: 13,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .normal,
-                                                            fontFamily:
-                                                                "Poppins-Regular")),
-                                                    SizedBox(
-                                                      width: 5,
-                                                    ),
-                                                    Expanded(
-                                                        flex: 1,
-                                                        child: Container(
-                                                          margin:
-                                                              EdgeInsets.only(
-                                                                  right: 35),
-                                                          padding:
-                                                              EdgeInsets.only(
-                                                                  top: 5,
-                                                                  bottom: 5),
-                                                          decoration:
-                                                              BoxDecoration(
-                                                                  // border: Border.all(
-                                                                  color:
-                                                                      lightgreen,
-                                                                  // ),
-                                                                  borderRadius:
-                                                                      BorderRadius.all(
-                                                                          Radius.circular(
-                                                                              20))),
-                                                          child: Text(
-                                                              Strings.complete
-                                                                  .toUpperCase(),
-                                                              textAlign:
-                                                                  TextAlign
-                                                                      .center,
-                                                              style: TextStyle(
-                                                                  color: Colors
-                                                                      .black,
-                                                                  fontSize: 13,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .bold,
-                                                                  fontFamily:
-                                                                      "Poppins-Regular")),
-                                                        )),
-                                                  ],
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        )
-                                      ],
-                                      title: Container(
-                                          child: Column(
-                                        // crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          SizedBox(
-                                            height: 10,
-                                          ),
-                                          Container(
-                                            padding: EdgeInsets.only(
-                                                left: 10, right: 10, bottom: 0),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Expanded(
-                                                  flex: 4,
-                                                  child: Text(Strings.series,
-                                                      style: TextStyle(
-                                                          color: Colors
-                                                              .grey.shade600,
-                                                          fontSize: 13,
-                                                          fontWeight:
-                                                              FontWeight.normal,
-                                                          fontFamily:
-                                                              "Poppins-Regular")),
-                                                ),
-                                                Text(" : ",
-                                                    style: TextStyle(
-                                                        color: Colors.black,
-                                                        fontSize: 13,
-                                                        fontWeight:
-                                                            FontWeight.normal,
-                                                        fontFamily:
-                                                            "Poppins-Regular")),
-                                                SizedBox(
-                                                  width: 5,
-                                                ),
-                                                Expanded(
-                                                  flex: 3,
-                                                  child: Text("3210",
-                                                      textAlign:
-                                                          TextAlign.start,
-                                                      style: TextStyle(
-                                                          color: Colors.black,
-                                                          fontSize: 13,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          fontFamily:
-                                                              "Poppins-Regular")),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                          SizedBox(
-                                            height: 10,
-                                          ),
-                                          Container(
-                                            padding: EdgeInsets.only(
-                                                left: 10, right: 10, bottom: 0),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Expanded(
-                                                  flex: 4,
-                                                  child: Text(
-                                                      Strings.customerName,
-                                                      style: TextStyle(
-                                                          color: Colors
-                                                              .grey.shade600,
-                                                          fontSize: 13,
-                                                          fontWeight:
-                                                              FontWeight.normal,
-                                                          fontFamily:
-                                                              "Poppins-Regular")),
-                                                ),
-                                                Text(" : ",
-                                                    style: TextStyle(
-                                                        color: Colors.black,
-                                                        fontSize: 13,
-                                                        fontWeight:
-                                                            FontWeight.normal,
-                                                        fontFamily:
-                                                            "Poppins-Regular")),
-                                                SizedBox(
-                                                  width: 5,
-                                                ),
-                                                Expanded(
-                                                  flex: 3,
-                                                  child: Text("Item A",
-                                                      textAlign:
-                                                          TextAlign.start,
-                                                      style: TextStyle(
-                                                          color: Colors.black,
-                                                          fontSize: 13,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          fontFamily:
-                                                              "Poppins-Regular")),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-
-                                          // MySeparator(
-                                          //   color: lineColor,
-                                          //   height: 1,
-                                          // ),
-                                        ],
-                                      )));
-                                },
-                                itemCount: persons.length,
-                              ),
-                            ],
-                          ),
-                  ),
-                )
-              ],
-            ),
+              );
+            },
           ));
     });
+  }
+}
+
+class PrimaryListItem extends StatelessWidget {
+  final PrimaryOrderListData data;
+  const PrimaryListItem({
+    Key? key,
+    required this.data,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return OrderExpansionTile(
+        headerBackgroundColor: Colors.white,
+        iconColor: Colors.black,
+        // ignore: sort_child_properties_lasts
+        children: [
+          Container(
+            alignment: Alignment.topLeft,
+            color: Colors.white,
+            padding: EdgeInsets.only(bottom: 10, top: 10),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  padding: EdgeInsets.only(left: 10, right: 10, bottom: 0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        flex: 1,
+                        child: Text(Strings.deliverydate,
+                            style: TextStyle(
+                                color: Colors.grey.shade600,
+                                fontSize: 13,
+                                fontWeight: FontWeight.normal,
+                                fontFamily: "Poppins-Regular")),
+                      ),
+                      Text(" : ",
+                          style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 13,
+                              fontWeight: FontWeight.normal,
+                              fontFamily: "Poppins-Regular")),
+                      SizedBox(
+                        width: 5,
+                      ),
+                      Expanded(
+                        flex: 1,
+                        child: Text(
+                            DateFormat('dd MMMM yyyy')
+                                .format(data.transactionDate),
+                            textAlign: TextAlign.start,
+                            style: TextStyle(
+                                color: Colors.black,
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                                fontFamily: "Poppins-Regular")),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(
+                  height: 15,
+                ),
+                Container(
+                  padding: EdgeInsets.only(left: 10, right: 10, bottom: 0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        flex: 1,
+                        child: Text(Strings.totalamount,
+                            style: TextStyle(
+                                color: Colors.grey.shade600,
+                                fontSize: 13,
+                                fontWeight: FontWeight.normal,
+                                fontFamily: "Poppins-Regular")),
+                      ),
+                      Text(" : ",
+                          style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 13,
+                              fontWeight: FontWeight.normal,
+                              fontFamily: "Poppins-Regular")),
+                      SizedBox(
+                        width: 5,
+                      ),
+                      Expanded(
+                        flex: 1,
+                        child: Text("₹${data.finalAmount}",
+                            textAlign: TextAlign.start,
+                            style: TextStyle(
+                                color: Colors.black,
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                                fontFamily: "Poppins-Regular")),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(
+                  height: 15,
+                ),
+                Container(
+                  padding: EdgeInsets.only(left: 10, right: 10, bottom: 0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        flex: 1,
+                        child: Text(Strings.status,
+                            style: TextStyle(
+                                color: Colors.grey.shade600,
+                                fontSize: 13,
+                                fontWeight: FontWeight.normal,
+                                fontFamily: "Poppins-Regular")),
+                      ),
+                      Text(" : ",
+                          style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 13,
+                              fontWeight: FontWeight.normal,
+                              fontFamily: "Poppins-Regular")),
+                      SizedBox(
+                        width: 5,
+                      ),
+                      Expanded(
+                          flex: 1,
+                          child: Container(
+                            margin: EdgeInsets.only(right: 35),
+                            padding: EdgeInsets.only(top: 5, bottom: 5),
+                            decoration: BoxDecoration(
+                                color: data.status == "Draft"
+                                    ? lightred
+                                    : lightgreen,
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(20))),
+                            child: Text(data.status,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                    color: Colors.black,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.bold,
+                                    fontFamily: "Poppins-Regular")),
+                          )),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          )
+        ],
+        title: Container(
+            child: Column(
+          // crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              height: 10,
+            ),
+            Container(
+              padding: EdgeInsets.only(left: 10, right: 10, bottom: 0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    flex: 4,
+                    child: Text(Strings.series,
+                        style: TextStyle(
+                            color: Colors.grey.shade600,
+                            fontSize: 13,
+                            fontWeight: FontWeight.normal,
+                            fontFamily: "Poppins-Regular")),
+                  ),
+                  Text(" : ",
+                      style: TextStyle(
+                          color: Colors.black,
+                          fontSize: 13,
+                          fontWeight: FontWeight.normal,
+                          fontFamily: "Poppins-Regular")),
+                  SizedBox(
+                    width: 5,
+                  ),
+                  Expanded(
+                    flex: 3,
+                    child: Text(data.name,
+                        textAlign: TextAlign.start,
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 13,
+                            fontWeight: FontWeight.bold,
+                            fontFamily: "Poppins-Regular")),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(
+              height: 10,
+            ),
+            Container(
+              padding: EdgeInsets.only(left: 10, right: 10, bottom: 0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    flex: 4,
+                    child: Text(Strings.customerName,
+                        style: TextStyle(
+                            color: Colors.grey.shade600,
+                            fontSize: 13,
+                            fontWeight: FontWeight.normal,
+                            fontFamily: "Poppins-Regular")),
+                  ),
+                  Text(" : ",
+                      style: TextStyle(
+                          color: Colors.black,
+                          fontSize: 13,
+                          fontWeight: FontWeight.normal,
+                          fontFamily: "Poppins-Regular")),
+                  SizedBox(
+                    width: 5,
+                  ),
+                  Expanded(
+                    flex: 3,
+                    child: Text(data.customerName,
+                        textAlign: TextAlign.start,
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 13,
+                            fontWeight: FontWeight.bold,
+                            fontFamily: "Poppins-Regular")),
+                  ),
+                ],
+              ),
+            ),
+
+            // MySeparator(
+            //   color: lineColor,
+            //   height: 1,
+            // ),
+          ],
+        )));
   }
 }

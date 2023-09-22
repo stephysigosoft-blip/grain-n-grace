@@ -30,17 +30,23 @@ class TodaysVisitModel {
 
 class TodayVisitData {
   String name;
-  DateTime date;
+  DateTime? date;
   String route;
-  String customer;
-  String endcustomer;
-  DateTime starttime;
-  DateTime endtime;
+  int single;
+  int joint;
+  String? withWhom;
+  String? customer;
+  String? endcustomer;
+  DateTime? starttime;
+  DateTime? endtime;
 
   TodayVisitData({
     required this.name,
     required this.date,
     required this.route,
+    required this.single,
+    required this.joint,
+    required this.withWhom,
     required this.customer,
     required this.endcustomer,
     required this.starttime,
@@ -48,23 +54,32 @@ class TodayVisitData {
   });
 
   factory TodayVisitData.fromJson(Map<String, dynamic> json) => TodayVisitData(
-        name: json["name"] ?? "No Data",
-        date: DateTime.parse(json["date"]),
-        route: json["route"] ?? "No Data",
-        customer: json["customer"] ?? "No Data",
-        endcustomer: json["endcustomer"] ?? "No Data",
-        starttime: DateTime.parse(json["starttime"]),
-        endtime: DateTime.parse(json["endtime"]),
+        name: json["name"] ?? "No result",
+        date: json["date"] == null ? null : DateTime.parse(json["date"]),
+        route: json["route"] ?? "No result",
+        single: json["single"] ?? "No result",
+        joint: json["joint"] ?? "No result",
+        withWhom: json["with_whom"] ?? "No result",
+        customer: json["customer"] ?? "No result",
+        endcustomer: json["endcustomer"] ?? "No result",
+        starttime: json["starttime"] == null
+            ? null
+            : DateTime.parse(json["starttime"]),
+        endtime:
+            json["endtime"] == null ? null : DateTime.parse(json["endtime"]),
       );
 
   Map<String, dynamic> toJson() => {
         "name": name,
         "date":
-            "${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}",
+            "${date?.year.toString().padLeft(4, '0')}-${date?.month.toString().padLeft(2, '0')}-${date?.day.toString().padLeft(2, '0')}",
         "route": route,
+        "single": single,
+        "joint": joint,
+        "with_whom": withWhom,
         "customer": customer,
         "endcustomer": endcustomer,
-        "starttime": starttime.toIso8601String(),
-        "endtime": endtime.toIso8601String(),
+        "starttime": starttime?.toIso8601String(),
+        "endtime": endtime?.toIso8601String(),
       };
 }

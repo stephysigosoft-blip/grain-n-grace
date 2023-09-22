@@ -46,7 +46,7 @@ class _ViewStockReturnState extends State<ViewStockReturn> {
     try {
       Get.find<SalesOrderController>().loadMore(true);
       List<StockReturn> data =
-          await Get.find<SalesOrderController>().viewSalesOrderAPICall();
+          await Get.find<SalesOrderController>().viewStockReturnsAPICall();
       if (data.isNotEmpty) {
         Get.find<SalesOrderController>().stockReturnList.addAll(data);
         Get.find<SalesOrderController>().update();

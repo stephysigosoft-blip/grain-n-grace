@@ -41,11 +41,11 @@ class DailyConsolidationData {
 
   factory DailyConsolidationData.fromJson(Map<String, dynamic> json) =>
       DailyConsolidationData(
-        customer: json["customer"],
-        customerName: json["customer_name"],
-        endCustomer: json["end_customer"],
-        itemName: json["item_name"],
-        quantity: json["quantity"],
+        customer: json["customer"] ?? "No result",
+        customerName: json["customer_name"] ?? "No result",
+        endCustomer: json["end_customer"] ?? "No result",
+        itemName: json["item_name"] ?? "No result",
+        quantity: json["quantity"] ?? "No result",
       );
 
   Map<String, dynamic> toJson() => {

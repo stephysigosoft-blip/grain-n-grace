@@ -348,73 +348,6 @@ class _EditSecondaryCustomerState extends State<EditSecondaryCustomer> {
                               ],
                             ),
                           ),
-                          // Padding(
-                          //   padding: const EdgeInsets.only(top: 15,left: 10,right: 10),
-                          //   child: SizedBox(
-                          //       height: 60,
-                          //       child: DropdownSearch<String>(
-                          //         popupProps: const PopupProps.menu(
-                          //           showSelectedItems: true,
-                          //           showSearchBox: true,
-                          //         ),
-                          //         items: controller.routeData,
-                          //         dropdownDecoratorProps: DropDownDecoratorProps(
-                          //           dropdownSearchDecoration: InputDecoration(
-                          //               fillColor: Colors.white,
-                          //               filled: true,
-                          //               border: OutlineInputBorder(
-                          //                   borderRadius: const BorderRadius.all(
-                          //                       Radius.circular(80)),
-                          //                   borderSide: BorderSide(
-                          //                       color: Colors.grey.shade300)),
-                          //               focusedBorder: OutlineInputBorder(
-                          //                   borderRadius: const BorderRadius.all(
-                          //                       Radius.circular(80)),
-                          //                   borderSide: BorderSide(
-                          //                       color: Colors.grey.shade300)),
-                          //               errorBorder: OutlineInputBorder(
-                          //                   borderRadius: const BorderRadius.all(
-                          //                       Radius.circular(80)),
-                          //                   borderSide: BorderSide(
-                          //                       color: Colors.grey.shade300)),
-                          //               focusedErrorBorder: OutlineInputBorder(
-                          //                   borderRadius: const BorderRadius.all(
-                          //                       Radius.circular(80)),
-                          //                   borderSide: BorderSide(
-                          //                       color: Colors.grey.shade300)),
-                          //               enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
-                          //               hintText: Strings.route,
-                          //               label: RichText(
-                          //                   text: TextSpan(text: Strings.route, style: TextStyle(color: Colors.black), children: [
-                          //                     TextSpan(
-                          //                       text: ' *',
-                          //                       style: TextStyle(color: Colors.red),
-                          //                     )
-                          //                   ])),
-                          //               floatingLabelBehavior: FloatingLabelBehavior.never,
-                          //               hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
-                          //               contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
-                          //         ),
-                          //         autoValidateMode:
-                          //         AutovalidateMode.onUserInteraction,
-                          //
-                          //         dropdownButtonProps: DropdownButtonProps(
-                          //           icon: Image.asset(
-                          //             'lib/Assets/Images/upanddownarrow.png',
-                          //             height: 14,
-                          //             width: 14,
-                          //             color: Colors.grey.shade900,
-                          //           ),
-                          //         ),
-                          //         onChanged: (value) {
-                          //           controller.route = value!;
-                          //         },
-                          //         selectedItem:
-                          //         controller.route.isEmpty
-                          //             ? null
-                          //             : controller.route,
-                          //       )),
-                          // ),
                           SizedBox(height: 15,),
                           Container(
                             padding: EdgeInsets.symmetric(horizontal: 15),
@@ -424,7 +357,6 @@ class _EditSecondaryCustomerState extends State<EditSecondaryCustomer> {
                                 showSelectedItems: false,
                                 showSearchBox: true,
                               ),
-
                               items: controller.routeData,
                               dropdownDecoratorProps: DropDownDecoratorProps(
                                 dropdownSearchDecoration: InputDecoration(
@@ -462,14 +394,6 @@ class _EditSecondaryCustomerState extends State<EditSecondaryCustomer> {
                                           style: TextStyle(color: Colors.red),
                                         )
                                       ])),
-                                  // label: Text(
-                                  //   Strings.distributor_name,
-                                  //   style: TextStyle(
-                                  //       color: colorPrimary.withOpacity(0.5),
-                                  //       fontSize: 12,
-                                  //       fontFamily: 'Poppins-Regular',
-                                  //       fontWeight: FontWeight.bold),
-                                  // ),
                                 ),
                               ),
                               dropdownButtonProps: DropdownButtonProps(
@@ -502,10 +426,8 @@ class _EditSecondaryCustomerState extends State<EditSecondaryCustomer> {
                                     right: 10,
                                     top: 10,
                                     bottom: 10),
-                                // margin: EdgeInsets.only(bottom: 10),
                                 decoration: BoxDecoration(
                                     color: Colors.white,
-                                    // ignore: prefer_const_constructors
                                     borderRadius: BorderRadius.all(
                                         Radius.circular(10)),
                                     border: Border.all(
@@ -561,7 +483,6 @@ class _EditSecondaryCustomerState extends State<EditSecondaryCustomer> {
                                   ],
                                 ),
                               )),
-
                           const SizedBox(
                             height: 50,
                           ),
@@ -590,7 +511,6 @@ class _EditSecondaryCustomerState extends State<EditSecondaryCustomer> {
                                             backgroundColor:
                                             MaterialStateProperty.all<Color>(
                                                 Colors.white),
-                                            // padding: MaterialStateProperty.all<EdgeInsets>(EdgeInsets.only(left: 60,right: 60,)),
                                             foregroundColor:
                                             MaterialStateProperty.all<Color>(
                                                 colorPrimary),
@@ -600,7 +520,6 @@ class _EditSecondaryCustomerState extends State<EditSecondaryCustomer> {
                                                 RoundedRectangleBorder>(
                                                 RoundedRectangleBorder(
                                                   borderRadius: BorderRadius.circular(50.0),
-                                                  // side: BorderSide(color: colorPrimary),
                                                 ))),
                                         onPressed: () => {Navigator.pop(context)}),
                                   ),
@@ -624,9 +543,6 @@ class _EditSecondaryCustomerState extends State<EditSecondaryCustomer> {
                               ],
                             ),
                           ),
-                          // SizedBox(
-                          //   height: 30,
-                          // ),
                         ],
                       ),
                     ));

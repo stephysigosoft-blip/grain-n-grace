@@ -42,6 +42,7 @@ class SecondarySalesOrder {
   String discountAmount;
   String basicAmount;
   String tax;
+  String itemTaxTemplate;
   String finalAmount;
 
   SecondarySalesOrder({
@@ -57,6 +58,7 @@ class SecondarySalesOrder {
     required this.rate,
     required this.discountAmount,
     required this.basicAmount,
+    this.itemTaxTemplate = '',
     required this.tax,
     required this.finalAmount,
   });
@@ -73,6 +75,7 @@ class SecondarySalesOrder {
         itemName: json["item_name"],
         qty: json["qty"].toString(),
         rate: json["rate"].toString(),
+        itemTaxTemplate: json["item_tax_template"] ?? "",
         discountAmount: json["discount_amount"].toString(),
         basicAmount: json["basic_amount"].toString(),
         tax: json["tax"].toString(),
@@ -93,6 +96,7 @@ class SecondarySalesOrder {
         "rate": rate,
         "discount_amount": discountAmount,
         "basic_amount": basicAmount,
+        "item_tax_template": itemTaxTemplate,
         "tax": tax,
         "final_amount": finalAmount,
       };

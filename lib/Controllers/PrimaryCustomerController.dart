@@ -4,14 +4,14 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:get/state_manager.dart';
-
-import 'package:grain_n_grace/Model/NewSalesOrderModel.dart';
+import 'package:grain_n_grace/Model/GstCategoryModel.dart';
 import 'package:image_cropper/image_cropper.dart';
+
 import 'package:image_picker/image_picker.dart';
-import 'package:intl/intl.dart';
 
 import '../Configs/ApiConfigs.dart';
 import '../Model/CreatePrimaryCustomerModel.dart';
@@ -28,7 +28,7 @@ class PrimaryCustomerController extends GetxController {
   TextEditingController nameController = TextEditingController();
   TextEditingController companyNameController = TextEditingController();
   TextEditingController taxIdController = TextEditingController();
-  TextEditingController gstCategoryController = TextEditingController();
+  // TextEditingController gstCategoryController = TextEditingController();
   TextEditingController mobileController = TextEditingController();
   TextEditingController emailIdController = TextEditingController();
   TextEditingController addressController1 = TextEditingController();
@@ -42,18 +42,19 @@ class PrimaryCustomerController extends GetxController {
   List<String> distributorsData = <String>[].obs;
   List<Message> customerList = <Message>[].obs;
   List<String> stateData = <String>[].obs;
+  List<String> gstCategoryData = <String>[].obs;
   // CroppedFile? croppedFile;
 
   // XFile? image;
   File? profilepic = null;
   final ImagePicker picker = ImagePicker();
   String route = '';
-  String territory = '';
   String customer_group = '';
   String distibutor_name = '';
+  String territory = '';
   String state = '';
   String image_url = '';
-
+  String gstCategoryController = '';
   Message? data;
 
   PrimaryCustomerController(this.data);
@@ -62,28 +63,87 @@ class PrimaryCustomerController extends GetxController {
   Future getImage(ImageSource media) async {
     var img = await picker.pickImage(source: media);
     // image = img;
-    profilepic = File(img!.path);
+    print('image sise:${await File(img!.path).length()}');
+    XFile? file = await cropImage(img!).then((XFile? value) async {
+      if (value != null) {
+        print('compress');
+        return await compressFile(value);
+      }
+      return value;
+    });
+    if (file != null) {
+      profilepic = File(file.path);
+    }
     update();
   }
 
+// 1. compress file and get Uint8List
+  Future<XFile> compressFile(XFile file) async {
+    print('name');
+    print('--------------------------------------------------------------');
+    print(file.path.replaceFirst(file.path.split("/").last, "") +
+        "compessed_${file.path.split("/").last}");
+    print('--------------------------------------------------------------');
+    var result = await FlutterImageCompress.compressAndGetFile(
+      file.path,
+      file.path.replaceFirst(file.path.split("/").last, "") +
+          "compessed_${file.path.split("/").last}",
+      quality: 60,
+    );
+    print(result!.path.split("/").last);
+    print('compress file size:${await result.length()}');
+    return result;
+  }
+
+  Future<XFile?> cropImage(XFile file) async {
+    CroppedFile? croppedFile = await ImageCropper().cropImage(
+      sourcePath: file.path,
+      aspectRatioPresets: [
+        CropAspectRatioPreset.square,
+        CropAspectRatioPreset.ratio3x2,
+        CropAspectRatioPreset.original,
+        CropAspectRatioPreset.ratio4x3,
+        CropAspectRatioPreset.ratio16x9
+      ],
+      uiSettings: [
+        AndroidUiSettings(
+            toolbarTitle: 'Image croper',
+            toolbarColor: colorPrimary,
+            cropFrameColor: colorPrimary,
+            activeControlsWidgetColor: colorPrimary,
+            toolbarWidgetColor: Colors.white,
+            initAspectRatio: CropAspectRatioPreset.original,
+            lockAspectRatio: false),
+        IOSUiSettings(
+          title: 'Cropper',
+        ),
+        WebUiSettings(
+          context: Get.context!,
+        ),
+      ],
+    );
+    if (croppedFile != null) {
+      print('croped image sise:${await File(croppedFile.path).length()}');
+      return XFile(croppedFile.path);
+    }
+    return null;
+  }
+
   void onInit() {
-    // TODO: implement onInit
     super.onInit();
     if (data != null) {
       nameController = TextEditingController(text: data?.customerName);
       taxIdController = TextEditingController(text: data?.taxId);
-      gstCategoryController = TextEditingController(text: data?.gstCategory);
-      addressController1 =
-          TextEditingController(text: data?.address_line1);
-      addressController2 =
-          TextEditingController(text: data?.address_line2);
-      city =
-          TextEditingController(text: data?.city);
+      // gstCategoryController = TextEditingController(text: data?.gstCategory);
+      addressController1 = TextEditingController(text: data?.address_line1);
+      addressController2 = TextEditingController(text: data?.address_line2);
+      city = TextEditingController(text: data?.city);
       mobileController = TextEditingController(text: data?.mobileNo);
       emailIdController = TextEditingController(text: data?.emailId);
     }
     getComapnyName();
     getTerritoryData();
+    getGstCategory();
     getCustomerGroup();
     getRoute();
     getStates();
@@ -99,18 +159,15 @@ class PrimaryCustomerController extends GetxController {
     }
     // else  if (taxIdController.text.trim().isEmpty) {
     //   showToast("Please enter your tax id");
-    else  if (gstCategoryController.text.trim().isEmpty) {
+    else if (gstCategoryController == '') {
       showToast("Please enter your gst category");
-    }
-    else if (addressController1.text.trim().isEmpty) {
+    } else if (addressController1.text.trim().isEmpty) {
       showToast("Please enter your  address line 1");
-    }
-    else if (addressController2.text.trim().isEmpty) {
+    } else if (addressController2.text.trim().isEmpty) {
       showToast("Please enter your  address line 2");
-    }
-    else if (city.text.trim().isEmpty) {
+    } else if (city.text.trim().isEmpty) {
       showToast("Please enter your  city");
-    }  else if (state=='') {
+    } else if (state == '') {
       showToast("Please enter your  state/province");
     } else if (mobileController.text.trim().isEmpty) {
       showToast("Please enter your mobile number");
@@ -118,16 +175,16 @@ class PrimaryCustomerController extends GetxController {
       if (route == '') {
         showToast("Please enter your route");
       } else {
-        if(profilepic==null){
+        if (profilepic == null) {
           if (data == null) {
             //from new primary customer
             createPrimaryCustomerAPI();
           } else {
-            image_url = data!.image.toString();//to get already added image url
+            image_url = data!.image.toString(); //to get already added image url
             //edit customer
             editPrimaryCustomerAPI();
           }
-        }else {
+        } else {
           fileUpload();
         }
       }
@@ -139,16 +196,16 @@ class PrimaryCustomerController extends GetxController {
       } else if (route == '') {
         showToast("Please enter your route");
       } else {
-        if(profilepic==null){
+        if (profilepic == null) {
           if (data == null) {
             //from new primary customer
             createPrimaryCustomerAPI();
           } else {
             //edit customer
-            image_url = data!.image.toString();//to get already added image url
+            image_url = data!.image.toString(); //to get already added image url
             editPrimaryCustomerAPI();
           }
-        }else {
+        } else {
           fileUpload();
         }
       }
@@ -178,8 +235,8 @@ class PrimaryCustomerController extends GetxController {
 
       String fileName = profilepic!.path.split('/').last.toString();
       FormData formData = FormData.fromMap({
-        "file":
-        await MultipartFile.fromFile(profilepic!.path.toString(), filename:fileName),
+        "file": await MultipartFile.fromFile(profilepic!.path.toString(),
+            filename: fileName),
       });
 
       Response response = await dio.post(
@@ -189,9 +246,10 @@ class PrimaryCustomerController extends GetxController {
         }),
         data: formData,
       );
-       // print(response.toString());
+      // print(response.toString());
       if (response.statusCode == 200) {
-        filemodel.FileModel requests = filemodel.FileModel.fromJson(response.data);
+        filemodel.FileModel requests =
+            filemodel.FileModel.fromJson(response.data);
         image_url = requests.message.fileUrl.toString();
         print(image_url.toString());
         Get.back();
@@ -217,13 +275,13 @@ class PrimaryCustomerController extends GetxController {
         if (e.response?.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(
-              e.response?.data['exception']);
+          showToast(e.response?.data['exception']);
         }
       }
       throw Exception(error);
     }
   }
+
   Future<void> getTerritoryData() async {
     try {
       isLoading(true);
@@ -233,8 +291,10 @@ class PrimaryCustomerController extends GetxController {
       Dio dio = new Dio();
       dio.options.headers["Authorization"] = "$token";
       print(url);
-      Response response = await dio.get(url,
-          queryParameters: {"fields": '["name"]', "limit_page_length": "10000"});
+      Response response = await dio.get(url, queryParameters: {
+        "fields": '["name"]',
+        "limit_page_length": "10000"
+      });
       DropDownModel requests = DropDownModel.fromJson(response.data);
 
       if (response.statusCode == 200) {
@@ -266,6 +326,47 @@ class PrimaryCustomerController extends GetxController {
     }
   }
 
+  Future<void> getGstCategory() async {
+    try {
+      isLoading(true);
+
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.getGstCategory;
+      Dio dio = new Dio();
+      dio.options.headers["Authorization"] = "$token";
+      print(url);
+      Response response = await dio.get(url);
+      GstCategoryModel requests = GstCategoryModel.fromJson(response.data);
+
+      if (response.statusCode == 200) {
+        for (int i = 0; i < requests.message.length; i++) {
+          gstCategoryData.add(requests.message.elementAt(i));
+        }
+        if (data != null) {
+          //from edit page
+          for (int i = 0; i < gstCategoryData.length; i++) {
+            if (data?.gstCategory != null &&
+                data?.gstCategory == gstCategoryData[i]) {
+              gstCategoryController = gstCategoryData[i];
+              update();
+            }
+          }
+        }
+        if (data?.gstCategory == null) {
+          gstCategoryController = '';
+        }
+        isLoading(false);
+        update();
+      } else {
+        isLoading(false);
+      }
+      // return requests;
+    } catch (error) {
+      isLoading(false);
+      showErrorMessage(error);
+    }
+  }
+
   Future<void> getCustomerGroup() async {
     try {
       isLoading(true);
@@ -275,8 +376,10 @@ class PrimaryCustomerController extends GetxController {
       Dio dio = new Dio();
       dio.options.headers["Authorization"] = "$token";
       print(url);
-      Response response =
-          await dio.get(url, queryParameters: {"fields": '["name"]', "limit_page_length": "10000"});
+      Response response = await dio.get(url, queryParameters: {
+        "fields": '["name"]',
+        "limit_page_length": "10000"
+      });
       DropDownModel requests = DropDownModel.fromJson(response.data);
 
       if (response.statusCode == 200) {
@@ -373,19 +476,19 @@ class PrimaryCustomerController extends GetxController {
         "customer_group": customer_group.toString(),
         "territory": territory.toString(),
         "tax_id": taxIdController.text.trim().toString(),
-        "gst_category": gstCategoryController.text.trim().toString(),
+        "gst_category": gstCategoryController.trim().toString(),
         "address_line1": addressController1.text.trim().toString(),
         "address_line2": addressController2.text.trim().toString(),
         "city": city.text.trim().toString(),
         "state": state.toString(),
-        "gstin":gstin.text.trim().toString(),
+        // "gstin":"",
         "email_id": emailIdController.text.trim().toString(),
         "mobile_no": mobileController.text.trim().toString(),
         "route": route.toString(),
         "upload_photo": image_url.toString(),
-        "country":"India"
+        "country": "India"
       };
-       print(body);
+      print(body);
       var token = await getSavedObject("token") ?? "";
       var url = ApiConfigs.BASE_URL + ApiEndPoints.createPrimaryCustomer;
 
@@ -406,7 +509,7 @@ class PrimaryCustomerController extends GetxController {
         nameController.clear();
         customer_group = '';
         territory = '';
-        gstCategoryController.clear();
+        gstCategoryController = '';
         taxIdController.clear();
         addressController1.clear();
         addressController2.clear();
@@ -430,12 +533,10 @@ class PrimaryCustomerController extends GetxController {
         if (e.response?.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(
-              e.response?.data['exception']);
+          showToast(e.response?.data['exception']);
         }
       }
       throw Exception(error);
-
     }
     return null;
   }
@@ -474,19 +575,19 @@ class PrimaryCustomerController extends GetxController {
         "customer_group": customer_group.toString(),
         "territory": territory.toString(),
         "tax_id": taxIdController.text.trim().toString(),
-        "gst_category": gstCategoryController.text.trim().toString(),
+        "gst_category": gstCategoryController.trim().toString(),
         "address_line1": addressController1.text.trim().toString(),
         "address_line2": addressController2.text.trim().toString(),
         "city": city.text.toString(),
         "state": state.toString(),
-        "gstin":gstin.text.toString(),
+        // "gstin":"",
         "email_id": emailIdController.text.trim().toString(),
         "mobile_no": mobileController.text.trim().toString(),
         "route": route.toString(),
         "upload_photo": image_url.toString(),
-        "country":"India"
+        "country": "India"
       };
-      print("edit data: "+body.toString());
+      print("edit data: " + body.toString());
       var token = await getSavedObject("token") ?? "";
       // var url = ApiConfigs.BASE_URL + ApiEndPoints.editPrimaryCustomers+"/"+data?.name;
       var url = ApiConfigs.BASE_URL + ApiEndPoints.editPrimaryCustomers;
@@ -508,7 +609,7 @@ class PrimaryCustomerController extends GetxController {
         nameController.clear();
         customer_group = '';
         territory = '';
-        gstCategoryController.clear();
+        gstCategoryController = '';
         taxIdController.clear();
         addressController1.clear();
         addressController2.clear();
@@ -532,8 +633,7 @@ class PrimaryCustomerController extends GetxController {
         if (e.response?.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(
-              e.response?.data['exception']);
+          showToast(e.response?.data['exception']);
         }
       }
       throw Exception(error);
@@ -544,7 +644,7 @@ class PrimaryCustomerController extends GetxController {
   void getStates() {
     stateData = [
       'Andaman and Nicobar Islands'
-      'Andhra Pradesh',
+          'Andhra Pradesh',
       'Arunachal Pradesh',
       'Assam',
       'Bihar',

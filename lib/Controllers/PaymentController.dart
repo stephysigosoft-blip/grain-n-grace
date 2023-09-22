@@ -1,30 +1,73 @@
 
 
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../Configs/ApiConfigs.dart';
+import 'HelperController.dart';
 
 class PaymentController extends GetxController {
   TextEditingController paymentAmtController = TextEditingController();
   TextEditingController emailAddressController = TextEditingController();
   TextEditingController remarksController = TextEditingController();
+  TextEditingController clientNameController = TextEditingController();
+  TextEditingController month_controller = TextEditingController();
+  File? profilepic = null;
+  final ImagePicker picker = ImagePicker();
+  List<String> customerName = [];
+  String customerNames = '';
+  String serverDate = '';
+  bool mainLoading = false;
+
+  //we can upload image from camera or from gallery based on parameter
+  Future getImage(ImageSource media) async {
+    var img = await picker.pickImage(source: media);
+    // image = img;
+    profilepic = File(img!.path);
+    update();
+  }
+
+  @override
+  void onInit() {
+    super.onInit();
+    assignName();
+  }
+
+
+  assignName() async {
+    mainLoading = true;
+    await Get.put(HelperContrller()).getCustomerID().then((value) {
+      customerName.clear();
+      customerName.addAll(value);
+      print("Customer Name length : " + customerName.length.toString());
+
+      // customerName.insert(0, "All Distributors");
+    });
+    customerNames = customerName[0];
+   mainLoading = false;
+    update();
+  }
 
 
 
   submitCash() async {
    if(paymentAmtController.text.isEmpty) {
-     showToast("Please select payment amount");
+     showToast("Please enter payment amount");
    }
    else if(emailAddressController.text.isEmpty) {
-     showToast("Please select email address");
+     showToast("Please enter  email address");
+   }
+  else if (!RegExp(r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$').hasMatch(emailAddressController.text)) {
+     showToast("Please enter email address");
    }
    else if(remarksController.text.isEmpty) {
-     showToast("Please select remarks");
+     showToast("Please enter remarks");
    }
    else {
 
@@ -34,15 +77,14 @@ class PaymentController extends GetxController {
        Dio dio = Dio();
        var body = jsonEncode({
         "mode_of_payment" : "Cash",
-         "party": "",
-         "posting_date" : "",
-         "receivers_email_address": "",
-         "remarks": "",
-         "paid_amount": "",
-         "received_amount": "",
-         "source_exchange_rate": "",
-         "target_exchange_rate": "",
-         "paid_to" : ""
+         "party": customerNames,
+         "posting_date" : serverDate,
+         "receivers_email_address": emailAddressController.text,
+         "remarks": remarksController.text,
+         "paid_amount": int.parse(paymentAmtController.text),
+         "received_amount": int.parse(paymentAmtController.text),
+         "source_exchange_rate": 1.0,
+         "target_exchange_rate": 1.0,
        });
        print(body);
        dio.options.headers["Authorization"] = "$token";
@@ -72,13 +114,16 @@ class PaymentController extends GetxController {
 
   submitCheque() async {
     if(paymentAmtController.text.isEmpty) {
-      showToast("Please select payment amount");
+      showToast("Please enter payment amount");
     }
     else if(emailAddressController.text.isEmpty) {
-      showToast("Please select email address");
+      showToast("Please enter email address");
+    }
+    else if (!RegExp(r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$').hasMatch(emailAddressController.text)) {
+      showToast("Please enter email address");
     }
     else if(remarksController.text.isEmpty) {
-      showToast("Please select remarks");
+      showToast("Please enter remarks");
     }
     else {
 
@@ -88,15 +133,14 @@ class PaymentController extends GetxController {
         Dio dio = Dio();
         var body = jsonEncode({
           "mode_of_payment" : "Cheque",
-          "party": "",
-          "posting_date" : "",
-          "receivers_email_address": "",
-          "remarks": "",
-          "paid_amount": "",
-          "received_amount": "",
-          "source_exchange_rate": "",
-          "target_exchange_rate": "",
-          "paid_to" : ""
+          "party": "GNGI0083",
+          "posting_date" : month_controller.text,
+          "receivers_email_address": emailAddressController.text,
+          "remarks": remarksController.text,
+          "paid_amount": paymentAmtController.text,
+          "received_amount": paymentAmtController.text,
+          "source_exchange_rate": 1.0,
+          "target_exchange_rate": 1.0,
         });
         print(body);
         dio.options.headers["Authorization"] = "$token";
