@@ -30,6 +30,9 @@ class PaymentController extends GetxController {
   bool mainLoading = false;
   File? galleryFile;
   List<Message> message = [];
+  int itemCount = 10;
+  int startCount = 0;
+  var loadMore = false.obs;
 
 
   @override
