@@ -607,6 +607,7 @@ class SalesOrderController extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
+        print(jsonEncode(response.data));
         SecondarySalesOrderModel result =
             SecondarySalesOrderModel.fromJson(response.data);
         return result.message;

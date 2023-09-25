@@ -36,18 +36,18 @@ class _LeaveState extends State<Leave> {
   String month_Controller = "01 Jan 2023";
   final formKey = GlobalKey<FormState>();
 
+  ScrollController scrollController = ScrollController();
 
-   ScrollController scrollController = ScrollController();
-
-@override
+  @override
   void initState() {
-  scrollController.addListener(scrollControllerAction);
+    scrollController.addListener(scrollControllerAction);
     super.initState();
   }
 
   scrollControllerAction() async {
     if (scrollController.position.maxScrollExtent ==
         scrollController.position.pixels) {
+      print('called');
       // limit = 10;
       Get.find<LeaveController>().itemCount =
           Get.find<LeaveController>().itemCount + 10;
@@ -76,7 +76,6 @@ class _LeaveState extends State<Leave> {
       print(error.toString());
     }
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -141,6 +140,7 @@ class _LeaveState extends State<Leave> {
                               width: MediaQuery.of(context).size.width,
                               height: MediaQuery.of(context).size.height,
                               child: SingleChildScrollView(
+                                controller: scrollController,
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.start,
                                   children: [
@@ -509,7 +509,6 @@ class _LeaveState extends State<Leave> {
                                     controller.leavelist.isEmpty
                                         ? NoDataWidget()
                                         : ListView.builder(
-                                          controller: scrollController,
                                             itemCount:
                                                 controller.leavelist.length,
                                             shrinkWrap: true,
@@ -1108,11 +1107,11 @@ class _LeaveState extends State<Leave> {
                                                   )));
                                             },
                                           ),
-                                               controller.loadMore.value
-                                  ? const Center(
-                                      child: CircularProgressIndicator(),
-                                    )
-                                  : SizedBox()
+                                    controller.loadMore.value
+                                        ? const Center(
+                                            child: CircularProgressIndicator(),
+                                          )
+                                        : SizedBox()
                                   ],
                                 ),
                               ),
