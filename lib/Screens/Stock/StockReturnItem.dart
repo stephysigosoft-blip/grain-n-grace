@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:grain_n_grace/Resource/colors.dart';
 import 'package:intl/intl.dart';
 
@@ -6,6 +7,7 @@ import '../../Model/ViewStockReturnModel.dart';
 import '../../Resource/Strings.dart';
 import '../Widgets/MySeperator.dart';
 import '../PrimaryCustomer/ExpansionTileCustom.dart';
+import 'EditStockReturn.dart';
 
 class StockReturnItem extends StatelessWidget {
   final StockReturn data;
@@ -14,7 +16,7 @@ class StockReturnItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ExpansionTileCustom(
-        hideEditButton: true,
+        editClick: () => Get.to(() => EditStockReturn(data: data)),
         headerBackgroundColor: Colors.white,
         iconColor: Colors.black,
         children: [
@@ -361,36 +363,37 @@ class StockReturnItem extends StatelessWidget {
                     color: lineColor,
                     height: 1,
                   ),
-                  // Container(
-                  //   height: 30,
-                  //   width: 70,
-                  //   margin: EdgeInsets.only(top: 10, bottom: 0),
-                  //   alignment: Alignment.centerRight,
-                  //   decoration: BoxDecoration(
-                  //       color: colorPrimary,
-                  //       borderRadius: BorderRadius.circular(30),
-                  //       border: Border.all(color: colorPrimary)),
-                  //   child: TextButton(
-                  //       child: Text(Strings.edit,
-                  //           textAlign: TextAlign.center,
-                  //           style: TextStyle(
-                  //               fontSize: 11,
-                  //               color: colorPrimary,
-                  //               fontFamily: 'Poppins-Regular',
-                  //               fontWeight: FontWeight.normal)),
-                  //       style: ButtonStyle(
-                  //           backgroundColor: MaterialStateProperty.all<Color>(
-                  //               lightprimaryColor),
-                  //           foregroundColor:
-                  //               MaterialStateProperty.all<Color>(colorPrimary),
-                  //           fixedSize:
-                  //               MaterialStateProperty.all(const Size(70, 30)),
-                  //           shape: MaterialStateProperty.all<
-                  //               RoundedRectangleBorder>(RoundedRectangleBorder(
-                  //             borderRadius: BorderRadius.circular(30.0),
-                  //           ))),
-                  //       onPressed: () => {}),
-                  // ),
+                  Container(
+                    height: 30,
+                    width: 70,
+                    margin: EdgeInsets.only(top: 10, bottom: 0),
+                    alignment: Alignment.centerRight,
+                    decoration: BoxDecoration(
+                        color: colorPrimary,
+                        borderRadius: BorderRadius.circular(30),
+                        border: Border.all(color: colorPrimary)),
+                    child: TextButton(
+                        child: Text(Strings.edit,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                fontSize: 11,
+                                color: colorPrimary,
+                                fontFamily: 'Poppins-Regular',
+                                fontWeight: FontWeight.normal)),
+                        style: ButtonStyle(
+                            backgroundColor: MaterialStateProperty.all<Color>(
+                                lightprimaryColor),
+                            foregroundColor:
+                                MaterialStateProperty.all<Color>(colorPrimary),
+                            fixedSize:
+                                MaterialStateProperty.all(const Size(70, 30)),
+                            shape: MaterialStateProperty.all<
+                                RoundedRectangleBorder>(RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(30.0),
+                            ))),
+                        onPressed: () =>
+                            {Get.to(() => EditStockReturn(data: data))}),
+                  ),
                 ]),
               ],
             ),

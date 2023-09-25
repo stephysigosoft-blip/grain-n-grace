@@ -177,7 +177,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                             ),
                             validator: (value) {
                               if (value == null) {
-                                return "Enter ${Strings.primaryCustomerName}";
+                                return "select a primary customer";
                               }
                               return null;
                             },
@@ -243,7 +243,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                             ),
                             validator: (value) {
                               if (value == null) {
-                                return "Enter the ${Strings.secondarycustomers}";
+                                return "select a secondary customer";
                               }
                               return null;
                             },

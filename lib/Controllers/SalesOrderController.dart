@@ -890,4 +890,58 @@ class SalesOrderController extends GetxController {
     }
     return null;
   }
+
+  editStockReturnAPI(
+      {required String namingSeires, required String manufactureDate}) async {
+    showDialog(
+        context: Get.context!,
+        builder: (context) {
+          return Center(
+              child: Container(
+                  decoration: BoxDecoration(
+                      color: Colors.white, shape: BoxShape.circle),
+                  alignment: Alignment.center,
+                  padding: EdgeInsets.all(10),
+                  width: 50,
+                  height: 50,
+                  child: CircularProgressIndicator()));
+        });
+    try {
+      var token = await getSavedObject("token") ?? "";
+      var url =
+          ApiConfigs.BASE_URL + '${ApiEndPoints.stockReturns}/$namingSeires';
+      Dio dio = Dio();
+      var body = jsonEncode({
+        "item_name": "$itemCode",
+        "item_quantity": "${quantityController.text}",
+        "manufacturing_date": "$manufactureDate",
+        "quality_issue": "${qualityIssueController.text}"
+      });
+      print(body);
+      print(url);
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.post(url, data: body);
+      if (response.statusCode == 200) {
+        print(response.data);
+        showToast("Stocks Returns Edited");
+        viewStockReturns();
+        Get.back(); 
+      }
+    } catch (error) {
+      if (error is DioException) {
+        DioException e = error;
+        print(e.response?.data);
+        if (e.response?.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response?.data['exception'] ?? "Error occured");
+        }
+      }
+      print(error.toString());
+      throw Exception(error);
+    } finally {
+      Get.back();
+    }
+    return null;
+  }
 }
