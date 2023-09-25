@@ -182,7 +182,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
                           ),
                           validator: (value) {
                             if (value == null) {
-                              return "Enter ${Strings.customer_name}";
+                              return "Select a customer name";
                             }
                             return null;
                           },
@@ -250,7 +250,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
                           ),
                           validator: (value) {
                             if (value == null) {
-                              return "Enter ${Strings.customerId}";
+                              return "Select a customer id";
                             }
                             return null;
                           },
@@ -357,7 +357,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
                           ),
                           validator: (value) {
                             if (value == null) {
-                              return "Enter the item code";
+                              return "select a item code";
                             }
                             return null;
                           },
@@ -421,7 +421,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
                             ),
                             validator: (value) {
                               if (value == null) {
-                                return "Enter the ${Strings.itemName}";
+                                return "select a Item name";
                               }
                               return null;
                             },
@@ -506,12 +506,12 @@ class _NewStockReturnState extends State<NewStockReturn> {
                       CustomTextField(
                         controller: controller.qualityIssueController,
                         label: Strings.qualityIssue,
-                        validator: (value) {
-                          if (value!.isEmpty) {
-                            return "Enter your Issues";
-                          }
-                          return null;
-                        },
+                        // validator: (value) {
+                        //   if (value!.isEmpty) {
+                        //     return "Enter your Issues";
+                        //   }
+                        //   return null;
+                        // },
                       ),
                       const SizedBox(height: 15),
                       CustomTextField(

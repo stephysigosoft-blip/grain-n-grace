@@ -37,7 +37,8 @@ class _DailyConsolidationEditState extends State<DailyConsolidationEdit> {
           customerName: 'Secondary Customer');
     }
     if (widget.data.itemName != "No result") {
-      itemName = ItemData(itemName: widget.data.itemName, itemCode: "");
+      itemName =
+          ItemData(itemName: widget.data.itemName, itemCode: "Item Code");
     }
 
     super.initState();

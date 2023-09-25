@@ -29,11 +29,13 @@ class ViewStockReturnModel {
 }
 
 class StockReturn {
+  String name;
   String customerId;
   String customerName;
   String salesPersonName;
   DateTime? date;
   String itemName;
+  String itemCode;
   String itemQuantity;
   String sku;
   String batchNo;
@@ -41,10 +43,12 @@ class StockReturn {
   String qualityIssue;
 
   StockReturn({
+    required this.name,
     required this.customerId,
     required this.customerName,
     required this.salesPersonName,
     required this.date,
+    required this.itemCode,
     required this.itemName,
     required this.itemQuantity,
     required this.sku,
@@ -54,11 +58,13 @@ class StockReturn {
   });
 
   factory StockReturn.fromJson(Map<String, dynamic> json) => StockReturn(
+        name: json['name'] ?? "",
         customerId: json["customer_id"] ?? "No result",
         customerName: json["customer_name"] ?? "No result",
         salesPersonName: json["sales_person_name"] ?? "No result",
         date: json["date"] == null ? null : DateTime.parse(json["date"]),
         itemName: json["item_name"] ?? "No result",
+        itemCode: json["item_code"] ?? "No result",
         itemQuantity: json["item_quantity"] == null
             ? "No result"
             : json["item_quantity"].toString(),
@@ -71,12 +77,14 @@ class StockReturn {
       );
 
   Map<String, dynamic> toJson() => {
+        'name': name,
         "customer_id": customerId,
         "customer_name": customerName,
         "sales_person_name": salesPersonName,
         "date":
             "${date!.year.toString().padLeft(4, '0')}-${date!.month.toString().padLeft(2, '0')}-${date!.day.toString().padLeft(2, '0')}",
         "item_name": itemName,
+        "item_code": itemCode,
         "item_quantity": itemQuantity,
         "sku": sku,
         "batch_no": batchNo,
