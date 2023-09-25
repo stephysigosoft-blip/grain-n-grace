@@ -31,7 +31,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
   TaxTemplateData? tax;
   final itemCodedropDownKey = GlobalKey<DropdownSearchState>();
   final itemNamedropDownKey = GlobalKey<DropdownSearchState>();
-  
+
   @override
   Widget build(BuildContext context) {
     return Sizer(builder: (context, orientation, deviceType) {
@@ -726,7 +726,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                   .orderitems.isNotEmpty) {
                                                 controller.createSaleOrderAPI();
                                               } else {
-                                                showToast("Please add a items");
+                                                showToast("Please add a item");
                                               }
                                             }
                                           },

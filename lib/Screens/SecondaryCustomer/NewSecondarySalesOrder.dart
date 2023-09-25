@@ -717,7 +717,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                             controller
                                                 .createSecondarySalesOrder();
                                           } else {
-                                            showToast("Please add items");
+                                            showToast("Please add a item");
                                           }
                                         }
                                       },
