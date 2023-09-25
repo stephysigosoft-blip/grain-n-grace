@@ -20,8 +20,8 @@ class LeaveController extends GetxController {
   @override
   void onInit() {
     date = DateFormat('dd MMM yyyy').format(DateTime.now());
-    getLeavereason();
     LeaveApprover();
+    getLeavereason();
     calculateTotalDays();
     super.onInit();
   }
@@ -238,8 +238,7 @@ class LeaveController extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.LeaveApprover;
       Dio dio = Dio();
       var body = {
-        "filters":
-            '{"user_id": "${empid}","limit":"15","start":"0"}'
+        "filters": '{"user_id": "${empid}","limit":"15","start":"0"}'
       };
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(
