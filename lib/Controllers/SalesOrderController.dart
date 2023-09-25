@@ -747,6 +747,7 @@ class SalesOrderController extends GetxController {
   viewDailyConsolidation() async {
     try {
       isLoading(true);
+      update();
       List<DailyConsolidationData> data = await viewDailyConsolidationAPICall();
       if (data.isNotEmpty) {
         dailyConsolidationList.addAll(data);
@@ -765,6 +766,7 @@ class SalesOrderController extends GetxController {
       throw Exception(error);
     } finally {
       isLoading(false);
+      update();
     }
     return null;
   }
