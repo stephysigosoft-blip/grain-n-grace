@@ -31,7 +31,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
   TaxTemplateData? tax;
   final itemCodedropDownKey = GlobalKey<DropdownSearchState>();
   final itemNamedropDownKey = GlobalKey<DropdownSearchState>();
-
+  
   @override
   Widget build(BuildContext context) {
     return Sizer(builder: (context, orientation, deviceType) {
@@ -330,7 +330,8 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                 .priceList(
                                                     customerId: controller
                                                         .distributorName,
-                                                    itemCode: controller.itemCode!);
+                                                    itemCode:
+                                                        controller.itemCode!);
                                             print('rate ${data.rate}');
                                             controller.rateController.text =
                                                 double.parse(data.rate)
@@ -356,7 +357,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                         ),
                                         SizedBox(height: 10),
                                         DropdownSearch<ItemData>(
-                                          key: itemNamedropDownKey,
+                                            key: itemNamedropDownKey,
                                             popupProps: const PopupProps.menu(
                                               showSelectedItems: false,
                                               searchDelay:
@@ -431,7 +432,8 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                   .priceList(
                                                       customerId: controller
                                                           .distributorName,
-                                                      itemCode: controller.itemCode!);
+                                                      itemCode:
+                                                          controller.itemCode!);
                                               print('rate ${data.rate}');
                                               controller.rateController.text =
                                                   double.parse(data.rate)
@@ -616,8 +618,10 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                             if (itemForm.currentState!
                                                 .validate()) {
                                               controller.addItems();
-                                              itemNamedropDownKey.currentState?.clear();
-                                              itemCodedropDownKey.currentState?.clear();
+                                              itemNamedropDownKey.currentState
+                                                  ?.clear();
+                                              itemCodedropDownKey.currentState
+                                                  ?.clear();
                                               setState(() {
                                                 itemCode = null;
                                                 itemName = null;
@@ -651,22 +655,17 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                               fillColor: Colors.grey[300]!,
                               readOnly: true,
                               textInputType: TextInputType.number,
-                              validator: (value) {
-                                if (value!.isEmpty) {
-                                  return "Enter the final amount";
-                                }
-                                return null;
-                              },
+                              // validator: (value) {
+                              //   if (value!.isEmpty) {
+                              //     return '';
+                              //   }
+                              //   return null;
+                              // },
                             ),
                             SizedBox(height: 5),
                             CustomTextField(
                               controller: controller.schemeController,
                               label: Strings.scheme,
-                              // readOnly:
-                              //     controller.orderitems.isEmpty ? true : false,
-                              // fillColor: controller.orderitems.isEmpty
-                              //     ? Color.fromARGB(255, 200, 200, 200)
-                              //     : Colors.white,
                               textInputType: TextInputType.number,
                             ),
                             const SizedBox(
@@ -727,7 +726,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                   .orderitems.isNotEmpty) {
                                                 controller.createSaleOrderAPI();
                                               } else {
-                                                showToast("Please add items");
+                                                showToast("Please add a items");
                                               }
                                             }
                                           },
