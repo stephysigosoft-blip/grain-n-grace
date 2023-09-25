@@ -14,7 +14,7 @@ class RouteplanController extends GetxController {
 
   @override
   void onInit() async {
-      routeplan();
+   viewroute();
     super.onInit();
   }
   List<RoutPlan>routeList = [];
@@ -23,19 +23,19 @@ class RouteplanController extends GetxController {
   routeplan() async {
     print("called");
     try {
-      isLoading(true);
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.routeplan;
       Dio dio = Dio();
       var body = {
-        "filters":'{"limit":50,"start":0}',
+        "filters":'{"limit":${itemCount},"start":${startCount}}',
       };
       print(body);
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url,queryParameters: body);
       if (response.statusCode == 200) {
         RouteplanModel data = RouteplanModel.fromJson(response.data);
-        routeList=data.message;
+        print(response.data);
+       return data.message;
       }
       print(response.data);
     } catch (error) {
@@ -43,6 +43,34 @@ class RouteplanController extends GetxController {
         DioError e = error;
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
+        }
+      }
+      throw Exception(error);
+    } 
+    return null;
+  }
+
+     viewroute() async {
+    try {
+      isLoading(true);
+      List<RoutPlan> data = await routeplan();
+      if (data.isNotEmpty) {
+        List<RoutPlan> newList = [];
+        for (var e in data) {
+          newList.add(e);
+        }
+        routeList.addAll(newList);
+        update();
+      }
+      print('array length:${routeList.length}');
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print('error on view salesorder:${e.response!.data}');
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response!.data['exception']);
         }
       }
       throw Exception(error);

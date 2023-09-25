@@ -50,7 +50,7 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
   Future<void> loadMoreItems() async {
     try {
       Get.find<LeaveController>().loadMore(true);
-      List<Datum> data = await Get.find<LeaveController>().getLeave();
+      List<Datum> data = await Get.find<LeaveController>().getLeaveApplication();
       List<Datum> routeList = [];
       if (data.isNotEmpty) {
         for (var e in data) {
@@ -229,7 +229,7 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
                                             if (formKey.currentState!
                                                 .validate()) {
                                               await leaveController
-                                                  .getLeaveApplication();
+                                                  .viewleaveapplication();
                                             }
                                           },
                                           overlayColor:
@@ -258,36 +258,38 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
                                 SizedBox(
                                   height: 10,
                                 ),
-                                leaveController.leaveapplicationlist.isEmpty
-                                    ? NoDataWidget()
-                                    : ListView.builder(
-                                       controller: scrollController,
-                                        itemCount: leaveController
-                                            .leaveapplicationlist.length,
-                                        shrinkWrap: true,
-                                        physics: NeverScrollableScrollPhysics(),
-                                        itemBuilder: (context, i) {
-                                          return CustomDetails(
-                                            fromdate: leaveController
-                                                .leaveapplicationlist[i]
-                                                .fromDate,
-                                            leavetype: leaveController
-                                                .leaveapplicationlist[i]
-                                                .leaveType,
-                                            reason: leaveController
-                                                .leaveapplicationlist[i]
-                                                .description
-                                                .toString(),
-                                            todate: leaveController
-                                                .leaveapplicationlist[i].toDate,
-                                            totalleave: leaveController
-                                                .leaveapplicationlist[i]
-                                                .totalLeaveDays
-                                                .toString(),
-                                            status: leaveController
-                                                .leaveapplicationlist[i].status,
-                                          );
-                                        }),
+                                SingleChildScrollView(
+                                  controller: scrollController,
+                                  child: leaveController.leaveapplicationlist.isEmpty
+                                      ? NoDataWidget()
+                                      : ListView.builder(
+                                          itemCount: leaveController
+                                              .leaveapplicationlist.length,
+                                          shrinkWrap: true,
+                                          physics: NeverScrollableScrollPhysics(),
+                                          itemBuilder: (context, i) {
+                                            return CustomDetails(
+                                              fromdate: leaveController
+                                                  .leaveapplicationlist[i]
+                                                  .fromDate,
+                                              leavetype: leaveController
+                                                  .leaveapplicationlist[i]
+                                                  .leaveType,
+                                              reason: leaveController
+                                                  .leaveapplicationlist[i]
+                                                  .description
+                                                  .toString(),
+                                              todate: leaveController
+                                                  .leaveapplicationlist[i].toDate,
+                                              totalleave: leaveController
+                                                  .leaveapplicationlist[i]
+                                                  .totalLeaveDays
+                                                  .toString(),
+                                              status: leaveController
+                                                  .leaveapplicationlist[i].status,
+                                            );
+                                          }),
+                                ),
                                         leaveController.loadMore.value
                                   ? const Center(
                                       child: CircularProgressIndicator(),
