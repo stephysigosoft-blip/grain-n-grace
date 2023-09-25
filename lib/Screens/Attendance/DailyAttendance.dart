@@ -2,6 +2,7 @@
 
 import 'dart:ui';
 
+import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
@@ -30,6 +31,7 @@ class DailyAttendance extends StatefulWidget {
 
 class _DailyAttendanceState extends State<DailyAttendance> {
   AttendanceController controller = Get.put(AttendanceController());
+  TextEditingController button =TextEditingController();
 
   bool buttontext = false;
   void _onDaySelected(DateTime day, DateTime focusedDay) {
@@ -39,6 +41,7 @@ class _DailyAttendanceState extends State<DailyAttendance> {
   }
 
   var attendance;
+
   @override
   void initState() {
     Attendance();
@@ -47,7 +50,13 @@ class _DailyAttendanceState extends State<DailyAttendance> {
 
   Attendance() async {
     attendance = await getSavedObject('attendance');
-    print(attendance.toString());
+    if(attendance.toString()=="null"){
+      button.text="START DAY";
+    }else{
+      button.text="END DAY";
+    }
+    setState(() {
+    });
   }
 
   @override
@@ -252,6 +261,86 @@ class _DailyAttendanceState extends State<DailyAttendance> {
                           SizedBox(
                             height: 10,
                           ),
+                          //  Padding(
+                          //    padding: const EdgeInsets.symmetric(horizontal: 30,vertical: 10),
+                          //    child: DropdownSearch<employeeData>(
+                          //             popupProps: PopupProps.menu(
+                          //               showSelectedItems: false,
+                          //               showSearchBox: true,
+                          //               itemBuilder: (_, item, isSelected) =>
+                          //                   Padding(
+                          //                 padding: const EdgeInsets.symmetric(
+                          //                     vertical: 10, horizontal: 5),
+                          //                 child: Text(
+                          //                   "${item.Name}(${item.Code})",
+                          //                   style: TextStyle(fontSize: 15),
+                          //                 ),
+                          //               ),
+                          //             ),
+                          //             dropdownBuilder: (_, item) {
+                          //               return item == null
+                          //                   ? Text(
+                          //                       "Employee",
+                          //                       style: TextStyle(fontSize: 14),
+                          //                     )
+                          //                   : controller.employee.isEmpty
+                          //                       ? Text(
+                          //                           "Employee",
+                          //                           style:
+                          //                               TextStyle(fontSize: 14),
+                          //                         )
+                          //                       : Text(
+                          //                           controller.employee,
+                          //                           style:
+                          //                               TextStyle(fontSize: 14),
+                          //                         );
+                          //             },
+                          //             itemAsString: (item) =>
+                          //                 "${item.Name}(${item.Code})",
+                          //             items: controller.employeelist,
+                          //             dropdownDecoratorProps:
+                          //                 DropDownDecoratorProps(
+                          //               dropdownSearchDecoration: InputDecoration(
+                          //                   fillColor: Colors.white,
+                          //                   filled: true,
+                          //                   border: OutlineInputBorder(
+                          //                       borderRadius: const BorderRadius.all(
+                          //                           Radius.circular(80)),
+                          //                       borderSide: BorderSide(
+                          //                           color:
+                          //                               Colors.grey.shade300)),
+                          //                   focusedBorder: OutlineInputBorder(
+                          //                       borderRadius: const BorderRadius.all(
+                          //                           Radius.circular(80)),
+                          //                       borderSide: BorderSide(
+                          //                           color:
+                          //                               Colors.grey.shade300)),
+                          //                   errorBorder: OutlineInputBorder(
+                          //                       borderRadius:
+                          //                           const BorderRadius.all(
+                          //                               Radius.circular(80)),
+                          //                       borderSide: BorderSide(color: Colors.grey.shade300)),
+                          //                   focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                          //                   enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                          //                   hintText: Strings.secondarycustomers,
+                          //                   floatingLabelBehavior: FloatingLabelBehavior.never,
+                          //                   hintStyle: TextStyle(fontSize: 13.0, fontFamily: "Poppins-Regular"),
+                          //                   contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
+                          //             ),
+                          //             onChanged: (employeeData? value) {
+                          //               controller.employeecode=value!.Code;
+                          //               controller.employee=value.Name;
+                          //             },
+                          //             autoValidateMode:
+                          //                 AutovalidateMode.onUserInteraction,
+                          //             validator: (value) {
+                          //               if (value == null) {
+                          //                 return "Select employee";
+                          //               }
+                          //               return null;
+                          //             },
+                          //    ),
+                          //  ),
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 30),
                             child: TextFormField(
@@ -299,66 +388,49 @@ class _DailyAttendanceState extends State<DailyAttendance> {
                           SizedBox(
                             height: 40,
                           ),
-                          InkWell(
-                              onTap: () async {
-                                if (formKey.currentState!.validate()) {
-                                  await controller.Addattendance();
-                                }
-                              },
-                              child: Container(
-                                margin: EdgeInsets.symmetric(horizontal: 30),
-                                height: 40,
-                                width: MediaQuery.of(context).size.width,
-                                decoration: BoxDecoration(
-                                    color: Color(0xff554625),
-                                    borderRadius: BorderRadius.circular(20)),
-                                child: Center(
-                                    child: attendance.toString() == "null"
-                                        ? Text(
-                                            "START DAY",
-                                            style: TextStyle(
-                                                fontFamily: "Poppins-Regular",
-                                                fontSize: 14,
-                                                color: Colors.white,
-                                                fontWeight: FontWeight.bold),
-                                          )
-                                        : Text(
-                                            "END DAY",
-                                            style: TextStyle(
-                                                fontFamily: "Poppins-Regular",
-                                                fontSize: 14,
-                                                color: Colors.white,
-                                                fontWeight: FontWeight.bold),
-                                          )),
-                              ))
-                          // : InkWell(
-                          //     onTap: () async {
-                          //       if (formKey.currentState!.validate()) {
-                          //         await controller.Addattendance();
-                          //       }
-                          //     },
-                          //     child: Container(
-                          //       margin:
-                          //           EdgeInsets.symmetric(horizontal: 30),
-                          //       height: 40,
-                          //       width: MediaQuery.of(context).size.width,
-                          //       decoration: BoxDecoration(
-                          //           color: Color(0xff554625),
-                          //           borderRadius:
-                          //               BorderRadius.circular(20)),
-                          //       child: Center(
-                          //         child: Text(
-                          //           "END DAY"
-
-                          //           ,
-                          //           style: TextStyle(
-                          //               fontFamily: "Poppins-Regular",
-                          //               fontSize: 14,
-                          //               color: Colors.white,
-                          //               fontWeight: FontWeight.bold),
-                          //         ),
-                          //       ),
-                          //     ))
+                         Padding(
+                           padding: const EdgeInsets.all(8.0),
+                           child: ElevatedButton(
+                           onPressed: () async {
+                             if (attendance.toString() == "null") {
+                               if (formKey.currentState!.validate()) {
+                                 await controller.Addattendance();
+                               }
+                             } else if (attendance.toString() == "firsthalf" &&
+                                 controller.checkbox11) {
+                               if (formKey.currentState!.validate()) {
+                                 await controller.Addattendance();
+                                 removename('attendance');
+                               }
+                             } else {
+                               showToast("mark second half ");
+                             }
+                           },
+                           style: ElevatedButton.styleFrom(
+                             primary: Color(0xff554625),
+                             shape: RoundedRectangleBorder(
+                               borderRadius: BorderRadius.circular(20),
+                             ),
+                             minimumSize: Size(
+                               MediaQuery.of(context).size.width,
+                               40,
+                             ),
+                           ),
+                           child: Center(
+                             child:
+                                  Text(
+                                      button.text,
+                                     style: TextStyle(
+                                       fontFamily: "Poppins-Regular",
+                                       fontSize: 14,
+                                       color: Colors.white,
+                                       fontWeight: FontWeight.bold,
+                                     ),
+                                   )
+                                 
+                           ),
+                         ),
+                         )
                         ])));
                   }),
             )));

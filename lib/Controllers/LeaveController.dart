@@ -7,6 +7,7 @@ import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:grain_n_grace/Configs/ApiConfigs.dart';
+import 'package:grain_n_grace/Model/LeaveApproverModel.dart';
 import 'package:grain_n_grace/Model/LeaveReportModel.dart';
 import 'package:grain_n_grace/Model/LeaveTypeModel.dart';
 import 'package:grain_n_grace/Screens/LeaveApplication/LeaveApplication.dart';
@@ -18,10 +19,14 @@ import '../Model/LeaveApplicationModel.dart';
 class LeaveController extends GetxController {
   @override
   void onInit() {
+    date = DateFormat('dd MMM yyyy').format(DateTime.now());
     getLeavereason();
+    LeaveApprover();
+    calculateTotalDays();
     super.onInit();
   }
 
+  String date = '';
   RxBool isLoading = false.obs;
   RxBool isLoadings = false.obs;
   var loadMore = false.obs;
@@ -30,9 +35,12 @@ class LeaveController extends GetxController {
   List<Datum> leaveapplicationlist = [];
   List<String> leavetypelist = <String>[].obs;
 
+  LeaveApproverModel? leaveApproverModel;
+
   String fromDate = "";
   String toData = "";
   String leavetype = "";
+  int? totalDays = 0;
 
   int itemCount = 10;
   int startCount = 0;
@@ -41,11 +49,26 @@ class LeaveController extends GetxController {
 
   TextEditingController fromDateController = TextEditingController();
   TextEditingController toDateController = TextEditingController();
-
   TextEditingController dateinput = TextEditingController();
   TextEditingController dateinput1 = TextEditingController();
   TextEditingController leavereason = TextEditingController();
   TextEditingController leavebalance = TextEditingController();
+
+  void calculateTotalDays() {
+    if (dateinput.text.isNotEmpty && dateinput1.text.isNotEmpty) {
+      String dateString1 = dateinput1.text;
+      String dateString2 = dateinput.text;
+      DateTime date1 = DateTime.parse(dateString1);
+      DateTime date2 = DateTime.parse(dateString2);
+      Duration difference = date2.difference(date1);
+      totalDays = difference.abs().inDays + 1;
+      if (dateinput.text == dateinput1.text) {
+        totalDays = 1;
+      }
+    } else {
+      totalDays = 0;
+    }
+  }
 
   Future<String> selectMonth(BuildContext context) async {
     DateTime? date = await showDatePicker(
@@ -195,6 +218,42 @@ class LeaveController extends GetxController {
     } catch (error) {
       if (error is DioError) {
         DioError e = error;
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        }
+      }
+      throw Exception(error);
+    } finally {
+      isLoading(false);
+    }
+    return null;
+  }
+
+  LeaveApprover() async {
+    try {
+      isLoading(true);
+      var token = await getSavedObject("token");
+      var empid = await getSavedObject("employeeCode");
+      print(empid);
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.LeaveApprover;
+      Dio dio = Dio();
+      var body = {
+        "filters":
+            '{"user_id": "${empid}","limit":"15","start":"0"}'
+      };
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(
+        url,
+        queryParameters: body,
+      );
+      if (response.statusCode == 200) {
+        print(response.data);
+        LeaveApproverModel res = LeaveApproverModel.fromJson(response.data);
+        leaveApproverModel = LeaveApproverModel(message: res.message);
+      }
+    } catch (error) {
+      if (error is DioException) {
+        DioException e = error;
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         }

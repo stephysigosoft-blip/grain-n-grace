@@ -149,7 +149,10 @@ class ApiEndPoints {
   static String addSampleFeedback = "resource/Sample Feedback";
   static String paymentEntry = "resource/Payment Entry";
   static String productdemofeedback = "method/create_product_demo_feedback";
+  static String productdemoitem = "resource/Product Demo";
+  static String LeaveApprover = "method/view_employee_user_leave_approver";
   static String viewCustomerList = "resource/Customer";
+  static String viewPaymentEntry = "method/payment_entry_list";
   static String primaryOrderList = "method/primary_order_list";
   static String secondaryOrderList = "method/secondary_order_list";
   static String taxTemplate = "method/item_tax_list";

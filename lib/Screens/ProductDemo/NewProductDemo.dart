@@ -12,12 +12,20 @@ import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
 
-class NewProductDemo extends StatelessWidget {
+class NewProductDemo extends StatefulWidget {
   NewProductDemo({Key? key}) : super(key: key);
 
+  @override
+  State<NewProductDemo> createState() => _NewProductDemoState();
+}
+
+class _NewProductDemoState extends State<NewProductDemo> {
   Customer? customer;
+
   Customer? secondaryCustomer;
+
   ItemData? item;
+
   final formKey = GlobalKey<FormState>();
 
   @override
@@ -283,8 +291,14 @@ class NewProductDemo extends StatelessWidget {
                                   const EdgeInsets.symmetric(horizontal: 15),
                               child: TextFormField(
                                 onTap: () async {
-                                  controller.date.text =
+                                  final selectedDate =
                                       await controller.selectMonths(context);
+                                  if (selectedDate != null) {
+                                    setState(() {
+                                      controller.date.text = selectedDate;
+                                      print(controller.date.text);
+                                    });
+                                  }
                                 },
                                 controller: controller.date,
                                 readOnly: true,
@@ -293,6 +307,8 @@ class NewProductDemo extends StatelessWidget {
                                   filled: true,
                                   border: InputBorder.none,
                                   hintText: Strings.demonstratedate,
+                                  contentPadding: EdgeInsets.symmetric(
+                                      horizontal: 15, vertical: 15),
                                   hintStyle: TextStyle(
                                     color: colorPrimary,
                                     fontFamily: "Poppins-Regular",
@@ -335,207 +351,243 @@ class NewProductDemo extends StatelessWidget {
                             Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Container(
-                                  width: 190,
-                                  height: 45,
-                                  margin: EdgeInsets.only(left: 15, right: 15),
-                                  padding: EdgeInsets.only(
-                                    left: 15,
-                                    right: 0,
-                                  ),
-                                  // margin: EdgeInsets.only(bottom:
-                                  // 10),
-                                  decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius:
-                                          BorderRadius.all(Radius.circular(80)),
-                                      border: Border.all(
-                                          color: Colors.grey.shade300)),
-                                  child: DropdownSearch<ItemData>(
-                                    popupProps: PopupProps.menu(
-                                      showSelectedItems: false,
-                                      showSearchBox: true,
-                                      itemBuilder: (_, item, isSelected) =>
-                                          Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            vertical: 10, horizontal: 5),
-                                        child: Text(
-                                          "${item.itemName}(${item.itemCode})",
-                                          style: TextStyle(fontSize: 15),
+                                Expanded(
+                                  flex: 2,
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 10),
+                                    child: DropdownSearch<ItemData>(
+                                      popupProps: PopupProps.menu(
+                                        showSelectedItems: false,
+                                        showSearchBox: true,
+                                        itemBuilder: (_, item, isSelected) =>
+                                            Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                              vertical: 10, horizontal: 5),
+                                          child: Text(
+                                            "${item.itemName}(${item.itemCode})",
+                                            style: TextStyle(fontSize: 15),
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                    dropdownBuilder: (_, item) {
-                                      return item == null
-                                          ? Text(
-                                              "Items",
-                                              style: TextStyle(fontSize: 14),
-                                            )
-                                          : Text(
-                                              item.itemName,
-                                              style: TextStyle(fontSize: 14),
-                                            );
-                                    },
-                                    itemAsString: (item) =>
-                                        "${item.itemName}(${item.itemCode})",
-                                    items: controller.itemList,
-                                    dropdownDecoratorProps:
-                                        DropDownDecoratorProps(
-                                      dropdownSearchDecoration: InputDecoration(
-                                        border: InputBorder.none,
-                                        hintText: "Items",
-                                        floatingLabelBehavior:
-                                            FloatingLabelBehavior.never,
-                                        hintStyle: const TextStyle(
-                                            color: colorPrimary,
-                                            fontSize: 16.0,
-                                            fontFamily: "Poppins-Regular"),
-                                      ),
-                                    ),
-                                    dropdownButtonProps: DropdownButtonProps(
-                                      icon: Image.asset(
-                                        'lib/Assets/Images/upanddownarrow.png',
-                                        height: 14,
-                                        width: 14,
-                                        color: Colors.grey.shade900,
-                                      ),
-                                    ),
-                                    onChanged: (ItemData? value) {
-                                      print(item);
-                                      item = value!;
-                                      controller.itemName = value.itemName;
-                                      controller.itemCode = value.itemCode;
-                                    },
-                                    selectedItem: item,
-                                  ),
-                                ),
-                                Expanded(
-                                  child: controller.selectedImage == null
-                                      ? InkWell(
-                                          onTap: () {
-                                            controller.showDialouge(context);
-                                          },
-                                          child: Container(
-                                            margin: EdgeInsets.only(
-                                                right: 15, top: 0),
-                                            width: 80,
-                                            height: 100,
-                                            decoration: BoxDecoration(
-                                                color: Colors.white,
-                                                borderRadius:
-                                                    BorderRadius.circular(10),
-                                                border: Border.all(
-                                                    color: Colors.grey.shade400,
-                                                    width: 1)),
-                                            child: Row(
-                                              children: [
-                                                Container(
-                                                  margin:
-                                                      EdgeInsets.only(left: 5),
-                                                  child: Image(
-                                                    image: AssetImage(
-                                                        "lib/Assets/Images/addPhoto.png"),
-                                                    width: 80,
-                                                    height: 80,
-                                                  ),
-                                                ),
-                                                SizedBox(
-                                                  width: 20,
-                                                ),
-                                                Text(
-                                                  "Photo",
-                                                  style: TextStyle(
-                                                      fontFamily:
-                                                          "Poppins-Regular",
-                                                      fontSize: 13,
-                                                      color: colorPrimary,
-                                                      fontWeight:
-                                                          FontWeight.bold),
-                                                )
-                                              ],
+                                      dropdownBuilder: (_, item) {
+                                        return item == null
+                                            ? Text(
+                                                "Items",
+                                                style: TextStyle(fontSize: 14),
+                                              )
+                                            : controller.itemName.isEmpty
+                                                ? Text(
+                                                    "Items",
+                                                    style:
+                                                        TextStyle(fontSize: 14),
+                                                  )
+                                                : Text(
+                                                    controller.itemName,
+                                                    style:
+                                                        TextStyle(fontSize: 14),
+                                                  );
+                                      },
+                                      itemAsString: (item) =>
+                                          "${item.itemName}(${item.itemCode})",
+                                      items: controller.itemList,
+                                      dropdownDecoratorProps:
+                                          DropDownDecoratorProps(
+                                        dropdownSearchDecoration:
+                                            InputDecoration(
+                                          contentPadding: EdgeInsets.symmetric(
+                                              horizontal: 15, vertical: 15),
+                                          filled: true,
+                                          fillColor: Colors.white,
+                                          border: InputBorder.none,
+                                          hintText: "Items",
+                                          floatingLabelBehavior:
+                                              FloatingLabelBehavior.never,
+                                          hintStyle: const TextStyle(
+                                              color: colorPrimary,
+                                              fontSize: 16.0,
+                                              fontFamily: "Poppins-Regular"),
+                                          enabledBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(75),
+                                            borderSide: BorderSide(
+                                              color: Colors.grey.shade300,
                                             ),
                                           ),
-                                        )
-                                      : Stack(
-                                          fit: StackFit.passthrough,
-                                          children: [
-                                            Padding(
-                                              padding: const EdgeInsets.only(
-                                                  right: 15),
-                                              child: ClipRRect(
-                                                borderRadius:
-                                                    BorderRadius.circular(10),
-                                                child: Image.file(
-                                                  controller.selectedImage!,
-                                                  fit: BoxFit.fill,
-                                                  width: 50,
-                                                  height: 100,
+                                          focusedErrorBorder:
+                                              OutlineInputBorder(
+                                                  borderRadius:
+                                                      BorderRadius.circular(75),
+                                                  borderSide: BorderSide(
+                                                    color: Colors.grey.shade300,
+                                                  )),
+                                          errorBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(75),
+                                            borderSide: BorderSide(
+                                              color: Colors.grey.shade300,
+                                            ),
+                                          ),
+                                          focusedBorder: OutlineInputBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(75),
+                                              borderSide: BorderSide(
+                                                color: Colors.grey.shade300,
+                                              )),
+                                        ),
+                                      ),
+                                      dropdownButtonProps: DropdownButtonProps(
+                                        icon: Image.asset(
+                                          'lib/Assets/Images/upanddownarrow.png',
+                                          height: 14,
+                                          width: 14,
+                                          color: Colors.grey.shade900,
+                                        ),
+                                      ),
+                                      validator: (value) {
+                                        if (controller.itemName.isEmpty &&
+                                            controller.itemfeedback.isEmpty) {
+                                          return "Please choose item";
+                                        }
+                                        return null;
+                                      },
+                                      onChanged: (ItemData? value) {
+                                        print(item);
+                                        item = value!;
+                                        controller.itemName = value.itemName;
+                                        controller.itemCode = value.itemCode;
+                                      },
+                                      selectedItem: item,
+                                    ),
+                                  ),
+                                ),
+                                controller.selectedImage == null
+                                    ? InkWell(
+                                        onTap: () {
+                                          controller.showDialouge(context);
+                                        },
+                                        child: Container(
+                                          margin: EdgeInsets.only(
+                                              right: 15, top: 0),
+                                          width: 160,
+                                          height: 100,
+                                          decoration: BoxDecoration(
+                                              color: Colors.white,
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                              border: Border.all(
+                                                  color: Colors.grey.shade400,
+                                                  width: 1)),
+                                          child: Row(
+                                            children: [
+                                              Container(
+                                                margin:
+                                                    EdgeInsets.only(left: 5),
+                                                child: Image(
+                                                  image: AssetImage(
+                                                      "lib/Assets/Images/addPhoto.png"),
+                                                  width: 80,
+                                                  height: 80,
                                                 ),
                                               ),
-                                            ),
-                                            Positioned(
-                                              top: -6,
-                                              right: 5,
-                                              child: IconButton(
-                                                  onPressed: () {
-                                                    controller.selectedImage =
-                                                        null;
-                                                    controller.update();
-                                                  },
-                                                  iconSize: 35,
-                                                  style: IconButton.styleFrom(
-                                                      visualDensity:
-                                                          VisualDensity()),
-                                                  icon: Icon(
-                                                    Icons.delete_forever,
+                                              SizedBox(
+                                                width: 20,
+                                              ),
+                                              Text(
+                                                "Photo",
+                                                style: TextStyle(
+                                                    fontFamily:
+                                                        "Poppins-Regular",
+                                                    fontSize: 13,
                                                     color: colorPrimary,
-                                                    fill: 1,
-                                                  )),
-                                            )
-                                          ],
+                                                    fontWeight:
+                                                        FontWeight.bold),
+                                              )
+                                            ],
+                                          ),
                                         ),
-                                ),
+                                      )
+                                    : Stack(
+                                        fit: StackFit.passthrough,
+                                        children: [
+                                          Padding(
+                                            padding: const EdgeInsets.only(
+                                                right: 15),
+                                            child: ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                              child: Image.file(
+                                                controller.selectedImage!,
+                                                fit: BoxFit.fill,
+                                                width: 160,
+                                                height: 100,
+                                              ),
+                                            ),
+                                          ),
+                                          Positioned(
+                                            top: -6,
+                                            right: 5,
+                                            child: IconButton(
+                                                onPressed: () {
+                                                  controller.selectedImage =
+                                                      null;
+                                                  controller.update();
+                                                },
+                                                iconSize: 35,
+                                                style: IconButton.styleFrom(
+                                                    visualDensity:
+                                                        VisualDensity()),
+                                                icon: Icon(
+                                                  Icons.delete_forever,
+                                                  color: colorPrimary,
+                                                  fill: 1,
+                                                )),
+                                          )
+                                        ],
+                                      ),
                               ],
                             ),
                             SizedBox(
                               height: 10,
                             ),
-                            InkWell(
-                              onTap: () async {
-                                if (formKey.currentState!.validate()) {
-                                  await controller.addItems();
-                                }
-                              },
-                              child: Container(
-                                margin: EdgeInsets.symmetric(horizontal: 15),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.end,
-                                  children: [
-                                    Container(
-                                      width: 160,
-                                      height: 37,
-                                      decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(100),
-                                          color: Color(0xff554625)),
-                                      child: Center(
-                                        child: Text(
-                                          'ADD NEW ITEM',
-                                          style: TextStyle(
-                                            fontFamily: "Poppins-Regular",
-                                            fontWeight: FontWeight.w600,
-                                            color: Colors.white,
-                                            fontSize: 15,
-                                          ),
+                            Align(
+                              alignment: Alignment.centerRight,
+                              child: InkWell(
+                                onTap: () async {
+                                  if (formKey.currentState!.validate()) {
+                                    if (controller.selectedImage == null) {
+                                      showToast("please add image");
+                                    } else {
+                                      await controller.addItems();
+                                    }
+                                  }
+                                },
+                                child: Container(
+                                  margin: EdgeInsets.symmetric(horizontal: 15),
+                                  child: Container(
+                                    width: 160,
+                                    height: 37,
+                                    decoration: BoxDecoration(
+                                        borderRadius:
+                                            BorderRadius.circular(100),
+                                        color: Color(0xff554625)),
+                                    child: Center(
+                                      child: Text(
+                                        'ADD NEW ITEM',
+                                        style: TextStyle(
+                                          fontFamily: "Poppins-Regular",
+                                          fontWeight: FontWeight.w600,
+                                          color: Colors.white,
+                                          fontSize: 15,
                                         ),
                                       ),
                                     ),
-                                  ],
+                                  ),
                                 ),
                               ),
                             ),
                             SizedBox(
-                              height: 180,
+                              height: 190,
                             ),
                             Container(
                               margin: EdgeInsets.symmetric(horizontal: 15),
@@ -566,10 +618,10 @@ class NewProductDemo extends StatelessWidget {
                                   ),
                                   InkWell(
                                     onTap: () async {
-                                      if (controller.demoitems.isNotEmpty) {
-                                        await controller.Addnewproductdemo();
+                                      if (controller.demoitems.isEmpty) {
+                                        showToast("please add item");                                        
                                       } else {
-                                        formKey.currentState!.validate();
+                                        await controller.Addnewproductdemo();
                                       }
                                     },
                                     child: Container(
@@ -595,9 +647,6 @@ class NewProductDemo extends StatelessWidget {
                                 ],
                               ),
                             ),
-                            SizedBox(
-                              height: 30,
-                            )
                           ],
                         ),
                       );

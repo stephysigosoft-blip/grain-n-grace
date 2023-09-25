@@ -21,7 +21,7 @@ class PaymentItems extends StatelessWidget {
       children: [
         InkWell(
           onTap: (() {
-            Get.to(Entry());
+             Get.to(Entry());
           }),
           child: Row(
             children: [

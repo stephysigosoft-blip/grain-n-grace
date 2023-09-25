@@ -1,6 +1,12 @@
 // ignore_for_file: prefer_const_literals_to_create_immutables, prefer_const_constructors
 
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:get/get_instance/get_instance.dart';
+import 'package:get/route_manager.dart';
+import 'package:grain_n_grace/Controllers/PaymentController.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
@@ -16,8 +22,10 @@ class CollectionOfPaymentCheque extends StatefulWidget {
 }
 
 class _CollectionOfPaymentChequeState extends State<CollectionOfPaymentCheque> {
-  String month_Controller = "Jan 2023";
   String month = '';
+  PaymentController paymentController = Get.put(PaymentController());
+  final picker = ImagePicker();
+
   Future<void> _selectMonth(BuildContext context) async {
     final DateTime? d = await showDatePicker(
       context: context,
@@ -27,12 +35,61 @@ class _CollectionOfPaymentChequeState extends State<CollectionOfPaymentCheque> {
     );
     if (d != null)
       setState(() {
-        month = DateFormat('yyyy-MM').format(d);
-        // _dateOfRegistration = new DateFormat.yMMMMd("en_US").format(d);
-        month_Controller = DateFormat('MMM yyyy').format(d);
+       paymentController.serverDate = DateFormat('yyyy-MM-dd').format(d);
+        paymentController.month_controller.text =  DateFormat('dd MMM yyyy').format(d);
         print(month);
       });
   }
+
+  void _showPicker({
+    required BuildContext context,
+  }) {
+    showModalBottomSheet(
+      context: context,
+      builder: (BuildContext context) {
+        return SafeArea(
+          child: Wrap(
+            children: <Widget>[
+              ListTile(
+                leading: const Icon(Icons.photo_library),
+                title: const Text('Photo Library'),
+                onTap: () {
+                  getImage(ImageSource.gallery);
+                  Navigator.of(context).pop();
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.photo_camera),
+                title: const Text('Camera'),
+                onTap: () {
+                  getImage(ImageSource.camera);
+                  Navigator.of(context).pop();
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Future getImage(
+      ImageSource img,
+      ) async {
+    final pickedFile = await picker.pickImage(source: img);
+    XFile? xfilePick = pickedFile;
+    setState(
+          () {
+        if (xfilePick != null) {
+          paymentController.galleryFile = File(pickedFile!.path);
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(// is this context <<<
+              const SnackBar(content: Text('Nothing is selected')));
+        }
+      },
+    );
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -55,6 +112,8 @@ class _CollectionOfPaymentChequeState extends State<CollectionOfPaymentCheque> {
               child: Padding(
                 padding: const EdgeInsets.only(left: 20, right: 5),
                 child: TextField(
+                  showCursor: false,
+                  controller: paymentController.month_controller,
                   decoration: InputDecoration(
                       border: InputBorder.none,
                       hintText: Strings.date,
@@ -78,38 +137,57 @@ class _CollectionOfPaymentChequeState extends State<CollectionOfPaymentCheque> {
               height: 10,
             ),
             Container(
-              margin: EdgeInsets.symmetric(horizontal: 15),
-              width: MediaQuery.of(context).size.width,
-              height: 45,
-              child: TextField(
-                decoration: InputDecoration(
-                  contentPadding: EdgeInsets.only(left: 20, right: 10),
-                  fillColor: Color(0xffD9D9D9),
-                  filled: true,
-                  focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(100),
-                      borderSide: BorderSide(color: Colors.grey.shade300)),
-                  enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(100),
-                      borderSide: BorderSide(color: Colors.grey.shade300)),
-                  border: InputBorder.none,
-                  label: RichText(
-                      text: TextSpan(
-                          text: Strings.clientName,
-                          style: TextStyle(
-                              color: Colors.grey.shade700,
-                              fontWeight: FontWeight.w500,
-                              fontFamily: "Poppins-Regular",
-                              fontSize: 14),
-                          children: [
-                        // ignore: prefer_const_constructors
-                        TextSpan(
-                            text: "*",
-                            // ignore: prefer_const_constructors
-                            style: TextStyle(color: Colors.red))
-                      ])),
+                margin: EdgeInsets.symmetric(horizontal: 15),
+                padding: EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(100),
+                  border: Border.all(color: Colors.grey.shade300),
+                  color: Colors.white,
                 ),
-              ),
+                width: MediaQuery
+                    .of(context)
+                    .size
+                    .width,
+                height: 45,
+                child: DropdownButtonHideUnderline(
+                  child: DropdownButton(
+                    // Initial Value
+                    value: paymentController.customerNames.isEmpty
+                        ? paymentController.customerName[0]
+                        : paymentController.customerNames,
+                    style: TextStyle(
+                        overflow: TextOverflow.ellipsis,
+                        fontFamily: "Poppins-Regular",
+                        fontSize: 12,
+                        color: Colors.grey.shade800),
+                    // Down Arrow Icon
+                    icon: Container(
+                        margin: EdgeInsets.only(left: 10),
+                        child: const Icon(
+                          Icons.keyboard_arrow_down,
+                          size: 20,
+                        )),
+                    items: paymentController.customerName
+                        .map<DropdownMenuItem<String>>(
+                            (String value3) {
+                          return DropdownMenuItem<String>(
+                            value: value3,
+                            child: Text(value3),
+                          );
+                        }).toList(),
+
+                    // Array list of items
+                    onChanged: (String? value3) {
+                      // This is called when the user selects an item.
+                      setState(() {
+                        paymentController.customerNames = value3!;
+                      });
+                    },
+                    isExpanded: true,
+                    // After selecting the desired option,it will
+                    // change button value to selected value
+                  ),
+                )
             ),
             SizedBox(
               height: 10,
@@ -119,6 +197,7 @@ class _CollectionOfPaymentChequeState extends State<CollectionOfPaymentCheque> {
               width: MediaQuery.of(context).size.width,
               height: 45,
               child: TextField(
+                controller: paymentController.paymentAmtController,
                 decoration: InputDecoration(
                   contentPadding: EdgeInsets.only(left: 20, right: 10),
                   fillColor: Colors.white,
@@ -152,6 +231,7 @@ class _CollectionOfPaymentChequeState extends State<CollectionOfPaymentCheque> {
               width: MediaQuery.of(context).size.width,
               height: 45,
               child: TextField(
+                controller: paymentController.emailAddressController,
                 decoration: InputDecoration(
                   contentPadding: EdgeInsets.only(left: 20, right: 10),
                   fillColor: Colors.white,
@@ -186,6 +266,7 @@ class _CollectionOfPaymentChequeState extends State<CollectionOfPaymentCheque> {
               width: MediaQuery.of(context).size.width,
               height: 45,
               child: TextField(
+                controller: paymentController.remarksController,
                 decoration: InputDecoration(
                   contentPadding: EdgeInsets.only(left: 20, right: 10),
                   fillColor: Colors.white,
@@ -226,14 +307,21 @@ class _CollectionOfPaymentChequeState extends State<CollectionOfPaymentCheque> {
               child: Row(
                 children: [
                   InkWell(
-                    onTap: (() {}),
-                    child: Container(
+                    onTap: (() {
+                      _showPicker(context: context);
+                    }),
+                    child: paymentController.galleryFile == null ? Container(
                       margin: EdgeInsets.only(left: 5),
                       child: Image(
                         image: AssetImage("lib/Assets/Images/addPhoto.png"),
                         width: 80,
                         height: 80,
                       ),
+                    ) : Container(
+                      margin: EdgeInsets.only(left: 5),
+                      child: Image.file(paymentController.galleryFile!,
+                      width: 80,
+                      height: 80,) ,
                     ),
                   ),
                   SizedBox(
@@ -277,24 +365,29 @@ class _CollectionOfPaymentChequeState extends State<CollectionOfPaymentCheque> {
                       ),
                     ),
                   ),
-                  Container(
-                    width: 170,
-                    height: 40,
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(100),
-                        color: Color(0xff554625)),
-                    child: Center(
-                      child: Text(
-                        Strings.submit,
-                        style: TextStyle(
-                          fontFamily: "Poppins-Regular",
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white,
-                          fontSize: 15,
-                        ),
-                      ),
-                    ),
-                  ),
+                 InkWell(
+                   onTap: () {
+                     paymentController.submitCheque();
+                   },
+                   child:  Container(
+                     width: 170,
+                     height: 40,
+                     decoration: BoxDecoration(
+                         borderRadius: BorderRadius.circular(100),
+                         color: Color(0xff554625)),
+                     child: Center(
+                       child: Text(
+                         Strings.submit,
+                         style: TextStyle(
+                           fontFamily: "Poppins-Regular",
+                           fontWeight: FontWeight.w600,
+                           color: Colors.white,
+                           fontSize: 15,
+                         ),
+                       ),
+                     ),
+                   ),
+                 )
                 ],
               ),
             )
