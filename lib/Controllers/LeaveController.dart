@@ -88,7 +88,6 @@ class LeaveController extends GetxController {
   getLeave() async {
     print("getlave");
     try {
-      isLoading(true);
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.leavereport;
       Dio dio = Dio();
@@ -105,8 +104,8 @@ class LeaveController extends GetxController {
       print(body);
       if (response.statusCode == 200) {
         LeaveReportmodel data = LeaveReportmodel.fromJson(response.data);
-        leavelist = data.message;
-        print(response.data);
+       return data.message;
+       
       }
     } catch (error) {
       if (error is DioError) {
@@ -116,9 +115,7 @@ class LeaveController extends GetxController {
         }
       }
       throw Exception(error);
-    } finally {
-      isLoading(false);
-    }
+    } 
     return null;
   }
 
@@ -231,7 +228,7 @@ class LeaveController extends GetxController {
 
   LeaveApprover() async {
     try {
-      isLoading(true);
+      isLoadings(true);
       var token = await getSavedObject("token");
       var empid = await getSavedObject("employeeCode");
       print(empid);
@@ -259,8 +256,40 @@ class LeaveController extends GetxController {
       }
       throw Exception(error);
     } finally {
+      isLoadings(false);
+    }
+    return null;
+  }
+
+
+   viewleaves() async {
+    try {
+      isLoading(true);
+      List<Message> data = await getLeave();
+      if (data.isNotEmpty) {
+        List<Message> newList = [];
+        for (var e in data) {
+          newList.add(e);
+        }
+        leavelist.addAll(newList);
+        update();
+      }
+      print('array length:${leavelist.length}');
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print('error on view salesorder:${e.response!.data}');
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response!.data['exception']);
+        }
+      }
+      throw Exception(error);
+    } finally {
       isLoading(false);
     }
     return null;
   }
 }
+
