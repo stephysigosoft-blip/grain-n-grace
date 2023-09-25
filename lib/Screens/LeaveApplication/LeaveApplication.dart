@@ -73,17 +73,16 @@ class _LeaveApplicationState extends State<LeaveApplication> {
           ),
           backgroundColor: bgGray,
           body: GetBuilder<LeaveController>(
-              init: LeaveController(),
-              initState: (_) {},
-              builder: (controller) {
-                return Obx(
-                  () => controller.isLoading.value
-                      ? const Center(
-                          child: CircularProgressIndicator(
-                            color: colorPrimary,
-                          ),
-                        )
-                      : Form(
+  init: LeaveController(),
+  initState: (_) {},
+  builder: (controller) {
+    return Obx(
+      () => controller.isLoading.value
+          ? Center(
+              child: CircularProgressIndicator(
+                color: colorPrimary,
+              ),
+            ):Form(
                           key: formKey,
                           child: Container(
                             width: MediaQuery.of(context).size.width,
