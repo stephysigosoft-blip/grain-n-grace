@@ -159,7 +159,7 @@ class _PrimaryOrderListsState extends State<PrimaryOrderLists> {
                         readOnly: true,
                         validator: (value) {
                           if (value!.isEmpty) {
-                            return 'select a ${Strings.demonstratedate}';
+                            return 'select a demonstrated date';
                           }
                           return null;
                         },
@@ -260,13 +260,13 @@ class _PrimaryOrderListsState extends State<PrimaryOrderLists> {
                         },
                         validator: (value) {
                           if (value == null) {
-                            return 'select a ${Strings.distributor_name}';
+                            return 'select a distributor name';
                           }
                           return null;
                         },
                       ),
                     ),
-                    SizedBox(height: 10),
+                    SizedBox(height: 30),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       crossAxisAlignment: CrossAxisAlignment.end,
