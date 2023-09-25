@@ -34,7 +34,7 @@ class ExpansionTileCustom extends StatefulWidget {
   /// Creates a single-line [ListTile] with a trailing button that expands or collapses
   /// the tile to reveal or hide the [children]. The [initiallyExpanded] property must
   /// be non-null
-    ExpansionTileCustom({
+  ExpansionTileCustom({
     Key? key,
     this.headerBackgroundColor,
     this.leading,
@@ -45,7 +45,8 @@ class ExpansionTileCustom extends StatefulWidget {
     this.children = const <Widget>[],
     this.trailing,
     this.initiallyExpanded = false,
-     this.editClick,
+    this.editClick,
+    this.hideEditButton = false,
   })  : assert(initiallyExpanded != null),
         super(key: key);
 
@@ -53,7 +54,9 @@ class ExpansionTileCustom extends StatefulWidget {
   ///
   /// Typically a [CircleAvatar] widget.
   final Widget? leading;
-    VoidCallback? editClick;
+  VoidCallback? editClick;
+  final bool hideEditButton;
+
   /// The primary content of the list item.
   ///
   /// Typically a [Text] widget.
@@ -93,11 +96,11 @@ class ExpansionTileCustom extends StatefulWidget {
 class _ExpansionTileCustomState extends State<ExpansionTileCustom>
     with SingleTickerProviderStateMixin {
   static final Animatable<double> _easeOutTween =
-  CurveTween(curve: Curves.easeOut);
+      CurveTween(curve: Curves.easeOut);
   static final Animatable<double> _easeInTween =
-  CurveTween(curve: Curves.easeIn);
+      CurveTween(curve: Curves.easeIn);
   static final Animatable<double> _halfTween =
-  Tween<double>(begin: 0.0, end: 0.5);
+      Tween<double>(begin: 0.0, end: 0.5);
 
   final ColorTween _borderColorTween = ColorTween();
   final ColorTween _headerColorTween = ColorTween();
@@ -157,16 +160,15 @@ class _ExpansionTileCustomState extends State<ExpansionTileCustom>
   }
 
   Widget _buildChildren(BuildContext context, Widget? child) {
-
     return Container(
-      padding: EdgeInsets.only(left: 10,right: 10,top: 10),
+      padding: EdgeInsets.only(left: 10, right: 10, top: 10),
       child: Card(
         elevation: 2,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10.0),
         ),
         child: Container(
-         color: Colors.white,
+          color: Colors.white,
           margin: EdgeInsets.all(5),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -182,80 +184,86 @@ class _ExpansionTileCustomState extends State<ExpansionTileCustom>
                   trailing: widget.trailing ??
                       RotationTransition(
                         turns: _iconTurns,
-                        child: _isExpanded?Container(
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: colorPrimaryDark,
-                            border: Border.all(color: colorPrimaryDark),
-                          ),
-                          child: Icon(
-                            Icons.expand_more,
-                            color: Colors.white,
-                          ),
-                        ):Container(
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(color: colorPrimaryDark),
-                          ),
-                          child: Icon(
-                            Icons.expand_more,
-                            color: colorPrimaryDark,
-                          ),
-                        ),
+                        child: _isExpanded
+                            ? Container(
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: colorPrimaryDark,
+                                  border: Border.all(color: colorPrimaryDark),
+                                ),
+                                child: Icon(
+                                  Icons.expand_more,
+                                  color: Colors.white,
+                                ),
+                              )
+                            : Container(
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  border: Border.all(color: colorPrimaryDark),
+                                ),
+                                child: Icon(
+                                  Icons.expand_more,
+                                  color: colorPrimaryDark,
+                                ),
+                              ),
                       ),
                 ),
               ),
+              _isExpanded
+                  ? Container()
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                          SizedBox(
+                            height: 10,
+                          ),
+                          MySeparator(
+                            color: lineColor,
+                            height: 1,
+                          ),
+                          widget.hideEditButton
+                              ? SizedBox()
+                              : Container(
+                                  height: 30,
+                                  width: 70,
+                                  margin: EdgeInsets.only(top: 10, bottom: 10),
+                                  // width: double.infinity,
+                                  alignment: Alignment.centerRight,
+                                  decoration: BoxDecoration(
+                                      color: colorPrimary,
+                                      borderRadius: BorderRadius.circular(30),
+                                      border: Border.all(color: colorPrimary)),
+                                  child: TextButton(
+                                      child: Text(Strings.edit,
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                              fontSize: 11,
+                                              color: colorPrimary,
+                                              fontFamily: 'Poppins-Regular',
+                                              fontWeight: FontWeight.normal)),
+                                      style: ButtonStyle(
+                                          backgroundColor:
+                                              MaterialStateProperty.all<Color>(
+                                                  lightprimaryColor),
+                                          // padding: MaterialStateProperty.all<EdgeInsets>(EdgeInsets.only(left: 60,right: 60,)),
+                                          foregroundColor:
+                                              MaterialStateProperty.all<Color>(
+                                                  colorPrimary),
+                                          fixedSize: MaterialStateProperty.all(
+                                              const Size(70, 30)),
+                                          shape: MaterialStateProperty.all<
+                                                  RoundedRectangleBorder>(
+                                              RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(30.0),
+                                            // side: BorderSide(color: colorPrimary),
+                                          ))),
+                                      onPressed: () => {widget.editClick!()}
+                                      // Navigator.pop(context)
 
-              _isExpanded?Container():
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    SizedBox(height: 10,),
-              MySeparator(
-                color: lineColor,
-                height: 1,
-              ),
-
-              Container(
-                height: 30,
-                width: 70,
-                margin: EdgeInsets.only(top: 10,bottom: 10),
-                // width: double.infinity,
-                alignment: Alignment.centerRight,
-                decoration: BoxDecoration(
-                    color: colorPrimary,
-                    borderRadius: BorderRadius.circular(30),
-                    border: Border.all(color: colorPrimary)
-                ),
-                child: TextButton(
-                    child: Text(
-                        Strings.edit,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 11,
-                            color: colorPrimary,
-                            fontFamily: 'Poppins-Regular',
-                            fontWeight: FontWeight.normal
-                        )
-                    ),
-                    style: ButtonStyle(
-                        backgroundColor: MaterialStateProperty.all<Color>(lightprimaryColor),
-                        // padding: MaterialStateProperty.all<EdgeInsets>(EdgeInsets.only(left: 60,right: 60,)),
-                        foregroundColor: MaterialStateProperty.all<Color>(colorPrimary),
-                        fixedSize: MaterialStateProperty.all(const Size(70, 30)),
-                        shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                            RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(30.0),
-                              // side: BorderSide(color: colorPrimary),
-                            )
-                        )
-                    ),
-                    onPressed: () => {
-                     widget.editClick!()
-                   }
-                      // Navigator.pop(context)
-
-                ),
-              ),]),
+                                      ),
+                                ),
+                        ]),
               ClipRect(
                 child: Align(
                   heightFactor: _heightFactor.value,

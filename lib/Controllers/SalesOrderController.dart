@@ -363,8 +363,7 @@ class SalesOrderController extends GetxController {
             '{"customer_name": "$distributorName", "status": "$deliveryStatus","limit":$itemCount,"start":$startCount}'
       };
       dio.options.headers["Authorization"] = "$token";
-      var response = await dio.get(url,
-          queryParameters: body);
+      var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
         ViewSalesOrderModel result =
             ViewSalesOrderModel.fromJson(response.data);
@@ -601,7 +600,7 @@ class SalesOrderController extends GetxController {
         'filters':
             '{"customer": "$customer","secondary_customer":"$secondaryCustomer","item_name":"$itemName","limit":$itemCount,"start":$startCount}'
       };
-      //  var body = {
+      // var body = {
       //   'filters':
       //       '{"customer": "GNGS0017","secondary_customer":"ECUST0010","item_name":"Dark Chocolate Flavoured Cake Mix","limit":3,"start":0}'
       // };
@@ -660,6 +659,7 @@ class SalesOrderController extends GetxController {
   viewStockReturns() async {
     try {
       isLoading(true);
+      update();
       List<StockReturn> data = await viewStockReturnsAPICall();
       if (data.isNotEmpty) {
         stockReturnList.addAll(data);
@@ -678,6 +678,7 @@ class SalesOrderController extends GetxController {
       throw Exception(error);
     } finally {
       isLoading(false);
+      update();
     }
     return null;
   }
