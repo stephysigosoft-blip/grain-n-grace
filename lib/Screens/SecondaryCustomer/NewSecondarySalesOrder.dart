@@ -706,10 +706,10 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                               ),
                               Expanded(
                                   child: GradientButton(
-                                      isButtonDisable:
-                                          controller.orderitems.isEmpty
-                                              ? true
-                                              : false,
+                                      // isButtonDisable:
+                                      //     controller.orderitems.isEmpty
+                                      //         ? true
+                                      //         : false,
                                       onPressed: () {
                                         if (formKey.currentState!.validate()) {
                                           if (controller

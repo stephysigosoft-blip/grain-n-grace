@@ -233,7 +233,7 @@ class _DailyConsolidationEditState extends State<DailyConsolidationEdit> {
                                   borderRadius: const BorderRadius.all(
                                       Radius.circular(80)),
                                   borderSide: BorderSide(color: Colors.grey.shade300)),
-                              hintText: Strings.distributor_name,
+                              hintText: Strings.secondaryCustomerName,
                               label: RichText(text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.secondaryCustomerName, children: [])),
                               contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                         ),

@@ -658,7 +658,6 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                     child: const Text(Strings.addNewItem,
                                         style: TextStyle(
                                             color: Colors.white,
-                                            fontSize: 14,
                                             fontFamily: 'Poppins-Bold',
                                             fontWeight: FontWeight.normal))),
                               ),
@@ -704,7 +703,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                         style: TextStyle(
                                             fontSize: 14,
                                             color: colorPrimary,
-                                            fontFamily: 'Poppins-Regular',
+                                                 fontFamily: 'Poppins-Bold',
                                             fontWeight: FontWeight.normal)),
                                     style: ButtonStyle(
                                         backgroundColor:
@@ -729,10 +728,10 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                             ),
                             Expanded(
                                 child: GradientButton(
-                                    isButtonDisable:
-                                        controller.orderitems.isEmpty
-                                            ? true
-                                            : false,
+                                    // isButtonDisable:
+                                    //     controller.orderitems.isEmpty
+                                    //         ? true
+                                    //         : false,
                                     onPressed: () {
                                       if (formKey.currentState!.validate()) {
                                         if (controller.orderitems.isNotEmpty) {
@@ -748,7 +747,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                         style: TextStyle(
                                             color: Colors.white,
                                             fontSize: 14,
-                                            fontFamily: 'Poppins-Regular',
+                                               fontFamily: 'Poppins-Bold',
                                             fontWeight: FontWeight.normal))))
                           ],
                         ),
