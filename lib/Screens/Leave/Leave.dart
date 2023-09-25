@@ -486,7 +486,7 @@ class _LeaveState extends State<Leave> {
                                               onPressed: () async {
                                                 if (formKey.currentState!
                                                     .validate()) {
-                                                  await controller.getLeave();
+                                                  await controller.viewleaves();
                                                 }
                                               },
                                               borderRadius:

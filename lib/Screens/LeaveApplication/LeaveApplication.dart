@@ -77,7 +77,7 @@ class _LeaveApplicationState extends State<LeaveApplication> {
   initState: (_) {},
   builder: (controller) {
     return Obx(
-      () => controller.isLoading.value
+      () => controller.isLoading.value||controller.isLoadings.value
           ? Center(
               child: CircularProgressIndicator(
                 color: colorPrimary,
