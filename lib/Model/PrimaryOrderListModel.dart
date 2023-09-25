@@ -32,7 +32,7 @@ class PrimaryOrderListData {
   String name;
   String customer;
   String customerName;
-  DateTime transactionDate;
+  DateTime? transactionDate;
   String year;
   String status;
   String finalAmount;
@@ -42,7 +42,7 @@ class PrimaryOrderListData {
     required this.name,
     required this.customer,
     required this.customerName,
-    required this.transactionDate,
+    this.transactionDate,
     required this.year,
     required this.status,
     required this.finalAmount,
@@ -51,14 +51,14 @@ class PrimaryOrderListData {
 
   factory PrimaryOrderListData.fromJson(Map<String, dynamic> json) =>
       PrimaryOrderListData(
-        name: json["name"],
-        customer: json["customer"],
-        customerName: json["customer_name"],
+        name: json["name"] ?? "No result",
+        customer: json["customer"] ?? "No result",
+        customerName: json["customer_name"] ?? "No result",
         transactionDate: DateTime.parse(json["transaction_date"]),
         year: json["year"].toString(),
-        status: json["status"],
+        status: json["status"] ?? "No result",
         finalAmount: json["final_amount"].toString(),
-        month: json["month"],
+        month: json["month"] ?? "No result",
       );
 
   Map<String, dynamic> toJson() => {
@@ -66,7 +66,7 @@ class PrimaryOrderListData {
         "customer": customer,
         "customer_name": customerName,
         "transaction_date":
-            "${transactionDate.year.toString().padLeft(4, '0')}-${transactionDate.month.toString().padLeft(2, '0')}-${transactionDate.day.toString().padLeft(2, '0')}",
+            "${transactionDate?.year.toString().padLeft(4, '0')}-${transactionDate?.month.toString().padLeft(2, '0')}-${transactionDate?.day.toString().padLeft(2, '0')}",
         "year": year,
         "status": status,
         "final_amount": finalAmount,
