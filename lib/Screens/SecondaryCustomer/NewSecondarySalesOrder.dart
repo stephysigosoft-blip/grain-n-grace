@@ -512,15 +512,15 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                               CustomTextField(
                                 padding: EdgeInsets.symmetric(horizontal: 15),
                                 controller: controller.basicAmountController,
-                                label: Strings.basic_amount,
+                                label: Strings.basic_amount, readOnly: true,
                                 fillColor: Colors.grey[300]!,
                                 textInputType: TextInputType.number,
-                                validator: (value) {
-                                  if (value!.isEmpty) {
-                                    return "Enter the basic amount";
-                                  }
-                                  return null;
-                                },
+                                // validator: (value) {
+                                //   if (value!.isEmpty) {
+                                //     return "Enter the basic amount";
+                                //   }
+                                //   return null;
+                                // },
                               ),
                               SizedBox(height: 15),
                               Padding(
@@ -644,12 +644,12 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                           controller: controller.finalAmountController,
                           textInputType: TextInputType.number,
                           label: Strings.final_amount,
-                          validator: (value) {
-                            if (value!.isEmpty) {
-                              return "Enter the final amount";
-                            }
-                            return null;
-                          },
+                          // validator: (value) {
+                          //   if (value!.isEmpty) {
+                          //     return "Enter the final amount";
+                          //   }
+                          //   return null;
+                          // },
                         ),
                         SizedBox(height: 15),
                         CustomTextField(
@@ -717,7 +717,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                             controller
                                                 .createSecondarySalesOrder();
                                           } else {
-                                            showToast("Please add items");
+                                            showToast("Please add a item");
                                           }
                                         }
                                       },
