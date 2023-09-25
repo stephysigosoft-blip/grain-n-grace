@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:get/get.dart';
+import 'package:grain_n_grace/Controllers/NotificationController.dart';
 import 'package:grain_n_grace/Model/CollectionChartModel.dart';
 import 'package:grain_n_grace/Model/ViewSalesOrderModel.dart';
 import 'package:grain_n_grace/Screens/Home/NavigationDrawer/Cartesian%20Chart.dart';
@@ -32,6 +33,7 @@ class HomeController extends GetxController {
   Map<String,double> outletChartList = {};
   String month = '';
   String distributors = '';
+  NotificationController notificationController = NotificationController();
 
   @override
   void onInit() {
@@ -39,6 +41,7 @@ class HomeController extends GetxController {
     assignName();
     assignSecondaryName();
     update();
+    notificationController.initialize();
     super.onInit();
   }
 

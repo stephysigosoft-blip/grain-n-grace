@@ -120,6 +120,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      SizedBox(height: 10),
                       CustomTextField(
                           controller: controller.salePersonController,
                           label: Strings.salesPersonName,

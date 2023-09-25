@@ -47,7 +47,8 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
         customerId: widget.salesData.customer,
         customerName: widget.salesData.customerName);
     secondarycustomers = Customer(
-        customerId: widget.salesData.secondaryCustomer, customerName: "");
+        customerId: widget.salesData.secondaryCustomer,
+        customerName: "Secondary Customer");
     itemName = ItemData(
         itemName: widget.salesData.itemName,
         itemCode: widget.salesData.itemCode);
@@ -69,7 +70,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await controller.getTaxAndItems(widget.salesData.itemCode);
       controller.taxTemlate = controller
-      .getTaxTemplateFromItemName(widget.salesData.itemTaxTemplate);
+          .getTaxTemplateFromItemName(widget.salesData.itemTaxTemplate);
     });
     setState(() {});
   }
@@ -93,7 +94,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
             ),
           ),
           title: const Text(
-            Strings.newsecondarysalesorder,
+            'Edit Secondary Sales Order',
             style: TextStyle(
                 color: Colors.white,
                 fontSize: 18,
@@ -562,75 +563,80 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                 return null;
                               },
                             ),
-                            DropdownSearch<TaxTemplateData>(
-                                popupProps: const PopupProps.menu(
-                                  showSelectedItems: false,
-                                  searchDelay: Duration(microseconds: 500),
-                                  showSearchBox: true,
-                                ),
-                                itemAsString: (item) => item.itemTaxTemplate,
-                                items: controller.taxTemplateList,
-                                dropdownDecoratorProps: DropDownDecoratorProps(
-                                  dropdownSearchDecoration: InputDecoration(
-                                      fillColor: Colors.white,
-                                      filled: true,
-                                      border: OutlineInputBorder(
-                                          borderRadius: const BorderRadius.all(
-                                              Radius.circular(80)),
-                                          borderSide: BorderSide(
-                                              color: Colors.grey.shade300)),
-                                      focusedBorder: OutlineInputBorder(
-                                          borderRadius: const BorderRadius.all(
-                                              Radius.circular(80)),
-                                          borderSide: BorderSide(
-                                              color: Colors.grey.shade300)),
-                                      errorBorder: OutlineInputBorder(
-                                          borderRadius: const BorderRadius.all(
-                                              Radius.circular(80)),
-                                          borderSide: BorderSide(
-                                              color: Colors.grey.shade300)),
-                                      focusedErrorBorder: OutlineInputBorder(
-                                          borderRadius: const BorderRadius.all(Radius.circular(80)),
-                                          borderSide: BorderSide(color: Colors.grey.shade300)),
-                                      enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
-                                      hintText: Strings.tax,
-                                      label: RichText(text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.tax, children: [])),
-                                      contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
-                                ),
-                                validator: (value) {
-                                  if (value == null) {
-                                    return "Enter the ${Strings.tax}";
-                                  }
-                                  return null;
-                                },
-                                dropdownButtonProps: DropdownButtonProps(
-                                  icon: Image.asset(
-                                    'lib/Assets/Images/upanddownarrow.png',
-                                    height: 14,
-                                    width: 14,
-                                    color: Colors.grey.shade900,
+                            SizedBox(height: 15),
+                            Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 15),
+                              child: DropdownSearch<TaxTemplateData>(
+                                  popupProps: const PopupProps.menu(
+                                    showSelectedItems: false,
+                                    searchDelay: Duration(microseconds: 500),
+                                    showSearchBox: true,
                                   ),
-                                ),
-                                onChanged: (TaxTemplateData? value) async {
-                                  controller.taxTemlate = value;
-                                  double totalTax = 0;
-                                  value!.items.forEach((element) {
-                                    totalTax = totalTax + element.taxRate;
-                                  });
+                                  itemAsString: (item) => item.itemTaxTemplate,
+                                  items: controller.taxTemplateList,
+                                  dropdownDecoratorProps:
+                                      DropDownDecoratorProps(
+                                    dropdownSearchDecoration: InputDecoration(
+                                        fillColor: Colors.white,
+                                        filled: true,
+                                        border: OutlineInputBorder(
+                                            borderRadius: const BorderRadius.all(
+                                                Radius.circular(80)),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade300)),
+                                        focusedBorder: OutlineInputBorder(
+                                            borderRadius: const BorderRadius.all(
+                                                Radius.circular(80)),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade300)),
+                                        errorBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                const BorderRadius.all(
+                                                    Radius.circular(80)),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade300)),
+                                        focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                        enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                        hintText: Strings.tax,
+                                        label: RichText(text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.tax, children: [])),
+                                        contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
+                                  ),
+                                  validator: (value) {
+                                    if (value == null) {
+                                      return "Enter the ${Strings.tax}";
+                                    }
+                                    return null;
+                                  },
+                                  dropdownButtonProps: DropdownButtonProps(
+                                    icon: Image.asset(
+                                      'lib/Assets/Images/upanddownarrow.png',
+                                      height: 14,
+                                      width: 14,
+                                      color: Colors.grey.shade900,
+                                    ),
+                                  ),
+                                  onChanged: (TaxTemplateData? value) async {
+                                    controller.taxTemlate = value;
+                                    double totalTax = 0;
+                                    value!.items.forEach((element) {
+                                      totalTax = totalTax + element.taxRate;
+                                    });
 
-                                  controller.tax = totalTax.toString();
-                                  double amountTotal =
-                                      controller.getTotalFromItem();
+                                    controller.tax = totalTax.toString();
+                                    double amountTotal =
+                                        controller.getTotalFromItem();
 
-                                  print('total tax amount:$totalTax');
-                                  print('total basic amount:$amountTotal');
-                                  controller.finalAmountController.text =
-                                      (amountTotal +
-                                              ((amountTotal / 100) * totalTax))
-                                          .toStringAsFixed(2);
-                                  setState(() {});
-                                },
-                                selectedItem: controller.taxTemlate),
+                                    print('total tax amount:$totalTax');
+                                    print('total basic amount:$amountTotal');
+                                    controller.finalAmountController
+                                        .text = (amountTotal +
+                                            ((amountTotal / 100) * totalTax))
+                                        .toStringAsFixed(2);
+                                    setState(() {});
+                                  },
+                                  selectedItem: controller.taxTemlate),
+                            ),
                             Container(
                               margin: EdgeInsets.only(right: 15, top: 15),
                               child: Align(
@@ -652,7 +658,6 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                     child: const Text(Strings.addNewItem,
                                         style: TextStyle(
                                             color: Colors.white,
-                                            fontSize: 14,
                                             fontFamily: 'Poppins-Bold',
                                             fontWeight: FontWeight.normal))),
                               ),
@@ -664,7 +669,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                       SizedBox(height: 15),
                       CustomTextField(
                         readOnly: true,
-                          fillColor: Colors.grey[300]!,
+                        fillColor: Colors.grey[300]!,
                         padding: EdgeInsets.symmetric(horizontal: 15),
                         controller: controller.finalAmountController,
                         textInputType: TextInputType.number,
@@ -698,7 +703,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                         style: TextStyle(
                                             fontSize: 14,
                                             color: colorPrimary,
-                                            fontFamily: 'Poppins-Regular',
+                                                 fontFamily: 'Poppins-Bold',
                                             fontWeight: FontWeight.normal)),
                                     style: ButtonStyle(
                                         backgroundColor:
@@ -723,10 +728,10 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                             ),
                             Expanded(
                                 child: GradientButton(
-                                    isButtonDisable:
-                                        controller.orderitems.isEmpty
-                                            ? true
-                                            : false,
+                                    // isButtonDisable:
+                                    //     controller.orderitems.isEmpty
+                                    //         ? true
+                                    //         : false,
                                     onPressed: () {
                                       if (formKey.currentState!.validate()) {
                                         if (controller.orderitems.isNotEmpty) {
@@ -742,7 +747,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                         style: TextStyle(
                                             color: Colors.white,
                                             fontSize: 14,
-                                            fontFamily: 'Poppins-Regular',
+                                               fontFamily: 'Poppins-Bold',
                                             fontWeight: FontWeight.normal))))
                           ],
                         ),

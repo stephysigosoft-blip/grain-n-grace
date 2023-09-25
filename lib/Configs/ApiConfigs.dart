@@ -152,6 +152,7 @@ class ApiEndPoints {
   static String productdemoitem = "resource/Product Demo";
   static String LeaveApprover = "method/view_employee_user_leave_approver";
   static String viewCustomerList = "resource/Customer";
+  static String viewPaymentEntry = "method/payment_entry_list";
   static String primaryOrderList = "method/primary_order_list";
   static String secondaryOrderList = "method/secondary_order_list";
   static String taxTemplate = "method/item_tax_list";

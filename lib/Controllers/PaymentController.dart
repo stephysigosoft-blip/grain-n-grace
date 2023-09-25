@@ -5,11 +5,16 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:get/get.dart';
+import 'package:get/get_instance/get_instance.dart';
+import 'package:get/get_navigation/get_navigation.dart';
+import 'package:get/get_state_manager/src/simple/get_controllers.dart';
+import 'package:get/state_manager.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
 
 import '../Configs/ApiConfigs.dart';
+import '../Model/EntryModel.dart';
 import 'HelperController.dart';
 
 class PaymentController extends GetxController {
@@ -18,20 +23,17 @@ class PaymentController extends GetxController {
   TextEditingController remarksController = TextEditingController();
   TextEditingController clientNameController = TextEditingController();
   TextEditingController month_controller = TextEditingController();
-  File? profilepic = null;
   final ImagePicker picker = ImagePicker();
   List<String> customerName = [];
   String customerNames = '';
   String serverDate = '';
   bool mainLoading = false;
+  File? galleryFile;
+  List<Message> message = [];
+  int itemCount = 10;
+  int startCount = 0;
+  var loadMore = false.obs;
 
-  //we can upload image from camera or from gallery based on parameter
-  Future getImage(ImageSource media) async {
-    var img = await picker.pickImage(source: media);
-    // image = img;
-    profilepic = File(img!.path);
-    update();
-  }
 
   @override
   void onInit() {
@@ -42,14 +44,13 @@ class PaymentController extends GetxController {
 
   assignName() async {
     mainLoading = true;
-    await Get.put(HelperContrller()).getCustomerID().then((value) {
+    await Get.put(HelperContrller()).getCustomerName().then((value) {
       customerName.clear();
+      customerNames = '';
       customerName.addAll(value);
-      print("Customer Name length : " + customerName.length.toString());
-
-      // customerName.insert(0, "All Distributors");
     });
     customerNames = customerName[0];
+    getEntry("1");
    mainLoading = false;
     update();
   }
@@ -93,6 +94,8 @@ class PaymentController extends GetxController {
        if (response.statusCode == 200) {
          Get.back();
          showToast("Payment Added Successfully");
+         Get.delete<PaymentController>();
+
        }
      } catch (error) {
        if (error is DioError) {
@@ -127,28 +130,35 @@ class PaymentController extends GetxController {
     }
     else {
 
-      try {
+
+     try {
         var token = await getSavedObject("token") ?? "";
         var url = ApiConfigs.BASE_URL + ApiEndPoints.paymentEntry;
         Dio dio = Dio();
         var body = jsonEncode({
           "mode_of_payment" : "Cheque",
-          "party": "GNGI0083",
-          "posting_date" : month_controller.text,
+          "party": customerNames,
+          "posting_date" : serverDate,
           "receivers_email_address": emailAddressController.text,
           "remarks": remarksController.text,
-          "paid_amount": paymentAmtController.text,
-          "received_amount": paymentAmtController.text,
+          "paid_amount": int.parse(paymentAmtController.text),
+          "received_amount":int.parse(paymentAmtController.text) ,
           "source_exchange_rate": 1.0,
           "target_exchange_rate": 1.0,
+          "take_a_snapshot_of_cheque" : "",
         });
         print(body);
         dio.options.headers["Authorization"] = "$token";
-        var response = await dio.post(url, data: body);
+        var response = await dio.post(url,
+            options: Options(headers: {
+              HttpHeaders.contentTypeHeader: "application/json",
+            }),
+            data: body);
         print(response.data);
         if (response.statusCode == 200) {
           Get.back();
           showToast("Payment Added Successfully");
+          Get.delete<PaymentController>();
         }
       } catch (error) {
         if (error is DioError) {
@@ -167,4 +177,72 @@ class PaymentController extends GetxController {
     }
 
   }
+   getEntry(String month) async  {
+     String toDate = '',fromDate = '';
+    if(month == "1") {
+      var now = new DateTime.now();
+      var formatter = new DateFormat('yyyy-MM-dd');
+       toDate = formatter.format(now);
+
+      var newDate = DateTime(now.year, now.month - 1, now.day);
+       fromDate = formatter.format(newDate);
+    }
+    else if(month == "3") {
+      var now = new DateTime.now();
+      var formatter = new DateFormat('yyyy-MM-dd');
+       toDate = formatter.format(now);
+
+      var newDate = DateTime(now.year, now.month - 3, now.day);
+       fromDate = formatter.format(newDate);
+    }
+    else if(month == "12") {
+      var now = new DateTime.now();
+      var formatter = new DateFormat('yyyy-MM-dd');
+       toDate = formatter.format(now);
+
+      var newDate = DateTime(now.year-1, now.month, now.day);
+       fromDate = formatter.format(newDate);
+    }
+
+
+     try {
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.viewPaymentEntry;
+
+      var body = {
+        'filters': '{"from_date":"$fromDate","to_date":"$toDate","customer_name":"${customerNames}","limit":"15","start":"0"}'
+      };
+      print(body);
+
+      Dio dio = new Dio();
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url,queryParameters: body);
+      print("Response Status Code :" + response.statusCode.toString());
+      EntryModel paymentEntryModel = EntryModel.fromJson(response.data);
+      if(response.statusCode == 200) {
+        message = paymentEntryModel.message;
+        update();
+
+      }
+      else {
+
+      }
+      return paymentEntryModel;
+
+    }
+    catch(error) {
+      if (error is DioError) {
+        DioError e = error;
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        }
+      }
+      throw Exception(error);
+    }
+
+  }
+
+
+
+
 }
