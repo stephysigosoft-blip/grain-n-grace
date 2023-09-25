@@ -47,7 +47,8 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
         customerId: widget.salesData.customer,
         customerName: widget.salesData.customerName);
     secondarycustomers = Customer(
-        customerId: widget.salesData.secondaryCustomer, customerName: "");
+        customerId: widget.salesData.secondaryCustomer,
+        customerName: "Secondary Customer");
     itemName = ItemData(
         itemName: widget.salesData.itemName,
         itemCode: widget.salesData.itemCode);
@@ -93,7 +94,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
             ),
           ),
           title: const Text(
-            Strings.newsecondarysalesorder,
+            'Edit Secondary Sales Order',
             style: TextStyle(
                 color: Colors.white,
                 fontSize: 18,

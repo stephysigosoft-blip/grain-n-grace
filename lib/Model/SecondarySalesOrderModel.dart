@@ -75,7 +75,7 @@ class SecondarySalesOrder {
         itemName: json["item_name"],
         qty: json["qty"].toString(),
         rate: json["rate"].toString(),
-        itemTaxTemplate: json["item_tax_template"] ?? "",
+        itemTaxTemplate: json["item_tax_template"] ?? "No result",
         discountAmount: json["discount_amount"].toString(),
         basicAmount: json["basic_amount"].toString(),
         tax: json["tax"].toString(),

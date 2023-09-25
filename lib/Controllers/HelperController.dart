@@ -142,7 +142,6 @@ class HelperContrller extends GetxController {
       if (response.statusCode == 200) {
         customerList.clear();
         jsonData.map((e) => customerList.add(e['name'])).toList();
-
       }
       return customerList;
     } on DioException catch (error) {
@@ -219,6 +218,9 @@ class HelperContrller extends GetxController {
         List<dynamic> jsonData = response.data['data'];
         customerList.clear();
         jsonData.map((e) {
+          if (e['name'] == 'GNGS0017') {
+            print(e['customer_name']);
+          }
           if (e['name'] == 'GNGE0004') {
             print(e['customer_name']);
           }
@@ -251,10 +253,13 @@ class HelperContrller extends GetxController {
       if (response.statusCode == 200) {
         List<dynamic> jsonData = response.data['data'];
         customerList.clear();
-        jsonData
-            .map((e) => customerList.add(Customer(
-                customerId: e['name'], customerName: e['end_customer'])))
-            .toList();
+        jsonData.map((e) {
+          if (e['name'] == 'ECUST0010') {
+            print(e['end_customer']);
+          }
+          customerList.add(
+              Customer(customerId: e['name'], customerName: e['end_customer']));
+        }).toList();
       }
       return customerList;
     } on DioException catch (error) {

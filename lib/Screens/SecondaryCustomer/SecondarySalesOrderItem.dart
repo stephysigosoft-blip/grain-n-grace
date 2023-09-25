@@ -173,7 +173,7 @@ class SecondarySalesOrderItem extends StatelessWidget {
                       ),
                       Expanded(
                         flex: 1,
-                        child: Text("₹${data.tax}",
+                        child: Text("${data.itemTaxTemplate}",
                             textAlign: TextAlign.start,
                             style: TextStyle(
                                 color: Colors.black,

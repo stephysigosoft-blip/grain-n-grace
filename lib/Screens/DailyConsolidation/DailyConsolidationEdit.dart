@@ -33,7 +33,8 @@ class _DailyConsolidationEditState extends State<DailyConsolidationEdit> {
     }
     if (widget.data.endCustomer != "No result") {
       secondaryCustomer = Customer(
-          customerId: widget.data.endCustomer, customerName: 'customerName');
+          customerId: widget.data.endCustomer,
+          customerName: 'Secondary Customer');
     }
     if (widget.data.itemName != "No result") {
       itemName = ItemData(itemName: widget.data.itemName, itemCode: "");
@@ -63,7 +64,7 @@ class _DailyConsolidationEditState extends State<DailyConsolidationEdit> {
           ),
         ),
         title: Text(
-          Strings.dailyConsolidation,
+          'Edit Daily Consolidation',
           style: TextStyle(
               color: Colors.white,
               fontSize: 18,
