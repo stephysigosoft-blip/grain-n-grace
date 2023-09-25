@@ -337,7 +337,7 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                                 ),
                                 floatingLabelBehavior:
                                     FloatingLabelBehavior.never,
-                                hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontWeight: FontWeight.bold, fontFamily: "Poppins-Regular"),
+                                hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                                 contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                           ),
                           dropdownButtonProps: DropdownButtonProps(
