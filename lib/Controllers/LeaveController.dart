@@ -121,6 +121,7 @@ class LeaveController extends GetxController {
 
   getLeaveApplication() async {
     print("getleaveapplication");
+    print(leavetype);
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.leaveapplication;
@@ -135,7 +136,7 @@ class LeaveController extends GetxController {
         url,
         queryParameters: body,
       );
-      print(leavetype);
+      print(response.data);
       if (response.statusCode == 200) {
         LeaveApplicationModel res =
             LeaveApplicationModel.fromJson(response.data);
