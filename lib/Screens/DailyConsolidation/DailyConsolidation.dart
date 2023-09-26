@@ -314,7 +314,7 @@ class _DailyConsolidationState extends State<DailyConsolidation> {
                                 ),
                                 validator: (value) {
                                   if (value == null) {
-                                    return "select a distributor";
+                                    return "Select a distributor";
                                   }
                                   return null;
                                 },

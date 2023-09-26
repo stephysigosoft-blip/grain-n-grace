@@ -774,7 +774,7 @@ class SalesOrderController extends GetxController {
     return null;
   }
 
-  editDailyConsolidation() async {
+  editDailyConsolidation({String naming = ""}) async {
     showDialog(
         context: Get.context!,
         builder: (context) {
@@ -790,17 +790,18 @@ class SalesOrderController extends GetxController {
         });
     try {
       var token = await getSavedObject("token") ?? "";
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.editDailyConsolidation;
+      var url = ApiConfigs.BASE_URL +
+          '${ApiEndPoints.editDailyConsolidation}${naming.isEmpty ? "" : "/$naming"}';
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
-
-      var response = await dio.put(url,
-          data: jsonEncode({
-            "filters":
-                '{"customer":"${distributorName}","consolidation_child":[{"customer":"${distributorName}","end_customer":"${secondaryCustomer}","item_name":"${itemName}","quantity":"${quantityController.text.trim()}" }]}'
-          }));
+      var response = await dio.put(url, data: {
+        "filters":
+            '{"customer":"${distributorName}","consolidation_child":[{"customer":"${distributorName}","end_customer":"${secondaryCustomer}","item_name":"${itemName}","quantity":"${quantityController.text.trim()}"}]}'
+      });
       if (response.statusCode == 200) {
-        viewDailyConsolidation();
+        print(response.data);
+        dailyConsolidationList.clear();
+        await viewDailyConsolidation();
         Get.back();
       }
     } catch (error) {
