@@ -121,7 +121,6 @@ class LeaveController extends GetxController {
 
   getLeaveApplication() async {
     print("getleaveapplication");
-    print(leavetype);
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.leaveapplication;
@@ -164,7 +163,7 @@ class LeaveController extends GetxController {
         "from_date": "${dateinput.text}",
         "to_date": "${dateinput1.text}",
         "half_day": '${dayleave.value ? 1 : "0"}',
-        "reason": "${leavereason.text}",
+        "description": "${leavereason.text}",
         "leave_balance": "${leavebalance.text}",
       });
       print(body);
