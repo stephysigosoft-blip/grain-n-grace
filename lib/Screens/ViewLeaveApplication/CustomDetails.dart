@@ -5,24 +5,15 @@ import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/LeaveController.dart';
+import 'package:grain_n_grace/Model/LeaveApplicationModel.dart';
 import 'package:grain_n_grace/Resource/colors.dart';
 import 'package:intl/intl.dart';
 
 class CustomDetails extends StatelessWidget {
-  final String leavetype;
-  final String totalleave;
-  final DateTime fromdate;
-  final DateTime todate;
-  final String reason;
-  final String status;
+final Datum data;
   const CustomDetails(
-      {Key? key,
-      required this.leavetype,
-      required this.totalleave,
-      required this.fromdate,
-      required this.todate,
-      required this.reason,
-      required this.status})
+      {Key? key, required this.data,
+     })
       : super(key: key);
 
   @override
@@ -66,7 +57,7 @@ class CustomDetails extends StatelessWidget {
                     ),
                     Expanded(
                       flex: 3,
-                      child: Text(leavetype,
+                      child: Text(data.leaveType,
                           textAlign: TextAlign.start,
                           style: TextStyle(
                               fontFamily: "Poppins-Regular", fontSize: 13)),
@@ -102,7 +93,7 @@ class CustomDetails extends StatelessWidget {
                     ),
                     Expanded(
                       flex: 3,
-                      child: Text(totalleave,
+                      child: Text(data.totalLeaveDays.toString(),
                           textAlign: TextAlign.start,
                           style: TextStyle(
                               fontFamily: "Poppins-Regular", fontSize: 13)),
@@ -138,7 +129,7 @@ class CustomDetails extends StatelessWidget {
                     ),
                     Expanded(
                       flex: 3,
-                      child: Text(DateFormat("dd MMM yyyy").format(fromdate),
+                      child: Text(DateFormat("dd MMM yyyy").format(data.fromDate),
                           textAlign: TextAlign.start,
                           style: TextStyle(
                               fontFamily: "Poppins-Regular", fontSize: 13)),
@@ -174,7 +165,7 @@ class CustomDetails extends StatelessWidget {
                     ),
                     Expanded(
                       flex: 3,
-                      child: Text(DateFormat("dd MMM yyyy").format(todate),
+                      child: Text(DateFormat("dd MMM yyyy").format(data.fromDate),
                           textAlign: TextAlign.start,
                           style: TextStyle(
                               fontFamily: "Poppins-Regular", fontSize: 13)),
@@ -210,7 +201,7 @@ class CustomDetails extends StatelessWidget {
                     ),
                     Expanded(
                       flex: 3,
-                      child: Text(reason,
+                      child: Text(data.description.toString(),
                           textAlign: TextAlign.start,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -245,14 +236,14 @@ class CustomDetails extends StatelessWidget {
                     width: 90,
                     height: 30,
                     decoration: BoxDecoration(
-                        color: status == "Approved"
+                        color:data. status == "Approved"
                             ? Color(0xffBCFFCB)
-                            : status == "Open"
+                            : data.status == "Open"
                                 ? Color.fromARGB(255, 120, 198, 227)
                                 : Color(0xffFFBCBC),
                         borderRadius: BorderRadius.circular(100)),
                     child: Center(
-                        child: Text(status == "Open" ? "Pending" : status,
+                        child: Text(data .status == "Open" ? "Pending" :data. status,
                             style: TextStyle(
                                 color: Colors.grey.shade900,
                                 fontFamily: "Poppins-Regular",

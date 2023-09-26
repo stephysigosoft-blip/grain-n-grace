@@ -228,6 +228,7 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
                                           onTap: () async {
                                             if (formKey.currentState!
                                                 .validate()) {
+                                                  leaveController.leaveapplicationlist.clear();
                                               await leaveController
                                                   .viewleaveapplication();
                                             }
@@ -268,25 +269,8 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
                                           shrinkWrap: true,
                                           physics: NeverScrollableScrollPhysics(),
                                           itemBuilder: (context, i) {
-                                            return CustomDetails(
-                                              fromdate: leaveController
-                                                  .leaveapplicationlist[i]
-                                                  .fromDate,
-                                              leavetype: leaveController
-                                                  .leaveapplicationlist[i]
-                                                  .leaveType,
-                                              reason: leaveController
-                                                  .leaveapplicationlist[i]
-                                                  .description
-                                                  .toString(),
-                                              todate: leaveController
-                                                  .leaveapplicationlist[i].toDate,
-                                              totalleave: leaveController
-                                                  .leaveapplicationlist[i]
-                                                  .totalLeaveDays
-                                                  .toString(),
-                                              status: leaveController
-                                                  .leaveapplicationlist[i].status,
+                                            return CustomDetails(data: leaveController.leaveapplicationlist[i],
+                                             
                                             );
                                           }),
                                 ),

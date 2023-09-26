@@ -589,6 +589,7 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                             ),
                                           ),
                                         ),
+                                        SizedBox(width: 10,),
                                         InkWell(
                                           onTap: () {
                                             if (formKey.currentState!
