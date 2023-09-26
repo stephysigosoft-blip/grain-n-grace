@@ -183,8 +183,9 @@ class SalesOrderController extends GetxController {
     } catch (error) {
       if (error is DioException) {
         print(error.response?.data);
+        showToast(error.response?.data['exception'] ?? "Error occured");
       }
-      // showErrorMessage(error);
+      showErrorMessage(error);
       rethrow;
     }
   }
@@ -318,7 +319,7 @@ class SalesOrderController extends GetxController {
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response!.data['message']);
+          showToast(e.response!.data['exception'] ?? "Error occured");
         }
       }
       throw Exception(error);
@@ -343,7 +344,7 @@ class SalesOrderController extends GetxController {
         if (e.response?.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response?.data['message']);
+          showToast(e.response?.data['exception'] ?? "Error occured");
         }
       }
       throw Exception(error);
@@ -376,7 +377,7 @@ class SalesOrderController extends GetxController {
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response!.data['message']);
+          showToast(e.response!.data['exception'] ?? "Error occured");
         }
       }
       throw Exception(error);
@@ -405,7 +406,7 @@ class SalesOrderController extends GetxController {
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response!.data['message']);
+          showToast(e.response!.data['exception'] ?? "Error occured");
         }
       }
       throw Exception(error);

@@ -323,8 +323,6 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                 itemName?.itemCode;
                                             controller.itemName =
                                                 itemName?.itemName;
-                                            await controller.getTaxAndItems(
-                                                controller.itemCode!);
                                             PriceItem data = await Get.find<
                                                     HelperContrller>()
                                                 .priceList(
@@ -351,6 +349,8 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                             .quantityController
                                                             .text))
                                                     .toStringAsFixed(2);
+                                            controller.getTaxAndItems(
+                                                controller.itemCode!);
                                             setState(() {});
                                           },
                                           selectedItem: itemCode,
@@ -425,8 +425,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                               print('${value?.itemName}');
                                               controller.itemCode =
                                                   itemCode?.itemCode;
-                                              await controller.getTaxAndItems(
-                                                  controller.itemCode!);
+                                              
                                               PriceItem data = await Get.find<
                                                       HelperContrller>()
                                                   .priceList(
@@ -453,7 +452,8 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                       double.parse(controller
                                                           .quantityController
                                                           .text))
-                                                  .toStringAsFixed(2);
+                                                  .toStringAsFixed(2);controller.getTaxAndItems(
+                                                  controller.itemCode!);
                                               setState(() {});
                                             },
                                             selectedItem: itemName),

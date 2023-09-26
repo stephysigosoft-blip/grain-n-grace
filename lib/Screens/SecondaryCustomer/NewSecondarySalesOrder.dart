@@ -345,7 +345,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                                       .distributorName,
                                                   itemCode: value.itemCode);
                                       print('rate ${data.rate}');
-                                      await controller
+                                      controller
                                           .getTaxAndItems(controller.itemCode!);
                                       controller.rateController.text =
                                           double.parse(data.rate)
@@ -442,7 +442,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                                       .distributorName,
                                                   itemCode: value.itemCode);
                                       print('rate ${data.rate}');
-                                      await controller
+                                      controller
                                           .getTaxAndItems(controller.itemCode!);
                                       controller.rateController.text =
                                           double.parse(data.rate)

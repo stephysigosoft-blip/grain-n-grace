@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 
 import '../Configs/ApiConfigs.dart';
@@ -218,12 +219,6 @@ class HelperContrller extends GetxController {
         List<dynamic> jsonData = response.data['data'];
         customerList.clear();
         jsonData.map((e) {
-          if (e['name'] == 'GNGS0017') {
-            print(e['customer_name']);
-          }
-          if (e['name'] == 'GNGE0004') {
-            print(e['customer_name']);
-          }
           customerList.add(Customer(
               customerId: e['name'], customerName: e['customer_name']));
         }).toList();
@@ -254,9 +249,6 @@ class HelperContrller extends GetxController {
         List<dynamic> jsonData = response.data['data'];
         customerList.clear();
         jsonData.map((e) {
-          if (e['name'] == 'ECUST0010') {
-            print(e['end_customer']);
-          }
           customerList.add(
               Customer(customerId: e['name'], customerName: e['end_customer']));
         }).toList();
@@ -284,6 +276,7 @@ class HelperContrller extends GetxController {
       });
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
+        print(response.data);
         items.clear();
         jsonData
             .map((e) => items.add(ItemData(
@@ -386,6 +379,7 @@ class HelperContrller extends GetxController {
       var body = {"filters": '{"customer": "${customerId}"}'};
       var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
+        print(response.data);
         PriceListModel result = PriceListModel.fromJson(response.data);
         result.message.forEach((element) {
           if (element.itemCode == itemCode) {

@@ -378,7 +378,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                     controller.itemName = itemName?.itemName;
                                     print('${value!.itemName}');
                                     print('${value.itemCode}');
-                                    await controller
+                                     controller
                                         .getTaxAndItems(controller.itemCode!);
                                     PriceItem data =
                                         await Get.find<HelperContrller>()
@@ -473,7 +473,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                     controller.itemName = itemCode?.itemName;
                                     print('${value!.itemName}');
                                     controller.itemCode = itemCode?.itemCode;
-                                    await controller
+                                     controller
                                         .getTaxAndItems(controller.itemCode!);
                                     PriceItem data =
                                         await Get.find<HelperContrller>()
