@@ -920,12 +920,12 @@ class SalesOrderController extends GetxController {
       print(body);
       print(url);
       dio.options.headers["Authorization"] = "$token";
-      var response = await dio.post(url, data: body);
+      var response = await dio.put(url, data: body);
       if (response.statusCode == 200) {
-        print(response.data);
+        stockReturnList.clear();
         showToast("Stocks Returns Edited");
         viewStockReturns();
-        Get.back(); 
+        Get.back();
       }
     } catch (error) {
       if (error is DioException) {

@@ -357,7 +357,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
                           ),
                           validator: (value) {
                             if (value == null) {
-                              return "select a item code";
+                              return "Select a item code";
                             }
                             return null;
                           },
@@ -421,7 +421,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
                             ),
                             validator: (value) {
                               if (value == null) {
-                                return "select a Item name";
+                                return "Select a Item name";
                               }
                               return null;
                             },
@@ -436,7 +436,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
                             onChanged: (value) {
                               controller.itemName = value?.itemName;
                               print('${value!.itemName}');
-                              print('${value!.stockUom}');
+                              print('${value.stockUom}');
                               itemCode = value;
                               controller.itemCode = value.itemCode;
                               controller.skuController.text = value.stockUom;
