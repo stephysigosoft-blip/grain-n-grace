@@ -3,7 +3,8 @@ import 'dart:convert';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart' hide Message;
+import 'package:flutter_local_notifications/flutter_local_notifications.dart'
+    hide Message;
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/HelperController.dart';
 import 'package:grain_n_grace/Model/AttendanceModel.dart';
@@ -473,6 +474,13 @@ List<String> getListItems(data) {
             : DateFormat('dd MMM yyyy').format(data.transactionDate));
         item.add(data.finalAmount ?? "No result");
         item.add(data.status ?? "No result");
+        break;
+      case SecondaryOrderListData:
+        data as SecondaryOrderListData;
+        item.add(data.customerName ?? "No result");
+        item.add(data.itemName);
+        item.add(data.qty ?? "No result");
+        item.add(data.finalAmount ?? "No result");
         break;
     }
   } catch (e) {

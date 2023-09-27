@@ -2,10 +2,9 @@
 
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:grain_n_grace/Screens/Pdf%20Viewer/PdfViewer.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/Person.dart';
-import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../../Resource/Strings.dart';
@@ -14,6 +13,7 @@ import '../../Controllers/ReportController.dart';
 import '../../Model/SecondaryOrderListModel.dart';
 import '../../Resource/colors.dart';
 
+import '../../Utils/Utils.dart';
 import '../Notifications/NotificationsListing.dart';
 import '../Widgets/GradientButton.dart';
 import '../Widgets/NoDataWidget.dart';
@@ -184,21 +184,9 @@ class _SecondaryOrderListsState extends State<SecondaryOrderLists> {
                         ),
                       ),
                     ),
-                    Container(
-                      width: double.infinity,
-                      height: 60,
-                      margin: EdgeInsets.only(
-                          top: 1.h, left: 15, right: 15, bottom: 15),
-                      padding: EdgeInsets.only(
-                        left: 15,
-                        right: 15,
-                      ),
-                      // margin: EdgeInsets.only(bottom:
-                      // 10),
-                      decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.all(Radius.circular(80)),
-                          border: Border.all(color: Colors.grey.shade300)),
+                    SizedBox(height: 15),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 15),
                       child: DropdownSearch<String>(
                         popupProps: PopupProps.menu(
                           showSelectedItems: true,
@@ -207,14 +195,40 @@ class _SecondaryOrderListsState extends State<SecondaryOrderLists> {
                         items: controller.customerName,
                         dropdownDecoratorProps: DropDownDecoratorProps(
                           dropdownSearchDecoration: InputDecoration(
-                            border: InputBorder.none,
+                            fillColor: Colors.white,
+                            filled: true,
+                            border: OutlineInputBorder(
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(80)),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade300)),
+                            focusedBorder: OutlineInputBorder(
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(80)),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade300)),
+                            errorBorder: OutlineInputBorder(
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(80)),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade300)),
+                            focusedErrorBorder: OutlineInputBorder(
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(80)),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade300)),
+                            enabledBorder: OutlineInputBorder(
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(80)),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade300)),
                             label: Text(
                               Strings.customerName,
                               style: TextStyle(
-                                  color: colorPrimary.withOpacity(0.5),
-                                  fontSize: 12,
-                                  fontFamily: 'Poppins-Regular',
-                                  fontWeight: FontWeight.bold),
+                                color: Colors.black,
+                                fontSize: 12,
+                                fontFamily: 'Poppins-Regular',
+                              ),
                             ),
                           ),
                         ),
@@ -231,19 +245,9 @@ class _SecondaryOrderListsState extends State<SecondaryOrderLists> {
                         },
                       ),
                     ),
-                    Container(
-                      width: double.infinity,
-                      height: 60,
-                      margin: EdgeInsets.only(
-                          top: 1.h, left: 15, right: 15, bottom: 15),
-                      padding: EdgeInsets.only(
-                        left: 15,
-                        right: 15,
-                      ),
-                      decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.all(Radius.circular(80)),
-                          border: Border.all(color: Colors.grey.shade300)),
+                    SizedBox(height: 15),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 15),
                       child: DropdownSearch<String>(
                         popupProps: PopupProps.menu(
                           showSelectedItems: true,
@@ -252,14 +256,40 @@ class _SecondaryOrderListsState extends State<SecondaryOrderLists> {
                         items: controller.itemNameList,
                         dropdownDecoratorProps: DropDownDecoratorProps(
                           dropdownSearchDecoration: InputDecoration(
-                            border: InputBorder.none,
+                            fillColor: Colors.white,
+                            filled: true,
+                            border: OutlineInputBorder(
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(80)),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade300)),
+                            focusedBorder: OutlineInputBorder(
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(80)),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade300)),
+                            errorBorder: OutlineInputBorder(
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(80)),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade300)),
+                            focusedErrorBorder: OutlineInputBorder(
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(80)),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade300)),
+                            enabledBorder: OutlineInputBorder(
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(80)),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade300)),
                             label: Text(
                               Strings.item_name,
                               style: TextStyle(
-                                  color: colorPrimary.withOpacity(0.5),
-                                  fontSize: 12,
-                                  fontFamily: 'Poppins-Regular',
-                                  fontWeight: FontWeight.bold),
+                                color: Colors.black,
+                                fontSize: 12,
+                                fontFamily: 'Poppins-Regular',
+                              ),
                             ),
                           ),
                         ),
@@ -276,6 +306,7 @@ class _SecondaryOrderListsState extends State<SecondaryOrderLists> {
                         },
                       ),
                     ),
+                    SizedBox(height: 25),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       crossAxisAlignment: CrossAxisAlignment.end,
@@ -284,7 +315,24 @@ class _SecondaryOrderListsState extends State<SecondaryOrderLists> {
                           alignment: Alignment.topRight,
                           margin: EdgeInsets.only(right: 10),
                           child: InkWell(
-                            onTap: () {},
+                            onTap: () async {
+                              var data = await controller.downloadPdf(
+                                  controller.secondaryOrderList,
+                                  title: [
+                                    "Customer name",
+                                    "Item name",
+                                    "Item quantity",
+                                    "Total amount",
+                                  ]);
+                              if (data.isNotEmpty) {
+                                Get.to(() => PdfPreviewPage(
+                                      title: "Secondary Order List",
+                                      dataList: data,
+                                    ));
+                              } else {
+                                showToast(Strings.pdferror);
+                              }
+                            },
                             overlayColor:
                                 MaterialStateProperty.all(Colors.grey),
                             child: Container(
