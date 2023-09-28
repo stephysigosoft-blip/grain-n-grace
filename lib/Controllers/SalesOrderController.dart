@@ -51,8 +51,8 @@ class SalesOrderController extends GetxController {
   List<Customer> customerIdAndName = [];
   List<Customer> secondaryCustomerIdAndName = [];
 
-  String? itemCode = '';
-  String? itemName = '';
+  String itemCode = '';
+  String itemName = '';
   String secondaryCustomer = "";
   String customer = "";
   List<SecondarySalesOrder> secondarySalesOrderList = <SecondarySalesOrder>[];
@@ -118,8 +118,8 @@ class SalesOrderController extends GetxController {
       'total_taxes_and_charges': tax
     };
     orderitems.add(data);
-    itemCode = null;
-    itemName = null;
+    itemCode = '';
+    itemName = '';
     taxTemlate = null;
     tax = '';
     itemNameController.clear();
@@ -140,8 +140,8 @@ class SalesOrderController extends GetxController {
       'total_taxes_and_charges': tax
     };
     orderitems.add(data);
-    itemCode = null;
-    itemName = null;
+    itemCode = '';
+    itemName = '';
     taxTemlate = null;
     tax = '';
     itemNameController.clear();
@@ -482,7 +482,7 @@ class SalesOrderController extends GetxController {
     return null;
   }
 
-  editPrimarySalesOrder() async {
+  editPrimarySalesOrder({String name = ''}) async {
     showDialog(
         context: Get.context!,
         builder: (context) {
@@ -498,7 +498,12 @@ class SalesOrderController extends GetxController {
         });
     try {
       var token = await getSavedObject("token") ?? "";
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.createSalesOrder;
+      var url;
+      if (name.isEmpty) {
+        url = ApiConfigs.BASE_URL + ApiEndPoints.createSalesOrder;
+      } else {
+        url = ApiConfigs.BASE_URL + '${ApiEndPoints.createSalesOrder}/$name';
+      }
       Dio dio = Dio();
       var body = jsonEncode({
         "delivery_date": "${selectedDate}",
@@ -541,7 +546,7 @@ class SalesOrderController extends GetxController {
     return null;
   }
 
-  editSecondarySalesOrder() async {
+  editSecondarySalesOrder({String name = ''}) async {
     showDialog(
         context: Get.context!,
         builder: (context) {
@@ -557,9 +562,15 @@ class SalesOrderController extends GetxController {
         });
     try {
       var token = await getSavedObject("token") ?? "";
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.createSalesOrder;
+      var url;
+      if (name.isEmpty) {
+        url = ApiConfigs.BASE_URL + ApiEndPoints.createSalesOrder;
+      } else {
+        url = ApiConfigs.BASE_URL + '${ApiEndPoints.createSalesOrder}/$name';
+      }
       Dio dio = Dio();
       var body = jsonEncode({
+        "naming_series": "SSO-",
         "delivery_date": "${selectedDate}",
         "customer": "${customer}",
         "secondary_customer": "${secondaryCustomer}",
@@ -579,7 +590,7 @@ class SalesOrderController extends GetxController {
         finalAmountController.clear();
         schemeController.clear();
         showToast("sales order edited");
-        // NewSalesOrder requests = NewSalesOrder.fromJson(response.data);
+        viewSecondarySalesOrder(); // NewSalesOrder requests = NewSalesOrder.fromJson(response.data);
         Get.back();
       }
     } catch (error) {

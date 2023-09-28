@@ -188,7 +188,7 @@ class EditStockReturnState extends State<EditStockReturn> {
                               ),
                             ),
                             onChanged: (value) {
-                              controller.itemName = value?.itemName;
+                              controller.itemName = value?.itemName??"";
                               print('${value!.itemName}');
                               print('${value!.stockUom}');
 

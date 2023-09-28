@@ -321,9 +321,9 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                           onChanged: (value) async {
                                             itemName = value;
                                             controller.itemCode =
-                                                itemName?.itemCode;
+                                                itemName?.itemCode??"";
                                             controller.itemName =
-                                                itemName?.itemName;
+                                                itemName?.itemName??"";
                                             PriceItem data = await Get.find<
                                                     HelperContrller>()
                                                 .priceList(
@@ -422,10 +422,10 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                             onChanged: (value) async {
                                               itemCode = value;
                                               controller.itemName =
-                                                  itemCode?.itemName;
+                                                  itemCode?.itemName??"";
                                               print('${value?.itemName}');
                                               controller.itemCode =
-                                                  itemCode?.itemCode;
+                                                  itemCode?.itemCode??"";
                                               PriceItem data = await Get.find<
                                                       HelperContrller>()
                                                   .priceList(

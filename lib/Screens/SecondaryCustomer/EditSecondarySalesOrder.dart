@@ -374,8 +374,8 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                 onChanged: (value) async {
                                   if (value != null) {
                                     itemName = value;
-                                    controller.itemCode = itemName?.itemCode;
-                                    controller.itemName = itemName?.itemName;
+                                    controller.itemCode = itemName?.itemCode??"";
+                                    controller.itemName = itemName?.itemName??"";
                                     print('${value!.itemName}');
                                     print('${value.itemCode}');
                                     controller.getTaxAndItems(
@@ -470,9 +470,9 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                 onChanged: (value) async {
                                   if (value != null) {
                                     itemCode = value;
-                                    controller.itemName = itemCode?.itemName;
+                                    controller.itemName = itemCode?.itemName??"";
                                     print('${value!.itemName}');
-                                    controller.itemCode = itemCode?.itemCode;
+                                    controller.itemCode = itemCode?.itemCode??"";
                                     controller.getTaxAndItems(
                                         taxItemCode: controller.itemCode!);
                                     PriceItem data =
