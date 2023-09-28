@@ -11,7 +11,6 @@ import '../../Model/TaxTemplateModel.dart';
 import '../../Model/ViewSalesOrderModel.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
-import '../../Utils/Utils.dart';
 import '../Notifications/NotificationsListing.dart';
 import '../Widgets/CustomTextField.dart';
 

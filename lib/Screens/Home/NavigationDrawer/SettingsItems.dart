@@ -32,7 +32,7 @@ class SettingsItem extends StatelessWidget {
                   child: const Text(
                     "No",
                     style: TextStyle(
-                      fontSize: 18,
+                      fontSize: 16,
                       color: colorPrimary,
                       fontFamily: "Poppins-bold",
                     ),
@@ -45,7 +45,7 @@ class SettingsItem extends StatelessWidget {
                   child: const Text(
                     "Yes",
                     style: TextStyle(
-                      fontSize: 18,
+                      fontSize: 16,
                       color: colorPrimary,
                       fontFamily: "Poppins-bold",
                     ),
