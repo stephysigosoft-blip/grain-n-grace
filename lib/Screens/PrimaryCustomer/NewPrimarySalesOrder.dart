@@ -86,6 +86,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
               });
               state.controller?.dateController.text =
                   DateFormat('dd MMM yyyy').format(DateTime.now());
+              state.controller?.getTaxAndItems();
               state.controller?.update();
             },
             builder: (controller) {
@@ -349,7 +350,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                             .quantityController
                                                             .text))
                                                     .toStringAsFixed(2);
-                                            controller.getTaxAndItems(
+                                            controller.getTaxAndItems(taxItemCode :
                                                 controller.itemCode!);
                                             setState(() {});
                                           },
@@ -425,7 +426,6 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                               print('${value?.itemName}');
                                               controller.itemCode =
                                                   itemCode?.itemCode;
-                                              
                                               PriceItem data = await Get.find<
                                                       HelperContrller>()
                                                   .priceList(
@@ -452,7 +452,8 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                       double.parse(controller
                                                           .quantityController
                                                           .text))
-                                                  .toStringAsFixed(2);controller.getTaxAndItems(
+                                                  .toStringAsFixed(2);
+                                              controller.getTaxAndItems(taxItemCode :
                                                   controller.itemCode!);
                                               setState(() {});
                                             },

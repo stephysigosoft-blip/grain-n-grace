@@ -68,7 +68,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                 : controller.quantityController.text))
         .toStringAsFixed(3);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await controller.getTaxAndItems(widget.salesData.itemCode);
+      await controller.getTaxAndItems(taxItemCode: widget.salesData.itemCode);
       controller.taxTemlate = controller
           .getTaxTemplateFromItemName(widget.salesData.itemTaxTemplate);
     });
@@ -378,8 +378,8 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                     controller.itemName = itemName?.itemName;
                                     print('${value!.itemName}');
                                     print('${value.itemCode}');
-                                     controller
-                                        .getTaxAndItems(controller.itemCode!);
+                                    controller.getTaxAndItems(
+                                        taxItemCode: controller.itemCode!);
                                     PriceItem data =
                                         await Get.find<HelperContrller>()
                                             .priceList(
@@ -473,8 +473,8 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                     controller.itemName = itemCode?.itemName;
                                     print('${value!.itemName}');
                                     controller.itemCode = itemCode?.itemCode;
-                                     controller
-                                        .getTaxAndItems(controller.itemCode!);
+                                    controller.getTaxAndItems(
+                                        taxItemCode: controller.itemCode!);
                                     PriceItem data =
                                         await Get.find<HelperContrller>()
                                             .priceList(
@@ -703,7 +703,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                         style: TextStyle(
                                             fontSize: 14,
                                             color: colorPrimary,
-                                                 fontFamily: 'Poppins-Bold',
+                                            fontFamily: 'Poppins-Bold',
                                             fontWeight: FontWeight.normal)),
                                     style: ButtonStyle(
                                         backgroundColor:
@@ -747,7 +747,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                         style: TextStyle(
                                             color: Colors.white,
                                             fontSize: 14,
-                                               fontFamily: 'Poppins-Bold',
+                                            fontFamily: 'Poppins-Bold',
                                             fontWeight: FontWeight.normal))))
                           ],
                         ),

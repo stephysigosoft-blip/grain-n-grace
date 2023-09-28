@@ -66,7 +66,7 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
         .toStringAsFixed(2);
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await controller.getTaxAndItems(widget.salesData.itemCode);
+      await controller.getTaxAndItems(taxItemCode: widget.salesData.itemCode);
       controller.taxTemlate = controller
           .getTaxTemplateFromItemName(widget.salesData.itemTaxTemplate);
       // controller.addItems();
@@ -355,7 +355,8 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                           print('${value!.itemName}');
                                           print('${value.itemCode}');
                                           controller.getTaxAndItems(
-                                              controller.itemCode!);
+                                              taxItemCode:
+                                                  controller.itemCode!);
                                           PriceItem data =
                                               await Get.find<HelperContrller>()
                                                   .priceList(
@@ -452,7 +453,8 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                             controller.itemCode =
                                                 itemCode?.itemCode;
                                             controller.getTaxAndItems(
-                                                controller.itemCode!);
+                                                taxItemCode:
+                                                    controller.itemCode!);
                                             PriceItem data = await Get.find<
                                                     HelperContrller>()
                                                 .priceList(

@@ -152,16 +152,24 @@ class SalesOrderController extends GetxController {
     update();
   }
 
-  getTaxAndItems(String itemCode) async {
+  getTaxAndItems({String taxItemCode = '', String limit = "50"}) async {
     try {
       var token = await getSavedObject("token");
       print(token);
       var url = ApiConfigs.BASE_URL + ApiEndPoints.taxTemplate;
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
-      var response = await dio.get(url, queryParameters: {
-        'filters': '{"limit":"50","start":"0","item": "$itemCode"}',
-      });
+      var body;
+      print(taxItemCode.isEmpty);
+      if (taxItemCode.isEmpty) {
+        body = {'filters': '{"limit":"550","start":"0"}'};
+      } else {
+        body = {
+          'filters': '{"limit":"550","start":"0","item": "$taxItemCode"}'
+        };
+      }
+      print(body);
+      var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
         taxTemplateList.clear();
         taxTemlate = null;
@@ -169,7 +177,7 @@ class SalesOrderController extends GetxController {
         print(jsonEncode(response.data));
         TaxTemplateModel result = TaxTemplateModel.fromJson(response.data);
         result.message.map((e) => taxTemplateList.add(e)).toList();
-        if (taxTemplateList.isNotEmpty) {
+        if (taxTemplateList.isNotEmpty && taxItemCode.isNotEmpty) {
           taxTemlate = taxTemplateList.first;
           double totalTax = 0.0;
           taxTemlate!.items.forEach((element) {
@@ -186,7 +194,7 @@ class SalesOrderController extends GetxController {
         showToast(error.response?.data['exception'] ?? "Error occured");
       }
       showErrorMessage(error);
-      rethrow;
+      // rethrow;
     }
   }
 

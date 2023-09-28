@@ -94,6 +94,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                   (value) => state.controller?.itemCodeType.addAll(value));
               state.controller?.dateController.text =
                   DateFormat('dd MMM yyyy').format(DateTime.now());
+              state.controller?.getTaxAndItems();
               state.controller?.update();
             },
             builder: (controller) {
@@ -345,8 +346,8 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                                       .distributorName,
                                                   itemCode: value.itemCode);
                                       print('rate ${data.rate}');
-                                      controller
-                                          .getTaxAndItems(controller.itemCode!);
+                                      controller.getTaxAndItems(
+                                          taxItemCode: controller.itemCode!);
                                       controller.rateController.text =
                                           double.parse(data.rate)
                                               .toStringAsFixed(2);
@@ -442,8 +443,8 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                                       .distributorName,
                                                   itemCode: value.itemCode);
                                       print('rate ${data.rate}');
-                                      controller
-                                          .getTaxAndItems(controller.itemCode!);
+                                      controller.getTaxAndItems(
+                                          taxItemCode: controller.itemCode!);
                                       controller.rateController.text =
                                           double.parse(data.rate)
                                               .toStringAsFixed(2);

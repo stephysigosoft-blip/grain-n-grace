@@ -65,14 +65,14 @@ class SecondarySalesOrder {
 
   factory SecondarySalesOrder.fromJson(Map<String, dynamic> json) =>
       SecondarySalesOrder(
-        name: json["name"],
-        customer: json["customer"],
-        customerName: json["customer_name"],
-        secondaryCustomer: json["secondary_customer"],
+        name: json["name"] ?? "No result",
+        customer: json["customer"] ?? "No result",
+        customerName: json["customer_name"] ?? "No result",
+        secondaryCustomer: json["secondary_customer"] ?? "No result",
         transactionDate: DateTime.parse(json["transaction_date"]),
-        status: json["status"],
-        itemCode: json["item_code"],
-        itemName: json["item_name"],
+        status: json["status"] ?? "No result",
+        itemCode: json["item_code"] ?? "No result",
+        itemName: json["item_name"] ?? "No result",
         qty: json["qty"].toString(),
         rate: json["rate"].toString(),
         itemTaxTemplate: json["item_tax_template"] ?? "No result",
