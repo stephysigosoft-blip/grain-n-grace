@@ -12,6 +12,7 @@ import 'package:grain_n_grace/Resource/colors.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
+import '../../Controllers/HelperController.dart';
 import '../../Resource/Strings.dart';
 
 class CollectionOfPaymentCash extends StatefulWidget {
@@ -142,6 +143,13 @@ class _CollectionOfPaymentCashState extends State<CollectionOfPaymentCash> {
                         // This is called when the user selects an item.
                         setState(() {
                           paymentController.customerNames = value3!;
+                          for (Customer customer in paymentController
+                              .customerIDName) {
+                            if (paymentController.customerNames == customer
+                                .customerName) {
+                              paymentController.id = customer.customerId;
+                            }
+                          }
                         });
                       },
                       isExpanded: true,
