@@ -486,6 +486,8 @@ class _LeaveState extends State<Leave> {
                                               onPressed: () async {
                                                 if (formKey.currentState!
                                                     .validate()) {
+                                                  controller.leavelist.clear();
+
                                                   await controller.viewleaves();
                                                 }
                                               },
@@ -718,7 +720,7 @@ class _LeaveState extends State<Leave> {
                                                                 Expanded(
                                                                   flex: 1,
                                                                   child: Text(
-                                                                      DateFormat('yyyy dd MM').format(controller
+                                                                      DateFormat('dd/MM/yyyy').format(controller
                                                                           .leavelist[
                                                                               i]
                                                                           .fromDate),
@@ -788,7 +790,7 @@ class _LeaveState extends State<Leave> {
                                                                 Expanded(
                                                                   flex: 1,
                                                                   child: Text(
-                                                                      DateFormat('yyyy dd MM').format(controller
+                                                                      DateFormat('dd/MM/yyyy').format(controller
                                                                           .leavelist[
                                                                               i]
                                                                           .toDate),

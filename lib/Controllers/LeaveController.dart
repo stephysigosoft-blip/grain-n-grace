@@ -267,6 +267,7 @@ class LeaveController extends GetxController {
           newList.add(e);
         }
         leavelist.addAll(newList);
+        print(leavelist);
         update();
       }
       print('array length:${leavelist.length}');

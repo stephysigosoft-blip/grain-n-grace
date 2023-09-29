@@ -285,7 +285,7 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                       ),
                                       validator: (value) {
                                         if (value!.isEmpty) {
-                                          return "Please enter your Leave Balance";
+                                          return "Please enter your leave balance";
                                         }
 
                                         return null;
@@ -371,7 +371,7 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                       ),
                                       validator: (value) {
                                         if (value!.isEmpty) {
-                                          return "Please Select From Date";
+                                          return "Please select from date";
                                         }
                                         return null;
                                       },
@@ -455,7 +455,7 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                       ),
                                       validator: (value) {
                                         if (value!.isEmpty) {
-                                          return "Please Select To Date";
+                                          return "Please select to date";
                                         }
                                         return null;
                                       },
