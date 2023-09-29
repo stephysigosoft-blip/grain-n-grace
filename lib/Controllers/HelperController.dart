@@ -187,7 +187,7 @@ class HelperContrller extends GetxController {
         "fields": '["end_customer"]',
         "limit_page_length": "500"
       });
-      print(response.data);
+
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
         customerList.clear();
@@ -276,7 +276,6 @@ class HelperContrller extends GetxController {
       });
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
-        print(response.data);
         items.clear();
         jsonData
             .map((e) => items.add(ItemData(
@@ -379,7 +378,7 @@ class HelperContrller extends GetxController {
       var body = {"filters": '{"customer": "${customerId}"}'};
       var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
-        print(response.data);
+        // print(response.data);
         PriceListModel result = PriceListModel.fromJson(response.data);
         result.message.forEach((element) {
           if (element.itemCode == itemCode) {
@@ -400,7 +399,6 @@ class HelperContrller extends GetxController {
     List<String> chefList = [];
     try {
       var token = await getSavedObject("token");
-      print(token);
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getchefName;
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
@@ -410,7 +408,6 @@ class HelperContrller extends GetxController {
       });
       if (response.statusCode == 200) {
         List<dynamic> jsonData = response.data['data'];
-        print(response.data);
         chefList.clear();
         jsonData.map((e) => chefList.add(e['chef_name'])).toList();
       }

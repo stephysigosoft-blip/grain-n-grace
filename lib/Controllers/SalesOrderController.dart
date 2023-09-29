@@ -162,28 +162,27 @@ class SalesOrderController extends GetxController {
       var body;
       print(taxItemCode.isEmpty);
       if (taxItemCode.isEmpty) {
-        body = {'filters': '{"limit":"550","start":"0"}'};
+        body = {'filters': '{"limit":"50","start":"0"}'};
       } else {
-        body = {
-          'filters': '{"limit":"550","start":"0","item": "$taxItemCode"}'
-        };
+        body = {'filters': '{"limit":"50","start":"0","item": "$taxItemCode"}'};
       }
+      print(url);
       print(body);
       var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
+        print(jsonEncode(response.data));
         taxTemplateList.clear();
         taxTemlate = null;
         tax = '';
-        print(jsonEncode(response.data));
         TaxTemplateModel result = TaxTemplateModel.fromJson(response.data);
         result.message.map((e) => taxTemplateList.add(e)).toList();
         if (taxTemplateList.isNotEmpty && taxItemCode.isNotEmpty) {
           taxTemlate = taxTemplateList.first;
-          double totalTax = 0.0;
+          double total = 0.0;
           taxTemlate!.items.forEach((element) {
-            totalTax = totalTax + element.taxRate;
+            total = total + element.taxRate;
           });
-          tax = totalTax.toString();
+          tax = total.toStringAsFixed(2);
         }
         update();
         // getTaxTemplateFromItemName
@@ -203,12 +202,11 @@ class SalesOrderController extends GetxController {
     //final amount = amount + (amount * taxrate)
     for (var element in taxTemplateList) {
       if (element.itemTaxTemplate == itemTaxTemplate) {
-        double totalTax = 0.0;
+        double gettotalTax = 0.0;
         element.items.forEach((element) {
-          totalTax = totalTax + element.taxRate;
+          gettotalTax = gettotalTax + element.taxRate;
         });
-
-        tax = totalTax.toString();
+        tax = gettotalTax.toString();
         return element;
       }
     }
@@ -232,7 +230,6 @@ class SalesOrderController extends GetxController {
   }
 
   double getTotalTax(Map<String, dynamic> item) {
-    print(item['amount']);
     return double.parse(item['amount']) +
         (double.parse(item['amount']) / 100) *
             double.parse(item['total_taxes_and_charges']);
@@ -651,6 +648,7 @@ class SalesOrderController extends GetxController {
   viewSecondarySalesOrder() async {
     try {
       isLoading(true);
+      secondarySalesOrderList.clear();
       List<SecondarySalesOrder> data = await viewSecondarySalesOrderAPICall();
       if (data.isNotEmpty) {
         List<SecondarySalesOrder> newList = [];

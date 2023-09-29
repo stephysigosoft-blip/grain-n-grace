@@ -347,7 +347,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                                   itemCode: value.itemCode);
                                       print('rate ${data.rate}');
                                       controller.getTaxAndItems(
-                                          taxItemCode: controller.itemCode!);
+                                          taxItemCode: controller.itemCode);
                                       controller.rateController.text =
                                           double.parse(data.rate)
                                               .toStringAsFixed(2);
@@ -581,7 +581,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                       if (value != null) {
                                         controller.taxTemlate = value;
                                         double totalTax = 0;
-                                        value!.items.forEach((element) {
+                                        value.items.forEach((element) {
                                           totalTax = totalTax + element.taxRate;
                                         });
                                         controller.tax = totalTax.toString();
@@ -590,11 +590,6 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                         print('total tax amount:$totalTax');
                                         print(
                                             'total basic amount:$amountTotal');
-                                        controller.finalAmountController.text =
-                                            (amountTotal +
-                                                    ((amountTotal / 100) *
-                                                        totalTax))
-                                                .toStringAsFixed(2);
                                         tax = value;
                                         setState(() {});
                                       }
