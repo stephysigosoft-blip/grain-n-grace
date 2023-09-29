@@ -303,10 +303,8 @@ class SecondarySalesOrderItem extends StatelessWidget {
                               borderRadius: BorderRadius.circular(30.0),
                               // side: BorderSide(color: colorPrimary),
                             ))),
-                        onPressed: () => {
-                              Get.to(() =>
-                                  EditSecondarySalesOrder(salesData: data))
-                            }),
+                        onPressed: () =>
+                            {Get.to(EditSecondarySalesOrder(salesData: data))}),
                   ),
                 ]),
               ],

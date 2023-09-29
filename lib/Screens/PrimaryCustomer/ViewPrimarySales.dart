@@ -198,8 +198,7 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                           showSearchBox: false,
                         ),
                         items: const [
-                          "Pending",
-                          "Confirmed",
+                          "To Deliver",
                           "Completed",
                           'To Deliver and Bill'
                         ],

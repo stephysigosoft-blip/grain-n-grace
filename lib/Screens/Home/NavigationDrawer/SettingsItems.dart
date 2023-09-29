@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/LoginController.dart';
+import 'package:grain_n_grace/Resource/colors.dart';
 
 import '../../../Resource/Strings.dart';
 
@@ -12,20 +13,43 @@ class SettingsItem extends StatelessWidget {
         context: context,
         builder: (ctx) {
           return AlertDialog(
-            title: const Text("Logout"),
-            content: const Text("Are you sure you want to logout?"),
+            title: const Text(
+              "Logout",
+              style: TextStyle(
+                  fontFamily: "Poppins-bold", fontSize: 18, letterSpacing: .5),
+            ),
+            content: const Text("Are you sure you want to logout?",
+                style: TextStyle(
+                  fontFamily: "Poppins-Regular",
+                  letterSpacing: .4,
+                  fontSize: 15,
+                )),
             actions: [
               TextButton(
                   onPressed: () {
                     Get.back();
                   },
-                  child: const Text("No")),
+                  child: const Text(
+                    "No",
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: colorPrimary,
+                      fontFamily: "Poppins-bold",
+                    ),
+                  )),
               TextButton(
                   onPressed: () {
                     Get.put(LoginController());
                     Get.find<LoginController>().logoutUser();
                   },
-                  child: const Text("Yes"))
+                  child: const Text(
+                    "Yes",
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: colorPrimary,
+                      fontFamily: "Poppins-bold",
+                    ),
+                  ))
             ],
           );
         });

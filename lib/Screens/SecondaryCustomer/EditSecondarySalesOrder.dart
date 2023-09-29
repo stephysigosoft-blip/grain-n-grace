@@ -68,7 +68,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                 : controller.quantityController.text))
         .toStringAsFixed(3);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await controller.getTaxAndItems(widget.salesData.itemCode);
+      await controller.getTaxAndItems(taxItemCode: widget.salesData.itemCode);
       controller.taxTemlate = controller
           .getTaxTemplateFromItemName(widget.salesData.itemTaxTemplate);
     });
@@ -374,12 +374,12 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                 onChanged: (value) async {
                                   if (value != null) {
                                     itemName = value;
-                                    controller.itemCode = itemName?.itemCode;
-                                    controller.itemName = itemName?.itemName;
+                                    controller.itemCode = itemName?.itemCode??"";
+                                    controller.itemName = itemName?.itemName??"";
                                     print('${value!.itemName}');
                                     print('${value.itemCode}');
-                                    await controller
-                                        .getTaxAndItems(controller.itemCode!);
+                                    controller.getTaxAndItems(
+                                        taxItemCode: controller.itemCode!);
                                     PriceItem data =
                                         await Get.find<HelperContrller>()
                                             .priceList(
@@ -470,11 +470,11 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                 onChanged: (value) async {
                                   if (value != null) {
                                     itemCode = value;
-                                    controller.itemName = itemCode?.itemName;
+                                    controller.itemName = itemCode?.itemName??"";
                                     print('${value!.itemName}');
-                                    controller.itemCode = itemCode?.itemCode;
-                                    await controller
-                                        .getTaxAndItems(controller.itemCode!);
+                                    controller.itemCode = itemCode?.itemCode??"";
+                                    controller.getTaxAndItems(
+                                        taxItemCode: controller.itemCode!);
                                     PriceItem data =
                                         await Get.find<HelperContrller>()
                                             .priceList(
@@ -703,7 +703,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                         style: TextStyle(
                                             fontSize: 14,
                                             color: colorPrimary,
-                                                 fontFamily: 'Poppins-Bold',
+                                            fontFamily: 'Poppins-Bold',
                                             fontWeight: FontWeight.normal)),
                                     style: ButtonStyle(
                                         backgroundColor:
@@ -747,7 +747,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                         style: TextStyle(
                                             color: Colors.white,
                                             fontSize: 14,
-                                               fontFamily: 'Poppins-Bold',
+                                            fontFamily: 'Poppins-Bold',
                                             fontWeight: FontWeight.normal))))
                           ],
                         ),

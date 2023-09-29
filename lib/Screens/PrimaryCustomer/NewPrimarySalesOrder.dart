@@ -86,6 +86,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
               });
               state.controller?.dateController.text =
                   DateFormat('dd MMM yyyy').format(DateTime.now());
+              state.controller?.getTaxAndItems();
               state.controller?.update();
             },
             builder: (controller) {
@@ -320,11 +321,9 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                           onChanged: (value) async {
                                             itemName = value;
                                             controller.itemCode =
-                                                itemName?.itemCode;
+                                                itemName?.itemCode??"";
                                             controller.itemName =
-                                                itemName?.itemName;
-                                            await controller.getTaxAndItems(
-                                                controller.itemCode!);
+                                                itemName?.itemName??"";
                                             PriceItem data = await Get.find<
                                                     HelperContrller>()
                                                 .priceList(
@@ -351,6 +350,8 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                             .quantityController
                                                             .text))
                                                     .toStringAsFixed(2);
+                                            controller.getTaxAndItems(taxItemCode :
+                                                controller.itemCode!);
                                             setState(() {});
                                           },
                                           selectedItem: itemCode,
@@ -421,12 +422,10 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                             onChanged: (value) async {
                                               itemCode = value;
                                               controller.itemName =
-                                                  itemCode?.itemName;
+                                                  itemCode?.itemName??"";
                                               print('${value?.itemName}');
                                               controller.itemCode =
-                                                  itemCode?.itemCode;
-                                              await controller.getTaxAndItems(
-                                                  controller.itemCode!);
+                                                  itemCode?.itemCode??"";
                                               PriceItem data = await Get.find<
                                                       HelperContrller>()
                                                   .priceList(
@@ -454,6 +453,8 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                           .quantityController
                                                           .text))
                                                   .toStringAsFixed(2);
+                                              controller.getTaxAndItems(taxItemCode :
+                                                  controller.itemCode!);
                                               setState(() {});
                                             },
                                             selectedItem: itemName),

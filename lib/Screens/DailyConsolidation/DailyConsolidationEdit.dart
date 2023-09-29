@@ -375,7 +375,8 @@ class _DailyConsolidationEditState extends State<DailyConsolidationEdit> {
                                   onPressed: () {
                                     // if (formKey.currentState!.validate()) {
                                     //   if (controller.orderitems.isNotEmpty) {
-                                    controller.editDailyConsolidation();
+                                    controller.editDailyConsolidation(
+                                        naming: widget.data.name);
                                     // } else {
                                     //   showToast("Please add items");
                                     // }

@@ -370,9 +370,9 @@ class _NewStockReturnState extends State<NewStockReturn> {
                             ),
                           ),
                           onChanged: (value) {
-                            controller.itemCode = value?.itemCode;
+                            controller.itemCode = value?.itemCode??"";
                             itemName = value;
-                            controller.itemName = value?.itemName;
+                            controller.itemName = value?.itemName??"";
                             controller.skuController.text =
                                 value?.stockUom ?? "";
                             print('${value!.stockUom}');
@@ -434,7 +434,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
                               ),
                             ),
                             onChanged: (value) {
-                              controller.itemName = value?.itemName;
+                              controller.itemName = value?.itemName ?? "";
                               print('${value!.itemName}');
                               print('${value.stockUom}');
                               itemCode = value;

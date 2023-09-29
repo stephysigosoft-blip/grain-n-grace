@@ -51,8 +51,8 @@ class SalesOrderController extends GetxController {
   List<Customer> customerIdAndName = [];
   List<Customer> secondaryCustomerIdAndName = [];
 
-  String? itemCode = '';
-  String? itemName = '';
+  String itemCode = '';
+  String itemName = '';
   String secondaryCustomer = "";
   String customer = "";
   List<SecondarySalesOrder> secondarySalesOrderList = <SecondarySalesOrder>[];
@@ -118,8 +118,8 @@ class SalesOrderController extends GetxController {
       'total_taxes_and_charges': tax
     };
     orderitems.add(data);
-    itemCode = null;
-    itemName = null;
+    itemCode = '';
+    itemName = '';
     taxTemlate = null;
     tax = '';
     itemNameController.clear();
@@ -140,8 +140,8 @@ class SalesOrderController extends GetxController {
       'total_taxes_and_charges': tax
     };
     orderitems.add(data);
-    itemCode = null;
-    itemName = null;
+    itemCode = '';
+    itemName = '';
     taxTemlate = null;
     tax = '';
     itemNameController.clear();
@@ -152,16 +152,24 @@ class SalesOrderController extends GetxController {
     update();
   }
 
-  getTaxAndItems(String itemCode) async {
+  getTaxAndItems({String taxItemCode = '', String limit = "50"}) async {
     try {
       var token = await getSavedObject("token");
       print(token);
       var url = ApiConfigs.BASE_URL + ApiEndPoints.taxTemplate;
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
-      var response = await dio.get(url, queryParameters: {
-        'filters': '{"limit":"50","start":"0","item": "$itemCode"}',
-      });
+      var body;
+      print(taxItemCode.isEmpty);
+      if (taxItemCode.isEmpty) {
+        body = {'filters': '{"limit":"550","start":"0"}'};
+      } else {
+        body = {
+          'filters': '{"limit":"550","start":"0","item": "$taxItemCode"}'
+        };
+      }
+      print(body);
+      var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
         taxTemplateList.clear();
         taxTemlate = null;
@@ -169,7 +177,7 @@ class SalesOrderController extends GetxController {
         print(jsonEncode(response.data));
         TaxTemplateModel result = TaxTemplateModel.fromJson(response.data);
         result.message.map((e) => taxTemplateList.add(e)).toList();
-        if (taxTemplateList.isNotEmpty) {
+        if (taxTemplateList.isNotEmpty && taxItemCode.isNotEmpty) {
           taxTemlate = taxTemplateList.first;
           double totalTax = 0.0;
           taxTemlate!.items.forEach((element) {
@@ -183,9 +191,10 @@ class SalesOrderController extends GetxController {
     } catch (error) {
       if (error is DioException) {
         print(error.response?.data);
+        showToast(error.response?.data['exception'] ?? "Error occured");
       }
-      // showErrorMessage(error);
-      rethrow;
+      showErrorMessage(error);
+      // rethrow;
     }
   }
 
@@ -318,7 +327,7 @@ class SalesOrderController extends GetxController {
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response!.data['message']);
+          showToast(e.response!.data['exception'] ?? "Error occured");
         }
       }
       throw Exception(error);
@@ -343,7 +352,7 @@ class SalesOrderController extends GetxController {
         if (e.response?.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response?.data['message']);
+          showToast(e.response?.data['exception'] ?? "Error occured");
         }
       }
       throw Exception(error);
@@ -365,6 +374,7 @@ class SalesOrderController extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
+        print(jsonEncode(response.data));
         ViewSalesOrderModel result =
             ViewSalesOrderModel.fromJson(response.data);
         return result.message;
@@ -376,7 +386,7 @@ class SalesOrderController extends GetxController {
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response!.data['message']);
+          showToast(e.response!.data['exception'] ?? "Error occured");
         }
       }
       throw Exception(error);
@@ -405,7 +415,7 @@ class SalesOrderController extends GetxController {
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response!.data['message']);
+          showToast(e.response!.data['exception'] ?? "Error occured");
         }
       }
       throw Exception(error);
@@ -472,7 +482,7 @@ class SalesOrderController extends GetxController {
     return null;
   }
 
-  editPrimarySalesOrder() async {
+  editPrimarySalesOrder({String name = ''}) async {
     showDialog(
         context: Get.context!,
         builder: (context) {
@@ -488,7 +498,12 @@ class SalesOrderController extends GetxController {
         });
     try {
       var token = await getSavedObject("token") ?? "";
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.createSalesOrder;
+      var url;
+      if (name.isEmpty) {
+        url = ApiConfigs.BASE_URL + ApiEndPoints.createSalesOrder;
+      } else {
+        url = ApiConfigs.BASE_URL + '${ApiEndPoints.createSalesOrder}/$name';
+      }
       Dio dio = Dio();
       var body = jsonEncode({
         "delivery_date": "${selectedDate}",
@@ -531,7 +546,7 @@ class SalesOrderController extends GetxController {
     return null;
   }
 
-  editSecondarySalesOrder() async {
+  editSecondarySalesOrder({String name = ''}) async {
     showDialog(
         context: Get.context!,
         builder: (context) {
@@ -547,9 +562,15 @@ class SalesOrderController extends GetxController {
         });
     try {
       var token = await getSavedObject("token") ?? "";
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.createSalesOrder;
+      var url;
+      if (name.isEmpty) {
+        url = ApiConfigs.BASE_URL + ApiEndPoints.createSalesOrder;
+      } else {
+        url = ApiConfigs.BASE_URL + '${ApiEndPoints.createSalesOrder}/$name';
+      }
       Dio dio = Dio();
       var body = jsonEncode({
+        "naming_series": "SSO-",
         "delivery_date": "${selectedDate}",
         "customer": "${customer}",
         "secondary_customer": "${secondaryCustomer}",
@@ -569,7 +590,7 @@ class SalesOrderController extends GetxController {
         finalAmountController.clear();
         schemeController.clear();
         showToast("sales order edited");
-        // NewSalesOrder requests = NewSalesOrder.fromJson(response.data);
+        viewSecondarySalesOrder(); // NewSalesOrder requests = NewSalesOrder.fromJson(response.data);
         Get.back();
       }
     } catch (error) {
@@ -774,7 +795,7 @@ class SalesOrderController extends GetxController {
     return null;
   }
 
-  editDailyConsolidation() async {
+  editDailyConsolidation({String naming = ""}) async {
     showDialog(
         context: Get.context!,
         builder: (context) {
@@ -790,17 +811,18 @@ class SalesOrderController extends GetxController {
         });
     try {
       var token = await getSavedObject("token") ?? "";
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.editDailyConsolidation;
+      var url = ApiConfigs.BASE_URL +
+          '${ApiEndPoints.editDailyConsolidation}${naming.isEmpty ? "" : "/$naming"}';
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
-
-      var response = await dio.put(url,
-          data: jsonEncode({
-            "filters":
-                '{"customer":"${distributorName}","consolidation_child":[{"customer":"${distributorName}","end_customer":"${secondaryCustomer}","item_name":"${itemName}","quantity":"${quantityController.text.trim()}" }]}'
-          }));
+      var response = await dio.put(url, data: {
+        "filters":
+            '{"customer":"${distributorName}","consolidation_child":[{"customer":"${distributorName}","end_customer":"${secondaryCustomer}","item_name":"${itemName}","quantity":"${quantityController.text.trim()}"}]}'
+      });
       if (response.statusCode == 200) {
-        viewDailyConsolidation();
+        print(response.data);
+        dailyConsolidationList.clear();
+        await viewDailyConsolidation();
         Get.back();
       }
     } catch (error) {

@@ -7,6 +7,7 @@ class CustomTextField extends StatelessWidget {
   final double height;
   final TextEditingController? controller;
   final String label;
+  final String? hintText;
   final TextInputType? textInputType;
   final bool isRequired;
   final Color fillColor;
@@ -23,6 +24,7 @@ class CustomTextField extends StatelessWidget {
     this.height = 45.0,
     this.controller,
     required this.label,
+    this.hintText,
     this.textInputType = TextInputType.text,
     this.isRequired = false,
     this.validator,
@@ -50,7 +52,7 @@ class CustomTextField extends StatelessWidget {
         cursorColor: Colors.black,
         decoration: InputDecoration(
           contentPadding: const EdgeInsets.all(10),
-          label: readOnly
+          label: readOnly && controller!.text.isEmpty
               ? null
               : RichText(
                   text: TextSpan(
