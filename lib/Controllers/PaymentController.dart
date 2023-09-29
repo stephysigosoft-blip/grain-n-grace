@@ -22,6 +22,7 @@ import '../Model/EntryModel.dart'as entryModel;
 import '../Model/EntryModel.dart';
 import '../Model/FileModel.dart';
 import '../Resource/colors.dart';
+import '../Screens/Home/Home.dart';
 import 'HelperController.dart';
 import '../Model/FileModel.dart' as filemodel;
 
@@ -121,9 +122,9 @@ class PaymentController extends GetxController {
        var response = await dio.post(url, data: body);
        print(response.data);
        if (response.statusCode == 200) {
-         Get.back();
          showToast("Payment Added Successfully");
          Get.delete<PaymentController>();
+         Get.offAll(Home());
 
        }
      } catch (error) {
@@ -185,9 +186,9 @@ class PaymentController extends GetxController {
             data: body);
         print(response.data);
         if (response.statusCode == 200) {
-          Get.back();
           showToast("Payment Added Successfully");
           Get.delete<PaymentController>();
+          Get.offAll(Home());
         }
       } catch (error) {
         if (error is DioError) {

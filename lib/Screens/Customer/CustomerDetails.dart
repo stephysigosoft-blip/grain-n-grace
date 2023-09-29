@@ -17,6 +17,7 @@ import 'package:sizer/sizer.dart';
 import '../../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 
+import '../CollectionOfPayment/CollectionOfPayment.dart';
 import '../Notifications/NotificationsListing.dart';
 import '../PrimaryCustomer/ExpansionTileCustom.dart';
 import '../Widgets/GradientButton.dart';
@@ -298,8 +299,7 @@ class _CustomerDetailsState extends State<CustomerDetails> {
                            height: 50,
                            width: double.infinity,
                            onPressed: () {
-                             /* Navigator.push(
-                          context, MaterialPageRoute(builder: (context) => Home()));*/
+                             Get.to(CollectionOfPayment());
                            },
                            borderRadius: BorderRadius.circular(80),
                            child: Text(Strings.colllectionOfPayment.toUpperCase(),
