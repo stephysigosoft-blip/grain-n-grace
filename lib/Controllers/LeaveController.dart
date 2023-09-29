@@ -20,8 +20,8 @@ class LeaveController extends GetxController {
   @override
   void onInit() {
     date = DateFormat('dd MMM yyyy').format(DateTime.now());
-    getLeavereason();
     LeaveApprover();
+    getLeavereason();
     calculateTotalDays();
     super.onInit();
   }
@@ -88,7 +88,6 @@ class LeaveController extends GetxController {
   getLeave() async {
     print("getlave");
     try {
-      isLoading(true);
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.leavereport;
       Dio dio = Dio();
@@ -105,8 +104,8 @@ class LeaveController extends GetxController {
       print(body);
       if (response.statusCode == 200) {
         LeaveReportmodel data = LeaveReportmodel.fromJson(response.data);
-        leavelist = data.message;
-        print(response.data);
+       return data.message;
+       
       }
     } catch (error) {
       if (error is DioError) {
@@ -116,16 +115,13 @@ class LeaveController extends GetxController {
         }
       }
       throw Exception(error);
-    } finally {
-      isLoading(false);
-    }
+    } 
     return null;
   }
 
   getLeaveApplication() async {
     print("getleaveapplication");
     try {
-      isLoading(true);
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.leaveapplication;
       Dio dio = Dio();
@@ -139,13 +135,11 @@ class LeaveController extends GetxController {
         url,
         queryParameters: body,
       );
-      print("kkk${response.data}");
-      print(leavetype);
+      print(response.data);
       if (response.statusCode == 200) {
         LeaveApplicationModel res =
             LeaveApplicationModel.fromJson(response.data);
-        leaveapplicationlist = res.data;
-        print(response.data);
+         return res.data;
       }
     } catch (error) {
       if (error is DioError) {
@@ -155,9 +149,7 @@ class LeaveController extends GetxController {
         }
       }
       throw Exception(error);
-    } finally {
-      isLoading(false);
-    }
+    } 
     return null;
   }
 
@@ -171,7 +163,7 @@ class LeaveController extends GetxController {
         "from_date": "${dateinput.text}",
         "to_date": "${dateinput1.text}",
         "half_day": '${dayleave.value ? 1 : "0"}',
-        "reason": "${leavereason.text}",
+        "description": "${leavereason.text}",
         "leave_balance": "${leavebalance.text}",
       });
       print(body);
@@ -231,15 +223,14 @@ class LeaveController extends GetxController {
 
   LeaveApprover() async {
     try {
-      isLoading(true);
+      isLoadings(true);
       var token = await getSavedObject("token");
       var empid = await getSavedObject("employeeCode");
       print(empid);
       var url = ApiConfigs.BASE_URL + ApiEndPoints.LeaveApprover;
       Dio dio = Dio();
       var body = {
-        "filters":
-            '{"user_id": "${empid}","limit":"15","start":"0"}'
+        "filters": '{"user_id": "${empid}","limit":"15","start":"0"}'
       };
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(
@@ -260,8 +251,71 @@ class LeaveController extends GetxController {
       }
       throw Exception(error);
     } finally {
+      isLoadings(false);
+    }
+    return null;
+  }
+
+
+   viewleaves() async {
+    try {
+      isLoading(true);
+      List<Message> data = await getLeave();
+      if (data.isNotEmpty) {
+        List<Message> newList = [];
+        for (var e in data) {
+          newList.add(e);
+        }
+        leavelist.addAll(newList);
+        print(leavelist);
+        update();
+      }
+      print('array length:${leavelist.length}');
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print('error on view salesorder:${e.response!.data}');
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response!.data['exception']);
+        }
+      }
+      throw Exception(error);
+    } finally {
+      isLoading(false);
+    }
+    return null;
+  }
+
+     viewleaveapplication() async {
+    try {
+      isLoading(true);
+      List<Datum> data = await getLeaveApplication();
+      if (data.isNotEmpty) {
+        List<Datum> newList = [];
+        for (var e in data) {
+          newList.add(e);
+        }
+        leaveapplicationlist.addAll(newList);
+        update();
+      }
+      print('array length:${leavelist.length}');
+    } catch (error) {
+      if (error is DioError) {
+        DioError e = error;
+        print('error on view salesorder:${e.response!.data}');
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response!.data['exception']);
+        }
+      }
+      throw Exception(error);
+    } finally {
       isLoading(false);
     }
     return null;
   }
 }
+

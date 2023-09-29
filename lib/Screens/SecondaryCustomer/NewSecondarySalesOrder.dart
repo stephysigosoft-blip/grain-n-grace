@@ -94,6 +94,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                   (value) => state.controller?.itemCodeType.addAll(value));
               state.controller?.dateController.text =
                   DateFormat('dd MMM yyyy').format(DateTime.now());
+              state.controller?.getTaxAndItems();
               state.controller?.update();
             },
             builder: (controller) {
@@ -177,7 +178,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                             ),
                             validator: (value) {
                               if (value == null) {
-                                return "Enter ${Strings.primaryCustomerName}";
+                                return "select a primary customer";
                               }
                               return null;
                             },
@@ -243,7 +244,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                             ),
                             validator: (value) {
                               if (value == null) {
-                                return "Enter the ${Strings.secondarycustomers}";
+                                return "select a secondary customer";
                               }
                               return null;
                             },
@@ -345,8 +346,8 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                                       .distributorName,
                                                   itemCode: value.itemCode);
                                       print('rate ${data.rate}');
-                                      await controller
-                                          .getTaxAndItems(controller.itemCode!);
+                                      controller.getTaxAndItems(
+                                          taxItemCode: controller.itemCode);
                                       controller.rateController.text =
                                           double.parse(data.rate)
                                               .toStringAsFixed(2);
@@ -442,8 +443,8 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                                       .distributorName,
                                                   itemCode: value.itemCode);
                                       print('rate ${data.rate}');
-                                      await controller
-                                          .getTaxAndItems(controller.itemCode!);
+                                      controller.getTaxAndItems(
+                                          taxItemCode: controller.itemCode!);
                                       controller.rateController.text =
                                           double.parse(data.rate)
                                               .toStringAsFixed(2);
@@ -512,15 +513,15 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                               CustomTextField(
                                 padding: EdgeInsets.symmetric(horizontal: 15),
                                 controller: controller.basicAmountController,
-                                label: Strings.basic_amount,
+                                label: Strings.basic_amount, readOnly: true,
                                 fillColor: Colors.grey[300]!,
                                 textInputType: TextInputType.number,
-                                validator: (value) {
-                                  if (value!.isEmpty) {
-                                    return "Enter the basic amount";
-                                  }
-                                  return null;
-                                },
+                                // validator: (value) {
+                                //   if (value!.isEmpty) {
+                                //     return "Enter the basic amount";
+                                //   }
+                                //   return null;
+                                // },
                               ),
                               SizedBox(height: 15),
                               Padding(
@@ -580,7 +581,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                       if (value != null) {
                                         controller.taxTemlate = value;
                                         double totalTax = 0;
-                                        value!.items.forEach((element) {
+                                        value.items.forEach((element) {
                                           totalTax = totalTax + element.taxRate;
                                         });
                                         controller.tax = totalTax.toString();
@@ -589,11 +590,6 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                         print('total tax amount:$totalTax');
                                         print(
                                             'total basic amount:$amountTotal');
-                                        controller.finalAmountController.text =
-                                            (amountTotal +
-                                                    ((amountTotal / 100) *
-                                                        totalTax))
-                                                .toStringAsFixed(2);
                                         tax = value;
                                         setState(() {});
                                       }
@@ -644,12 +640,12 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                           controller: controller.finalAmountController,
                           textInputType: TextInputType.number,
                           label: Strings.final_amount,
-                          validator: (value) {
-                            if (value!.isEmpty) {
-                              return "Enter the final amount";
-                            }
-                            return null;
-                          },
+                          // validator: (value) {
+                          //   if (value!.isEmpty) {
+                          //     return "Enter the final amount";
+                          //   }
+                          //   return null;
+                          // },
                         ),
                         SizedBox(height: 15),
                         CustomTextField(
@@ -706,10 +702,10 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                               ),
                               Expanded(
                                   child: GradientButton(
-                                      isButtonDisable:
-                                          controller.orderitems.isEmpty
-                                              ? true
-                                              : false,
+                                      // isButtonDisable:
+                                      //     controller.orderitems.isEmpty
+                                      //         ? true
+                                      //         : false,
                                       onPressed: () {
                                         if (formKey.currentState!.validate()) {
                                           if (controller
@@ -717,7 +713,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                             controller
                                                 .createSecondarySalesOrder();
                                           } else {
-                                            showToast("Please add items");
+                                            showToast("Please add a item");
                                           }
                                         }
                                       },

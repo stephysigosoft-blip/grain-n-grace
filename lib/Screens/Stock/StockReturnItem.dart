@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:grain_n_grace/Resource/colors.dart';
 import 'package:intl/intl.dart';
 
@@ -6,6 +7,7 @@ import '../../Model/ViewStockReturnModel.dart';
 import '../../Resource/Strings.dart';
 import '../Widgets/MySeperator.dart';
 import '../PrimaryCustomer/ExpansionTileCustom.dart';
+import 'EditStockReturn.dart';
 
 class StockReturnItem extends StatelessWidget {
   final StockReturn data;
@@ -14,6 +16,7 @@ class StockReturnItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ExpansionTileCustom(
+        editClick: () => Get.to(() => EditStockReturn(data: data)),
         headerBackgroundColor: Colors.white,
         iconColor: Colors.black,
         children: [
@@ -388,7 +391,8 @@ class StockReturnItem extends StatelessWidget {
                                 RoundedRectangleBorder>(RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(30.0),
                             ))),
-                        onPressed: () => {}),
+                        onPressed: () =>
+                            {Get.to(() => EditStockReturn(data: data))}),
                   ),
                 ]),
               ],

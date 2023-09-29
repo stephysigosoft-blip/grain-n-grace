@@ -48,7 +48,7 @@ class _PdfPreviewPageState extends State<PdfPreviewPage> {
                     pw.Text(widget.title, textScaleFactor: 2),
                   ])),
           pw.Padding(padding: const pw.EdgeInsets.all(10)),
-          pw.Table.fromTextArray(
+          pw.TableHelper.fromTextArray(
             cellAlignment: pw.Alignment.center,
             context: context,
             data: widget.dataList,
@@ -91,7 +91,7 @@ class _PdfPreviewPageState extends State<PdfPreviewPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        centerTitle: true,
+        centerTitle: false,
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);

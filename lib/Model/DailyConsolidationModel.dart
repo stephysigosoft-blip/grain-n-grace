@@ -29,9 +29,11 @@ class DailyConsolidationData {
   String customerName;
   String endCustomer;
   String itemName;
+  String name;
   String quantity;
 
   DailyConsolidationData({
+    this.name = '',
     required this.customer,
     required this.customerName,
     required this.endCustomer,
@@ -41,6 +43,7 @@ class DailyConsolidationData {
 
   factory DailyConsolidationData.fromJson(Map<String, dynamic> json) =>
       DailyConsolidationData(
+        name: json['name'] ?? "No result",
         customer: json["customer"] ?? "No result",
         customerName: json["customer_name"] ?? "No result",
         endCustomer: json["end_customer"] ?? "No result",
@@ -50,6 +53,7 @@ class DailyConsolidationData {
 
   Map<String, dynamic> toJson() => {
         "customer": customer,
+        'name': name,
         "customer_name": customerName,
         "end_customer": endCustomer,
         "item_name": itemName,

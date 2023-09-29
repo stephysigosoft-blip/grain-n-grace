@@ -125,14 +125,14 @@ class _ViewRRoutePlanState extends State<ViewRRoutePlan> {
                     ),
                   )
                 : SingleChildScrollView(
+                  controller: scrollController,
                     child: routeplanController.routeList == 0
                         ? NoDataWidget()
                         : Column(
                             children: [
                               ListView.builder(
                                   shrinkWrap: true,
-                                  physics: BouncingScrollPhysics(),
-                                  controller: scrollController,
+                                  physics: NeverScrollableScrollPhysics(),
                                   itemCount:
                                       routeplanController.routeList.length,
                                   itemBuilder: (context, i) {

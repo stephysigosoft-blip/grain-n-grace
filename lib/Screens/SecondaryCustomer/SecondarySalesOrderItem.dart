@@ -173,7 +173,7 @@ class SecondarySalesOrderItem extends StatelessWidget {
                       ),
                       Expanded(
                         flex: 1,
-                        child: Text("₹${data.tax}",
+                        child: Text("${data.itemTaxTemplate}",
                             textAlign: TextAlign.start,
                             style: TextStyle(
                                 color: Colors.black,
@@ -303,10 +303,8 @@ class SecondarySalesOrderItem extends StatelessWidget {
                               borderRadius: BorderRadius.circular(30.0),
                               // side: BorderSide(color: colorPrimary),
                             ))),
-                        onPressed: () => {
-                              Get.to(() =>
-                                  EditSecondarySalesOrder(salesData: data))
-                            }),
+                        onPressed: () =>
+                            {Get.to(EditSecondarySalesOrder(salesData: data))}),
                   ),
                 ]),
               ],

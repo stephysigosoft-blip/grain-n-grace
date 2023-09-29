@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 
 import '../Configs/ApiConfigs.dart';
@@ -142,7 +143,6 @@ class HelperContrller extends GetxController {
       if (response.statusCode == 200) {
         customerList.clear();
         jsonData.map((e) => customerList.add(e['name'])).toList();
-
       }
       return customerList;
     } on DioException catch (error) {
@@ -187,7 +187,7 @@ class HelperContrller extends GetxController {
         "fields": '["end_customer"]',
         "limit_page_length": "500"
       });
-      print(response.data);
+
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
         customerList.clear();
@@ -219,9 +219,6 @@ class HelperContrller extends GetxController {
         List<dynamic> jsonData = response.data['data'];
         customerList.clear();
         jsonData.map((e) {
-          if (e['name'] == 'GNGE0004') {
-            print(e['customer_name']);
-          }
           customerList.add(Customer(
               customerId: e['name'], customerName: e['customer_name']));
         }).toList();
@@ -251,10 +248,10 @@ class HelperContrller extends GetxController {
       if (response.statusCode == 200) {
         List<dynamic> jsonData = response.data['data'];
         customerList.clear();
-        jsonData
-            .map((e) => customerList.add(Customer(
-                customerId: e['name'], customerName: e['end_customer'])))
-            .toList();
+        jsonData.map((e) {
+          customerList.add(
+              Customer(customerId: e['name'], customerName: e['end_customer']));
+        }).toList();
       }
       return customerList;
     } on DioException catch (error) {
@@ -381,6 +378,7 @@ class HelperContrller extends GetxController {
       var body = {"filters": '{"customer": "${customerId}"}'};
       var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
+        // print(response.data);
         PriceListModel result = PriceListModel.fromJson(response.data);
         result.message.forEach((element) {
           if (element.itemCode == itemCode) {
@@ -401,7 +399,6 @@ class HelperContrller extends GetxController {
     List<String> chefList = [];
     try {
       var token = await getSavedObject("token");
-      print(token);
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getchefName;
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
@@ -411,7 +408,6 @@ class HelperContrller extends GetxController {
       });
       if (response.statusCode == 200) {
         List<dynamic> jsonData = response.data['data'];
-        print(response.data);
         chefList.clear();
         jsonData.map((e) => chefList.add(e['chef_name'])).toList();
       }

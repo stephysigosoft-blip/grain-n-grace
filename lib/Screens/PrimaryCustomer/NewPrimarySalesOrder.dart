@@ -86,6 +86,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
               });
               state.controller?.dateController.text =
                   DateFormat('dd MMM yyyy').format(DateTime.now());
+              state.controller?.getTaxAndItems();
               state.controller?.update();
             },
             builder: (controller) {
@@ -318,45 +319,50 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                             ),
                                           ),
                                           onChanged: (value) async {
-                                            itemName = value;
-                                            controller.itemCode =
-                                                itemName?.itemCode;
-                                            controller.itemName =
-                                                itemName?.itemName;
-                                            await controller.getTaxAndItems(
-                                                controller.itemCode!);
-                                            PriceItem data = await Get.find<
-                                                    HelperContrller>()
-                                                .priceList(
-                                                    customerId: controller
-                                                        .distributorName,
-                                                    itemCode: controller.itemCode!);
-                                            print('rate ${data.rate}');
-                                            controller.rateController.text =
-                                                double.parse(data.rate)
-                                                    .toStringAsFixed(2);
-                                            controller.quantityController.text =
-                                                controller.quantityController
-                                                        .text.isEmpty
-                                                    ? "1"
-                                                    : controller
-                                                        .quantityController
-                                                        .text;
+                                            if (value != null) {
+                                              itemName = value;
+                                              controller.itemCode =
+                                                  itemName?.itemCode ?? "";
+                                              controller.itemName =
+                                                  itemName?.itemName ?? "";
+                                              PriceItem data = await Get.find<
+                                                      HelperContrller>()
+                                                  .priceList(
+                                                      customerId: controller
+                                                          .distributorName,
+                                                      itemCode:
+                                                          controller.itemCode);
+                                              print('rate ${data.rate}');
+                                              controller.rateController.text =
+                                                  double.parse(data.rate)
+                                                      .toStringAsFixed(2);
+                                              controller.quantityController
+                                                  .text = controller
+                                                      .quantityController
+                                                      .text
+                                                      .isEmpty
+                                                  ? "1"
+                                                  : controller
+                                                      .quantityController.text;
 
-                                            controller.basicAmountController
-                                                    .text =
-                                                (double.parse(data.rate) *
-                                                        double.parse(controller
-                                                            .quantityController
-                                                            .text))
-                                                    .toStringAsFixed(2);
-                                            setState(() {});
+                                              controller.basicAmountController
+                                                  .text = (double.parse(
+                                                          data.rate) *
+                                                      double.parse(controller
+                                                          .quantityController
+                                                          .text))
+                                                  .toStringAsFixed(2);
+                                              controller.getTaxAndItems(
+                                                  taxItemCode:
+                                                      controller.itemCode);
+                                              setState(() {});
+                                            }
                                           },
                                           selectedItem: itemCode,
                                         ),
                                         SizedBox(height: 10),
                                         DropdownSearch<ItemData>(
-                                          key: itemNamedropDownKey,
+                                            key: itemNamedropDownKey,
                                             popupProps: const PopupProps.menu(
                                               showSelectedItems: false,
                                               searchDelay:
@@ -418,41 +424,46 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                               ),
                                             ),
                                             onChanged: (value) async {
-                                              itemCode = value;
-                                              controller.itemName =
-                                                  itemCode?.itemName;
-                                              print('${value?.itemName}');
-                                              controller.itemCode =
-                                                  itemCode?.itemCode;
-                                              await controller.getTaxAndItems(
-                                                  controller.itemCode!);
-                                              PriceItem data = await Get.find<
-                                                      HelperContrller>()
-                                                  .priceList(
-                                                      customerId: controller
-                                                          .distributorName,
-                                                      itemCode: controller.itemCode!);
-                                              print('rate ${data.rate}');
-                                              controller.rateController.text =
-                                                  double.parse(data.rate)
-                                                      .toStringAsFixed(2);
-                                              controller.quantityController
-                                                  .text = controller
-                                                      .quantityController
-                                                      .text
-                                                      .isEmpty
-                                                  ? "1"
-                                                  : controller
-                                                      .quantityController.text;
+                                              if (value != null) {
+                                                itemCode = value;
+                                                controller.itemName =
+                                                    itemCode?.itemName ?? "";
+                                                print('${value?.itemName}');
+                                                controller.itemCode =
+                                                    itemCode?.itemCode ?? "";
+                                                PriceItem data = await Get.find<
+                                                        HelperContrller>()
+                                                    .priceList(
+                                                        customerId: controller
+                                                            .distributorName,
+                                                        itemCode: controller
+                                                            .itemCode);
+                                                print('rate ${data.rate}');
+                                                controller.rateController.text =
+                                                    double.parse(data.rate)
+                                                        .toStringAsFixed(2);
+                                                controller.quantityController
+                                                    .text = controller
+                                                        .quantityController
+                                                        .text
+                                                        .isEmpty
+                                                    ? "1"
+                                                    : controller
+                                                        .quantityController
+                                                        .text;
 
-                                              controller.basicAmountController
-                                                  .text = (double.parse(
-                                                          data.rate) *
-                                                      double.parse(controller
-                                                          .quantityController
-                                                          .text))
-                                                  .toStringAsFixed(2);
-                                              setState(() {});
+                                                controller.basicAmountController
+                                                    .text = (double.parse(
+                                                            data.rate) *
+                                                        double.parse(controller
+                                                            .quantityController
+                                                            .text))
+                                                    .toStringAsFixed(2);
+                                                controller.getTaxAndItems(
+                                                    taxItemCode:
+                                                        controller.itemCode);
+                                                setState(() {});
+                                              }
                                             },
                                             selectedItem: itemName),
                                         SizedBox(height: 10),
@@ -577,29 +588,26 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                             ),
                                             onChanged:
                                                 (TaxTemplateData? value) async {
-                                              controller.taxTemlate = value;
-                                              double totalTax = 0;
-                                              value!.items.forEach((element) {
-                                                totalTax =
-                                                    totalTax + element.taxRate;
-                                              });
+                                              if (value != null) {
+                                                controller.taxTemlate = value;
+                                                double totalTax = 0;
+                                                value.items.forEach((element) {
+                                                  totalTax = totalTax +
+                                                      element.taxRate;
+                                                });
+                                                controller.tax =
+                                                    totalTax.toString();
+                                                double amountTotal = controller
+                                                    .getTotalFromItem();
 
-                                              controller.tax =
-                                                  totalTax.toString();
-                                              double amountTotal =
-                                                  controller.getTotalFromItem();
+                                                print(
+                                                    'total tax amount:$totalTax');
+                                                print(
+                                                    'total basic amount:$amountTotal');
 
-                                              print(
-                                                  'total tax amount:$totalTax');
-                                              print(
-                                                  'total basic amount:$amountTotal');
-                                              controller.finalAmountController
-                                                  .text = (amountTotal +
-                                                      ((amountTotal / 100) *
-                                                          totalTax))
-                                                  .toStringAsFixed(2);
-                                              tax = value;
-                                              setState(() {});
+                                                tax = value;
+                                                setState(() {});
+                                              }
                                             },
                                             selectedItem:
                                                 controller.taxTemlate),
@@ -616,8 +624,10 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                             if (itemForm.currentState!
                                                 .validate()) {
                                               controller.addItems();
-                                              itemNamedropDownKey.currentState?.clear();
-                                              itemCodedropDownKey.currentState?.clear();
+                                              itemNamedropDownKey.currentState
+                                                  ?.clear();
+                                              itemCodedropDownKey.currentState
+                                                  ?.clear();
                                               setState(() {
                                                 itemCode = null;
                                                 itemName = null;
@@ -651,22 +661,17 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                               fillColor: Colors.grey[300]!,
                               readOnly: true,
                               textInputType: TextInputType.number,
-                              validator: (value) {
-                                if (value!.isEmpty) {
-                                  return "Enter the final amount";
-                                }
-                                return null;
-                              },
+                              // validator: (value) {
+                              //   if (value!.isEmpty) {
+                              //     return '';
+                              //   }
+                              //   return null;
+                              // },
                             ),
                             SizedBox(height: 5),
                             CustomTextField(
                               controller: controller.schemeController,
                               label: Strings.scheme,
-                              // readOnly:
-                              //     controller.orderitems.isEmpty ? true : false,
-                              // fillColor: controller.orderitems.isEmpty
-                              //     ? Color.fromARGB(255, 200, 200, 200)
-                              //     : Colors.white,
                               textInputType: TextInputType.number,
                             ),
                             const SizedBox(
@@ -727,7 +732,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                   .orderitems.isNotEmpty) {
                                                 controller.createSaleOrderAPI();
                                               } else {
-                                                showToast("Please add items");
+                                                showToast("Please add a item");
                                               }
                                             }
                                           },

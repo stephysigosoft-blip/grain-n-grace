@@ -155,7 +155,7 @@ class ApiEndPoints {
   static String viewPaymentEntry = "method/payment_entry_list";
   static String primaryOrderList = "method/primary_order_list";
   static String secondaryOrderList = "method/secondary_order_list";
-  static String taxTemplate = "method/item_tax_list";
+  static String taxTemplate = "method/view_item_tax_template";
   static String getGstCategory = "method/list_gst_category";
   static String customerPaymentDetails = "method/customer_payment_time_log";
 }

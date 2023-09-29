@@ -73,17 +73,16 @@ class _LeaveApplicationState extends State<LeaveApplication> {
           ),
           backgroundColor: bgGray,
           body: GetBuilder<LeaveController>(
-              init: LeaveController(),
-              initState: (_) {},
-              builder: (controller) {
-                return Obx(
-                  () => controller.isLoading.value
-                      ? const Center(
-                          child: CircularProgressIndicator(
-                            color: colorPrimary,
-                          ),
-                        )
-                      : Form(
+  init: LeaveController(),
+  initState: (_) {},
+  builder: (controller) {
+    return Obx(
+      () => controller.isLoading.value||controller.isLoadings.value
+          ? Center(
+              child: CircularProgressIndicator(
+                color: colorPrimary,
+              ),
+            ):Form(
                           key: formKey,
                           child: Container(
                             width: MediaQuery.of(context).size.width,
@@ -286,7 +285,7 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                       ),
                                       validator: (value) {
                                         if (value!.isEmpty) {
-                                          return "Please enter your Leave Balance";
+                                          return "Please enter your leave balance";
                                         }
 
                                         return null;
@@ -372,7 +371,7 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                       ),
                                       validator: (value) {
                                         if (value!.isEmpty) {
-                                          return "Please Select From Date";
+                                          return "Please select from date";
                                         }
                                         return null;
                                       },
@@ -456,7 +455,7 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                       ),
                                       validator: (value) {
                                         if (value!.isEmpty) {
-                                          return "Please Select To Date";
+                                          return "Please select to date";
                                         }
                                         return null;
                                       },
@@ -590,6 +589,7 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                             ),
                                           ),
                                         ),
+                                        SizedBox(width: 10,),
                                         InkWell(
                                           onTap: () {
                                             if (formKey.currentState!

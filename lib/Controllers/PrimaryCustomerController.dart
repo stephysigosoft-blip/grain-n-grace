@@ -64,7 +64,7 @@ class PrimaryCustomerController extends GetxController {
     var img = await picker.pickImage(source: media);
     // image = img;
     print('image sise:${await File(img!.path).length()}');
-    XFile? file = await cropImage(img!).then((XFile? value) async {
+    XFile? file = await cropImage(img).then((XFile? value) async {
       if (value != null) {
         print('compress');
         return await compressFile(value);
@@ -107,7 +107,7 @@ class PrimaryCustomerController extends GetxController {
       ],
       uiSettings: [
         AndroidUiSettings(
-            toolbarTitle: 'Image croper',
+            toolbarTitle: 'Crop your image',
             toolbarColor: colorPrimary,
             cropFrameColor: colorPrimary,
             activeControlsWidgetColor: colorPrimary,
@@ -115,7 +115,7 @@ class PrimaryCustomerController extends GetxController {
             initAspectRatio: CropAspectRatioPreset.original,
             lockAspectRatio: false),
         IOSUiSettings(
-          title: 'Cropper',
+          title: 'Crop your image',
         ),
         WebUiSettings(
           context: Get.context!,

@@ -11,7 +11,6 @@ import '../../Model/TaxTemplateModel.dart';
 import '../../Model/ViewSalesOrderModel.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
-import '../../Utils/Utils.dart';
 import '../Notifications/NotificationsListing.dart';
 import '../Widgets/CustomTextField.dart';
 
@@ -66,8 +65,9 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
         .toStringAsFixed(2);
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await controller.getTaxAndItems(widget.salesData.itemCode);
-   controller.taxTemlate=   controller.getTaxTemplateFromItemName(widget.salesData.itemTaxTemplate);
+      await controller.getTaxAndItems(taxItemCode: widget.salesData.itemCode);
+      controller.taxTemlate = controller
+          .getTaxTemplateFromItemName(widget.salesData.itemTaxTemplate);
       // controller.addItems();
     });
     setState(() {});
@@ -348,13 +348,14 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                         onChanged: (value) async {
                                           itemName = value;
                                           controller.itemCode =
-                                              itemName?.itemCode;
+                                              itemName?.itemCode??"";
                                           controller.itemName =
-                                              itemName?.itemName;
+                                              itemName?.itemName??"";
                                           print('${value!.itemName}');
                                           print('${value.itemCode}');
-                                          await controller.getTaxAndItems(
-                                              controller.itemCode!);
+                                          controller.getTaxAndItems(
+                                              taxItemCode:
+                                                  controller.itemCode!);
                                           PriceItem data =
                                               await Get.find<HelperContrller>()
                                                   .priceList(
@@ -446,12 +447,13 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                           onChanged: (value) async {
                                             itemCode = value;
                                             controller.itemName =
-                                                itemCode?.itemName;
+                                                itemCode?.itemName??"";
                                             print('${value!.itemName}');
                                             controller.itemCode =
-                                                itemCode?.itemCode;
-                                            await controller.getTaxAndItems(
-                                                controller.itemCode!);
+                                                itemCode?.itemCode??"";
+                                            controller.getTaxAndItems(
+                                                taxItemCode:
+                                                    controller.itemCode!);
                                             PriceItem data = await Get.find<
                                                     HelperContrller>()
                                                 .priceList(
