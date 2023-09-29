@@ -14,9 +14,12 @@ import 'package:intl/intl.dart';
 
 class AttendanceController extends GetxController {
   TextEditingController commentcontroller = TextEditingController();
+  TextEditingController button = TextEditingController();
+
   DateTime today = DateTime.now();
   RxBool isLoading = false.obs;
   List<Datum> attendlist = [];
+
   // List<employeeData> employeelist = <employeeData>[].obs;
 
   DateTime? startdateformat;
@@ -29,11 +32,34 @@ class AttendanceController extends GetxController {
   bool checkbox11 = false;
   String employee = "";
   String employeecode = "";
+  String? todaydate;
+  var attendance;
 
   @override
   void onInit() {
     employeecodefetching();
+    todaydate = DateFormat('yyyy-MM-dd').format(DateTime.now());
+    Attendance(todaydate!);
     super.onInit();
+  }
+
+  Attendance(String date) async {
+    attendance = await getSavedObject('attendance');
+    var saveddate = await getSavedObject('date');
+    print(saveddate);
+    print("tttt${attendance}");
+    if (saveddate != date) {
+      removename('attendance');
+      removename('attendance');
+      button.text = "START DAY";
+    }else if (attendance.toString() == "null") {
+        button.text = "START DAY";
+      } else {
+        button.text = "END DAY";
+      }
+      update();
+    
+    print(button.text);
   }
 
   Addattendance() async {
@@ -57,6 +83,7 @@ class AttendanceController extends GetxController {
       if (response.statusCode == 200) {
         showToast("Attendance Added");
         if (checkbox1 == true && checkbox11 == false) {
+          savename('date', todaydate);
           savename('attendance', "firsthalf");
         }
         Get.back();
@@ -190,7 +217,7 @@ class AttendanceController extends GetxController {
 //     required this.Code,
 //   });
 
- viewSMonthlyAttendance(DateTime? month) async {
+  viewSMonthlyAttendance(DateTime? month) async {
     try {
       isLoading(true);
       List<Datum> data = await getattendence(month);

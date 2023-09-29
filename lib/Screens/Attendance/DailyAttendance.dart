@@ -31,31 +31,11 @@ class DailyAttendance extends StatefulWidget {
 
 class _DailyAttendanceState extends State<DailyAttendance> {
   AttendanceController controller = Get.put(AttendanceController());
-  TextEditingController button =TextEditingController();
 
   bool buttontext = false;
   void _onDaySelected(DateTime day, DateTime focusedDay) {
     setState(() {
       controller.today = day;
-    });
-  }
-
-  var attendance;
-
-  @override
-  void initState() {
-    Attendance();
-    super.initState();
-  }
-
-  Attendance() async {
-    attendance = await getSavedObject('attendance');
-    if(attendance.toString()=="null"){
-      button.text="START DAY";
-    }else{
-      button.text="END DAY";
-    }
-    setState(() {
     });
   }
 
@@ -388,49 +368,48 @@ class _DailyAttendanceState extends State<DailyAttendance> {
                           SizedBox(
                             height: 40,
                           ),
-                         Padding(
-                           padding: const EdgeInsets.all(8.0),
-                           child: ElevatedButton(
-                           onPressed: () async {
-                             if (attendance.toString() == "null") {
-                               if (formKey.currentState!.validate()) {
-                                 await controller.Addattendance();
-                               }
-                             } else if (attendance.toString() == "firsthalf" &&
-                                 controller.checkbox11) {
-                               if (formKey.currentState!.validate()) {
-                                 await controller.Addattendance();
-                                 removename('attendance');
-                               }
-                             } else {
-                               showToast("mark second half ");
-                             }
-                           },
-                           style: ElevatedButton.styleFrom(
-                             primary: Color(0xff554625),
-                             shape: RoundedRectangleBorder(
-                               borderRadius: BorderRadius.circular(20),
-                             ),
-                             minimumSize: Size(
-                               MediaQuery.of(context).size.width,
-                               40,
-                             ),
-                           ),
-                           child: Center(
-                             child:
-                                  Text(
-                                      button.text,
-                                     style: TextStyle(
-                                       fontFamily: "Poppins-Regular",
-                                       fontSize: 14,
-                                       color: Colors.white,
-                                       fontWeight: FontWeight.bold,
-                                     ),
-                                   )
-                                 
-                           ),
-                         ),
-                         )
+                          Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: ElevatedButton(
+                              onPressed: () async {
+                                if (controller.attendance.toString() ==
+                                    "null") {
+                                  if (formKey.currentState!.validate()) {
+                                    await controller.Addattendance();
+                                  }
+                                } else if (controller.attendance.toString() ==
+                                        "firsthalf" &&
+                                    controller.checkbox11) {
+                                  if (formKey.currentState!.validate()) {
+                                    await controller.Addattendance();
+                                    removename('attendance');
+                                  }
+                                } else {
+                                  showToast("mark second half ");
+                                }
+                              },
+                              style: ElevatedButton.styleFrom(
+                                primary: Color(0xff554625),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                minimumSize: Size(
+                                  MediaQuery.of(context).size.width,
+                                  40,
+                                ),
+                              ),
+                              child: Center(
+                                  child: Text(
+                           controller.  button.text,
+                                style: TextStyle(
+                                  fontFamily: "Poppins-Regular",
+                                  fontSize: 14,
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              )),
+                            ),
+                          )
                         ])));
                   }),
             )));
