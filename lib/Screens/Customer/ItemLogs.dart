@@ -1,16 +1,24 @@
 // ignore_for_file: prefer_const_constructors
 
 import 'package:flutter/material.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:grain_n_grace/Model/PaymentCustomerModel.dart';
+import 'package:intl/intl.dart';
 
+import '../../Model/PaymentCustomerModel.dart' as PaymentCustomerModel;
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../../Utils/GeneralDateFormat.dart';
 
 class ItemLogs extends StatelessWidget {
-  ItemLogs({Key? key}) : super(key: key);
+  ItemLogs( {Key? key, required this.message});
+  PaymentCustomerModel.Message message;
 
   @override
   Widget build(BuildContext context) {
+   var inputFormatDate = DateFormat("yyy-MM-dd");
+   var outputFormatDate = DateFormat("dd MMM yyyy");
+   var date = outputFormatDate.format(message.postingDate);
     return InkWell(
         onTap: () {},
         child: Container(
@@ -52,7 +60,7 @@ class ItemLogs extends StatelessWidget {
                         ),
                         Expanded(
                           flex: 1,
-                          child: Text("06 July 2022",
+                          child: Text(date,
                               textAlign: TextAlign.start,
                               style: TextStyle(
                                   color: Colors.black,
@@ -92,13 +100,14 @@ class ItemLogs extends StatelessWidget {
                         ),
                         Expanded(
                           flex: 1,
-                          child: Text("₹100",
+                          child: Text("₹" + message.paidAmount.toString(),
                               textAlign: TextAlign.start,
                               style: TextStyle(
                                   color: Colors.black,
                                   fontSize: 13,
                                   fontWeight: FontWeight.bold,
-                                  fontFamily: "Poppins-Regular")),
+
+                              )),
                         ),
                       ],
                     ),

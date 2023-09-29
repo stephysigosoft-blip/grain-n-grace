@@ -163,6 +163,10 @@ class EntryState extends State<Entry> {
                                   width: 370,
                                   height: 45,
                                   child: TabBar(
+                                    onTap: (index) {
+                                      paymentController.message.clear();
+                                      paymentController.update();
+                                    },
                                       indicator: BoxDecoration(
                                           color: colorPrimary,
                                           borderRadius: BorderRadius.circular(100)),

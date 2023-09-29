@@ -9,6 +9,7 @@ import 'package:get/get_instance/get_instance.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:get/state_manager.dart';
+import 'package:grain_n_grace/Model/PaymentCustomerModel.dart' as CustomerModel;
 import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -25,14 +26,23 @@ class PaymentController extends GetxController {
   TextEditingController month_controller = TextEditingController();
   final ImagePicker picker = ImagePicker();
   List<String> customerName = [];
+  List<String>customerID = [];
   String customerNames = '';
+  String customerIDs = '';
   String serverDate = '';
   bool mainLoading = false;
   File? galleryFile;
   List<Message> message = [];
+  List<CustomerModel.Message>logs = [];
   int itemCount = 10;
   int startCount = 0;
   var loadMore = false.obs;
+  String name = '';
+  String type = 'Primary Customer';
+  String customerGroup = '';
+  String territory = '';
+  String image = '';
+  String toDate = '',fromDate = '';
 
 
   @override
@@ -46,7 +56,9 @@ class PaymentController extends GetxController {
     mainLoading = true;
     await Get.put(HelperContrller()).getCustomerName().then((value) {
       customerName.clear();
+      customerID.clear();
       customerNames = '';
+      customerIDs = '';
       customerName.addAll(value);
     });
     customerNames = customerName[0];
@@ -177,8 +189,8 @@ class PaymentController extends GetxController {
     }
 
   }
+
    getEntry(String month) async  {
-     String toDate = '',fromDate = '';
     if(month == "1") {
       var now = new DateTime.now();
       var formatter = new DateFormat('yyyy-MM-dd');
@@ -240,6 +252,50 @@ class PaymentController extends GetxController {
       throw Exception(error);
     }
 
+  }
+
+  getCustomerDetails() async {
+    try {
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.customerPaymentDetails;
+
+      var body = {
+        'filters': '{"from_date":"$fromDate","to_date":"$toDate","customer_name":"${customerNames}","limit":"1500","start":"0"}'
+      };
+
+      print("Body : " + body.toString());
+
+      Dio dio = new Dio();
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url,queryParameters: body);
+      CustomerModel.PaymentCustomerModel paymentCustomerModel = CustomerModel.PaymentCustomerModel.fromJson(response.data);
+      if(response.statusCode == 200) {
+        customerGroup = paymentCustomerModel.message[0].customerGroup!;
+        territory = paymentCustomerModel.message[0].territory!;
+        logs = paymentCustomerModel.message;
+        if(paymentCustomerModel.message[0].image == null) {
+          image = '';
+        }
+        else {
+          image = ApiConfigs.BASE_URL.replaceAll("/api/", '') +
+              paymentCustomerModel.message[0].image;
+        }
+        update();
+
+
+      }
+
+
+    }
+    catch(error) {
+      if (error is DioError) {
+        DioError e = error;
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        }
+      }
+      throw Exception(error);
+    }
   }
 
 
