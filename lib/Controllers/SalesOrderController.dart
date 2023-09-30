@@ -162,9 +162,12 @@ class SalesOrderController extends GetxController {
       var body;
       print(taxItemCode.isEmpty);
       if (taxItemCode.isEmpty) {
-        body = {'filters': '{"limit":"50","start":"0"}'};
+        body = {'filters': '{"limit":"50","start":"0","type":"Out"}'};
       } else {
-        body = {'filters': '{"limit":"50","start":"0","item": "$taxItemCode"}'};
+        body = {
+          'filters':
+              '{"limit":"50","start":"0","item":"$taxItemCode","type":"Out"}'
+        };
       }
       print(url);
       print(body);
@@ -179,15 +182,16 @@ class SalesOrderController extends GetxController {
         if (taxTemplateList.isNotEmpty && taxItemCode.isNotEmpty) {
           taxTemlate = taxTemplateList.first;
           double total = 0.0;
-          taxTemlate!.items.forEach((element) {
+          taxTemlate!.taxes.forEach((element) {
             total = total + element.taxRate;
           });
           tax = total.toStringAsFixed(2);
         }
+        print(tax);
         update();
-        // getTaxTemplateFromItemName
       }
-    } catch (error) {
+    } catch (error, stackTrace) {
+      print(stackTrace);
       if (error is DioException) {
         print(error.response?.data);
         showToast(error.response?.data['exception'] ?? "Error occured");
@@ -198,15 +202,13 @@ class SalesOrderController extends GetxController {
   }
 
   TaxTemplateData? getTaxTemplateFromItemName(String itemTaxTemplate) {
-    //taxrate = tax/100
-    //final amount = amount + (amount * taxrate)
     for (var element in taxTemplateList) {
-      if (element.itemTaxTemplate == itemTaxTemplate) {
-        double gettotalTax = 0.0;
-        element.items.forEach((element) {
-          gettotalTax = gettotalTax + element.taxRate;
+      if (element.taxTemplate == itemTaxTemplate) {
+        double getTotalTax = 0.0;
+        element.taxes.forEach((element) {
+          getTotalTax = getTotalTax + element.taxRate;
         });
-        tax = gettotalTax.toString();
+        tax = getTotalTax.toString();
         return element;
       }
     }

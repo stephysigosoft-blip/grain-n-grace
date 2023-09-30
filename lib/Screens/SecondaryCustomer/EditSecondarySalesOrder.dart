@@ -577,7 +577,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                     searchDelay: Duration(microseconds: 500),
                                     showSearchBox: true,
                                   ),
-                                  itemAsString: (item) => item.itemTaxTemplate,
+                                  itemAsString: (item) => item.taxTemplate,
                                   items: controller.taxTemplateList,
                                   dropdownDecoratorProps:
                                       DropDownDecoratorProps(
@@ -623,7 +623,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                   onChanged: (TaxTemplateData? value) async {
                                     controller.taxTemlate = value;
                                     double totalTax = 0;
-                                    value!.items.forEach((element) {
+                                    value!.taxes.forEach((element) {
                                       totalTax = totalTax + element.taxRate;
                                     });
 
@@ -633,10 +633,6 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
 
                                     print('total tax amount:$totalTax');
                                     print('total basic amount:$amountTotal');
-                                    controller.finalAmountController
-                                        .text = (amountTotal +
-                                            ((amountTotal / 100) * totalTax))
-                                        .toStringAsFixed(2);
                                     setState(() {});
                                   },
                                   selectedItem: controller.taxTemlate),
