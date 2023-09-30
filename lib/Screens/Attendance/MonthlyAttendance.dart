@@ -299,7 +299,7 @@ class _MonthlyAttendanceState extends State<MonthlyAttendance> {
                   Expanded(
                     child: SingleChildScrollView(
                       controller: scrollController,
-                                  child: attendanceController.attendlist == 0
+                                  child: attendanceController.attendlist.length == 0
                       ? NoDataWidget()
                       : Column(
                           children: [

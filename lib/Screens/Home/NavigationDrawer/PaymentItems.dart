@@ -40,7 +40,7 @@ class PaymentItems extends StatelessWidget {
         SizedBox(
           height: 20,
         ),
-        InkWell(
+        /*InkWell(
           onTap: (() {
             Get.to(CollectionOfPayment());
           }),
@@ -60,7 +60,7 @@ class PaymentItems extends StatelessWidget {
         ),
         SizedBox(
           height: 20,
-        ),
+        ),*/
         InkWell(
           onTap: (() {
             Get.to(PaymentOutStanding());

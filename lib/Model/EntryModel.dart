@@ -43,7 +43,7 @@ class Message {
 
   Map<String, dynamic> toJson() => {
     "name": name == null ? "" : name ,
-    "customer_name": customerName == null ? "" : customerName,
+    "customer_name": customerName == "null" ? "" : customerName,
     "customer_group": customerGroup == null ? "" : customerGroup,
   };
 }
