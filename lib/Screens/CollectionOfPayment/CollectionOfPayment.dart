@@ -83,18 +83,21 @@ class CollectionOfPayment extends StatelessWidget {
                         margin: EdgeInsets.symmetric(horizontal: 20),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Container(
                               margin: EdgeInsets.only(right: 10),
-                              width: 100,
+                              padding: EdgeInsets.only(top: 10),
+                              width: 90,
                               height: 40,
                               child: Text(
                                 Strings.paymentby,
+                                textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontFamily: "Poppins-Regular",
                                   fontWeight: FontWeight.w600,
                                   color: Colors.grey.shade800,
-                                  fontSize: 14,
+                                  fontSize: 13,
                                 ),
                               ),
                             ),
@@ -117,7 +120,7 @@ class CollectionOfPayment extends StatelessWidget {
                                   labelStyle: TextStyle(
                                     fontFamily: "Poppins-Regular",
                                     fontWeight: FontWeight.w600,
-                                    fontSize: 15,
+                                    fontSize: 13,
                                   ),
                                   tabs: myTabController.myTabs),
                             ),
