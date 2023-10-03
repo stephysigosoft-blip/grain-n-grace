@@ -542,7 +542,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                               showSearchBox: true,
                                             ),
                                             itemAsString: (item) =>
-                                                item.itemTaxTemplate,
+                                                item.taxTemplate,
                                             items: controller.taxTemplateList,
                                             dropdownDecoratorProps:
                                                 DropDownDecoratorProps(
@@ -591,7 +591,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                               if (value != null) {
                                                 controller.taxTemlate = value;
                                                 double totalTax = 0;
-                                                value.items.forEach((element) {
+                                                value.taxes.forEach((element) {
                                                   totalTax = totalTax +
                                                       element.taxRate;
                                                 });

@@ -348,9 +348,9 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                         onChanged: (value) async {
                                           itemName = value;
                                           controller.itemCode =
-                                              itemName?.itemCode??"";
+                                              itemName?.itemCode ?? "";
                                           controller.itemName =
-                                              itemName?.itemName??"";
+                                              itemName?.itemName ?? "";
                                           print('${value!.itemName}');
                                           print('${value.itemCode}');
                                           controller.getTaxAndItems(
@@ -447,10 +447,10 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                           onChanged: (value) async {
                                             itemCode = value;
                                             controller.itemName =
-                                                itemCode?.itemName??"";
+                                                itemCode?.itemName ?? "";
                                             print('${value!.itemName}');
                                             controller.itemCode =
-                                                itemCode?.itemCode??"";
+                                                itemCode?.itemCode ?? "";
                                             controller.getTaxAndItems(
                                                 taxItemCode:
                                                     controller.itemCode!);
@@ -558,7 +558,7 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                             showSearchBox: true,
                                           ),
                                           itemAsString: (item) =>
-                                              item.itemTaxTemplate,
+                                              item.taxTemplate,
                                           items: controller.taxTemplateList,
                                           dropdownDecoratorProps:
                                               DropDownDecoratorProps(
@@ -606,7 +606,7 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                               (TaxTemplateData? value) async {
                                             controller.taxTemlate = value;
                                             double totalTax = 0;
-                                            value!.items.forEach((element) {
+                                            value!.taxes.forEach((element) {
                                               totalTax =
                                                   totalTax + element.taxRate;
                                             });
@@ -619,11 +619,6 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                             print('total tax amount:$totalTax');
                                             print(
                                                 'total basic amount:$amountTotal');
-                                            controller.finalAmountController
-                                                .text = (amountTotal +
-                                                    ((amountTotal / 100) *
-                                                        totalTax))
-                                                .toStringAsFixed(2);
                                             tax = value;
                                             setState(() {});
                                           },
