@@ -10,22 +10,22 @@ class PrivacyPolicy extends StatelessWidget {
      <!DOCTYPE html>
 <html>
 <body>
-    <h2>Personal Information Collected:</h2>
+    <h3>Personal Information Collected:</h3>
     <p>A description of the types of personal information the app collects, such as names, contact information, or any other relevant data.</p>
 
-    <h2>How Information is Used:</h2>
+    <h3>How Information is Used:</h3>
     <p>An explanation of how the collected information will be used. For example, the app may use the data to create and manage customer profiles, process sales orders, or for analytics purposes.</p>
     
-    <h2>Security Measures:</h2>
+    <h3>Security Measures:</h3>
     <p>Information about the security measures in place to protect the collected data. This might include encryption methods, access controls, and other security practices.</p>
     
-    <h2>User Controls:</h2>
+    <h3>User Controls:</h3>
     <p>Information on how users can control their data, including options for opting out of certain data collection or deleting their accounts.</p>
     
-    <h2>Policy Updates:</h2>
+    <h3>Policy Updates:</h3>
     <p>A statement indicating that the privacy policy may be updated from time to time, and how users will be notified of such changes.</p>
     
-    <h2>Compliance:</h2>
+    <h3>Compliance:</h3>
     <p>Confirmation that the app complies with relevant data protection laws and regulations.</p>
     
     <p>Remember, it's crucial to read the privacy policy carefully to understand how your data is being handled. If you have specific concerns or questions, you may also consider reaching out to the app's support or customer service for clarification.</p>
@@ -59,7 +59,7 @@ class PrivacyPolicy extends StatelessWidget {
           style: {
             "body": Style(
               fontFamily: "Quicksand-Regular",
-              fontSize: FontSize(14),
+              fontSize: FontSize(15),
               color: Colors.black,
               textAlign: TextAlign.start,
             ),

@@ -16,10 +16,10 @@ class AboutUs extends StatelessWidget {
       <body>
           <p>At Salesspark, we understand the importance of seamless and efficient business operations. Our app is designed to empower your team by simplifying the process of adding customers and creating sales orders. We believe in providing a user-friendly platform that streamlines your workflow, saving you time and enhancing productivity.</p>
 
-          <h2>Our Mission</h2>
+          <h3>Our Mission</h3>
           <p>Our mission is to revolutionize the way businesses handle customer data and sales processes. We are committed to delivering an intuitive and feature-rich app that meets the unique needs of your organization.</p>
 
-          <h2>Key Features</h2>
+          <h3>Key Features</h3>
           <ul>
               <li>Effortless Customer Management: Easily add and manage customer information in one central location.</li>
               <li>Streamlined Sales Orders: Create sales orders with a few simple steps, reducing complexity and minimizing errors.</li>
@@ -27,10 +27,10 @@ class AboutUs extends StatelessWidget {
               <li>Secure and Reliable: We prioritize the security of your data. Our robust security measures protect your information.</li>
           </ul>
 
-          <h2>Who We Are</h2>
+          <h3>Who We Are</h3>
           <p>Salesspark is the result of the collaborative efforts of a dedicated team of developers, designers, and business professionals. We bring a wealth of experience in both technology and business processes to create a solution that addresses the real-world challenges faced by your team.</p>
 
-          <h2>Connect With Us</h2>
+          <h3>Connect With Us</h3>
           <p>We value your feedback and input. If you have any questions, suggestions, or just want to say hello, feel free to reach out to us at contact@example.com Contact Email</a>. Your insights are crucial in helping us continually improve and refine Salesspark.</p>
 
           <p>Thank you for choosing Salesspark to enhance your business processes. We look forward to being a trusted partner in your journey towards increased efficiency and success.</p>
@@ -70,7 +70,7 @@ class AboutUs extends StatelessWidget {
               style: {
                 "body": Style(
                   fontFamily: "Quicksand-Regular",
-                  fontSize: FontSize(14),
+                  fontSize: FontSize(15),
                   color: Colors.black,
                   textAlign: TextAlign.start,
                 ),
