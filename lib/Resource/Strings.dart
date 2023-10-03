@@ -272,4 +272,8 @@ class Strings {
   static const String competitor_name ="Competitor Profile (Competitor name)";
   static const String target_market = "Target Market";
   static const String competitor_type = "Competitor Type";
+  static const String callatus = "Call us at";
+  static const String emailusat = "Email us at";
+  static const String companyoffice = "Company Office";
+  static const String forfeedback = "For feedback or suggestions";
 }
