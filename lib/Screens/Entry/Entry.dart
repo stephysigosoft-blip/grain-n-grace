@@ -163,7 +163,7 @@ class EntryState extends State<Entry> {
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
                           Container(
-                            width: 370,
+                            width: 350,
                             height: 45,
                             child: TabBar(
                                 onTap: (index) {

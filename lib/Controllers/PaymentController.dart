@@ -85,6 +85,26 @@ class PaymentController extends GetxController {
     update();
   }
 
+  assignCustomerName() async {
+    mainLoading = true;
+    await Get.put(HelperContrller()).getCustomerName().then((value) {
+      customerName.clear();
+      customerID.clear();
+      customerNames = '';
+      customerIDs = '';
+      customerName.addAll(value);
+    });
+    customerNames = customerName[0];
+    // getEntry("1");
+    mainLoading = false;
+    await Get.put(HelperContrller()).customerIdAndName().then(
+            (value) {
+          customerIDName.addAll(value);
+        });
+    id = customerIDName[0].customerId;
+    update();
+  }
+
 
 
   submitCash() async {

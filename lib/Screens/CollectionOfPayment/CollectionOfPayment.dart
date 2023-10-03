@@ -6,6 +6,7 @@ import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:grain_n_grace/Controllers/PaymentController.dart';
 import 'package:grain_n_grace/Controllers/TabsController.dart';
 import 'package:grain_n_grace/Screens/CollectionOfPayment/CollectionOfPaymentCash.dart';
 import 'package:grain_n_grace/Screens/CollectionOfPayment/CollectionOfPaymentCheque.dart';
@@ -20,6 +21,7 @@ class CollectionOfPayment extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     MyTabController myTabController = Get.put(MyTabController());
+    PaymentController paymentController = Get.put(PaymentController());
     return Sizer(
       builder: (context, orientation, deviceType) => Scaffold(
         appBar: AppBar(
@@ -103,9 +105,13 @@ class CollectionOfPayment extends StatelessWidget {
                             ),
                             Container(
                               margin: EdgeInsets.only(left: 0),
-                              width: 240,
+                              width: 230,
                               height: 40,
                               child: TabBar(
+                                onTap: (index) {
+
+
+                                },
                                   labelPadding: EdgeInsets.only(
                                     left: 20,
                                   ),

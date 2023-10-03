@@ -124,6 +124,10 @@ class _PaymentViewState extends State<PaymentView> {
                               width: 240,
                               height: 40,
                               child: TabBar(
+                                onTap: (index) {
+
+
+                                },
                                   labelPadding: EdgeInsets.only(
                                     left: 20,
                                   ),

@@ -15,7 +15,7 @@ class MyTabController extends GetxController
         height: 35,
         decoration: BoxDecoration(
           border: Border.all(color: colorPrimary),
-          borderRadius: BorderRadius.circular(100),
+          borderRadius: BorderRadius.circular(90),
         ),
         child: Center(
           child: Text(
@@ -32,7 +32,7 @@ class MyTabController extends GetxController
         height: 35,
         decoration: BoxDecoration(
           border: Border.all(color: colorPrimary),
-          borderRadius: BorderRadius.circular(100),
+          borderRadius: BorderRadius.circular(90),
         ),
         child: Center(
           child: Text(

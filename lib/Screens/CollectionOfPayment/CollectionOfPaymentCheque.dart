@@ -125,7 +125,14 @@ class _CollectionOfPaymentChequeState extends State<CollectionOfPaymentCheque> {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<PaymentController>(
-        init: PaymentController(),
+        initState: (_) {
+          paymentController.paymentAmtController.clear();
+          paymentController.emailAddressController.clear();
+          paymentController.remarksController.clear();
+          paymentController.clientNameController.clear();
+          paymentController.month_controller.clear();
+          paymentController.assignCustomerName();
+        },
         builder: (paymentController) {
           return Container(
             color: bgGray,
@@ -394,14 +401,17 @@ class _CollectionOfPaymentChequeState extends State<CollectionOfPaymentCheque> {
                   Container(
                     margin: EdgeInsets.symmetric(horizontal: 15),
                     child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      mainAxisAlignment: MainAxisAlignment.start,
                       children: [
+                        SizedBox(
+                          width: 20,
+                        ),
                         InkWell(
                           onTap: () {
                             Get.back();
                           },
                           child: Container(
-                            width: 170,
+                            width: 150,
                             height: 40,
                             decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(100),
@@ -421,12 +431,15 @@ class _CollectionOfPaymentChequeState extends State<CollectionOfPaymentCheque> {
                             ),
                           ),
                         ),
+                        SizedBox(
+                          width: 20,
+                        ),
                         InkWell(
                           onTap: () {
                             paymentController.submitCheque();
                           },
                           child: Container(
-                            width: 170,
+                            width: 150,
                             height: 40,
                             decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(100),
