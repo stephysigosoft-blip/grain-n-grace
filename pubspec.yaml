@@ -81,7 +81,7 @@ dev_dependencies:
   flutter_launcher_icons:
 
 flutter_icons:
-  image_path: "lib/Assets/Images/appicon.png"
+  image_path: "lib/Assets/Images/login.png"
   android: true
   ios: true
 
