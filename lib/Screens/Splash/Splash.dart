@@ -61,7 +61,7 @@ class _SplashState extends State<Splash> {
         margin: const EdgeInsets.all(0),
         decoration: const BoxDecoration(
           image: DecorationImage(
-            image: AssetImage("lib/Assets/Images/Splash.png"),
+            image: AssetImage("lib/Assets/Images/splash.png"),
             fit: BoxFit.cover,
           ),
         ),
