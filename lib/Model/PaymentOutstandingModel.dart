@@ -28,7 +28,7 @@ class PaymentOutstandingModel {
 class Message {
   String ageingRange;
   String customer;
-  int outstandingAmount;
+  double outstandingAmount;
 
   Message({
     required this.ageingRange,
@@ -47,4 +47,10 @@ class Message {
     "customer": customer,
     "outstanding_amount": outstandingAmount,
   };
+
+    @override
+   toString() {
+    // TODO: implement toString
+    return "Outstanding Amount :  $outstandingAmount";
+  }
 }
