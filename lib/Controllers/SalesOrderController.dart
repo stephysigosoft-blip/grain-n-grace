@@ -181,11 +181,7 @@ class SalesOrderController extends GetxController {
         result.message.map((e) => taxTemplateList.add(e)).toList();
         if (taxTemplateList.isNotEmpty && taxItemCode.isNotEmpty) {
           taxTemlate = taxTemplateList.first;
-          double total = 0.0;
-          taxTemlate!.taxes.forEach((element) {
-            total = total + element.taxRate;
-          });
-          tax = total.toStringAsFixed(2);
+          tax = getTaxRateString(taxTemlate!.taxes);
         }
         print(tax);
         update();
@@ -197,44 +193,56 @@ class SalesOrderController extends GetxController {
         showToast(error.response?.data['exception'] ?? "Error occured");
       }
       showErrorMessage(error);
-      // rethrow;
     }
   }
 
   TaxTemplateData? getTaxTemplateFromItemName(String itemTaxTemplate) {
     for (var element in taxTemplateList) {
       if (element.taxTemplate == itemTaxTemplate) {
-        double getTotalTax = 0.0;
-        element.taxes.forEach((element) {
-          getTotalTax = getTotalTax + element.taxRate;
-        });
-        tax = getTotalTax.toString();
+        tax = getTaxRateString(element.taxes);
         return element;
       }
     }
     return null;
   }
 
-  double getTotalFromItem() {
-    double total = 0;
-    orderitems.forEach((element) {
-      total = total + double.parse(element['amount']);
-    });
-    return total;
-  }
+  double? getTaxFromTaxString(String taxRateANDCharges) {
+    double? totalSum = taxRateANDCharges
+        .split('+')
+        .map((str) => double.tryParse(str.trim()) ?? 0)
+        .reduce((a, b) => a + b);
+    // for (var element in taxTemplateList) {
+    //   if (element.taxTemplate == itemTaxTemplate) {
+    //     double taxRate = 0;
+    //     element.taxes.forEach((element) {
+    //       taxRate = taxRate + element.taxRate;
+    //       print('total tax :$getTotalTax');
+    //     });
 
-  double getTotalTaxFromItem() {
-    double total = 0;
-    orderitems.forEach((element) {
-      total = total + double.parse(element['total_taxes_and_charges']);
-    });
-    return total;
+    //     return taxRate;
+    //   }
+    // }
+    return totalSum;
   }
 
   double getTotalTax(Map<String, dynamic> item) {
+    double taxRate = getTaxFromTaxString(item['total_taxes_and_charges']) ?? 1;
     return double.parse(item['amount']) +
-        (double.parse(item['amount']) / 100) *
-            double.parse(item['total_taxes_and_charges']);
+        (double.parse(item['amount']) / 100) * taxRate;
+  }
+
+  String getTaxRateString(List<Tax> tax) {
+    String taxRateText = '';
+    if (tax.isNotEmpty) {
+      for (int i = 0; i < tax.length; i++) {
+        taxRateText += '${tax[i].taxRate}';
+        if (i < tax.length - 1) {
+          taxRateText += ' + ';
+        }
+      }
+      return taxRateText;
+    }
+    return '';
   }
 
   String getFinalAmount() {
@@ -270,7 +278,6 @@ class SalesOrderController extends GetxController {
         "secondary_sales_order":
             "0", //primary order creation value will be 0 and on secodary order careatin value will be 1
         "items": orderitems,
-        "total_taxes_and_charges": "$tax",
         "grand_total": "${finalAmountController.text.trim()}"
       });
       print(body);
