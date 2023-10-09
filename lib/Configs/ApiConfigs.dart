@@ -159,4 +159,5 @@ class ApiEndPoints {
   static String taxTemplate = "method/view_item_and_item_tax_template";
   static String getGstCategory = "method/list_gst_category";
   static String customerPaymentDetails = "method/customer_payment_time_log";
+  static String paymentOutstandingReport = "method/payment_outstanding_report";
 }

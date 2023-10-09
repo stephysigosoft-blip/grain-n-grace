@@ -2,10 +2,16 @@
 
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/get_instance.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:get/get_state_manager/src/simple/get_state.dart';
+import 'package:grain_n_grace/Controllers/HelperController.dart';
+import 'package:grain_n_grace/Controllers/PaymentOutstandingController.dart';
 
 import 'package:grain_n_grace/Screens/PaymentOutStanding/AmountsTile.dart';
+import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Resource/Strings.dart';
@@ -58,128 +64,171 @@ class PaymentOutStanding extends StatelessWidget {
           ],
         ),
         backgroundColor: bgGray,
-        body: Container(
-          width: MediaQuery.of(context).size.width,
-          height: MediaQuery.of(context).size.height,
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                SizedBox(
-                  height: 10,
-                ),
-                Container(
-                  width: double.infinity,
-                  height: 65,
-                  margin: EdgeInsets.only(top: 1.h, left: 15, right: 15),
-                  padding: EdgeInsets.only(
-                    left: 15,
-                    right: 15,
-                  ),
-                  // margin: EdgeInsets.only(bottom:
-                  // 10),
-                  decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.all(Radius.circular(80)),
-                      border: Border.all(color: Colors.grey.shade300)),
-                  child: DropdownSearch<String>(
-                    popupProps: PopupProps.menu(
-                      showSelectedItems: true,
-                      showSearchBox: true,
-                      // textStyle: TextStyle(
-                      //     color: colorPrimary.withOpacity(0.5),
-                      //     fontSize: 12,
-                      //     fontFamily: 'Poppins-Regular',
-                      //     fontWeight: FontWeight.bold),
-                    ),
-                    items: const [
-                      "Customer A",
-                      "Customer B",
-                      "Customer C",
-                      'Customer D'
-                    ],
-                    dropdownDecoratorProps: DropDownDecoratorProps(
-                      dropdownSearchDecoration: InputDecoration(
-                        border: InputBorder.none,
-                        label: Text(
-                          Strings.customerName,
-                          style: TextStyle(
-                              color: colorPrimary.withOpacity(0.5),
-                              fontSize: 12,
-                              fontFamily: 'Poppins-Regular',
-                              fontWeight: FontWeight.bold),
-                        ),
+        body:
+          GetBuilder<PaymentOutstandingController>(
+            init: PaymentOutstandingController(),
+            initState: (_) async {
+              Get.put(PaymentOutstandingController()).assignCustomerName();
+            },
+            didChangeDependencies: (state) async{
+              await Get.put(HelperContrller()).customerIdAndName().then(
+                      (value) =>
+                      state.controller?.customerList.addAll(value));
+              state.controller?.getPaymentOutstandingReport();
+              state.controller?.update();
+
+            },
+            builder: (controller){
+              return controller.isLoading == true ?
+                Center(
+                  child: CircularProgressIndicator()) :
+              Container(
+                width: MediaQuery.of(context).size.width,
+                height: MediaQuery.of(context).size.height,
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        height: 30,
                       ),
-                    ),
-                    dropdownButtonProps: DropdownButtonProps(
-                      icon: Image.asset(
-                        'lib/Assets/Images/upanddownarrow.png',
-                        height: 14,
-                        width: 14,
-                        color: Colors.grey.shade900,
-                      ),
-                    ),
-                    onChanged: print,
-                    selectedItem: "Customer ABC",
-                  ),
-                ),
-                SizedBox(
-                  height: 10,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Container(
-                      margin: EdgeInsets.symmetric(horizontal: 15),
-                      width: 115,
-                      height: 35,
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(100),
-                          color: Color(0xff554625)),
-                      child: Center(
-                        child: Text(
-                          Strings.submit,
-                          style: TextStyle(
-                            fontFamily: "Poppins-Regular",
-                            fontWeight: FontWeight.w600,
-                            color: Colors.white,
-                            fontSize: 14,
+                      Container(
+                        padding: EdgeInsets.symmetric(horizontal: 15),
+                        height: 65,
+                        child: DropdownSearch<Customer>(
+                          popupProps: PopupProps.menu(
+                            showSelectedItems: false,
+                            showSearchBox: true,
                           ),
+                          itemAsString: (Customer customer) =>
+                          customer.customerName,
+                          items: controller.customerList,
+                          dropdownDecoratorProps:
+                          DropDownDecoratorProps(
+                            dropdownSearchDecoration: InputDecoration(
+                              fillColor: Colors.white,
+                              filled: true,
+                              border: OutlineInputBorder(
+                                  borderRadius:
+                                  const BorderRadius.all(
+                                      Radius.circular(80)),
+                                  borderSide: BorderSide(
+                                      color: Colors.grey.shade300)),
+                              focusedBorder: OutlineInputBorder(
+                                  borderRadius:
+                                  const BorderRadius.all(
+                                      Radius.circular(80)),
+                                  borderSide: BorderSide(
+                                      color: Colors.grey.shade300)),
+                              errorBorder: OutlineInputBorder(
+                                  borderRadius:
+                                  const BorderRadius.all(
+                                      Radius.circular(80)),
+                                  borderSide: BorderSide(
+                                      color: Colors.grey.shade300)),
+                              focusedErrorBorder: OutlineInputBorder(
+                                  borderRadius:
+                                  const BorderRadius.all(
+                                      Radius.circular(80)),
+                                  borderSide: BorderSide(
+                                      color: Colors.grey.shade300)),
+                              enabledBorder: OutlineInputBorder(
+                                  borderRadius:
+                                  const BorderRadius.all(
+                                      Radius.circular(80)),
+                                  borderSide: BorderSide(
+                                      color: Colors.grey.shade300)),
+                              label: Text(
+                                Strings.distributor_name,
+                                style: TextStyle(
+                                    color: Colors.black,
+                                    fontSize: 14,
+                                    fontFamily: 'Poppins-Regular',
+                                    fontWeight: FontWeight.normal),
+                              ),
+                            ),
+                          ),
+                          dropdownButtonProps: DropdownButtonProps(
+                            icon: Image.asset(
+                              'lib/Assets/Images/upanddownarrow.png',
+                              height: 14,
+                              width: 14,
+                              color: Colors.grey.shade900,
+                            ),
+                          ),
+                          onChanged: (Customer? value) {
+                            controller.customer_id =
+                                value!.customerId;
+                            controller.customer = value;
+                            controller.customer_name =
+                                value.customerName;
+                            controller.update();
+                          },
+                          selectedItem: controller.customer,
                         ),
                       ),
-                    ),
-                  ],
+                      SizedBox(
+                        height: 10,
+                      ),
+                     InkWell(
+                       onTap: () {
+                         controller.getPaymentOutstandingReport();
+                         controller.update();
+                       },
+                       child:  Row(
+                         mainAxisAlignment: MainAxisAlignment.end,
+                         children: [
+                           Container(
+                             margin: EdgeInsets.symmetric(horizontal: 15),
+                             width: 115,
+                             height: 35,
+                             decoration: BoxDecoration(
+                                 borderRadius: BorderRadius.circular(100),
+                                 color: Color(0xff554625)),
+                             child: Center(
+                               child: Text(
+                                 Strings.submit,
+                                 style: TextStyle(
+                                   fontFamily: "Poppins-Regular",
+                                   fontWeight: FontWeight.w600,
+                                   color: Colors.white,
+                                   fontSize: 14,
+                                 ),
+                               ),
+                             ),
+                           ),
+                         ],
+                       ),
+                     ),
+                      SizedBox(
+                        height: 10,
+                      ),
+                      SingleChildScrollView(
+                        physics: ScrollPhysics(),
+                        child: ListView.builder(
+                            physics: NeverScrollableScrollPhysics(),
+                            shrinkWrap: true,
+                            itemCount: controller.message.length,
+                            itemBuilder: (context, index) {
+
+                              return
+                              Column(
+                                children:  [
+                                  SizedBox(
+                                    height: 10,
+                                  ),
+                                  AmountsTile(data:controller.message[index]),
+                                ],
+                              );
+                            }),
+                      ),
+                    ],
+                  ),
                 ),
-                SizedBox(
-                  height: 10,
-                ),
-                // ListView.builder(
-                //   shrinkWrap: true,
-                //   itemCount: 20,
-                //   itemBuilder: (context, index) => AmountsTile(),
-                // )
-                SingleChildScrollView(
-                  physics: ScrollPhysics(),
-                  child: ListView.builder(
-                      physics: NeverScrollableScrollPhysics(),
-                      shrinkWrap: true,
-                      itemCount: 18,
-                      itemBuilder: (context, index) {
-                        return Column(
-                          children: const [
-                            SizedBox(
-                              height: 10,
-                            ),
-                            AmountsTile(),
-                          ],
-                        );
-                      }),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
+              );
+            },
+          )
+        )
+      );
   }
 }
