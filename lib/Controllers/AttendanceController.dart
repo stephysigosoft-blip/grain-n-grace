@@ -26,10 +26,12 @@ class AttendanceController extends GetxController {
   var loadMore = false.obs;
   int itemCount = 10;
   int startCount = 0;
-  int first_half = 1;
+  int first_half = 0;
   int second_half = 0;
-  bool checkbox1 = true;
+  int halfday = 0;
+  bool checkbox1 = false;
   bool checkbox11 = false;
+  bool checkbox3 = false;
   String employee = "";
   String employeecode = "";
   String? todaydate;
@@ -74,6 +76,7 @@ class AttendanceController extends GetxController {
         "to_date": "${today}",
         "first_half": first_half,
         "second_half": second_half,
+        "half_day":halfday,
         "explanation": "${commentcontroller.text}"
       });
 
