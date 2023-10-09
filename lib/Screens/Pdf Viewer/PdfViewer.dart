@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:io';
-import 'dart:math';
-
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:folder_file_saver/folder_file_saver.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_pdfview/flutter_pdfview.dart';
@@ -60,12 +59,14 @@ class _PdfPreviewPageState extends State<PdfPreviewPage> {
   }
 
   Future<void> savePdf() async {
+    PackageInfo packageInfo = await PackageInfo.fromPlatform();
+    String appName = packageInfo.appName;
     final dir = await getTemporaryDirectory();
     String name = '${widget.title}-${DateTime.now()}';
     final file = File(dir.path + ('/$name.pdf'));
     file.writeAsBytesSync(await writeOnPdf());
     filePath =
-        "/storage/emulated/0/Documents/Grain N Grace Documents/${name.replaceAll(':', '_')}.pdf";
+        "/storage/emulated/0/Documents/$appName Documents/${name.replaceAll(':', '_')}.pdf";
     await FolderFileSaver.saveFileIntoCustomDir(
       dirNamed: "Documents",
       filePath: file.path,

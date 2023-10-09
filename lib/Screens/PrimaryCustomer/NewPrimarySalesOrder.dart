@@ -201,8 +201,9 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                               borderSide: BorderSide(
                                                   color: Colors.grey.shade300)),
                                           focusedBorder: OutlineInputBorder(
-                                              borderRadius: const BorderRadius.all(
-                                                  Radius.circular(80)),
+                                              borderRadius:
+                                                  const BorderRadius.all(
+                                                      Radius.circular(80)),
                                               borderSide: BorderSide(
                                                   color: Colors.grey.shade300)),
                                           errorBorder: OutlineInputBorder(
@@ -273,22 +274,21 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                     fillColor: Colors.white,
                                                     filled: true,
                                                     border: OutlineInputBorder(
-                                                        borderRadius:
-                                                            const BorderRadius.all(
-                                                                Radius.circular(
-                                                                    80)),
+                                                        borderRadius: const BorderRadius.all(Radius.circular(
+                                                            80)),
                                                         borderSide: BorderSide(
                                                             color: Colors.grey
                                                                 .shade300)),
                                                     focusedBorder: OutlineInputBorder(
-                                                        borderRadius:
-                                                            const BorderRadius.all(
-                                                                Radius.circular(
-                                                                    80)),
+                                                        borderRadius: const BorderRadius.all(
+                                                            Radius.circular(
+                                                                80)),
                                                         borderSide: BorderSide(
                                                             color: Colors.grey
                                                                 .shade300)),
-                                                    errorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                                    errorBorder: OutlineInputBorder(
+                                                        borderRadius: const BorderRadius.all(Radius.circular(80)),
+                                                        borderSide: BorderSide(color: Colors.grey.shade300)),
                                                     focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                                     enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                                     hintText: Strings.item_code,
@@ -379,21 +379,21 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                       fillColor: Colors.white,
                                                       filled: true,
                                                       border: OutlineInputBorder(
+                                                          borderRadius: const BorderRadius.all(Radius.circular(
+                                                              80)),
+                                                          borderSide: BorderSide(
+                                                              color: Colors.grey
+                                                                  .shade300)),
+                                                      focusedBorder: OutlineInputBorder(
                                                           borderRadius: const BorderRadius.all(
                                                               Radius.circular(
                                                                   80)),
                                                           borderSide: BorderSide(
                                                               color: Colors.grey
                                                                   .shade300)),
-                                                      focusedBorder: OutlineInputBorder(
-                                                          borderRadius:
-                                                              const BorderRadius.all(
-                                                                  Radius.circular(
-                                                                      80)),
-                                                          borderSide: BorderSide(
-                                                              color: Colors.grey
-                                                                  .shade300)),
-                                                      errorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                                      errorBorder: OutlineInputBorder(
+                                                          borderRadius: const BorderRadius.all(Radius.circular(80)),
+                                                          borderSide: BorderSide(color: Colors.grey.shade300)),
                                                       focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                                       enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                                       hintText: Strings.itemName,
@@ -562,8 +562,8 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                           color: Colors
                                                               .grey.shade300)),
                                                   errorBorder: OutlineInputBorder(
-                                                      borderRadius:
-                                                          const BorderRadius.all(Radius.circular(80)),
+                                                      borderRadius: const BorderRadius.all(
+                                                          Radius.circular(80)),
                                                       borderSide: BorderSide(color: Colors.grey.shade300)),
                                                   focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                                   enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
@@ -590,20 +590,9 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                 (TaxTemplateData? value) async {
                                               if (value != null) {
                                                 controller.taxTemlate = value;
-                                                double totalTax = 0;
-                                                value.taxes.forEach((element) {
-                                                  totalTax = totalTax +
-                                                      element.taxRate;
-                                                });
-                                                controller.tax =
-                                                    totalTax.toString();
-                                                double amountTotal = controller
-                                                    .getTotalFromItem();
-
-                                                print(
-                                                    'total tax amount:$totalTax');
-                                                print(
-                                                    'total basic amount:$amountTotal');
+                                                controller.tax = controller
+                                                    .getTaxRateString(controller
+                                                        .taxTemlate!.taxes);
 
                                                 tax = value;
                                                 setState(() {});
