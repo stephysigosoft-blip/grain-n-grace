@@ -134,6 +134,8 @@ class _PrimaryOrderListsState extends State<PrimaryOrderLists> {
             didChangeDependencies: (state) async {
               await Get.put(HelperContrller()).customerIdAndName().then(
                   (value) => state.controller?.customerNameAndId.addAll(value));
+              state.controller?.fromDateController.text =
+                  DateFormat('MMM yyyy').format(DateTime.now());
               state.controller?.update();
             },
             builder: (controller) {
