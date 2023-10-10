@@ -220,11 +220,12 @@ class SalesOrderController extends GetxController {
     }
   }
 
-  getTaxRateAndCharges() {
+  double getTaxRateAndCharges() {
     double totalTaxRate = 0;
     orderitems.forEach((element) {
       totalTaxRate = totalTaxRate + getTotalTax(element, isTaxOnly: true);
     });
+    return totalTaxRate;
   }
 
   String getTaxRateString(List<Tax> tax) {
@@ -275,7 +276,7 @@ class SalesOrderController extends GetxController {
         "secondary_sales_order":
             "0", //primary order creation value will be 0 and on secodary order careatin value will be 1
         "items": orderitems,
-        "total_taxes_and_charges": totalTaxRate,
+        "total_taxes_and_charges": "$totalTaxRate",
         "base_grand_total": "${finalAmountController.text.trim()}"
       });
       print(body);
