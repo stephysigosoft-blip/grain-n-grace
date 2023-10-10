@@ -70,6 +70,8 @@ class SalesOrderController extends GetxController {
   List<TaxTemplateData> taxTemplateList = [];
   List<ItemData> itemNameType = [];
   List<ItemData> itemCodeType = [];
+  List<TaxTemplateData> totalTaxTemplateList = [];
+  bool intialCallForTax = false;
 
   @override
   void onInit() {
@@ -113,31 +115,9 @@ class SalesOrderController extends GetxController {
       "item_code": "$itemCode",
       "item_name": "$itemName",
       "qty": "${quantityController.text.trim()}",
-      "rate": "${rateController.text.trim()}",
-      "amount": "${basicAmountController.text.trim()}",
-      'total_taxes_and_charges': tax
-    };
-    orderitems.add(data);
-    itemCode = '';
-    itemName = '';
-    taxTemlate = null;
-    tax = '';
-    itemNameController.clear();
-    quantityController.clear();
-    rateController.clear();
-    basicAmountController.clear();
-    print(orderitems);
-    update();
-  }
-
-  secondaryOrderAddItems() {
-    Map<String, dynamic> data = {
-      "item_code": "$itemCode",
-      "item_name": "$itemName",
-      "qty": "${quantityController.text.trim()}",
       "base_rate": "${rateController.text.trim()}",
       "base_amount": "${basicAmountController.text.trim()}",
-      'total_taxes_and_charges': tax
+      "item_tax_template": tax
     };
     orderitems.add(data);
     itemCode = '';
@@ -162,6 +142,7 @@ class SalesOrderController extends GetxController {
       var body;
       print(taxItemCode.isEmpty);
       if (taxItemCode.isEmpty) {
+        url = ApiConfigs.BASE_URL + ApiEndPoints.taxTemplateEmptyState;
         body = {'filters': '{"limit":"50","start":"0","type":"Out"}'};
       } else {
         body = {
@@ -178,10 +159,15 @@ class SalesOrderController extends GetxController {
         taxTemlate = null;
         tax = '';
         TaxTemplateModel result = TaxTemplateModel.fromJson(response.data);
-        result.message.map((e) => taxTemplateList.add(e)).toList();
+        if (!intialCallForTax) {
+          result.message.map((e) => totalTaxTemplateList.add(e)).toList();
+          intialCallForTax = true;
+        } else {
+          result.message.map((e) => taxTemplateList.add(e)).toList();
+        }
         if (taxTemplateList.isNotEmpty && taxItemCode.isNotEmpty) {
           taxTemlate = taxTemplateList.first;
-          tax = getTaxRateString(taxTemlate!.taxes);
+          tax = taxTemlate!.taxTemplate;
         }
         print(tax);
         update();
@@ -197,9 +183,9 @@ class SalesOrderController extends GetxController {
   }
 
   TaxTemplateData? getTaxTemplateFromItemName(String itemTaxTemplate) {
-    for (var element in taxTemplateList) {
+    for (var element in totalTaxTemplateList) {
       if (element.taxTemplate == itemTaxTemplate) {
-        tax = getTaxRateString(element.taxes);
+        tax = element.taxTemplate;
         return element;
       }
     }
@@ -207,28 +193,38 @@ class SalesOrderController extends GetxController {
   }
 
   double? getTaxFromTaxString(String taxRateANDCharges) {
-    double? totalSum = taxRateANDCharges
-        .split('+')
-        .map((str) => double.tryParse(str.trim()) ?? 0)
-        .reduce((a, b) => a + b);
-    // for (var element in taxTemplateList) {
-    //   if (element.taxTemplate == itemTaxTemplate) {
-    //     double taxRate = 0;
-    //     element.taxes.forEach((element) {
-    //       taxRate = taxRate + element.taxRate;
-    //       print('total tax :$getTotalTax');
-    //     });
+    double taxRate = 0;
+    // double? totalSum = taxRateANDCharges
+    //     .split('+')
+    //     .map((str) => double.tryParse(str.trim()) ?? 0)
+    //     .reduce((a, b) => a + b);
+    for (var element in totalTaxTemplateList) {
+      if (element.taxTemplate == taxRateANDCharges) {
+        element.taxes.forEach((element) {
+          taxRate = taxRate + element.taxRate;
+        });
 
-    //     return taxRate;
-    //   }
-    // }
-    return totalSum;
+        return taxRate;
+      }
+    }
+    return null;
   }
 
-  double getTotalTax(Map<String, dynamic> item) {
-    double taxRate = getTaxFromTaxString(item['total_taxes_and_charges']) ?? 1;
-    return double.parse(item['amount']) +
-        (double.parse(item['amount']) / 100) * taxRate;
+  double getTotalTax(Map<String, dynamic> item, {bool isTaxOnly = false}) {
+    double taxRate = getTaxFromTaxString(item['item_tax_template']) ?? 1;
+    if (isTaxOnly) {
+      return (double.parse(item['base_amount']) / 100) * taxRate;
+    } else {
+      return double.parse(item['base_amount']) +
+          (double.parse(item['base_amount']) / 100) * taxRate;
+    }
+  }
+
+  getTaxRateAndCharges() {
+    double totalTaxRate = 0;
+    orderitems.forEach((element) {
+      totalTaxRate = totalTaxRate + getTotalTax(element, isTaxOnly: true);
+    });
   }
 
   String getTaxRateString(List<Tax> tax) {
@@ -272,13 +268,15 @@ class SalesOrderController extends GetxController {
       var token = await getSavedObject("token") ?? "";
       var url = ApiConfigs.BASE_URL + ApiEndPoints.createSalesOrder;
       Dio dio = Dio();
+      var totalTaxRate = getTaxRateAndCharges();
       var body = jsonEncode({
         "delivery_date": "${selectedDate}",
         "customer": "${distributorName}",
         "secondary_sales_order":
             "0", //primary order creation value will be 0 and on secodary order careatin value will be 1
         "items": orderitems,
-        "grand_total": "${finalAmountController.text.trim()}"
+        "total_taxes_and_charges": totalTaxRate,
+        "base_grand_total": "${finalAmountController.text.trim()}"
       });
       print(body);
       dio.options.headers["Authorization"] = "$token";
