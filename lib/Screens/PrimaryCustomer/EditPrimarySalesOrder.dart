@@ -68,7 +68,7 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
       await controller.getTaxAndItems(taxItemCode: widget.salesData.itemCode);
       controller.taxTemlate = controller
           .getTaxTemplateFromItemName(widget.salesData.itemTaxTemplate);
-      // controller.addItems();
+      controller.update(); // controller.addItems();
     });
     setState(() {});
     super.initState();

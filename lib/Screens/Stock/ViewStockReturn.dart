@@ -206,7 +206,7 @@ class _ViewStockReturnState extends State<ViewStockReturn> {
                                                         int index) {
                                                   return StockReturnItem(
                                                       data: controller
-                                                              .stockReturnList[
+                                                              .stockReturnList[ 
                                                           index]);
                                                 },
                                                 itemCount: controller
