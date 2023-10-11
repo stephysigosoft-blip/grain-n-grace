@@ -415,8 +415,8 @@ class SalesOrderController extends GetxController {
         return result.message;
       }
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print('error on view live stock:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
@@ -472,8 +472,8 @@ class SalesOrderController extends GetxController {
         Get.back();
       }
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print(e.response?.data);
         if (e.response?.statusCode == 404) {
           showToast("Error 404");
@@ -536,8 +536,8 @@ class SalesOrderController extends GetxController {
         Get.back();
       }
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print(e.response?.data);
         if (e.response?.statusCode == 404) {
           showToast("Error 404");
@@ -602,8 +602,8 @@ class SalesOrderController extends GetxController {
         Get.back();
       }
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print(e.response?.data);
         if (e.response?.statusCode == 404) {
           showToast("Error 404");
@@ -642,8 +642,8 @@ class SalesOrderController extends GetxController {
         return result.message;
       }
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print('error on view salesorder:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
@@ -671,8 +671,8 @@ class SalesOrderController extends GetxController {
       }
       print('array length:${secondarySalesOrderList.length}');
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print('error on view salesorder:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
@@ -698,8 +698,8 @@ class SalesOrderController extends GetxController {
         update();
       }
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print('error on livestock:${e.response!.data}');
         if (e.response?.statusCode == 404) {
           showToast("Error 404");
@@ -765,8 +765,8 @@ class SalesOrderController extends GetxController {
         return result.message;
       }
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print('error on view daily consolidation:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
@@ -788,8 +788,8 @@ class SalesOrderController extends GetxController {
       }
       update();
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print('error on livestock:${e.response!.data}');
         if (e.response?.statusCode == 404) {
           showToast("Error 404");
