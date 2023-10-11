@@ -276,7 +276,7 @@ class SalesOrderController extends GetxController {
         "secondary_sales_order":
             "0", //primary order creation value will be 0 and on secodary order careatin value will be 1
         "items": orderitems,
-        "total_taxes_and_charges": "$totalTaxRate",
+        "total_taxes_and_charges": "${totalTaxRate.toStringAsFixed(2)}",
         "base_grand_total": "${finalAmountController.text.trim()}"
       });
       print(body);
@@ -289,7 +289,7 @@ class SalesOrderController extends GetxController {
         finalAmountController.clear();
         schemeController.clear();
         // NewSalesOrder requests = NewSalesOrder.fromJson(response.data);
-        print(response.data);
+        print(jsonEncode(response.data));
         showToast("Primary sales order created");
         Get.back();
       }
@@ -445,6 +445,7 @@ class SalesOrderController extends GetxController {
       var token = await getSavedObject("token") ?? "";
       var url = ApiConfigs.BASE_URL + ApiEndPoints.createSalesOrder;
       Dio dio = Dio();
+      var totalTaxRate = getTaxRateAndCharges();
       var body = jsonEncode({
         "delivery_date": "${selectedDate}",
         "customer": "${customer}",
@@ -452,6 +453,7 @@ class SalesOrderController extends GetxController {
         "secondary_sales_order":
             "1", //primary order creation value will be 0 and on secodary order careatin value will be 1
         "items": orderitems,
+        "total_taxes_and_charges": "${totalTaxRate.toStringAsFixed(2)}",
         "base_grand_total": "${finalAmountController.text.trim()}"
       });
       print(body);

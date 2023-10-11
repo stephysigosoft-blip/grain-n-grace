@@ -604,9 +604,7 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                           onChanged:
                                               (TaxTemplateData? value) async {
                                             controller.taxTemlate = value;
-                                            controller.tax = controller
-                                                .getTaxRateString(controller
-                                                    .taxTemlate!.taxes);
+                                            controller.tax = controller.taxTemlate!.taxTemplate;
                                             tax = value;
                                             setState(() {});
                                           },

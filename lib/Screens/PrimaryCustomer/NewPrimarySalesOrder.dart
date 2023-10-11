@@ -590,10 +590,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                 (TaxTemplateData? value) async {
                                               if (value != null) {
                                                 controller.taxTemlate = value;
-                                                controller.tax = controller
-                                                    .getTaxRateString(controller
-                                                        .taxTemlate!.taxes);
-
+                                                controller.tax = controller.taxTemlate!.taxTemplate;
                                                 tax = value;
                                                 setState(() {});
                                               }

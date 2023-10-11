@@ -192,7 +192,6 @@ class _DailyAttendanceState extends State<DailyAttendance> {
                                     if (controller.secondHalf) {
                                       controller.secondHalf = false;
                                     }
-                                    controller.halfDayCheck = false;
                                     controller.firstHalf = value!;
                                     controller.update();
                                   },
@@ -218,7 +217,6 @@ class _DailyAttendanceState extends State<DailyAttendance> {
                                       controller.firstHalf = false;
                                     }
                                     controller.secondHalf = value!;
-                                    controller.halfDayCheck = false;
                                     controller.update();
                                   },
                                 ),
@@ -239,11 +237,11 @@ class _DailyAttendanceState extends State<DailyAttendance> {
                                   onChanged: (value) {
                                     //value may be true or false
 
-                                    if (controller.firstHalf ||
-                                        controller.secondHalf) {
-                                      controller.firstHalf = false;
-                                      controller.secondHalf = false;
-                                    }
+                                    // if (controller.firstHalf ||
+                                    //     controller.secondHalf) {
+                                    //   controller.firstHalf = false;
+                                    //   controller.secondHalf = false;
+                                    // }
                                     controller.halfDayCheck = value!;
                                     controller.update();
                                   },
