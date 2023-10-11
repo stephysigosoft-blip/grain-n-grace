@@ -170,12 +170,14 @@ class _ViewStockReturnState extends State<ViewStockReturn> {
                                 ),
                               ),
                               onChanged: (value) {
-                                controller.customer = value!;
-                                if (controller.customer.isNotEmpty) {
-                                  controller.itemCount = 10;
-                                  controller.startCount = 0;
-                                  controller.stockReturnList.clear();
-                                  controller.viewStockReturns();
+                                if (value != null) {
+                                  controller.customer = value;
+                                  if (controller.customer.isNotEmpty) {
+                                    controller.itemCount = 10;
+                                    controller.startCount = 0;
+                                    controller.stockReturnList.clear();
+                                    controller.viewStockReturns();
+                                  }
                                 }
                               },
                               selectedItem: controller.customer.isEmpty
@@ -204,7 +206,7 @@ class _ViewStockReturnState extends State<ViewStockReturn> {
                                                         int index) {
                                                   return StockReturnItem(
                                                       data: controller
-                                                              .stockReturnList[
+                                                              .stockReturnList[ 
                                                           index]);
                                                 },
                                                 itemCount: controller

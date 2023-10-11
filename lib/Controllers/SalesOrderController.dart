@@ -688,6 +688,7 @@ class SalesOrderController extends GetxController {
     try {
       isLoading(true);
       update();
+      stockReturnList.clear();
       List<StockReturn> data = await viewStockReturnsAPICall();
       if (data.isNotEmpty) {
         stockReturnList.addAll(data);
@@ -950,10 +951,9 @@ class SalesOrderController extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.put(url, data: body);
       if (response.statusCode == 200) {
-        stockReturnList.clear();
         showToast("Stocks Returns Edited");
-        viewStockReturns();
         Get.back();
+        viewStockReturns();
       }
     } catch (error) {
       if (error is DioException) {

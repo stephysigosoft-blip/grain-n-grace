@@ -73,7 +73,10 @@ class StockReturn {
         manufacturingDate: json["manufacturing_date"] == null
             ? null
             : DateTime.parse(json["manufacturing_date"]),
-        qualityIssue: json["quality_issue"] ?? "No result",
+        qualityIssue:
+            json["quality_issue"] == null || json["quality_issue"].isEmpty
+                ? "No issue"
+                : json["quality_issue"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -82,14 +85,14 @@ class StockReturn {
         "customer_name": customerName,
         "sales_person_name": salesPersonName,
         "date":
-            "${date!.year.toString().padLeft(4, '0')}-${date!.month.toString().padLeft(2, '0')}-${date!.day.toString().padLeft(2, '0')}",
+            "${date?.year.toString().padLeft(4, '0')}-${date?.month.toString().padLeft(2, '0')}-${date?.day.toString().padLeft(2, '0')}",
         "item_name": itemName,
         "item_code": itemCode,
         "item_quantity": itemQuantity,
         "sku": sku,
         "batch_no": batchNo,
         "manufacturing_date":
-            "${manufacturingDate!.year.toString().padLeft(4, '0')}-${manufacturingDate!.month.toString().padLeft(2, '0')}-${manufacturingDate!.day.toString().padLeft(2, '0')}",
+            "${manufacturingDate?.year.toString().padLeft(4, '0')}-${manufacturingDate?.month.toString().padLeft(2, '0')}-${manufacturingDate?.day.toString().padLeft(2, '0')}",
         "quality_issue": qualityIssue,
       };
 }
