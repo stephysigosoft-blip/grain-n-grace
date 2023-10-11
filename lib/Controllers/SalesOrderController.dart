@@ -161,6 +161,7 @@ class SalesOrderController extends GetxController {
         TaxTemplateModel result = TaxTemplateModel.fromJson(response.data);
         if (!intialCallForTax) {
           result.message.map((e) => totalTaxTemplateList.add(e)).toList();
+          result.message.map((e) => taxTemplateList.add(e)).toList();
           intialCallForTax = true;
         } else {
           result.message.map((e) => taxTemplateList.add(e)).toList();
