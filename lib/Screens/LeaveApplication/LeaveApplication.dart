@@ -236,6 +236,7 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                   Padding(
                                     padding: const EdgeInsets.all(8.0),
                                     child: TextFormField(
+                                      readOnly: true,
                                       inputFormatters: [
                                         FilteringTextInputFormatter.digitsOnly,
                                       ],

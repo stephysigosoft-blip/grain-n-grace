@@ -10,6 +10,10 @@ class ForecastController extends GetxController{
 
   RxBool isLoading = false.obs;
 List forcastlist=[];
+ int itemCount = 10;
+  int startCount = 0;
+    var loadMore = false.obs;
+
 TextEditingController month = TextEditingController();
 
 
@@ -29,22 +33,25 @@ TextEditingController month = TextEditingController();
   }
 
 
-  Itemforcast() async {
+ getItemforcast() async {
     try {
       isLoading(true);
       var token = await getSavedObject("token");
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.leaveapplication;
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.itemwiseforcast;
       Dio dio = Dio();
       var body = {
-        "filters": '[["month","=","${month}"]]',
-        "fields": '["*"]',
+        "filters":'{"limit":"150","start":"0"}',
       };
       dio.options.headers["Authorization"] = "$token";
+         print(url);
       var response = await dio.get(
         url,
         queryParameters: body,
       );
+   
+        print(response.data);
       if (response.statusCode == 200) {
+        
         // ForecastModel res =
         //     ForecastModel.fromJson(response.data);
       //  forcastlist = res.data;
@@ -52,6 +59,7 @@ TextEditingController month = TextEditingController();
     } catch (error) {
       if (error is DioError) {
         DioError e = error;
+        print(e.response!.data);
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         }
