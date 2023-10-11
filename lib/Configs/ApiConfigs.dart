@@ -162,4 +162,6 @@ class ApiEndPoints {
   static String getGstCategory = "method/list_gst_category";
   static String customerPaymentDetails = "method/customer_payment_time_log";
   static String paymentOutstandingReport = "method/payment_outstanding_report";
+  static String itemwiseforcast = "method/view_monthly_sales_forecast";
+
 }
