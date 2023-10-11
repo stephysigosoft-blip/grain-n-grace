@@ -328,7 +328,7 @@ class ReportController extends GetxController {
     } catch (error) {
       if (error is DioError) {
         DioError e = error;
-        print('error on view chef perfomace:${e.response!.data}');
+        print('error on view primary order list:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         } else {
@@ -477,10 +477,10 @@ List<String> getListItems(data) {
         break;
       case SecondaryOrderListData:
         data as SecondaryOrderListData;
-        item.add(data.customerName ?? "No result");
+        item.add(data.customerName);
         item.add(data.itemName);
-        item.add(data.qty ?? "No result");
-        item.add(data.finalAmount ?? "No result");
+        item.add(data.qty);
+        item.add(data.finalAmount);
         break;
     }
   } catch (e) {
