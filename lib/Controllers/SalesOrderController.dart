@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/get_rx/get_rx.dart';
@@ -184,13 +185,20 @@ class SalesOrderController extends GetxController {
   }
 
   TaxTemplateData? getTaxTemplateFromItemName(String itemTaxTemplate) {
-    for (var element in totalTaxTemplateList) {
+    TaxTemplateData? taxTemplate;
+    taxTemlate = totalTaxTemplateList.firstWhereOrNull((element) {
       if (element.taxTemplate == itemTaxTemplate) {
         tax = element.taxTemplate;
-        return element;
+        return true;
       }
-    }
-    return null;
+      return false;
+    });
+    // for (var element in totalTaxTemplateList) {
+    //   if (element.taxTemplate == itemTaxTemplate) {
+    //     return element;
+    //   }
+    // }
+    return taxTemplate;
   }
 
   double? getTaxFromTaxString(String taxRateANDCharges) {
