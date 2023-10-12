@@ -390,27 +390,38 @@ class _DailyAttendanceState extends State<DailyAttendance> {
                             padding: const EdgeInsets.all(8.0),
                             child: ElevatedButton(
                               onPressed: () async {
-                                if (controller.firstHalf ||
-                                    controller.secondHalf ||
-                                    controller.halfDayCheck) {
-                                  var attendance =
-                                      await getSavedObject('attendance');
-                                  if (attendance.toString() == "null") {
+                                if (controller.halfDayCheck) {
+                                  if (controller.firstHalf ||
+                                      controller.secondHalf) {
                                     if (formKey.currentState!.validate()) {
                                       await controller.addattendance();
                                     }
-                                  } else if (attendance.toString() ==
-                                          "firsthalf" &&
-                                      !controller.secondHalf) {
-                                    showToast("Please select second half ");
                                   } else {
-                                    if (formKey.currentState!.validate()) {
-                                      await controller.addattendance();
-                                      removename('attendance');
-                                    }
+                                    showToast(
+                                        "Please choose either firsthalf or secondhalf");
                                   }
                                 } else {
-                                  showToast("Choose working time");
+                                  if (controller.firstHalf ||
+                                      controller.secondHalf) {
+                                    var attendance =
+                                        await getSavedObject('attendance');
+                                    if (attendance.toString() == "null") {
+                                      if (formKey.currentState!.validate()) {
+                                        await controller.addattendance();
+                                      }
+                                    } else if (attendance.toString() ==
+                                            "firsthalf" &&
+                                        !controller.secondHalf) {
+                                      showToast("Please select second half ");
+                                    } else {
+                                      if (formKey.currentState!.validate()) {
+                                        await controller.addattendance();
+                                        removename('attendance');
+                                      }
+                                    }
+                                  } else {
+                                    showToast("Choose working time");
+                                  }
                                 }
                               },
                               style: ElevatedButton.styleFrom(
