@@ -64,8 +64,8 @@ class ReportController extends GetxController {
         update();
       }
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print('error on view daily salesorder:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
@@ -121,8 +121,8 @@ class ReportController extends GetxController {
         update();
       }
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print('error on view today visit:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
@@ -249,8 +249,8 @@ class ReportController extends GetxController {
         update();
       }
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print('error on view chef perfomace:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
@@ -275,8 +275,8 @@ class ReportController extends GetxController {
         update();
       }
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print('error on view chef perfomace:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
@@ -326,8 +326,8 @@ class ReportController extends GetxController {
         update();
       }
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print('error on view primary order list:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
@@ -380,8 +380,8 @@ class ReportController extends GetxController {
         update();
       }
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print('error on view secondary order:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
@@ -417,6 +417,7 @@ class ReportController extends GetxController {
       }
     } catch (e) {
       if (e is DioException) {
+        showToast(e.response!.data['exception']);
         print(e.response?.data);
       }
       throw e;

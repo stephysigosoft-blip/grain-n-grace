@@ -625,8 +625,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                   onChanged: (TaxTemplateData? value) async {
                                     controller.taxTemlate = value;
                                     controller.tax =
-                                        controller.getTaxRateString(
-                                            controller.taxTemlate!.taxes);
+                                        controller.taxTemlate!.taxTemplate;
                                     setState(() {});
                                   },
                                   selectedItem: controller.taxTemlate),
