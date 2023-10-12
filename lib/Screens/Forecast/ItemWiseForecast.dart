@@ -8,7 +8,10 @@ import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:grain_n_grace/Controllers/ForecastController.dart';
+import 'package:grain_n_grace/Controllers/ReportController.dart';
+import 'package:grain_n_grace/Screens/Pdf%20Viewer/PdfViewer.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/Person.dart';
+import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:intl/intl.dart';
 import 'package:month_picker_dialog/month_picker_dialog.dart';
 import 'package:sizer/sizer.dart';
@@ -31,6 +34,8 @@ class ItemWiseForecast extends StatefulWidget {
 }
 
 class _ItemWiseForecastState extends State<ItemWiseForecast> {
+      ReportController reportController = Get.put(ReportController());
+
   List<Person> persons = [];
   bool visible = true;
   DateTime? month_Controller = DateTime.now();
@@ -219,7 +224,31 @@ class _ItemWiseForecastState extends State<ItemWiseForecast> {
                                 alignment: Alignment.topRight,
                                 margin: EdgeInsets.only(right: 10),
                                 child: InkWell(
-                                  onTap: () {},
+                                  onTap: () async{
+
+                                      var data = await reportController
+                                                  .downloadPdf(
+                                                      controller.forcastlist,
+                                                      title: <String>[
+                                                    'Series',
+                                                    'Employee ID',
+                                                    'Employee Name',
+                                                    'Leave Type',
+                                                    'From Date',
+                                                    'To Date',
+                                                    'Status',
+                                                    'Total leave days',
+                                                  ]);
+                                              if (data.isNotEmpty) {
+                                                Get.to(() => PdfPreviewPage(
+                                                      title: "Leaves",
+                                                      dataList: data,
+                                                    ));
+                                              } else {
+                                                showToast(Strings.pdferror);
+                                              }
+                                            
+                                  },
                                   overlayColor: MaterialStateProperty.all(Colors.grey),
                                   child: Container(
                                     width: 175,
