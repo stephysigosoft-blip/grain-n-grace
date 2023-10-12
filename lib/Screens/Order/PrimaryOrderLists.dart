@@ -136,6 +136,11 @@ class _PrimaryOrderListsState extends State<PrimaryOrderLists> {
                   (value) => state.controller?.customerNameAndId.addAll(value));
               state.controller?.fromDateController.text =
                   DateFormat('MMM yyyy').format(DateTime.now());
+
+              state.controller?.record = (
+                month: DateFormat('MMMM').format(DateTime.now()),
+                year: int.parse(DateFormat('yyyy').format(DateTime.now()))
+              );
               state.controller?.update();
             },
             builder: (controller) {
