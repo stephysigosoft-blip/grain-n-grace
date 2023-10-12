@@ -323,6 +323,9 @@ class ReportController extends GetxController {
       if (data.isNotEmpty) {
         primaryOrderList.clear();
         primaryOrderList.addAll(data);
+        primaryOrderList.sort((a, b) {
+          return a.transactionDate!.compareTo(b.transactionDate!);
+        });
         update();
       }
     } catch (error) {
