@@ -43,7 +43,7 @@ class ReportController extends GetxController {
 
   ({int year, String month}) record = (
     year: DateTime.now().year,
-    month: 'a',
+    month: DateFormat("MMMM").format(DateTime.now()),
   );
 
   List<String> customerName = <String>[].obs;
