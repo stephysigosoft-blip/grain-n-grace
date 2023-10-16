@@ -342,8 +342,8 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                       PriceItem data =
                                           await Get.find<HelperContrller>()
                                               .priceList(
-                                                  customerId: controller
-                                                      .distributorName,
+                                                  customerId:
+                                                      controller.customer,
                                                   itemCode: value.itemCode);
                                       print('rate ${data.rate}');
                                       controller.getTaxAndItems(
@@ -439,8 +439,8 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                       PriceItem data =
                                           await Get.find<HelperContrller>()
                                               .priceList(
-                                                  customerId: controller
-                                                      .distributorName,
+                                                  customerId:
+                                                      controller.customer,
                                                   itemCode: value.itemCode);
                                       print('rate ${data.rate}');
                                       controller.getTaxAndItems(
@@ -533,8 +533,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                       searchDelay: Duration(microseconds: 500),
                                       showSearchBox: true,
                                     ),
-                                    itemAsString: (item) =>
-                                        item.taxTemplate,
+                                    itemAsString: (item) => item.taxTemplate,
                                     items: controller.taxTemplateList,
                                     dropdownDecoratorProps:
                                         DropDownDecoratorProps(
@@ -580,16 +579,8 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                     onChanged: (TaxTemplateData? value) async {
                                       if (value != null) {
                                         controller.taxTemlate = value;
-                                        double totalTax = 0;
-                                        value.taxes.forEach((element) {
-                                          totalTax = totalTax + element.taxRate;
-                                        });
-                                        controller.tax = totalTax.toString();
-                                        double amountTotal =
-                                            controller.getTotalFromItem();
-                                        print('total tax amount:$totalTax');
-                                        print(
-                                            'total basic amount:$amountTotal');
+                                        controller.tax =
+                                            controller.taxTemlate!.taxTemplate;
                                         tax = value;
                                         setState(() {});
                                       }

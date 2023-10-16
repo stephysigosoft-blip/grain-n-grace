@@ -26,10 +26,9 @@ class AttendanceController extends GetxController {
   var loadMore = false.obs;
   int itemCount = 10;
   int startCount = 0;
-  int first_half = 1;
-  int second_half = 0;
-  bool checkbox1 = true;
-  bool checkbox11 = false;
+  bool firstHalf = false;
+  bool secondHalf = false;
+  bool halfDayCheck = false;
   String employee = "";
   String employeecode = "";
   String? todaydate;
@@ -39,30 +38,29 @@ class AttendanceController extends GetxController {
   void onInit() {
     employeecodefetching();
     todaydate = DateFormat('yyyy-MM-dd').format(DateTime.now());
-    Attendance(todaydate!);
+    attendanceCallBack(todaydate!);
     super.onInit();
   }
 
-  Attendance(String date) async {
-    attendance = await getSavedObject('attendance');
+  attendanceCallBack(String date) async {
+    attendance = await getSavedObject('attendance') ?? "null";
     var saveddate = await getSavedObject('date');
-    print(saveddate);
-    print("tttt${attendance}");
+    print('save date value :$saveddate');
+    print("current attendce data${attendance}");
     if (saveddate != date) {
       removename('attendance');
-      removename('attendance');
       button.text = "START DAY";
-    }else if (attendance.toString() == "null") {
-        button.text = "START DAY";
-      } else {
-        button.text = "END DAY";
-      }
-      update();
-    
+    } else if (attendance == "null") {
+      button.text = "START DAY";
+    } else {
+      button.text = "END DAY";
+    }
+    update();
+
     print(button.text);
   }
 
-  Addattendance() async {
+  addattendance() async {
     print(employeecode);
     try {
       var token = await getSavedObject("token") ?? "";
@@ -72,8 +70,9 @@ class AttendanceController extends GetxController {
         "employee": "${employeecode}",
         "from_date": "${today}",
         "to_date": "${today}",
-        "first_half": first_half,
-        "second_half": second_half,
+        "first_half": firstHalf ? 1 : 0,
+        "second_half": secondHalf ? 1 : 0,
+        "half_day": halfDayCheck ? 1 : 0,
         "explanation": "${commentcontroller.text}"
       });
 
@@ -82,7 +81,7 @@ class AttendanceController extends GetxController {
       print(response.data);
       if (response.statusCode == 200) {
         showToast("Attendance Added");
-        if (checkbox1 == true && checkbox11 == false) {
+        if (firstHalf && !secondHalf) {
           savename('date', todaydate);
           savename('attendance', "firsthalf");
         }

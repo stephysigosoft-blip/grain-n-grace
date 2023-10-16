@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:get/get.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 
@@ -380,11 +381,14 @@ class HelperContrller extends GetxController {
       if (response.statusCode == 200) {
         // print(response.data);
         PriceListModel result = PriceListModel.fromJson(response.data);
-        result.message.forEach((element) {
-          if (element.itemCode == itemCode) {
-            priceList = element;
-          }
-        });
+        // result.message.forEach((element) {
+        //   if (element.itemCode == itemCode) {
+        //     priceList = element;
+        //   }
+        // });
+        priceList = result.message
+                .firstWhereOrNull((element) => element.itemCode == itemCode) ??
+            PriceItem(itemCode: itemCode, name: "", rate: "0.00");
       }
       return priceList;
     } on DioException catch (error) {

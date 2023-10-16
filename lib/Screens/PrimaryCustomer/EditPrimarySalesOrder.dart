@@ -68,7 +68,7 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
       await controller.getTaxAndItems(taxItemCode: widget.salesData.itemCode);
       controller.taxTemlate = controller
           .getTaxTemplateFromItemName(widget.salesData.itemTaxTemplate);
-      // controller.addItems();
+      controller.update(); // controller.addItems();
     });
     setState(() {});
     super.initState();
@@ -316,8 +316,8 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                                   errorBorder: OutlineInputBorder(
                                                       borderRadius: const BorderRadius.all(
                                                           Radius.circular(80)),
-                                                      borderSide:
-                                                          BorderSide(color: Colors.grey.shade300)),
+                                                      borderSide: BorderSide(
+                                                          color: Colors.grey.shade300)),
                                                   focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                                   enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                                   hintText: Strings.item_code,
@@ -399,22 +399,21 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                                     fillColor: Colors.white,
                                                     filled: true,
                                                     border: OutlineInputBorder(
-                                                        borderRadius:
-                                                            const BorderRadius.all(
-                                                                Radius.circular(
-                                                                    80)),
+                                                        borderRadius: const BorderRadius.all(Radius.circular(
+                                                            80)),
                                                         borderSide: BorderSide(
                                                             color: Colors.grey
                                                                 .shade300)),
                                                     focusedBorder: OutlineInputBorder(
-                                                        borderRadius:
-                                                            const BorderRadius.all(
-                                                                Radius.circular(
-                                                                    80)),
+                                                        borderRadius: const BorderRadius.all(
+                                                            Radius.circular(
+                                                                80)),
                                                         borderSide: BorderSide(
                                                             color: Colors.grey
                                                                 .shade300)),
-                                                    errorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                                    errorBorder: OutlineInputBorder(
+                                                        borderRadius: const BorderRadius.all(Radius.circular(80)),
+                                                        borderSide: BorderSide(color: Colors.grey.shade300)),
                                                     focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                                     enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                                     hintText: Strings.itemName,
@@ -578,8 +577,8 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                                         color: Colors
                                                             .grey.shade300)),
                                                 errorBorder: OutlineInputBorder(
-                                                    borderRadius:
-                                                        const BorderRadius.all(Radius.circular(80)),
+                                                    borderRadius: const BorderRadius.all(
+                                                        Radius.circular(80)),
                                                     borderSide: BorderSide(color: Colors.grey.shade300)),
                                                 focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                                 enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
@@ -605,20 +604,7 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                           onChanged:
                                               (TaxTemplateData? value) async {
                                             controller.taxTemlate = value;
-                                            double totalTax = 0;
-                                            value!.taxes.forEach((element) {
-                                              totalTax =
-                                                  totalTax + element.taxRate;
-                                            });
-
-                                            controller.tax =
-                                                totalTax.toString();
-                                            double amountTotal =
-                                                controller.getTotalFromItem();
-
-                                            print('total tax amount:$totalTax');
-                                            print(
-                                                'total basic amount:$amountTotal');
+                                            controller.tax = controller.taxTemlate!.taxTemplate;
                                             tax = value;
                                             setState(() {});
                                           },

@@ -169,71 +169,89 @@ class _DailyAttendanceState extends State<DailyAttendance> {
                             height: 20,
                           ),
                           Container(
-                            margin: EdgeInsets.symmetric(horizontal: 20),
+                            margin: EdgeInsets.symmetric(horizontal: 8),
                             child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
                                   "Working Time",
                                   style: TextStyle(
-                                      fontSize: 13,
+                                      fontSize: 11,
                                       fontFamily: "Poppins-Regular",
                                       fontWeight: FontWeight.bold),
                                 ),
-                                Row(
-                                  children: [
-                                    Checkbox(
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(3),
-                                      ),
-                                      checkColor: Colors.black,
-                                      side: BorderSide(
-                                          color: Color(0xff554625), width: 2),
-                                      value: controller.checkbox1,
-                                      onChanged: (value) {
-                                        //value may be true or false
-                                        setState(() {
-                                          controller.checkbox1 =
-                                              controller.checkbox1;
-                                          controller.second_half = 1;
-                                          print(controller.second_half);
-                                        });
-                                      },
-                                    ),
-                                    Text(
-                                      "First half",
-                                      style: TextStyle(
-                                          fontFamily: "'Poppins-Regular",
-                                          color: Colors.grey.shade800),
-                                    )
-                                  ],
+                                Checkbox(
+                                  checkColor: Colors.white,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(3),
+                                  ),
+                                  side: BorderSide(color: Color(0xff554625)),
+                                  value: controller.firstHalf,
+                                  onChanged: (value) {
+                                    //value may be true or false
+
+                                    if (controller.secondHalf) {
+                                      controller.secondHalf = false;
+                                    }
+                                    controller.firstHalf = value!;
+                                    controller.update();
+                                  },
                                 ),
-                                Row(
-                                  children: [
-                                    Checkbox(
-                                      checkColor: Colors.black,
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(3),
-                                      ),
-                                      side: BorderSide(
-                                          color: Color(0xff554625), width: 2),
-                                      value: controller.checkbox11,
-                                      onChanged: (value) {
-                                        //value may be true or false
-                                        setState(() {
-                                          controller.checkbox11 =
-                                              !controller.checkbox11;
-                                          controller.second_half = 1;
-                                        });
-                                      },
-                                    ),
-                                    Text(
-                                      "Second half",
-                                      style: TextStyle(
-                                          fontFamily: "'Poppins-Regular",
-                                          color: Colors.grey.shade800),
-                                    )
-                                  ],
+                                Text(
+                                  "First half",
+                                  style: TextStyle(
+                                      fontSize: 12,
+                                      fontFamily: "'Poppins-Regular",
+                                      color: Colors.grey.shade800),
+                                ),
+                                Checkbox(
+                                  checkColor: Colors.white,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(3),
+                                  ),
+                                  side: BorderSide(color: Color(0xff554625)),
+                                  value: controller.secondHalf,
+                                  onChanged: (value) {
+                                    //value may be true or false
+
+                                    if (controller.firstHalf) {
+                                      controller.firstHalf = false;
+                                    }
+                                    controller.secondHalf = value!;
+                                    controller.update();
+                                  },
+                                ),
+                                Text(
+                                  "Second half",
+                                  style: TextStyle(
+                                      fontSize: 12,
+                                      fontFamily: "'Poppins-Regular",
+                                      color: Colors.grey.shade800),
+                                ),
+                                Checkbox(
+                                  checkColor: Colors.white,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(3),
+                                  ),
+                                  side: BorderSide(color: Color(0xff554625)),
+                                  value: controller.halfDayCheck,
+                                  onChanged: (value) {
+                                    //value may be true or false
+
+                                    // if (controller.firstHalf ||
+                                    //     controller.secondHalf) {
+                                    //   controller.firstHalf = false;
+                                    //   controller.secondHalf = false;
+                                    // }
+                                    controller.halfDayCheck = value!;
+                                    controller.update();
+                                  },
+                                ),
+                                Text(
+                                  "Half day",
+                                  style: TextStyle(
+                                      fontSize: 12,
+                                      fontFamily: "'Poppins-Regular",
+                                      color: Colors.grey.shade800),
                                 )
                               ],
                             ),
@@ -372,24 +390,42 @@ class _DailyAttendanceState extends State<DailyAttendance> {
                             padding: const EdgeInsets.all(8.0),
                             child: ElevatedButton(
                               onPressed: () async {
-                                if (controller.attendance.toString() ==
-                                    "null") {
-                                  if (formKey.currentState!.validate()) {
-                                    await controller.Addattendance();
-                                  }
-                                } else if (controller.attendance.toString() ==
-                                        "firsthalf" &&
-                                    controller.checkbox11) {
-                                  if (formKey.currentState!.validate()) {
-                                    await controller.Addattendance();
-                                    removename('attendance');
+                                if (controller.halfDayCheck) {
+                                  if (controller.firstHalf ||
+                                      controller.secondHalf) {
+                                    if (formKey.currentState!.validate()) {
+                                      await controller.addattendance();
+                                    }
+                                  } else {
+                                    showToast(
+                                        "Please choose either firsthalf or secondhalf");
                                   }
                                 } else {
-                                  showToast("mark second half ");
+                                  if (controller.firstHalf ||
+                                      controller.secondHalf) {
+                                    var attendance =
+                                        await getSavedObject('attendance');
+                                    if (attendance.toString() == "null") {
+                                      if (formKey.currentState!.validate()) {
+                                        await controller.addattendance();
+                                      }
+                                    } else if (attendance.toString() ==
+                                            "firsthalf" &&
+                                        !controller.secondHalf) {
+                                      showToast("Please select second half ");
+                                    } else {
+                                      if (formKey.currentState!.validate()) {
+                                        await controller.addattendance();
+                                        removename('attendance');
+                                      }
+                                    }
+                                  } else {
+                                    showToast("Choose working time");
+                                  }
                                 }
                               },
                               style: ElevatedButton.styleFrom(
-                                primary: Color(0xff554625),
+                                backgroundColor: Color(0xff554625),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(20),
                                 ),
@@ -400,7 +436,7 @@ class _DailyAttendanceState extends State<DailyAttendance> {
                               ),
                               child: Center(
                                   child: Text(
-                           controller.  button.text,
+                                controller.button.text,
                                 style: TextStyle(
                                   fontFamily: "Poppins-Regular",
                                   fontSize: 14,

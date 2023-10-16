@@ -34,6 +34,8 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
   late Customer secondarycustomers;
   ItemData? itemName;
   ItemData? itemCode;
+  final itemCodedropDownKey = GlobalKey<DropdownSearchState>();
+  final itemNamedropDownKey = GlobalKey<DropdownSearchState>();
 
   @override
   void initState() {
@@ -316,6 +318,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                               padding:
                                   const EdgeInsets.symmetric(horizontal: 15),
                               child: DropdownSearch<ItemData>(
+                                key: itemCodedropDownKey,
                                 popupProps: const PopupProps.menu(
                                   showSearchBox: true,
                                 ),
@@ -385,8 +388,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                     PriceItem data =
                                         await Get.find<HelperContrller>()
                                             .priceList(
-                                                customerId:
-                                                    controller.distributorName,
+                                                customerId: controller.customer,
                                                 itemCode: value.itemCode);
                                     print('rate ${data.rate}');
                                     controller.rateController.text =
@@ -414,6 +416,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                               padding:
                                   const EdgeInsets.symmetric(horizontal: 15),
                               child: DropdownSearch<ItemData>(
+                                key: itemNamedropDownKey,
                                 popupProps: const PopupProps.menu(
                                   showSearchBox: true,
                                 ),
@@ -482,8 +485,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                     PriceItem data =
                                         await Get.find<HelperContrller>()
                                             .priceList(
-                                                customerId:
-                                                    controller.distributorName,
+                                                customerId: controller.customer,
                                                 itemCode: value.itemCode);
                                     print('rate ${data.rate}');
                                     controller.rateController.text =
@@ -595,12 +597,12 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                             borderSide: BorderSide(
                                                 color: Colors.grey.shade300)),
                                         errorBorder: OutlineInputBorder(
-                                            borderRadius:
-                                                const BorderRadius.all(
-                                                    Radius.circular(80)),
+                                            borderRadius: const BorderRadius.all(
+                                                Radius.circular(80)),
                                             borderSide: BorderSide(
                                                 color: Colors.grey.shade300)),
-                                        focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                        focusedErrorBorder:
+                                            OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                         enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                         hintText: Strings.tax,
                                         label: RichText(text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.tax, children: [])),
@@ -622,17 +624,8 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                   ),
                                   onChanged: (TaxTemplateData? value) async {
                                     controller.taxTemlate = value;
-                                    double totalTax = 0;
-                                    value!.taxes.forEach((element) {
-                                      totalTax = totalTax + element.taxRate;
-                                    });
-
-                                    controller.tax = totalTax.toString();
-                                    double amountTotal =
-                                        controller.getTotalFromItem();
-
-                                    print('total tax amount:$totalTax');
-                                    print('total basic amount:$amountTotal');
+                                    controller.tax =
+                                        controller.taxTemlate!.taxTemplate;
                                     setState(() {});
                                   },
                                   selectedItem: controller.taxTemlate),
@@ -650,6 +643,12 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                           itemCode = null;
                                           itemName = null;
                                         });
+                                        itemCodedropDownKey.currentState!
+                                            .clear();
+                                        itemNamedropDownKey.currentState!
+                                            .clear();
+                                        controller.finalAmountController.text =
+                                            controller.getFinalAmount();
                                       }
                                     },
                                     height: 40,

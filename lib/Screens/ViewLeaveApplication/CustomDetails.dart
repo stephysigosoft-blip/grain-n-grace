@@ -165,7 +165,7 @@ final Datum data;
                     ),
                     Expanded(
                       flex: 3,
-                      child: Text(DateFormat("dd MMM yyyy").format(data.fromDate),
+                      child: Text(DateFormat("dd MMM yyyy").format(data.toDate),
                           textAlign: TextAlign.start,
                           style: TextStyle(
                               fontFamily: "Poppins-Regular", fontSize: 13)),
