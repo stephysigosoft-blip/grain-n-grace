@@ -33,7 +33,6 @@ class LeaveApprovaldata {
     String email;
     String username;
     String department;
-    double leavebalance;
  
 
     LeaveApprovaldata({
@@ -45,7 +44,6 @@ class LeaveApprovaldata {
         required this.email,
         required this.username,
         required this.department,
-        required this.leavebalance,
     });
 
     factory LeaveApprovaldata.fromJson(Map<String, dynamic> json) => LeaveApprovaldata(
@@ -57,7 +55,6 @@ class LeaveApprovaldata {
         email: json["email"],
         username: json["username"],
         department: json["department"],
-        leavebalance: json["leave_balance"]
     );
 
     Map<String, dynamic> toJson() => {
@@ -69,6 +66,5 @@ class LeaveApprovaldata {
         "email": email,
         "username": username,
         "department":department,
-        "leave_balance":leavebalance
     };
 }

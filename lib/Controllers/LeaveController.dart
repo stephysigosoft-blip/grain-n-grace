@@ -237,11 +237,11 @@ class LeaveController extends GetxController {
         url,
         queryParameters: body,
       );
+     print(response.data);
       if (response.statusCode == 200) {
         print(response.data);
         LeaveApproverModel res = LeaveApproverModel.fromJson(response.data);
         leaveApproverModel = LeaveApproverModel(message: res.message);
-        leavebalance.text=res.message.first.leavebalance.toString();
       }
     } catch (error) {
       if (error is DioException) {
