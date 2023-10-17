@@ -330,14 +330,20 @@ class LeaveController extends GetxController {
       Dio dio = new Dio();
       dio.options.headers["Authorization"] = "$token";
       var body = {
-        "filters":'{"leave_type":"${leavetype}","employee_name":"${empid}","from_date":"{${fromDateController.text}},"to_date":"${toDateController.text}"}'
+        "filters":'{"leave_type":"${leavetype}","employee_name":"${empid}","from_date":"${dateinput.text}","to_date":"${dateinput1.text}"}'
       };
+      print("Body : " + body.toString());
 
       Response response = await dio.get(url,queryParameters: body);
       if(response.statusCode == 200) {
        LeaveBalanceModel leaveBalanceModel = LeaveBalanceModel.fromJson(response.data);
-       leave_balance = leaveBalanceModel.message[0].leaveBalance.toString();
-       leavebalance.text = leave_balance;
+       if(leaveBalanceModel.message.length>0) {
+         leave_balance = leaveBalanceModel.message[0].leaveBalance.toString();
+         leavebalance.text = leave_balance;
+       }
+       else{
+         leavebalance.text = "0";
+       }
        update();
       }
 
@@ -345,6 +351,7 @@ class LeaveController extends GetxController {
     }
     catch(e) {
       showToast(e.toString());
+      print(e.toString());
     }
   }
 }
