@@ -8,6 +8,7 @@ import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:grain_n_grace/Configs/ApiConfigs.dart';
 import 'package:grain_n_grace/Model/LeaveApproverModel.dart';
+import 'package:grain_n_grace/Model/LeaveBalanceModel.dart';
 import 'package:grain_n_grace/Model/LeaveReportModel.dart';
 import 'package:grain_n_grace/Model/LeaveTypeModel.dart';
 import 'package:grain_n_grace/Screens/LeaveApplication/LeaveApplication.dart';
@@ -44,6 +45,7 @@ class LeaveController extends GetxController {
 
   int itemCount = 10;
   int startCount = 0;
+  String leave_balance = '';
 
   RxBool dayleave = false.obs;
 
@@ -237,6 +239,7 @@ class LeaveController extends GetxController {
         url,
         queryParameters: body,
       );
+     print(response.data);
       if (response.statusCode == 200) {
         print(response.data);
         LeaveApproverModel res = LeaveApproverModel.fromJson(response.data);
@@ -288,7 +291,7 @@ class LeaveController extends GetxController {
     return null;
   }
 
-     viewleaveapplication() async {
+  viewleaveapplication() async {
     try {
       isLoading(true);
       List<Datum> data = await getLeaveApplication();
@@ -316,6 +319,40 @@ class LeaveController extends GetxController {
       isLoading(false);
     }
     return null;
+  }
+
+  viewLeavebalance() async {
+
+    try {
+      var empid = await getSavedObject("employeeCode");
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.leaveBalanceList;
+      Dio dio = new Dio();
+      dio.options.headers["Authorization"] = "$token";
+      var body = {
+        "filters":'{"leave_type":"${leavetype}","employee_name":"${empid}","from_date":"${dateinput.text}","to_date":"${dateinput1.text}"}'
+      };
+      print("Body : " + body.toString());
+
+      Response response = await dio.get(url,queryParameters: body);
+      if(response.statusCode == 200) {
+       LeaveBalanceModel leaveBalanceModel = LeaveBalanceModel.fromJson(response.data);
+       if(leaveBalanceModel.message.length>0) {
+         leave_balance = leaveBalanceModel.message[0].leaveBalance.toString();
+         leavebalance.text = leave_balance;
+       }
+       else{
+         leavebalance.text = "0";
+       }
+       update();
+      }
+
+
+    }
+    catch(e) {
+      showToast(e.toString());
+      print(e.toString());
+    }
   }
 }
 

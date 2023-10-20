@@ -84,9 +84,9 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
               await Get.put(HelperContrller()).itemNameAndCode().then((value) {
                 state.controller?.itemCodeType.addAll(value);
               });
+              await state.controller?.getTaxAndItems();
               state.controller?.dateController.text =
                   DateFormat('dd MMM yyyy').format(DateTime.now());
-              state.controller?.getTaxAndItems();
               state.controller?.update();
             },
             builder: (controller) {
@@ -331,7 +331,10 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                       customerId: controller
                                                           .distributorName,
                                                       itemCode:
-                                                          controller.itemCode);
+                                                          controller.itemCode,
+                                                      customerName: customer
+                                                              ?.customerName ??
+                                                          "");
                                               print('rate ${data.rate}');
                                               controller.rateController.text =
                                                   double.parse(data.rate)
@@ -436,8 +439,11 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                     .priceList(
                                                         customerId: controller
                                                             .distributorName,
-                                                        itemCode: controller
-                                                            .itemCode);
+                                                        itemCode:
+                                                            controller.itemCode,
+                                                        customerName: customer
+                                                                ?.customerName ??
+                                                            "");
                                                 print('rate ${data.rate}');
                                                 controller.rateController.text =
                                                     double.parse(data.rate)
@@ -591,9 +597,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                               if (value != null) {
                                                 controller.taxTemlate = value;
                                                 controller.tax = controller
-                                                    .getTaxRateString(controller
-                                                        .taxTemlate!.taxes);
-
+                                                    .taxTemlate!.taxTemplate;
                                                 tax = value;
                                                 setState(() {});
                                               }

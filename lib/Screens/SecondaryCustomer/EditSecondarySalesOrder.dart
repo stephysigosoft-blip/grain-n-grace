@@ -389,7 +389,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                         await Get.find<HelperContrller>()
                                             .priceList(
                                                 customerId: controller.customer,
-                                                itemCode: value.itemCode);
+                                                itemCode: value.itemCode,customerName: customer?.customerName??"");
                                     print('rate ${data.rate}');
                                     controller.rateController.text =
                                         double.parse(data.rate)
@@ -486,7 +486,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                         await Get.find<HelperContrller>()
                                             .priceList(
                                                 customerId: controller.customer,
-                                                itemCode: value.itemCode);
+                                                itemCode: value.itemCode,customerName: customer?.customerName??"");
                                     print('rate ${data.rate}');
                                     controller.rateController.text =
                                         double.parse(data.rate)
@@ -625,8 +625,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                   onChanged: (TaxTemplateData? value) async {
                                     controller.taxTemlate = value;
                                     controller.tax =
-                                        controller.getTaxRateString(
-                                            controller.taxTemlate!.taxes);
+                                        controller.taxTemlate!.taxTemplate;
                                     setState(() {});
                                   },
                                   selectedItem: controller.taxTemlate),

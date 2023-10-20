@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:get/get.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 
@@ -368,23 +369,56 @@ class HelperContrller extends GetxController {
   }
 
   Future<PriceItem> priceList(
-      {required String customerId, required String itemCode}) async {
-    PriceItem priceList = PriceItem(itemCode: itemCode, name: "", rate: "0.00");
+      {required String customerId,
+      required String itemCode,
+      String customerName = ''}) async {
+    PriceItem price = PriceItem(itemCode: itemCode, name: "", rate: "0.00");
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.priceList;
       Dio dio = Dio();
+      print('customer name :$customerName');
+      String priceList = await priceListName(customerName: customerName);
       dio.options.headers["Authorization"] = "$token";
-      var body = {"filters": '{"customer": "${customerId}"}'};
+      var body = {
+        "filters":
+            '{"customer": "${customerId}","default_price_list": "${priceList}"}'
+      };
+      print('pricelist body:$body');
       var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
         // print(response.data);
         PriceListModel result = PriceListModel.fromJson(response.data);
-        result.message.forEach((element) {
-          if (element.itemCode == itemCode) {
-            priceList = element;
-          }
-        });
+        // result.message.forEach((element) {
+        //   if (element.itemCode == itemCode) {
+        //     priceList = element;
+        //   }
+        // });
+        price = result.message
+                .firstWhereOrNull((element) => element.itemCode == itemCode) ??
+            PriceItem(itemCode: itemCode, name: "", rate: "0.00");
+      }
+      return price;
+    } on DioException catch (error) {
+      showToast(error.response!.data['exception'].runtimeType == String
+          ? error.response!.data['exception']
+          : "Oops Something went wrong try again !!");
+      rethrow;
+    }
+  }
+
+  Future<String> priceListName({required String customerName}) async {
+    try {
+      String priceList = '';
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.defaultPriceList;
+      Dio dio = Dio();
+      dio.options.headers["Authorization"] = "$token";
+      var body = {"filters": '{"customer_name": "${customerName}"}'};
+      var response = await dio.get(url, queryParameters: body);
+      if (response.statusCode == 200) {
+        print(response.data);
+        priceList = response.data['message'][0]['default_price_list'];
       }
       return priceList;
     } on DioException catch (error) {

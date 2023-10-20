@@ -15,8 +15,8 @@ class SecondaryOrderListModel {
 
   factory SecondaryOrderListModel.fromJson(Map<String, dynamic> json) =>
       SecondaryOrderListModel(
-        message:
-            List<SecondaryOrderListData>.from(json["message"].map((x) => SecondaryOrderListData.fromJson(x))),
+        message: List<SecondaryOrderListData>.from(
+            json["message"].map((x) => SecondaryOrderListData.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -29,7 +29,7 @@ class SecondaryOrderListData {
   String customer;
   String customerName;
   String secondaryCustomer;
-  DateTime transactionDate;
+  DateTime? transactionDate;
   String year;
   String itemCode;
   String itemName;
@@ -51,18 +51,21 @@ class SecondaryOrderListData {
     required this.month,
   });
 
-  factory SecondaryOrderListData.fromJson(Map<String, dynamic> json) => SecondaryOrderListData(
-        name: json["name"],
-        customer: json["customer"],
-        customerName: json["customer_name"],
-        secondaryCustomer: json["secondary_customer"],
-        transactionDate: DateTime.parse(json["transaction_date"]),
+  factory SecondaryOrderListData.fromJson(Map<String, dynamic> json) =>
+      SecondaryOrderListData(
+        name: json["name"] ?? "No result",
+        customer: json["customer"] ?? "No result",
+        customerName: json["customer_name"] ?? "No result",
+        secondaryCustomer: json["secondary_customer"] ?? "No result",
+        transactionDate: json["transaction_date"] == null
+            ? null
+            : DateTime.parse(json["transaction_date"]),
         year: json["year"].toString(),
-        itemCode: json["item_code"],
-        itemName: json["item_name"],
+        itemCode: json["item_code"] ?? "No result",
+        itemName: json["item_name"] ?? "No result",
         qty: json["qty"].toString(),
         finalAmount: json["final_amount"].toString(),
-        month: json["month"],
+        month: json["month"] ?? "No result",
       );
 
   Map<String, dynamic> toJson() => {
@@ -71,7 +74,7 @@ class SecondaryOrderListData {
         "customer_name": customerName,
         "secondary_customer": secondaryCustomer,
         "transaction_date":
-            "${transactionDate.year.toString().padLeft(4, '0')}-${transactionDate.month.toString().padLeft(2, '0')}-${transactionDate.day.toString().padLeft(2, '0')}",
+            "${transactionDate?.year.toString().padLeft(4, '0')}-${transactionDate?.month.toString().padLeft(2, '0')}-${transactionDate?.day.toString().padLeft(2, '0')}",
         "year": year,
         "item_code": itemCode,
         "item_name": itemName,

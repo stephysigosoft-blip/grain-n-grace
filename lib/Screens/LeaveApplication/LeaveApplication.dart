@@ -227,72 +227,16 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                         },
                                         onChanged: (Value) {
                                           controller.leavetype = Value!;
+                                          if(!controller.dateinput.text.isEmpty && !controller.dateinput1.text.isEmpty) {
+                                            controller.viewLeavebalance();
+                                          }
                                         },
                                         selectedItem:
                                             controller.leavetype.isEmpty
                                                 ? null
                                                 : controller.leavetype),
                                   ),
-                                  Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: TextFormField(
-                                      inputFormatters: [
-                                        FilteringTextInputFormatter.digitsOnly,
-                                      ],
-                                      keyboardType: TextInputType.number,
-                                      controller: controller.leavebalance,
-                                      style:
-                                          const TextStyle(color: colorPrimary),
-                                      cursorColor: Colors.black,
-                                      decoration: InputDecoration(
-                                        fillColor: Colors.white,
-                                        filled: true,
-                                        hintText: "Leave Balance",
-                                        hintStyle: const TextStyle(
-                                            fontSize: 14,
-                                            color: colorPrimary,
-                                            fontFamily: 'Poppins-Regular'),
-                                        contentPadding:
-                                            const EdgeInsets.symmetric(
-                                                horizontal: 20),
-                                        border: InputBorder.none,
-                                        enabledBorder: OutlineInputBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(80),
-                                          borderSide: BorderSide(
-                                            color: Colors.grey.shade300,
-                                          ),
-                                        ),
-                                        focusedErrorBorder: OutlineInputBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(80),
-                                            borderSide: BorderSide(
-                                              color: Colors.grey.shade300,
-                                            )),
-                                        errorBorder: OutlineInputBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(80),
-                                          borderSide: BorderSide(
-                                            color: Colors.grey.shade300,
-                                          ),
-                                        ),
-                                        focusedBorder: OutlineInputBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(80),
-                                            borderSide: BorderSide(
-                                              color: Colors.grey.shade300,
-                                            )),
-                                      ),
-                                      validator: (value) {
-                                        if (value!.isEmpty) {
-                                          return "Please enter your leave balance";
-                                        }
 
-                                        return null;
-                                      },
-                                      textInputAction: TextInputAction.next,
-                                    ),
-                                  ),
                                   Padding(
                                     padding: const EdgeInsets.all(8.0),
                                     child: TextFormField(
@@ -320,7 +264,10 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                                 controller.dateinput.text =
                                                     formattedDate;
                                                   controller.calculateTotalDays();
- //set output date to TextField value.
+                                                  if(!controller.dateinput.text.isEmpty && !controller.dateinput1.text.isEmpty) {
+                                                    controller.viewLeavebalance();
+                                                  }
+                                            //set output date to TextField value.
                                               });
                                             } else {
                                               print("Date is not selected");
@@ -405,6 +352,7 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                                 controller.dateinput1.text =
                                                     formattedDate; //set output date to TextField value.
                                                     controller.calculateTotalDays();
+                                                    controller.viewLeavebalance();
                                               });
                                             } else {
                                               print("Date is not selected");
@@ -457,6 +405,67 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                         if (value!.isEmpty) {
                                           return "Please select to date";
                                         }
+                                        return null;
+                                      },
+                                      textInputAction: TextInputAction.next,
+                                    ),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: TextFormField(
+                                      readOnly: true,
+                                      inputFormatters: [
+                                        FilteringTextInputFormatter.digitsOnly,
+                                      ],
+                                      keyboardType: TextInputType.number,
+                                      controller: controller.leavebalance,
+                                      style:
+                                      const TextStyle(color: colorPrimary),
+                                      cursorColor: Colors.black,
+                                      decoration: InputDecoration(
+                                        fillColor: Colors.white,
+                                        filled: true,
+                                        hintText: "Leave Balance",
+                                        hintStyle: const TextStyle(
+                                            fontSize: 14,
+                                            color: colorPrimary,
+                                            fontFamily: 'Poppins-Regular'),
+                                        contentPadding:
+                                        const EdgeInsets.symmetric(
+                                            horizontal: 20),
+                                        border: InputBorder.none,
+                                        enabledBorder: OutlineInputBorder(
+                                          borderRadius:
+                                          BorderRadius.circular(80),
+                                          borderSide: BorderSide(
+                                            color: Colors.grey.shade300,
+                                          ),
+                                        ),
+                                        focusedErrorBorder: OutlineInputBorder(
+                                            borderRadius:
+                                            BorderRadius.circular(80),
+                                            borderSide: BorderSide(
+                                              color: Colors.grey.shade300,
+                                            )),
+                                        errorBorder: OutlineInputBorder(
+                                          borderRadius:
+                                          BorderRadius.circular(80),
+                                          borderSide: BorderSide(
+                                            color: Colors.grey.shade300,
+                                          ),
+                                        ),
+                                        focusedBorder: OutlineInputBorder(
+                                            borderRadius:
+                                            BorderRadius.circular(80),
+                                            borderSide: BorderSide(
+                                              color: Colors.grey.shade300,
+                                            )),
+                                      ),
+                                      validator: (value) {
+                                        if (value!.isEmpty) {
+                                          return "Please enter your leave balance";
+                                        }
+
                                         return null;
                                       },
                                       textInputAction: TextInputAction.next,

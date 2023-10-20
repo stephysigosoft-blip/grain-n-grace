@@ -44,7 +44,6 @@ class LeaveApprovaldata {
         required this.email,
         required this.username,
         required this.department,
-
     });
 
     factory LeaveApprovaldata.fromJson(Map<String, dynamic> json) => LeaveApprovaldata(
@@ -56,7 +55,6 @@ class LeaveApprovaldata {
         email: json["email"],
         username: json["username"],
         department: json["department"],
-
     );
 
     Map<String, dynamic> toJson() => {

@@ -344,7 +344,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                               .priceList(
                                                   customerId:
                                                       controller.customer,
-                                                  itemCode: value.itemCode);
+                                                  itemCode: value.itemCode,customerName: customer?.customerName??"");
                                       print('rate ${data.rate}');
                                       controller.getTaxAndItems(
                                           taxItemCode: controller.itemCode);
@@ -441,7 +441,10 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                               .priceList(
                                                   customerId:
                                                       controller.customer,
-                                                  itemCode: value.itemCode);
+                                                  itemCode: value.itemCode,
+                                                  customerName:
+                                                      customer?.customerName ??
+                                                          "");
                                       print('rate ${data.rate}');
                                       controller.getTaxAndItems(
                                           taxItemCode: controller.itemCode!);
@@ -580,8 +583,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                       if (value != null) {
                                         controller.taxTemlate = value;
                                         controller.tax =
-                                            controller.getTaxRateString(
-                                                controller.taxTemlate!.taxes);
+                                            controller.taxTemlate!.taxTemplate;
                                         tax = value;
                                         setState(() {});
                                       }
