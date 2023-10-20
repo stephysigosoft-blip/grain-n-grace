@@ -68,7 +68,7 @@ class Tax {
 
   factory Tax.fromJson(Map<String, dynamic> json) => Tax(
         taxType: json["tax_type"],
-        taxRate: json["tax_rate"]?.toDouble(),
+        taxRate: json["tax_rate"] == null ? 0.0 : json["tax_rate"]?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {
