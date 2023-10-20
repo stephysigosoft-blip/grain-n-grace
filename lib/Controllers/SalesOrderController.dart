@@ -37,6 +37,7 @@ class SalesOrderController extends GetxController {
   TextEditingController skuController = TextEditingController();
   TextEditingController salePersonController = TextEditingController();
   List<Map<String, dynamic>> orderitems = [];
+  List<Map<String, dynamic>> taxesitems = [];
   RxBool isLoading = false.obs;
 
   String distributorName = "";
@@ -120,6 +121,21 @@ class SalesOrderController extends GetxController {
       "base_amount": "${basicAmountController.text.trim()}",
       "item_tax_template": tax
     };
+    TaxTemplateData? taxTemplateData = getTaxTemplateFromItemName(tax);
+    Map<String, dynamic> taxdata = {
+      "dont_recompute_tax": 0,
+      // "charge_type": taxTemplateData?.chargeType ?? "",
+      // "account_head": taxTemplateData?.accountHead ?? "",
+      "charge_type": "On Net Total",
+      "account_head": "IGST - GGFM",
+       "description": "IGST",
+      "rate": getTotalTax(data, isTaxOnly: true),
+      "tax_amount": 0,
+      "total": "${basicAmountController.text.trim()}",
+      "base_tax_amount": 0,
+      "base_total": "${basicAmountController.text.trim()}",
+    };
+    taxesitems.add(taxdata);
     orderitems.add(data);
     itemCode = '';
     itemName = '';
@@ -285,6 +301,7 @@ class SalesOrderController extends GetxController {
         "secondary_sales_order":
             "0", //primary order creation value will be 0 and on secodary order careatin value will be 1
         "items": orderitems,
+        "taxes": taxesitems,
         "total_taxes_and_charges": "${totalTaxRate.toStringAsFixed(2)}",
         "base_grand_total": "${finalAmountController.text.trim()}"
       });

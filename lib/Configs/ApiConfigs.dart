@@ -163,5 +163,5 @@ class ApiEndPoints {
   static String customerPaymentDetails = "method/customer_payment_time_log";
   static String paymentOutstandingReport = "method/payment_outstanding_report";
   static String itemwiseforcast = "method/view_monthly_sales_forecast";
-
+  static String defaultPriceList = "method/customer_default_price_list";
 }

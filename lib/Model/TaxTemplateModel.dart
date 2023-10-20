@@ -29,21 +29,29 @@ class TaxTemplateModel {
 }
 
 class TaxTemplateData {
+  String accountHead;
+  String chargeType;
   String taxTemplate;
   List<Tax> taxes;
 
   TaxTemplateData({
+    this.accountHead = '',
+    this.chargeType = '',
     required this.taxTemplate,
     required this.taxes,
   });
 
   factory TaxTemplateData.fromJson(Map<String, dynamic> json) =>
       TaxTemplateData(
+        accountHead: json['account_head'] ?? "",
+        chargeType: json['charge_type'] ?? "",
         taxTemplate: json["tax_template"],
         taxes: List<Tax>.from(json["taxes"].map((x) => Tax.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
+        'account_head': accountHead,
+        'charge_type': chargeType,
         "tax_template": taxTemplate,
         "taxes": List<dynamic>.from(taxes.map((x) => x.toJson())),
       };

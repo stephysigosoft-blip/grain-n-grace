@@ -361,7 +361,7 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                                   .priceList(
                                                       customerId: controller
                                                           .distributorName,
-                                                      itemCode: value.itemCode);
+                                                      itemCode: value.itemCode ,customerName: customer?.customerName??"");
                                           print('rate ${data.rate}');
                                           controller.rateController.text =
                                               double.parse(data.rate)
@@ -458,7 +458,7 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                                 .priceList(
                                                     customerId: controller
                                                         .distributorName,
-                                                    itemCode: value.itemCode);
+                                                    itemCode: value.itemCode,customerName: customer?.customerName??"");
                                             print('rate ${data.rate}');
                                             controller.rateController.text =
                                                 double.parse(data.rate)

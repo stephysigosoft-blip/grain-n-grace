@@ -53,7 +53,7 @@ dependencies:
   dropdown_search: ^5.0.2
   table_calendar: ^3.0.8
   dotted_line: ^3.1.0
-  fl_chart: ^0.63.0  
+  fl_chart: ^0.63.0
   # groovin_widgets: ^3.1.0
   pie_chart: ^5.3.2
   get: ^4.6.5
