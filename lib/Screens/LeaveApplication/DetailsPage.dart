@@ -90,12 +90,15 @@ class _DeatailsPageState extends State<DeatailsPage> {
                   SizedBox(
                     width: 20,
                   ),
-                  Text(
-                    widget.approver_name,
-                    style: TextStyle(
-                        fontSize: 12,
-                        fontFamily: 'Poppins-Regular',
-                        fontWeight: FontWeight.bold),
+                  Expanded(
+                    child: Text(
+                      widget.approver_name,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                          fontSize: 12,
+                          fontFamily: 'Poppins-Regular',
+                          fontWeight: FontWeight.bold),
+                    ),
                   )
                 ],
               ),
@@ -123,12 +126,15 @@ class _DeatailsPageState extends State<DeatailsPage> {
                   SizedBox(
                     width: 20,
                   ),
-                  Text(
-                   widget.LeaveApproverid,
-                    style: TextStyle(
-                        fontSize: 12,
-                        fontFamily: 'Poppins-Regular',
-                        fontWeight: FontWeight.bold),
+                  Expanded(
+                    child: Text(
+                     widget.LeaveApproverid,
+                     overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                          fontSize: 12,
+                          fontFamily: 'Poppins-Regular',
+                          fontWeight: FontWeight.bold),
+                    ),
                   )
                 ],
               ),
