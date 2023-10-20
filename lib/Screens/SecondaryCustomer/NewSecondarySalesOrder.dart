@@ -581,14 +581,14 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                     ),
                                     onChanged: (TaxTemplateData? value) async {
                                       if (value != null) {
-                                        controller.taxTemlate = value;
+                                        controller.taxTemplate = value;
                                         controller.tax =
-                                            controller.taxTemlate!.taxTemplate;
+                                            controller.taxTemplate!.taxTemplate;
                                         tax = value;
                                         setState(() {});
                                       }
                                     },
-                                    selectedItem: controller.taxTemlate),
+                                    selectedItem: controller.taxTemplate),
                               ),
                               Container(
                                 margin: EdgeInsets.only(right: 15, top: 15),

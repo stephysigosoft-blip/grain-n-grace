@@ -595,15 +595,15 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                             onChanged:
                                                 (TaxTemplateData? value) async {
                                               if (value != null) {
-                                                controller.taxTemlate = value;
+                                                controller.taxTemplate = value;
                                                 controller.tax = controller
-                                                    .taxTemlate!.taxTemplate;
+                                                    .taxTemplate!.taxTemplate;
                                                 tax = value;
                                                 setState(() {});
                                               }
                                             },
                                             selectedItem:
-                                                controller.taxTemlate),
+                                                controller.taxTemplate),
                                       ],
                                     ),
                                   ),
