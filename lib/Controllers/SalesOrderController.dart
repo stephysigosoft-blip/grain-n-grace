@@ -204,8 +204,8 @@ class SalesOrderController extends GetxController {
   }
 
   TaxTemplateData? getTaxTemplateFromItemName(String itemTaxTemplate) {
-    TaxTemplateData? temTemlate;
-    temTemlate = totalTaxTemplateList.firstWhereOrNull((element) {
+    TaxTemplateData? tempTemlate;
+    tempTemlate = totalTaxTemplateList.firstWhereOrNull((element) {
       if (element.taxTemplate == itemTaxTemplate) {
         tax = element.taxTemplate;
         return true;
@@ -217,7 +217,7 @@ class SalesOrderController extends GetxController {
     //     return element;
     //   }
     // }
-    return temTemlate;
+    return tempTemlate;
   }
 
   double? getTaxFromTaxString(String taxRateANDCharges) {
