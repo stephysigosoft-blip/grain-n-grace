@@ -52,7 +52,6 @@ class _DailySalesState extends State<DailySales> {
           Get.find<ReportController>().itemCount + 10;
       Get.find<ReportController>().startCount =
           Get.find<ReportController>().startCount + 10;
-
       loadMoreItems();
     }
   }
@@ -127,6 +126,14 @@ class _DailySalesState extends State<DailySales> {
             await Get.put(HelperContrller())
                 .getItemName()
                 .then((value) => state.controller?.itemNameList.addAll(value));
+            state.controller?.fromDate =
+                DateFormat('yyyy-MM-dd').format(DateTime.now());
+            state.controller?.fromDateController.text =
+                DateFormat('dd MMM yyyy').format(DateTime.now());
+            state.controller?.toData =
+                DateFormat('yyyy-MM-dd').format(DateTime.now());
+            state.controller?.toDateController.text =
+                DateFormat('dd MMM yyyy').format(DateTime.now());
             state.controller?.update();
           },
           builder: (controller) {

@@ -128,7 +128,7 @@ class SalesOrderController extends GetxController {
       // "account_head": taxTemplateData?.accountHead ?? "",
       "charge_type": "On Net Total",
       "account_head": "IGST - GGFM",
-       "description": "IGST",
+      "description": "IGST",
       "rate": getTotalTax(data, isTaxOnly: true),
       "tax_amount": 0,
       "total": "${basicAmountController.text.trim()}",
