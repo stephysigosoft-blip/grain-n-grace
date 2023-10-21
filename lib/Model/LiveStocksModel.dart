@@ -26,7 +26,7 @@ class LiveStocksModel {
 
 class LiveStockData {
   String itemCode;
-  int count;
+  String count;
 
   LiveStockData({
     required this.itemCode,
@@ -35,7 +35,9 @@ class LiveStockData {
 
   factory LiveStockData.fromJson(Map<String, dynamic> json) => LiveStockData(
         itemCode: json["item_code"] ?? "No Data",
-        count: json["actual_qty"] ?? "No Data",
+        count: json["actual_qty"] == null
+            ? "No result"
+            : json["actual_qty"].toString(),
       );
 
   Map<String, dynamic> toJson() => {

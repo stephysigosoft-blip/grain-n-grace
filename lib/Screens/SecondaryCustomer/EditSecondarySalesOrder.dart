@@ -71,7 +71,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
         .toStringAsFixed(3);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await controller.getTaxAndItems(taxItemCode: widget.salesData.itemCode);
-      controller.taxTemlate = controller
+      controller.taxTemplate = controller
           .getTaxTemplateFromItemName(widget.salesData.itemTaxTemplate);
     });
     setState(() {});
@@ -389,7 +389,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                         await Get.find<HelperContrller>()
                                             .priceList(
                                                 customerId: controller.customer,
-                                                itemCode: value.itemCode);
+                                                itemCode: value.itemCode,customerName: customer?.customerName??"");
                                     print('rate ${data.rate}');
                                     controller.rateController.text =
                                         double.parse(data.rate)
@@ -486,7 +486,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                         await Get.find<HelperContrller>()
                                             .priceList(
                                                 customerId: controller.customer,
-                                                itemCode: value.itemCode);
+                                                itemCode: value.itemCode,customerName: customer?.customerName??"");
                                     print('rate ${data.rate}');
                                     controller.rateController.text =
                                         double.parse(data.rate)
@@ -623,12 +623,12 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                     ),
                                   ),
                                   onChanged: (TaxTemplateData? value) async {
-                                    controller.taxTemlate = value;
+                                    controller.taxTemplate = value;
                                     controller.tax =
-                                        controller.taxTemlate!.taxTemplate;
+                                        controller.taxTemplate!.taxTemplate;
                                     setState(() {});
                                   },
-                                  selectedItem: controller.taxTemlate),
+                                  selectedItem: controller.taxTemplate),
                             ),
                             Container(
                               margin: EdgeInsets.only(right: 15, top: 15),

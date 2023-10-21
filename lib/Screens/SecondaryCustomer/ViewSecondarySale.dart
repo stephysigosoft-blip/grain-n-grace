@@ -203,7 +203,7 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                                 onChanged: (Customer? value) {
                                   controller.customer = value!.customerId;
                                   customer = value;
-                                  if (controller.itemName!.isNotEmpty &&
+                                  if (controller.itemName.isNotEmpty &&
                                       controller.secondaryCustomer.isNotEmpty) {
                                     controller.secondarySalesOrderList.clear();
                                     controller.itemCount = 10;
@@ -283,7 +283,7 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                                       value!.customerId;
                                   secondarycustomers = value;
                                   if (controller.customer.isNotEmpty &&
-                                      controller.itemName!.isNotEmpty) {
+                                      controller.itemName.isNotEmpty) {
                                     controller.secondarySalesOrderList.clear();
                                     controller.itemCount = 10;
                                     controller.startCount = 0;
@@ -358,7 +358,7 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                                     controller.viewSecondarySalesOrder();
                                   }
                                 },
-                                selectedItem: controller.itemName!.isEmpty
+                                selectedItem: controller.itemName.isEmpty
                                     ? null
                                     : controller.itemName,
                               ),
