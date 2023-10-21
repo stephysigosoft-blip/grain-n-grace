@@ -4,6 +4,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:upgrader/upgrader.dart';
 
 import 'Resource/colors.dart';
 
@@ -11,9 +12,10 @@ import 'Screens/Splash/Splash.dart';
 
 import 'Utils/Utils.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  await Upgrader.clearSavedSettings();
   runApp(const MyApp());
 }
 
