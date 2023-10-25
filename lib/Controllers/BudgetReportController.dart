@@ -16,7 +16,8 @@ import 'package:permission_handler/permission_handler.dart';
 import '../Configs/ApiConfigs.dart';
 
 
-import '../Model/ViewExpenseReimbursementModel.dart';
+
+import '../Model/BudgetModel.dart';
 import '../Utils/GeneralDateFormat.dart';
 import '../Utils/Utils.dart';
 import 'HelperController.dart';
@@ -102,15 +103,15 @@ class BudgetReportController extends GetxController {
       // };
       var body = {
         "filters":
-        '{"month":"${DateFormat("MMMM").format(month!)}","year":"${DateFormat("yyyy").format(month!)}"}'
+        '{"limit":"$itemCount","start":"$startCount","month":"${DateFormat("MMMM").format(month!)}","year":"${DateFormat("yyyy").format(month!)}"}'
       };
       print(body);
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
 
       if (response.statusCode == 200) {
-        ViewExpenseReimbursementModel result =
-        ViewExpenseReimbursementModel.fromJson(response.data);
+        BudgetModel result =
+        BudgetModel.fromJson(response.data);
         return result.message;
       }
     } catch (error) {
