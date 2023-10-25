@@ -228,21 +228,19 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
                             margin: EdgeInsets.only(right: 10),
                             child: InkWell(
                               onTap: () async {
-                                // var data = await controller.downloadPdf(
-                                //     controller.dailySalesList,
-                                //     title: <String>[
-                                //       'Item Code',
-                                //       'Item Name',
-                                //       'Quantity',
-                                //     ]);
-                                // if (data.isNotEmpty) {
-                                //   Get.to(() => PdfPreviewPage(
-                                //     title: "Budget V/S Actual",
-                                //     dataList: data,
-                                //   ));
-                                // } else {
-                                //   showToast(Strings.pdferror);
-                                // }
+                                var data = await controller.downloadPdf(
+                                    controller.budgetList,
+                                    title: <String>[
+                                      'achieved',
+                                    ]);
+                                if (data.isNotEmpty) {
+                                  Get.to(() => PdfPreviewPage(
+                                    title: "Budget V/S Actual",
+                                    dataList: data,
+                                  ));
+                                } else {
+                                  showToast(Strings.pdferror);
+                                }
                               },
                               overlayColor:
                                   MaterialStateProperty.all(Colors.grey),
@@ -391,7 +389,7 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
                                                                       controller
                                                                           .budgetList[
                                                                               i]
-                                                                          .name,
+                                                                          .state??"No state",
                                                                       textAlign:
                                                                           TextAlign
                                                                               .start,
@@ -458,7 +456,7 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
                                                                 Expanded(
                                                                   flex: 1,
                                                                   child: Text(
-                                                                      "Target",
+                                                                      controller.budgetList[i].target.toString(),
                                                                       textAlign:
                                                                           TextAlign
                                                                               .start,
@@ -525,7 +523,7 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
                                                                 Expanded(
                                                                   flex: 1,
                                                                   child: Text(
-                                                                      "Achieved",
+                                                                      controller.budgetList[i].achieved.toString(),
                                                                       textAlign:
                                                                           TextAlign
                                                                               .start,
@@ -590,7 +588,7 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
                                                                 Expanded(
                                                                   flex: 1,
                                                                   child: Text(
-                                                                      "Variance",
+                                                                     controller.budgetList[i].variance.toString(),
                                                                       textAlign:
                                                                           TextAlign
                                                                               .start,
@@ -673,7 +671,7 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
                                                             Expanded(
                                                               flex: 3,
                                                               child: Text(
-                                                                  "Sales Person A",
+                                                                  controller.budgetList[i].salesPerson,
                                                                   textAlign:
                                                                       TextAlign
                                                                           .start,
@@ -742,7 +740,7 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
                                                             Expanded(
                                                               flex: 3,
                                                               child: Text(
-                                                                  "Oauris non tortor",
+                                                                  controller.budgetList[i].reportTo,
                                                                   textAlign:
                                                                       TextAlign
                                                                           .start,
