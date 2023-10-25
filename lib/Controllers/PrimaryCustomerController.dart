@@ -1,26 +1,20 @@
-import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
-import 'package:get/get_navigation/get_navigation.dart';
-import 'package:get/get_state_manager/src/simple/get_controllers.dart';
-import 'package:get/state_manager.dart';
+import 'package:get/get.dart' hide Response, FormData, MultipartFile;
 import 'package:grain_n_grace/Model/GstCategoryModel.dart';
 import 'package:image_cropper/image_cropper.dart';
 
 import 'package:image_picker/image_picker.dart';
 
 import '../Configs/ApiConfigs.dart';
-import '../Model/CreatePrimaryCustomerModel.dart';
-import '../Model/DistributorModel.dart';
 import '../Model/FileModel.dart' as filemodel;
 import '../Model/TerritoryModel.dart';
 
 import '../Model/ViewPrimaryCustomerModel.dart';
-import '../Resource/Strings.dart';
 import '../Resource/colors.dart';
 import '../Utils/Utils.dart';
 
@@ -684,16 +678,19 @@ class PrimaryCustomerController extends GetxController {
 
     if (data != null) {
       //from edit page
-      for (int i = 0; i < stateData.length; i++) {
-        if (data?.state != null && data?.state == stateData[i]) {
-          state = stateData[i];
-          update();
-        }
-      }
+      state =
+          stateData.firstWhereOrNull((element) => element == data?.state) ?? "";
+      // for (int i = 0; i < stateData.length; i++) {
+      //   if (data?.state != null && data?.state == stateData[i]) {
+      //     state = stateData[i];
+      //     update();
+      //   }
+      // }
+      print(state);
     }
-    if (data?.route == null) {
-      state = '';
-    }
+    // if (data?.route == null) {
+    //   state = '';
+    // }
     update();
   }
 }

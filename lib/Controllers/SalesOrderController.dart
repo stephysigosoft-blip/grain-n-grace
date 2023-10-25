@@ -68,7 +68,7 @@ class SalesOrderController extends GetxController {
   int startCount = 0;
   String tax = "";
   var loadMore = false.obs;
-  TaxTemplateData? taxTemlate;
+  TaxTemplateData? taxTemplate;
   List<TaxTemplateData> taxTemplateList = [];
   List<ItemData> itemNameType = [];
   List<ItemData> itemCodeType = [];
@@ -122,24 +122,27 @@ class SalesOrderController extends GetxController {
       "item_tax_template": tax
     };
     TaxTemplateData? taxTemplateData = getTaxTemplateFromItemName(tax);
-    Map<String, dynamic> taxdata = {
-      "dont_recompute_tax": 0,
-      // "charge_type": taxTemplateData?.chargeType ?? "",
-      // "account_head": taxTemplateData?.accountHead ?? "",
-      "charge_type": "On Net Total",
-      "account_head": "IGST - GGFM",
-      "description": "IGST",
-      "rate": getTotalTax(data, isTaxOnly: true),
-      "tax_amount": 0,
-      "total": "${basicAmountController.text.trim()}",
-      "base_tax_amount": 0,
-      "base_total": "${basicAmountController.text.trim()}",
-    };
-    taxesitems.add(taxdata);
+    print(taxTemplateData?.taxTemplate ?? "NO");
+    if (taxTemplateData != null) {
+      taxTemplateData.taxes.forEach((e) {
+        Map<String, dynamic> taxdata = {
+          "dont_recompute_tax": 0,
+          "charge_type": "On Net Total",
+          "account_head": e.taxType,
+          "description": e.taxType.split(' ').first,
+          "rate": e.taxRate,
+          "tax_amount": 0,
+          "total": "${basicAmountController.text.trim()}",
+          "base_tax_amount": 0,
+          "base_total": "${basicAmountController.text.trim()}",
+        };
+        taxesitems.add(taxdata);
+      });
+    }
     orderitems.add(data);
     itemCode = '';
     itemName = '';
-    taxTemlate = null;
+    taxTemplate = null;
     tax = '';
     itemNameController.clear();
     quantityController.clear();
@@ -173,7 +176,7 @@ class SalesOrderController extends GetxController {
       if (response.statusCode == 200) {
         print(jsonEncode(response.data));
         taxTemplateList.clear();
-        taxTemlate = null;
+        taxTemplate = null;
         tax = '';
         TaxTemplateModel result = TaxTemplateModel.fromJson(response.data);
         if (!intialCallForTax) {
@@ -184,8 +187,8 @@ class SalesOrderController extends GetxController {
           result.message.map((e) => taxTemplateList.add(e)).toList();
         }
         if (taxTemplateList.isNotEmpty && taxItemCode.isNotEmpty) {
-          taxTemlate = taxTemplateList.first;
-          tax = taxTemlate!.taxTemplate;
+          taxTemplate = taxTemplateList.first;
+          tax = taxTemplate!.taxTemplate;
         }
         print(tax);
         update();
@@ -201,8 +204,8 @@ class SalesOrderController extends GetxController {
   }
 
   TaxTemplateData? getTaxTemplateFromItemName(String itemTaxTemplate) {
-    TaxTemplateData? taxTemplate;
-    taxTemlate = totalTaxTemplateList.firstWhereOrNull((element) {
+    TaxTemplateData? tempTemlate;
+    tempTemlate = totalTaxTemplateList.firstWhereOrNull((element) {
       if (element.taxTemplate == itemTaxTemplate) {
         tax = element.taxTemplate;
         return true;
@@ -214,7 +217,7 @@ class SalesOrderController extends GetxController {
     //     return element;
     //   }
     // }
-    return taxTemplate;
+    return tempTemlate;
   }
 
   double? getTaxFromTaxString(String taxRateANDCharges) {
