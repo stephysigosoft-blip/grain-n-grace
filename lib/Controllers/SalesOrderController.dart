@@ -126,11 +126,11 @@ class SalesOrderController extends GetxController {
           "charge_type": "On Net Total",
           "account_head": e.taxType,
           "description": e.taxType.split(' ').first,
-          "rate": e.taxRate,
-          "tax_amount": 0,
-          "total": "${basicAmountController.text.trim()}",
-          "base_tax_amount": 0,
-          "base_total": "${basicAmountController.text.trim()}",
+          // "rate": e.taxRate,
+          // "tax_amount": 0,
+          // "total": "${basicAmountController.text.trim()}",
+          // "base_tax_amount": 0,
+          // "base_total": "${basicAmountController.text.trim()}",
         };
         taxesitems.add(taxdata);
       });
@@ -294,6 +294,9 @@ class SalesOrderController extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.createSalesOrder;
       Dio dio = Dio();
       var totalTaxRate = getTaxRateAndCharges();
+      orderitems.forEach((element) {
+        element.remove('item_tax_template');
+      });
       var body = jsonEncode({
         "delivery_date": "${selectedDate}",
         "customer": "${distributorName}",
