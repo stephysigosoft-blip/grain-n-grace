@@ -204,16 +204,17 @@ class ReportController extends GetxController {
     Dio dio = Dio();
     var body = {
       "filters":
-          '{"customer_name":"$customer","from_date":"$fromDate","to_date":"$toData","item_name":"$itemName","limit":$itemCount,"start":$startCount}'
+          '{"customer":"$customer","from_date":"$fromDate","to_date":"$toData","item_name":"$itemName","limit":$itemCount,"start":$startCount}'
     };
     // var body = {
     //   "filters":
     //       '{"customer":"","from_date":"2022-03-18","to_date":"2022-04-18","item_name":"","limit":$itemCount,"start":$startCount}'
     // };
+    print(body);
     dio.options.headers["Authorization"] = "$token";
     var response = await dio.get(url, queryParameters: body);
     if (response.statusCode == 200) {
-      print(response.data);
+      print(jsonEncode(response.data));
       DailySalesModel result = DailySalesModel.fromJson(response.data);
       return result.message;
     }

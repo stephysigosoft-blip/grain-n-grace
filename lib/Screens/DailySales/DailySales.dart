@@ -28,7 +28,7 @@ class _DailySalesState extends State<DailySales> {
   bool loading = true;
 
   String month = '';
-
+  Customer? customer;
   ScrollController scrollController = ScrollController();
 
   @override
@@ -120,9 +120,8 @@ class _DailySalesState extends State<DailySales> {
           init: ReportController(),
           initState: (_) {},
           didChangeDependencies: (state) async {
-            await Get.put(HelperContrller())
-                .getCustomerName()
-                .then((value) => state.controller?.customerName.addAll(value));
+            await Get.put(HelperContrller()).customerIdAndName().then(
+                (value) => state.controller?.customerNameAndId.addAll(value));
             await Get.put(HelperContrller())
                 .getItemName()
                 .then((value) => state.controller?.itemNameList.addAll(value));
@@ -137,7 +136,7 @@ class _DailySalesState extends State<DailySales> {
             state.controller?.update();
           },
           builder: (controller) {
-            return controller.customerName.isEmpty ||
+            return controller.customerNameAndId.isEmpty ||
                     controller.itemNameList.isEmpty
                 ? Center(
                     child: CircularProgressIndicator(),
@@ -296,14 +295,16 @@ class _DailySalesState extends State<DailySales> {
                               )
                             ],
                           ),
+                          SizedBox(height: 15),
                           SizedBox(
                             height: 80,
-                            child: DropdownSearch<String>(
+                            child: DropdownSearch<Customer>(
                               popupProps: const PopupProps.menu(
-                                showSelectedItems: true,
+                                showSelectedItems: false,
                                 showSearchBox: true,
                               ),
-                              items: controller.customerName,
+                              itemAsString: (item) => item.customerName,
+                              items: controller.customerNameAndId,
                               dropdownDecoratorProps: DropDownDecoratorProps(
                                 dropdownSearchDecoration: InputDecoration(
                                   fillColor: Colors.white,
@@ -360,13 +361,12 @@ class _DailySalesState extends State<DailySales> {
                                 ),
                               ),
                               onChanged: (value) {
-                                controller.customer = value!;
+                                controller.customer = value!.customerId;
                               },
-                              selectedItem: controller.customer.isEmpty
-                                  ? null
-                                  : controller.customer,
+                              selectedItem: customer,
                             ),
                           ),
+                          SizedBox(height: 15),
                           SizedBox(
                             height: 80,
                             child: DropdownSearch<String>(
