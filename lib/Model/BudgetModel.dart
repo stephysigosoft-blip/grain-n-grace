@@ -9,14 +9,14 @@ BudgetModel budgetModelFromJson(String str) => BudgetModel.fromJson(json.decode(
 String budgetModelToJson(BudgetModel data) => json.encode(data.toJson());
 
 class BudgetModel {
-    List<Message> message;
+    List<Budgetdata> message;
 
     BudgetModel({
         required this.message,
     });
 
     factory BudgetModel.fromJson(Map<String, dynamic> json) => BudgetModel(
-        message: List<Message>.from(json["message"].map((x) => Message.fromJson(x))),
+        message: List<Budgetdata>.from(json["message"].map((x) => Budgetdata.fromJson(x))),
     );
 
     Map<String, dynamic> toJson() => {
@@ -24,7 +24,7 @@ class BudgetModel {
     };
 }
 
-class Message {
+class Budgetdata {
     double achieved;
     String salesPerson;
     String reportTo;
@@ -32,7 +32,7 @@ class Message {
     double target;
     double variance;
 
-    Message({
+    Budgetdata({
         required this.achieved,
         required this.salesPerson,
         required this.reportTo,
@@ -41,11 +41,11 @@ class Message {
         required this.variance,
     });
 
-    factory Message.fromJson(Map<String, dynamic> json) => Message(
+    factory Budgetdata.fromJson(Map<String, dynamic> json) => Budgetdata(
         achieved: json["achieved"]?.toDouble(),
         salesPerson: json["sales_person"],
         reportTo: json["report_to"],
-        state: json["state"],
+        state: json["state"]??"",
         target: json["target"],
         variance: json["variance"]?.toDouble(),
     );

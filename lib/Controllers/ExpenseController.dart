@@ -12,8 +12,6 @@ import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
 import '../Configs/ApiConfigs.dart';
-import '../Model/DistributorModel.dart';
-import '../Model/TerritoryModel.dart';
 
 import '../Model/ViewExpenseReimbursementModel.dart';
 import '../Utils/GeneralDateFormat.dart';
@@ -73,21 +71,20 @@ class ExpenseController extends GetxController {
       isLoading(true);
       // customerList.clear();
       var token = await getSavedObject("token") ?? "";
-
       var url = ApiConfigs.BASE_URL + ApiEndPoints.viewExpense;
       Dio dio = Dio();
-      // var body = {
-      //   'filters':
-      //   '{"from_date": "$from_date", "to_date":"$to_date","limit":"$itemCount","start":"$startCount"}'
-      // };
       var body = {
-        "filters":
-        '{"month":"${DateFormat("MMMM").format(month!)}","year":"${DateFormat("yyyy").format(month!)}"}'
+        'filters':
+        '{"from_date":"2023-05-01","to_date":"2023-09-31","limit":"${itemCount}","start":"${startCount}"}'
       };
+      // var body = {
+      //   "filters":
+      //   '{"month":"${DateFormat("MMMM").format(month!)}","year":"${DateFormat("yyyy").format(month!)}"}'
+      // };
       print(body);
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
-
+       print(response.data);
       if (response.statusCode == 200) {
         ViewExpenseReimbursementModel result =
         ViewExpenseReimbursementModel.fromJson(response.data);

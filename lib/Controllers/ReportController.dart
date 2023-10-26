@@ -8,6 +8,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart'
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/HelperController.dart';
 import 'package:grain_n_grace/Model/AttendanceModel.dart';
+import 'package:grain_n_grace/Model/BudgetModel.dart';
 import 'package:grain_n_grace/Model/CustomerListModel.dart';
 import 'package:grain_n_grace/Model/LeaveReportModel.dart';
 import 'package:intl/intl.dart';
@@ -486,6 +487,13 @@ List<String> getListItems(data) {
         item.add(data.qty);
         item.add(data.finalAmount);
         break;
+      case Budgetdata:
+        item.add((data as Budgetdata).achieved.toString());
+        item.add((data as Budgetdata).salesPerson);
+        item.add((data as Budgetdata).reportTo);
+        item.add((data as Budgetdata).state??"no data");
+        item.add((data as Budgetdata).target.toString());
+        item.add((data as Budgetdata).variance.toString());
     }
   } catch (e) {
     rethrow;
