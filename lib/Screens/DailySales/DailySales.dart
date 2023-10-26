@@ -295,6 +295,7 @@ class _DailySalesState extends State<DailySales> {
                               )
                             ],
                           ),
+                          SizedBox(height: 15),
                           SizedBox(
                             height: 80,
                             child: DropdownSearch<Customer>(
