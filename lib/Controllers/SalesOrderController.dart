@@ -304,8 +304,8 @@ class SalesOrderController extends GetxController {
             "0", //primary order creation value will be 0 and on secodary order careatin value will be 1
         "items": orderitems,
         "taxes": taxesitems,
-        "total_taxes_and_charges": "${totalTaxRate.toStringAsFixed(2)}",
-        "base_grand_total": "${finalAmountController.text.trim()}"
+        // "total_taxes_and_charges": "${totalTaxRate.toStringAsFixed(2)}",
+        // "base_grand_total": "${finalAmountController.text.trim()}"
       });
       print(body);
       dio.options.headers["Authorization"] = "$token";
@@ -481,8 +481,9 @@ class SalesOrderController extends GetxController {
         "secondary_sales_order":
             "1", //primary order creation value will be 0 and on secodary order careatin value will be 1
         "items": orderitems,
-        "total_taxes_and_charges": "${totalTaxRate.toStringAsFixed(2)}",
-        "base_grand_total": "${finalAmountController.text.trim()}"
+        "taxes": taxesitems,
+        // "total_taxes_and_charges": "${totalTaxRate.toStringAsFixed(2)}",
+        // "base_grand_total": "${finalAmountController.text.trim()}"
       });
       print(body);
       dio.options.headers["Authorization"] = "$token";
