@@ -360,6 +360,7 @@ class _ExpensePageState extends State<Expense> {
                                 width: 120,
                                 onPressed: () async {
                                   if (formKey.currentState!.validate()) {
+                                    controller.expenseList.clear();
                                     await controller.viewExpense();
                                   }
                                 },
@@ -535,12 +536,11 @@ class _ExpensePageState extends State<Expense> {
                                                                 Expanded(
                                                                   flex: 1,
                                                                   child: Text(
-                                                                      "Test"
-                                                                      // controller
-                                                                      //     .expenseList[
-                                                                      // i]
-                                                                      //     .customerGroup
-                                                                      ,
+                                                                      controller
+                                                                          .expenseList[
+                                                                              i]
+                                                                          .fromPlace
+                                                                          .toString(),
                                                                       textAlign:
                                                                           TextAlign
                                                                               .start,
@@ -606,77 +606,6 @@ class _ExpensePageState extends State<Expense> {
                                                                 Expanded(
                                                                   flex: 1,
                                                                   child: Text(
-                                                                      "Test"
-                                                                      // controller
-                                                                      //     .expenseList[
-                                                                      // i]
-                                                                      //     .territory
-                                                                      ,
-                                                                      textAlign:
-                                                                          TextAlign
-                                                                              .start,
-                                                                      style: TextStyle(
-                                                                          color: Colors
-                                                                              .black,
-                                                                          fontSize:
-                                                                              13,
-                                                                          fontWeight: FontWeight
-                                                                              .bold,
-                                                                          fontFamily:
-                                                                              "Poppins-Regular")),
-                                                                ),
-                                                              ],
-                                                            ),
-                                                          ),
-                                                          SizedBox(
-                                                            height: 15,
-                                                          ),
-                                                          Container(
-                                                            padding:
-                                                                EdgeInsets.only(
-                                                                    left: 10,
-                                                                    right: 10,
-                                                                    bottom: 0),
-                                                            child: Row(
-                                                              mainAxisAlignment:
-                                                                  MainAxisAlignment
-                                                                      .spaceBetween,
-                                                              crossAxisAlignment:
-                                                                  CrossAxisAlignment
-                                                                      .start,
-                                                              children: [
-                                                                Expanded(
-                                                                  flex: 1,
-                                                                  child: Text(
-                                                                      "Town",
-                                                                      style: TextStyle(
-                                                                          color: Colors
-                                                                              .grey
-                                                                              .shade600,
-                                                                          fontSize:
-                                                                              13,
-                                                                          fontWeight: FontWeight
-                                                                              .normal,
-                                                                          fontFamily:
-                                                                              "Poppins-Regular")),
-                                                                ),
-                                                                Text(" : ",
-                                                                    style: TextStyle(
-                                                                        color: Colors
-                                                                            .black,
-                                                                        fontSize:
-                                                                            13,
-                                                                        fontWeight:
-                                                                            FontWeight
-                                                                                .normal,
-                                                                        fontFamily:
-                                                                            "Poppins-Regular")),
-                                                                SizedBox(
-                                                                  width: 5,
-                                                                ),
-                                                                Expanded(
-                                                                  flex: 1,
-                                                                  child: Text(
                                                                       controller
                                                                           .expenseList[
                                                                               i]
@@ -698,6 +627,77 @@ class _ExpensePageState extends State<Expense> {
                                                               ],
                                                             ),
                                                           ),
+                                                          // SizedBox(
+                                                          //   height: 15,
+                                                          // ),
+                                                          // Container(
+                                                          //   padding:
+                                                          //       EdgeInsets.only(
+                                                          //           left: 10,
+                                                          //           right: 10,
+                                                          //           bottom: 0),
+                                                          //   child: Row(
+                                                          //     mainAxisAlignment:
+                                                          //         MainAxisAlignment
+                                                          //             .spaceBetween,
+                                                          //     crossAxisAlignment:
+                                                          //         CrossAxisAlignment
+                                                          //             .start,
+                                                          //     children: [
+                                                          //       Expanded(
+                                                          //         flex: 1,
+                                                          //         child: Text(
+                                                          //             "Town",
+                                                          //             style: TextStyle(
+                                                          //                 color: Colors
+                                                          //                     .grey
+                                                          //                     .shade600,
+                                                          //                 fontSize:
+                                                          //                     13,
+                                                          //                 fontWeight: FontWeight
+                                                          //                     .normal,
+                                                          //                 fontFamily:
+                                                          //                     "Poppins-Regular")),
+                                                          //       ),
+                                                          //       Text(" : ",
+                                                          //           style: TextStyle(
+                                                          //               color: Colors
+                                                          //                   .black,
+                                                          //               fontSize:
+                                                          //                   13,
+                                                          //               fontWeight:
+                                                          //                   FontWeight
+                                                          //                       .normal,
+                                                          //               fontFamily:
+                                                          //                   "Poppins-Regular")
+                                                          //                   ),
+                                                          //       SizedBox(
+                                                          //         width: 5,
+                                                          //       ),
+                                                          //       Expanded(
+                                                          //         flex: 1,
+                                                          //         child: Text(
+                                                          //             controller
+                                                          //                 .expenseList[
+                                                          //                     i]
+                                                          //                 .toPlace
+                                                          //                 .toString(),
+                                                          //             textAlign:
+                                                          //                 TextAlign
+                                                          //                     .start,
+                                                          //             style: TextStyle(
+                                                          //                 color: Colors
+                                                          //                     .black,
+                                                          //                 fontSize:
+                                                          //                     13,
+                                                          //                 fontWeight: FontWeight
+                                                          //                     .bold,
+                                                          //                 fontFamily:
+                                                          //                     "Poppins-Regular")),
+                                                          //       ),
+                                                          //     ],
+                                                          //   ),
+                                                          // ),
                                                           SizedBox(
                                                             height: 15,
                                                           ),
@@ -997,7 +997,7 @@ class _ExpensePageState extends State<Expense> {
                                                                 Expanded(
                                                                   flex: 1,
                                                                   child: Text(
-                                                                      "DA",
+                                                                      "Expense Type",
                                                                       style: TextStyle(
                                                                           color: Colors
                                                                               .grey
@@ -1337,6 +1337,8 @@ class _ExpensePageState extends State<Expense> {
                                                                       .expenseList[
                                                                           i]
                                                                       .hq,
+                                                                      maxLines: 1,
+                                                                      overflow: TextOverflow.ellipsis,
                                                                   style: TextStyle(
                                                                       color: Colors
                                                                           .black,

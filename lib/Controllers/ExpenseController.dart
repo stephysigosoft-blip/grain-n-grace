@@ -1,23 +1,12 @@
-import 'dart:convert';
-import 'dart:developer';
-import 'dart:ffi';
-import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_navigation/get_navigation.dart';
-import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:get/state_manager.dart';
 import 'package:grain_n_grace/Model/ExpenseReportModel.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
-
 import '../Configs/ApiConfigs.dart';
-
-import '../Model/ViewExpenseReimbursementModel.dart';
 import '../Utils/GeneralDateFormat.dart';
 import '../Utils/Utils.dart';
-import 'HelperController.dart';
 
 class ExpenseController extends GetxController {
   RxBool isLoading = false.obs;
@@ -69,11 +58,11 @@ class ExpenseController extends GetxController {
       Dio dio = Dio();
       var body = {
         'filters':
-        '{"from_date":"2023-05-01","to_date":"2023-09-31","limit":"${itemCount}","start":"${startCount}"}'
+        '{"from_date":"${fromDateController.text}","to_date":"${toDateController.text}","limit":"${itemCount}","start":"${startCount}"}'
       };
-      // var body = {
-      //   "filters":
-      //   '{"month":"${DateFormat("MMMM").format(month!)}","year":"${DateFormat("yyyy").format(month!)}"}'
+      //  var body = {
+      //   'filters':
+      //   '{"from_date":"2023-05-01","to_date":"2023-09-31","limit":"${itemCount}","start":"${startCount}"}'
       // };
       print(body);
       dio.options.headers["Authorization"] = "$token";
