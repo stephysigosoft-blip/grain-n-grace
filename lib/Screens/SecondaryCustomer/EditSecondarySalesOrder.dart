@@ -41,6 +41,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
   void initState() {
     super.initState();
     controller.customer = widget.salesData.customer;
+    controller.distributorName = widget.salesData.customer;
     controller.itemCode = widget.salesData.itemCode;
     controller.itemName = widget.salesData.itemName;
     controller.dateController.text =
@@ -226,7 +227,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                             return null;
                           },
                           onChanged: (Customer? value) {
-                            controller.customer = value!.customerId;
+                            controller.distributorName = value!.customerId;
                             customer = value;
                             print(controller.customer);
                           },
@@ -388,8 +389,12 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                     PriceItem data =
                                         await Get.find<HelperContrller>()
                                             .priceList(
-                                                customerId: controller.customer,
-                                                itemCode: value.itemCode,customerName: customer?.customerName??"");
+                                                customerId:
+                                                    controller.distributorName,
+                                                itemCode: value.itemCode,
+                                                customerName:
+                                                    customer?.customerName ??
+                                                        "");
                                     print('rate ${data.rate}');
                                     controller.rateController.text =
                                         double.parse(data.rate)
@@ -485,8 +490,12 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
                                     PriceItem data =
                                         await Get.find<HelperContrller>()
                                             .priceList(
-                                                customerId: controller.customer,
-                                                itemCode: value.itemCode,customerName: customer?.customerName??"");
+                                                customerId:
+                                                    controller.distributorName,
+                                                itemCode: value.itemCode,
+                                                customerName:
+                                                    customer?.customerName ??
+                                                        "");
                                     print('rate ${data.rate}');
                                     controller.rateController.text =
                                         double.parse(data.rate)
