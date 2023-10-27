@@ -163,7 +163,7 @@ class SalesOrderController extends GetxController {
       } else {
         body = {
           'filters':
-              '{"limit":"50","start":"0","item":"$taxItemCode","type":"Out"}'
+              '{"limit":"50","start":"0","item":"$taxItemCode","type":"Out","customer":"$distributorName"}'
         };
       }
       print(url);
@@ -476,7 +476,7 @@ class SalesOrderController extends GetxController {
       var totalTaxRate = getTaxRateAndCharges();
       var body = jsonEncode({
         "delivery_date": "${selectedDate}",
-        "customer": "${customer}",
+        "customer": "${distributorName}",
         'secondary_customer': "${secondaryCustomer}",
         "secondary_sales_order":
             "1", //primary order creation value will be 0 and on secodary order careatin value will be 1
