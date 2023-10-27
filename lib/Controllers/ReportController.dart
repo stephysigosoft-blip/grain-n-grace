@@ -10,7 +10,9 @@ import 'package:grain_n_grace/Controllers/HelperController.dart';
 import 'package:grain_n_grace/Model/AttendanceModel.dart';
 import 'package:grain_n_grace/Model/BudgetModel.dart';
 import 'package:grain_n_grace/Model/CustomerListModel.dart';
+import 'package:grain_n_grace/Model/ExpenseReportModel.dart';
 import 'package:grain_n_grace/Model/LeaveReportModel.dart';
+import 'package:intl/intl.dart';
 import 'package:intl/intl.dart';
 import 'package:month_picker_dialog/month_picker_dialog.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -490,11 +492,26 @@ List<String> getListItems(data) {
         break;
       case Budgetdata:
         item.add((data as Budgetdata).achieved.toString());
-        item.add((data as Budgetdata).salesPerson);
-        item.add((data as Budgetdata).reportTo);
-        item.add((data as Budgetdata).state??"no data");
-        item.add((data as Budgetdata).target.toString());
-        item.add((data as Budgetdata).variance.toString());
+        item.add((data).salesPerson);
+        item.add((data).reportTo);
+        item.add((data).state??"no data");
+        item.add((data).target.toString());
+        item.add((data).variance.toString());
+        break;
+       case Expence:
+        item.add((data as Expence).employeeName);
+        item.add((data).hq);
+        item.add((data).designation);
+        item.add((data).distributorName);
+        item.add(DateFormat('yyyy-MM-dd').format(data.postingDate));
+        item.add((data).total.toString());
+        item.add((data).amount.toString());
+        item.add((data).mode.toString());
+        item.add((data).expenseType);
+        item.add((data).km.toString());
+        item.add((data).fares.toString());
+        item.add((data).fromPlace.toString());
+        item.add((data).toPlace.toString());
     }
   } catch (e) {
     rethrow;

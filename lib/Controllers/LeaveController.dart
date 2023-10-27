@@ -198,7 +198,7 @@ class LeaveController extends GetxController {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.leavetype;
       Dio dio = Dio();
-      var body = {"imit_page_length": 50};
+      var body = {"imit_page_length": 500};
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(
         url,
@@ -337,7 +337,7 @@ class LeaveController extends GetxController {
       Response response = await dio.get(url,queryParameters: body);
       if(response.statusCode == 200) {
        LeaveBalanceModel leaveBalanceModel = LeaveBalanceModel.fromJson(response.data);
-       if(leaveBalanceModel.message.length>0) {
+       if(leaveBalanceModel.message.isNotEmpty) {
          leave_balance = leaveBalanceModel.message[0].leaveBalance.toString();
          leavebalance.text = leave_balance;
        }
