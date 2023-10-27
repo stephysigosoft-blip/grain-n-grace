@@ -183,7 +183,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                               return null;
                             },
                             onChanged: (Customer? value) {
-                              controller.customer = value!.customerId;
+                              controller.distributorName = value!.customerId;
                               customer = value;
                               print(controller.customer);
                             },
@@ -342,9 +342,12 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                       PriceItem data =
                                           await Get.find<HelperContrller>()
                                               .priceList(
-                                                  customerId:
-                                                      controller.customer,
-                                                  itemCode: value.itemCode,customerName: customer?.customerName??"");
+                                                  customerId: controller
+                                                      .distributorName,
+                                                  itemCode: value.itemCode,
+                                                  customerName:
+                                                      customer?.customerName ??
+                                                          "");
                                       print('rate ${data.rate}');
                                       controller.getTaxAndItems(
                                           taxItemCode: controller.itemCode);
@@ -439,8 +442,8 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                       PriceItem data =
                                           await Get.find<HelperContrller>()
                                               .priceList(
-                                                  customerId:
-                                                      controller.customer,
+                                                  customerId: controller
+                                                      .distributorName,
                                                   itemCode: value.itemCode,
                                                   customerName:
                                                       customer?.customerName ??
