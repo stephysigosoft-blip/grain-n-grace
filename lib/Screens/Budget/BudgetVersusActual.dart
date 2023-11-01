@@ -231,20 +231,20 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
                               onTap: () async {
                                 ReportController reportController =
                                     Get.put(ReportController());
-                                    print(controller.budgetList.length);
+                                print(controller.budgetList.length);
                                 var data = await reportController.downloadPdf(
                                     controller.budgetList,
                                     title: <String>[
-                                      'achieved',
-                                      'salesPerson',
-                                      'reportTo',
-                                      'state',
-                                      'target',
-                                      'variance',
+                                      'Achieved',
+                                      'SalesPerson',
+                                      'ReportTo',
+                                      'State',
+                                      'Target',
+                                      'Variance',
                                     ]);
                                 if (data.isNotEmpty) {
                                   Get.to(() => PdfPreviewPage(
-                                        title: "Budget V/S Actual",
+                                        title: "Budget Versus Actual",
                                         dataList: data,
                                       ));
                                 } else {
@@ -281,6 +281,8 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
                                 height: 45,
                                 width: 130,
                                 onPressed: () {
+                                  controller.startCount = 0;
+                                  controller.itemCount = 10;
                                   controller.budgetList.clear();
                                   if (startdateformat == null) {
                                     controller.month = month_Controller;
@@ -398,11 +400,15 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
                                                                       controller
                                                                               .budgetList[
                                                                                   i]
-                                                                              .state ??
-                                                                          "No state",
-                                                                      textAlign:
-                                                                          TextAlign
-                                                                              .start,
+                                                                              .state
+                                                                              .isNotEmpty
+                                                                          ?controller
+                                                                              .budgetList[
+                                                                                  i]
+                                                                              .state: "No state"
+                                                                           ,
+                                                                      textAlign: TextAlign
+                                                                          .start,
                                                                       style: TextStyle(
                                                                           color: Colors
                                                                               .black,
