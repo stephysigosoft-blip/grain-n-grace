@@ -112,16 +112,18 @@ class SecondaryCustomerListingController extends GetxController {
       isLoading(true);
       // customerList.clear();
       var token = await getSavedObject("token") ?? "";
-      print("ds name"+distibutor_code);
+
       var url = ApiConfigs.BASE_URL + ApiEndPoints.viewSeondaryCustomer;
+      print("ds name"+url);
       Dio dio = Dio();
       var body = {
         'filters':
-        '{"customer": "$distibutor_code","limit":"$itemCount","start":"$startCount"}'
+        '{"customer": "$distibutor_name","limit":"$itemCount","start":"$startCount"}'
       };
       // var body = {
       //   'filters': '{"customer_name": "","territory": ""}'
       // };
+      print("ds name"+body.toString());
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
       print(response.data);
