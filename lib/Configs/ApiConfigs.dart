@@ -20,20 +20,6 @@ abstract class BaseUrlConfig {
     }
   }
 }
-// class GrainAndGrace implements BaseUrlConfig {
-//   @override
-//   String get baseUrl => "https://fimuat.grainngrace.co/api/";
-
-//   @override
-//   set baseUrl(String baseUrl) {
-//     baseUrl = "https://fimuat.grainngrace.co/api/";
-//   }
-
-//   @override
-//   saveBaseUrl() async {
-//     await savename('baseUrl', "https://fimuat.grainngrace.co/api/");
-//   }
-// }
 
 class GrainAndGrace implements BaseUrlConfig {
   //https://fim.grainngrace.co (live url)
