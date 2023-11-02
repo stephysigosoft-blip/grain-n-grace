@@ -1,4 +1,3 @@
-
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -12,33 +11,13 @@ import '../Utils/Utils.dart';
 class BudgetReportController extends GetxController {
   RxBool isLoading = false.obs;
   List<Budgetdata> budgetList = <Budgetdata>[].obs;
-
   int i = 0;
   int itemCount = 10;
   int startCount = 0;
   var loadMore = false.obs;
   RxBool isLoading1 = false.obs;
-
   DateTime? month;
-
   TextEditingController dateController = TextEditingController();
-
-  void onInit() {
-    // TODO: implement onInit
-    super.onInit();
-  }
-
-  Submit() async {
-    if (month == null) {
-      showToast("Please choose month");
-    }
-    // else if (to_date =='') {
-    //   showToast("Please choose to date");
-    // }
-    else {
-      viewBudgets();
-    }
-  }
 
   Future<bool> requestFileStoragePermission() async {
     var androidInfo = await DeviceInfoPlugin().androidInfo;
@@ -63,8 +42,6 @@ class BudgetReportController extends GetxController {
     return true;
   }
 
-
-
   viewBudgetsAPICall() async {
     try {
       isLoading(true);
@@ -88,8 +65,8 @@ class BudgetReportController extends GetxController {
         return result.message;
       }
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print('error on view expense:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
@@ -108,7 +85,6 @@ class BudgetReportController extends GetxController {
     try {
       isLoading1(true);
       List<Budgetdata> data = await viewBudgetsAPICall();
-      print("ddd$data");
       if (data.isNotEmpty) {
         List<Budgetdata> newSalesList = [];
         for (var e in data) {
@@ -119,8 +95,8 @@ class BudgetReportController extends GetxController {
       }
       print('array length:${budgetList.length}');
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print('error on view expense:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
@@ -134,7 +110,4 @@ class BudgetReportController extends GetxController {
     }
     return null;
   }
-
 }
-
-
