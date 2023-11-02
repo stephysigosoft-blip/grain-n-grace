@@ -11,6 +11,7 @@ import 'package:grain_n_grace/Model/AttendanceModel.dart';
 import 'package:grain_n_grace/Model/BudgetModel.dart';
 import 'package:grain_n_grace/Model/CustomerListModel.dart';
 import 'package:grain_n_grace/Model/ExpenseReportModel.dart';
+import 'package:grain_n_grace/Model/ItemwiseForecast.model.dart';
 import 'package:grain_n_grace/Model/LeaveReportModel.dart';
 import 'package:intl/intl.dart';
 import 'package:intl/intl.dart';
@@ -494,11 +495,11 @@ List<String> getListItems(data) {
         item.add((data as Budgetdata).achieved.toString());
         item.add((data).salesPerson);
         item.add((data).reportTo);
-        item.add((data).state??"no data");
+        item.add((data).state ?? "no data");
         item.add((data).target.toString());
         item.add((data).variance.toString());
         break;
-       case Expence:
+      case Expence:
         item.add((data as Expence).employeeName);
         item.add((data).hq);
         item.add((data).designation);
@@ -512,6 +513,16 @@ List<String> getListItems(data) {
         item.add((data).fares.toString());
         item.add((data).fromPlace.toString());
         item.add((data).toPlace.toString());
+        break;
+      case Forecastdata:
+        item.add((data as Forecastdata).salesPerson.toString());
+        item.add((data).reportTo);
+        item.add((data).state);
+        item.add((data).itemCode.toString());
+        item.add((data).itemName.toString());
+        item.add((data).forecastQty.toString());
+        item.add((data).achievedQuantity.toString());
+        item.add((data).variance.toString());
     }
   } catch (e) {
     rethrow;

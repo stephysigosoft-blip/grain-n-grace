@@ -289,7 +289,7 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
                                   } else {
                                     controller.month = startdateformat;
                                   }
-                                  controller.Submit();
+                                  controller.viewBudgets();
                                 },
                                 borderRadius: BorderRadius.circular(80),
                                 child: Text(Strings.view.toUpperCase(),
@@ -310,7 +310,7 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
                           : Expanded(
                               child: SingleChildScrollView(
                                 controller: scrollController,
-                                child: controller.budgetList.length == 0
+                                child: controller.budgetList.isEmpty
                                     ? NoDataWidget()
                                     : Column(
                                         children: [
@@ -402,11 +402,11 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
                                                                                   i]
                                                                               .state
                                                                               .isNotEmpty
-                                                                          ?controller
+                                                                          ? controller
                                                                               .budgetList[
                                                                                   i]
-                                                                              .state: "No state"
-                                                                           ,
+                                                                              .state
+                                                                          : "No state",
                                                                       textAlign: TextAlign
                                                                           .start,
                                                                       style: TextStyle(
