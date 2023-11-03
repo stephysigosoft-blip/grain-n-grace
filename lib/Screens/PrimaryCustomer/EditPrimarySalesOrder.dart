@@ -38,6 +38,7 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
   @override
   void initState() {
     controller.customer = widget.salesData.customer;
+    controller.distributorName= widget.salesData.customer;
     controller.itemCode = widget.salesData.itemCode;
     controller.itemName = widget.salesData.itemName;
     customer = Customer(

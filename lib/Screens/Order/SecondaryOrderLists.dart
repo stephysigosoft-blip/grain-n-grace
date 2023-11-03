@@ -62,7 +62,7 @@ class _SecondaryOrderListsState extends State<SecondaryOrderLists> {
     try {
       Get.find<ReportController>().loadMore(true);
       List<SecondaryOrderListData> data =
-          await Get.find<ReportController>().viewPrimaryOrderListAPICall();
+          await Get.find<ReportController>().viewSecondaryOrderListAPICall();
       if (data.isNotEmpty) {
         Get.find<ReportController>().secondaryOrderList.addAll(data);
         Get.find<ReportController>().update();

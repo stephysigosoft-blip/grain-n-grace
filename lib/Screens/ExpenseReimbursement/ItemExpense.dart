@@ -8,7 +8,7 @@ import '../../Resource/colors.dart';
 import '../../Utils/GeneralDateFormat.dart';
 
 class ItemExpense extends StatelessWidget {
-  ItemExpense({Key? key,required this.data}) : super(key: key);
+  ItemExpense({Key? key, required this.data}) : super(key: key);
   Message data;
   @override
   Widget build(BuildContext context) {
@@ -53,7 +53,8 @@ class ItemExpense extends StatelessWidget {
                         ),
                         Expanded(
                           flex: 1,
-                          child: Text(getFormattedDate(data.postingDate.toString()),
+                          child: Text(
+                              getFormattedDate(data.postingDate.toString()),
                               textAlign: TextAlign.start,
                               style: TextStyle(
                                   color: Colors.black,
@@ -93,7 +94,7 @@ class ItemExpense extends StatelessWidget {
                         ),
                         Expanded(
                           flex: 1,
-                          child: Text("₹"+data.grandTotal.toString(),
+                          child: Text("₹" + data.grandTotal.toString(),
                               textAlign: TextAlign.start,
                               style: TextStyle(
                                   color: Colors.black,
@@ -134,12 +135,24 @@ class ItemExpense extends StatelessWidget {
                               margin: EdgeInsets.only(right: 35),
                               padding: EdgeInsets.only(top: 5, bottom: 5),
                               decoration: BoxDecoration(
-                                  // border: Border.all(
-                                  color: data.approvalStatus.toString().toUpperCase()=="APPROVED"?lightgreen:lightred,
-                                  // ),
+                                  color: data.approvalStatus
+                                              .toString()
+                                              .toUpperCase() ==
+                                          "APPROVED"
+                                      ? lightgreen
+                                      : lightred,
+                                  border: Border.all(
+                                    color: data.approvalStatus
+                                                .toString()
+                                                .toUpperCase() ==
+                                            "APPROVED"
+                                        ? lightgreen
+                                        : lightred,
+                                  ),
                                   borderRadius:
                                       BorderRadius.all(Radius.circular(20))),
-                              child: Text(data.approvalStatus.toString().toUpperCase(),
+                              child: Text(
+                                  data.approvalStatus.toString().toUpperCase(),
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                       color: Colors.black,

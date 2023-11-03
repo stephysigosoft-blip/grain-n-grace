@@ -4,6 +4,7 @@ import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/HelperController.dart';
+import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
@@ -283,12 +284,12 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                               borderSide: BorderSide(
                                                   color: Colors.grey.shade300)),
                                           errorBorder: OutlineInputBorder(
-                                              borderRadius:
-                                                  const BorderRadius.all(
-                                                      Radius.circular(80)),
+                                              borderRadius: const BorderRadius.all(
+                                                  Radius.circular(80)),
                                               borderSide: BorderSide(
                                                   color: Colors.grey.shade300)),
-                                          focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                          focusedErrorBorder:
+                                              OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                           enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                           hintText: Strings.route,
                                           floatingLabelBehavior: FloatingLabelBehavior.never,
@@ -351,8 +352,8 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                                         color: Colors
                                                             .grey.shade300)),
                                                 errorBorder: OutlineInputBorder(
-                                                    borderRadius:
-                                                        const BorderRadius.all(Radius.circular(80)),
+                                                    borderRadius: const BorderRadius.all(
+                                                        Radius.circular(80)),
                                                     borderSide: BorderSide(color: Colors.grey.shade300)),
                                                 focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                                 enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
@@ -418,8 +419,8 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                                         color: Colors
                                                             .grey.shade300)),
                                                 errorBorder: OutlineInputBorder(
-                                                    borderRadius:
-                                                        const BorderRadius.all(Radius.circular(80)),
+                                                    borderRadius: const BorderRadius.all(
+                                                        Radius.circular(80)),
                                                     borderSide: BorderSide(color: Colors.grey.shade300)),
                                                 focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                                 enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
@@ -612,15 +613,16 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                                     controller.primaryCustomer,
                                                 "end_customer": controller
                                                     .secondaryCustomer,
-                                                "start_time": DateFormat(
-                                                        "yyyy-MM-dd hh:mm:ss")
-                                                    .format(DateTime.parse(
-                                                        '${DateFormat('yyyy-MM-dd').format(DateTime.now())} ${controller.startTime!.hour < 10 ? "0${controller.startTime!.hour}" : controller.startTime!.hour}:${controller.startTime!.minute < 10 ? "0${controller.startTime!.minute}" : controller.startTime!.minute}:10.141024')),
-                                                "end_time": DateFormat(
-                                                        "yyyy-MM-dd hh:mm:ss")
-                                                    .format(DateTime.parse(
-                                                        '${DateFormat('yyyy-MM-dd').format(DateTime.now())} ${controller.endTime!.hour < 10 ? "0${controller.endTime!.hour}" : controller.endTime!.hour}:${controller.endTime!.minute < 10 ? "0${controller.endTime!.minute}" : controller.endTime!.minute}:10.141024'))
+                                                "start_time": timeOfDayToString(
+                                                    timeOfDay:
+                                                        controller.startTime!,
+                                                    date: DateTime.now()),
+                                                "end_time": timeOfDayToString(
+                                                    timeOfDay:
+                                                        controller.endTime!,
+                                                    date: DateTime.now())
                                               };
+
                                               controller
                                                   .addDataToTodaysVisitList(
                                                       data);
@@ -733,5 +735,13 @@ class _TodaysVisitState extends State<TodaysVisit> {
                       );
               },
             )));
+  }
+
+  String timeOfDayToString(
+      {required TimeOfDay timeOfDay, required DateTime date}) {
+    final int hour = timeOfDay.hour;
+    final int minute = timeOfDay.minute;
+    return DateFormat("yyyy-MM-dd HH:mm:ss")
+        .format(DateTime(date.year, date.month, date.day, hour, minute));
   }
 }

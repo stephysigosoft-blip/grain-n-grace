@@ -379,10 +379,11 @@ class HelperContrller extends GetxController {
       Dio dio = Dio();
       print('customer name :$customerName');
       String priceList = await priceListName(customerName: customerName);
+      print(priceList);
       dio.options.headers["Authorization"] = "$token";
       var body = {
         "filters":
-            '{"customer": "${customerId}","default_price_list": "${priceList}"}'
+            '{"customer": "${customerId}","default_price_list": "$priceList"}'
       };
       print('pricelist body:$body');
       var response = await dio.get(url, queryParameters: body);

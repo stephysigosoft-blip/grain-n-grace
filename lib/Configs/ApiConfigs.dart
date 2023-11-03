@@ -124,6 +124,7 @@ class ApiEndPoints {
   static String viewSecondarySalesOrder = "method/new_secondary_sales_order";
   static String viewStockReturn = "method/view_daily_stock_return";
   static String viewExpense = "method/expense_view";
+  static String viewExpensereport = "method/expense_list";
   static String leavereport = "method/leave_report";
   static String leaveapplication = "resource/Leave Application";
   static String leavetype = "resource/Leave Type";
@@ -134,7 +135,7 @@ class ApiEndPoints {
   static String getModes = "resource/Expense Mode";
   static String createExpenseReimbursement = "resource/Expense Claim";
   static String stockReturns = "resource/Daily Stock Return";
-  static String viewBudget = "method/expense_view";
+  static String viewBudget = "method/budget_actual_report";
   static String getNameAndDesignation = "method/employee_designation";
   static String priceList = "method/latest_item_price";
   static String viewProductDemo = "method/new_product_demo";

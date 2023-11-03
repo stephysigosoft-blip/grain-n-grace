@@ -8,8 +8,12 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart'
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/HelperController.dart';
 import 'package:grain_n_grace/Model/AttendanceModel.dart';
+import 'package:grain_n_grace/Model/BudgetModel.dart';
 import 'package:grain_n_grace/Model/CustomerListModel.dart';
+import 'package:grain_n_grace/Model/ExpenseReportModel.dart';
+import 'package:grain_n_grace/Model/ItemwiseForecast.model.dart';
 import 'package:grain_n_grace/Model/LeaveReportModel.dart';
+import 'package:intl/intl.dart';
 import 'package:intl/intl.dart';
 import 'package:month_picker_dialog/month_picker_dialog.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -203,16 +207,17 @@ class ReportController extends GetxController {
     Dio dio = Dio();
     var body = {
       "filters":
-          '{"customer_name":"$customer","from_date":"$fromDate","to_date":"$toData","item_name":"$itemName","limit":$itemCount,"start":$startCount}'
+          '{"customer":"$customer","from_date":"$fromDate","to_date":"$toData","item_name":"$itemName","limit":$itemCount,"start":$startCount}'
     };
     // var body = {
     //   "filters":
     //       '{"customer":"","from_date":"2022-03-18","to_date":"2022-04-18","item_name":"","limit":$itemCount,"start":$startCount}'
     // };
+    print(body);
     dio.options.headers["Authorization"] = "$token";
     var response = await dio.get(url, queryParameters: body);
     if (response.statusCode == 200) {
-      print(response.data);
+      print(jsonEncode(response.data));
       DailySalesModel result = DailySalesModel.fromJson(response.data);
       return result.message;
     }
@@ -486,6 +491,38 @@ List<String> getListItems(data) {
         item.add(data.qty);
         item.add(data.finalAmount);
         break;
+      case Budgetdata:
+        item.add((data as Budgetdata).achieved.toString());
+        item.add((data).salesPerson);
+        item.add((data).reportTo);
+        item.add((data).state ?? "no data");
+        item.add((data).target.toString());
+        item.add((data).variance.toString());
+        break;
+      case Expence:
+        item.add((data as Expence).employeeName);
+        item.add((data).hq);
+        item.add((data).designation);
+        item.add((data).distributorName);
+        item.add(DateFormat('yyyy-MM-dd').format(data.postingDate));
+        item.add((data).total.toString());
+        item.add((data).amount.toString());
+        item.add((data).mode.toString());
+        item.add((data).expenseType);
+        item.add((data).km.toString());
+        item.add((data).fares.toString());
+        item.add((data).fromPlace.toString());
+        item.add((data).toPlace.toString());
+        break;
+      case Forecastdata:
+        item.add((data as Forecastdata).salesPerson.toString());
+        item.add((data).reportTo);
+        item.add((data).state);
+        item.add((data).itemCode.toString());
+        item.add((data).itemName.toString());
+        item.add((data).forecastQty.toString());
+        item.add((data).achievedQuantity.toString());
+        item.add((data).variance.toString());
     }
   } catch (e) {
     rethrow;

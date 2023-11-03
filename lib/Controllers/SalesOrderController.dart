@@ -3,10 +3,6 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/get_navigation.dart';
-import 'package:get/get_rx/get_rx.dart';
-import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:grain_n_grace/Controllers/HelperController.dart';
 import 'package:grain_n_grace/Model/ViewSalesOrderModel.dart';
 import 'package:intl/intl.dart';
@@ -130,11 +126,11 @@ class SalesOrderController extends GetxController {
           "charge_type": "On Net Total",
           "account_head": e.taxType,
           "description": e.taxType.split(' ').first,
-          "rate": e.taxRate,
-          "tax_amount": 0,
-          "total": "${basicAmountController.text.trim()}",
-          "base_tax_amount": 0,
-          "base_total": "${basicAmountController.text.trim()}",
+          // "rate": e.taxRate,
+          // "tax_amount": 0,
+          // "total": "${basicAmountController.text.trim()}",
+          // "base_tax_amount": 0,
+          // "base_total": "${basicAmountController.text.trim()}",
         };
         taxesitems.add(taxdata);
       });
@@ -167,7 +163,7 @@ class SalesOrderController extends GetxController {
       } else {
         body = {
           'filters':
-              '{"limit":"50","start":"0","item":"$taxItemCode","type":"Out"}'
+              '{"limit":"50","start":"0","item":"$taxItemCode","type":"Out","customer":"$distributorName"}'
         };
       }
       print(url);
@@ -205,7 +201,7 @@ class SalesOrderController extends GetxController {
 
   TaxTemplateData? getTaxTemplateFromItemName(String itemTaxTemplate) {
     TaxTemplateData? tempTemlate;
-    tempTemlate = totalTaxTemplateList.firstWhereOrNull((element) {
+    tempTemlate = taxTemplateList.firstWhereOrNull((element) {
       if (element.taxTemplate == itemTaxTemplate) {
         tax = element.taxTemplate;
         return true;
@@ -298,6 +294,9 @@ class SalesOrderController extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.createSalesOrder;
       Dio dio = Dio();
       var totalTaxRate = getTaxRateAndCharges();
+      orderitems.forEach((element) {
+        element.remove('item_tax_template');
+      });
       var body = jsonEncode({
         "delivery_date": "${selectedDate}",
         "customer": "${distributorName}",
@@ -305,8 +304,8 @@ class SalesOrderController extends GetxController {
             "0", //primary order creation value will be 0 and on secodary order careatin value will be 1
         "items": orderitems,
         "taxes": taxesitems,
-        "total_taxes_and_charges": "${totalTaxRate.toStringAsFixed(2)}",
-        "base_grand_total": "${finalAmountController.text.trim()}"
+        // "total_taxes_and_charges": "${totalTaxRate.toStringAsFixed(2)}",
+        // "base_grand_total": "${finalAmountController.text.trim()}"
       });
       print(body);
       dio.options.headers["Authorization"] = "$token";
@@ -477,13 +476,14 @@ class SalesOrderController extends GetxController {
       var totalTaxRate = getTaxRateAndCharges();
       var body = jsonEncode({
         "delivery_date": "${selectedDate}",
-        "customer": "${customer}",
+        "customer": "${distributorName}",
         'secondary_customer': "${secondaryCustomer}",
         "secondary_sales_order":
             "1", //primary order creation value will be 0 and on secodary order careatin value will be 1
         "items": orderitems,
-        "total_taxes_and_charges": "${totalTaxRate.toStringAsFixed(2)}",
-        "base_grand_total": "${finalAmountController.text.trim()}"
+        "taxes": taxesitems,
+        // "total_taxes_and_charges": "${totalTaxRate.toStringAsFixed(2)}",
+        // "base_grand_total": "${finalAmountController.text.trim()}"
       });
       print(body);
       dio.options.headers["Authorization"] = "$token";
