@@ -38,7 +38,11 @@ class _DailyAttendanceState extends State<DailyAttendance> {
       controller.today = day;
     });
   }
-
+@override
+  void initState() {
+    controller.employeecodefetching();
+    super.initState();
+  }
   @override
   Widget build(BuildContext context) {
     return Sizer(

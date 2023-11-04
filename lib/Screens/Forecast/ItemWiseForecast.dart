@@ -74,6 +74,7 @@ class _ItemWiseForecastState extends State<ItemWiseForecast> {
   Future<void> loadMoreItems() async {
     try {
       Get.find<ForecastController>().loadMore(true);
+      Get.find<ForecastController>().update();
       // change message to your model
       List<Forecastdata> data =
           await Get.find<ForecastController>().getItemforcast();
@@ -88,6 +89,7 @@ class _ItemWiseForecastState extends State<ItemWiseForecast> {
       print(
           'array length:${Get.find<ForecastController>().forcastlist.length}');
       Get.find<ForecastController>().loadMore(false);
+      Get.find<ForecastController>().update();
     } catch (error) {
       print(error.toString());
     }
@@ -195,7 +197,7 @@ class _ItemWiseForecastState extends State<ItemWiseForecast> {
                                   Padding(
                                     padding: const EdgeInsets.only(left: 15),
                                     child: Text(
-                                       startdateformat == null
+                                      startdateformat == null
                                           ? DateFormat("MMMM yyyy")
                                               .format(month_Controller!)
                                           : DateFormat("MMMM yyyy")
@@ -284,7 +286,7 @@ class _ItemWiseForecastState extends State<ItemWiseForecast> {
                                   controller.startCount = 0;
                                   controller.itemCount = 10;
                                   controller.forcastlist.clear();
-                                   if (startdateformat == null) {
+                                  if (startdateformat == null) {
                                     controller.month = month_Controller;
                                   } else {
                                     controller.month = startdateformat;
