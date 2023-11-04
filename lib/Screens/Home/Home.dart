@@ -16,6 +16,7 @@ import 'package:grain_n_grace/Screens/Home/NavigationDrawer/SettingsItems.dart';
 import 'package:grain_n_grace/Screens/Notifications/NotificationsListing.dart';
 
 import 'package:sizer/sizer.dart';
+import 'package:upgrader/upgrader.dart';
 
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
@@ -429,6 +430,22 @@ class _HomeState extends State<Home> {
                             height: 10,
                           )
                         ],
+                      ),
+                      SizedBox(
+                        height: 20,
+                      ),
+                      UpgradeAlert(
+                        child: InkWell(
+                          onTap: () {
+
+                          },
+                          child: Container(
+                            child: Align(
+                              alignment: Alignment.center,
+                              child: Text("Check for update"),
+                            ),
+                          ),
+                        )
                       )
                     ],
                   ),

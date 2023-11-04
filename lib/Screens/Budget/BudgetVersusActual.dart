@@ -231,20 +231,20 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
                               onTap: () async {
                                 ReportController reportController =
                                     Get.put(ReportController());
-                                    print(controller.budgetList.length);
+                                print(controller.budgetList.length);
                                 var data = await reportController.downloadPdf(
                                     controller.budgetList,
                                     title: <String>[
-                                      'achieved',
-                                      'salesPerson',
-                                      'reportTo',
-                                      'state',
-                                      'target',
-                                      'variance',
+                                      'Achieved',
+                                      'SalesPerson',
+                                      'ReportTo',
+                                      'State',
+                                      'Target',
+                                      'Variance',
                                     ]);
                                 if (data.isNotEmpty) {
                                   Get.to(() => PdfPreviewPage(
-                                        title: "Budget V/S Actual",
+                                        title: "Budget Versus Actual",
                                         dataList: data,
                                       ));
                                 } else {
@@ -281,13 +281,15 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
                                 height: 45,
                                 width: 130,
                                 onPressed: () {
+                                  controller.startCount = 0;
+                                  controller.itemCount = 10;
                                   controller.budgetList.clear();
                                   if (startdateformat == null) {
                                     controller.month = month_Controller;
                                   } else {
                                     controller.month = startdateformat;
                                   }
-                                  controller.Submit();
+                                  controller.viewBudgets();
                                 },
                                 borderRadius: BorderRadius.circular(80),
                                 child: Text(Strings.view.toUpperCase(),
@@ -308,7 +310,7 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
                           : Expanded(
                               child: SingleChildScrollView(
                                 controller: scrollController,
-                                child: controller.budgetList.length == 0
+                                child: controller.budgetList.isEmpty
                                     ? NoDataWidget()
                                     : Column(
                                         children: [
@@ -398,11 +400,15 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
                                                                       controller
                                                                               .budgetList[
                                                                                   i]
-                                                                              .state ??
-                                                                          "No state",
-                                                                      textAlign:
-                                                                          TextAlign
-                                                                              .start,
+                                                                              .state
+                                                                              .isNotEmpty
+                                                                          ? controller
+                                                                              .budgetList[
+                                                                                  i]
+                                                                              .state
+                                                                          : "No state",
+                                                                      textAlign: TextAlign
+                                                                          .start,
                                                                       style: TextStyle(
                                                                           color: Colors
                                                                               .black,

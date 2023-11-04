@@ -68,7 +68,7 @@ class PaymentOutStanding extends StatelessWidget {
           GetBuilder<PaymentOutstandingController>(
             init: PaymentOutstandingController(),
             initState: (_) async {
-              Get.put(PaymentOutstandingController()).assignCustomerName();
+              // Get.put(PaymentOutstandingController()).assignCustomerName();
             },
             didChangeDependencies: (state) async{
               await Get.put(HelperContrller()).customerIdAndName().then(
