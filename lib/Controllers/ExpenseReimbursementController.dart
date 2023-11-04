@@ -72,6 +72,7 @@ class ExpenseReimbursementController extends GetxController {
   }
 
   CreateExpense() async {
+    expenses.clear();
     if (route=='') {
       showToast("Please enter your route");
     }else  if (distributor_name=='') {
@@ -102,19 +103,22 @@ class ExpenseReimbursementController extends GetxController {
 
 
       if(status) {
-        claimTypeList.add(ClaimTypes(expense_type: "", amount: 0.0,from: fromPlacenameController.text,kilometer: double.parse(kilometerController.text),expense_mode: mode,to: toPlacenameController.text,fare: double.parse(fareController.text)));
-        for (int i =0; (i < claimTypeList.length); i++ ) {
+        // claimTypeList.add(ClaimTypes(expense_type: "", amount: 0.0,from: fromPlacenameController.text,kilometer: double.parse(kilometerController.text),expense_mode: mode,to: toPlacenameController.text,fare: double.parse(fareController.text)));
+        Map<String, dynamic> expense_data = {
+          'expense_type': mode,
+          'from': fromPlacenameController.text,
+          'kilometer': double.parse(kilometerController.text),
+          'to': toPlacenameController.text,
+          'fare': double.parse(fareController.text),
+        };
+        for (int i =0; i < claimTypeList.length; i++ ) {
                 Map<String, dynamic> data = {
                   'expense_type': claimTypeList[i].expense_type,
                   'amount': claimTypeList[i].amount,
-                  'from': claimTypeList[i].from,
-                  'expense_mode': claimTypeList[i].expense_mode,
-                  'kilometer': claimTypeList[i].kilometer,
-                  'to': claimTypeList[i].to,
-                  'fare': claimTypeList[i].fare,
                 };
                 expenses.add(data);
         }
+        expenses.add(expense_data);
         print(expenses.toString());
         createExpense();
       }
@@ -158,6 +162,7 @@ class ExpenseReimbursementController extends GetxController {
         "posting_date":formattedDate,
         "customer": distributor_code.toString(),
         "route": route.toString(),
+        "mode": mode,
         "attach":attachment.toString(),
         "expenses": expenses
       });
@@ -183,7 +188,7 @@ class ExpenseReimbursementController extends GetxController {
         Get.back();
       }
     } catch (error) {
-      claimTypeList.removeAt(claimTypeList.length-1);
+      // claimTypeList.removeAt(claimTypeList.length-1);
       Get.back();
       isLoading(false);
       if (error is DioError) {
@@ -196,6 +201,7 @@ class ExpenseReimbursementController extends GetxController {
               e.response?.data['exception']);
         }
       }
+      update();
       throw Exception(error);
 
     }
@@ -285,7 +291,7 @@ class ExpenseReimbursementController extends GetxController {
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
         typeList.clear();
-        jsonData.map((e) => typeList.add(ClaimTypes(expense_type: e['name'], amount: 0.0,from: "",kilometer: 0.0,expense_mode: "",to: "",fare: 0.0 ))).toList();
+        jsonData.map((e) => typeList.add(ClaimTypes(expense_type: e['name'], amount: 0.0))).toList();
       }
       claimTypeList = typeList;
       update();
@@ -323,14 +329,14 @@ class ExpenseReimbursementController extends GetxController {
 class ClaimTypes{
   dynamic expense_type;
   dynamic amount=0.0;
-  dynamic from;
-  double kilometer=0.0;
-  dynamic expense_mode;
-  dynamic to;
-  double fare=0.0;
+  // dynamic from;
+  // double kilometer=0.0;
+  // dynamic expense_mode;
+  // dynamic to;
+  // double fare=0.0;
 
-   ClaimTypes({required this.expense_type,required this.amount,required this.from,required this.kilometer,required this.expense_mode,required this.to,required this.fare});
-
+   // ClaimTypes({required this.expense_type,required this.amount,required this.from,required this.kilometer,required this.expense_mode,required this.to,required this.fare});
+  ClaimTypes({required this.expense_type,required this.amount});
 
 //    @override
 //    String toString(){
