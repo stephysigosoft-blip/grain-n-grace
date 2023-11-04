@@ -71,6 +71,7 @@ class ForecastController extends GetxController {
   viewForecast() async {
     try {
       isLoading(true);
+      update();
       List<Forecastdata> data = await getItemforcast();
       if (data.isNotEmpty) {
         List<Forecastdata> forecastList = [];
@@ -94,6 +95,7 @@ class ForecastController extends GetxController {
       throw Exception(error);
     } finally {
       isLoading(false);
+      update();
     }
     return null;
   }
