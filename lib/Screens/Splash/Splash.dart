@@ -97,7 +97,7 @@ class _SplashState extends State<Splash> {
                   child: Column(children: <Widget>[
                     Center(
                       child: Text(
-                        "reason",
+                        reason,
                         style: TextStyle(
                             fontStyle: FontStyle.normal,
                             fontFamily: 'Poppins-Regular',
