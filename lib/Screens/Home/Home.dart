@@ -16,6 +16,7 @@ import 'package:grain_n_grace/Screens/Home/NavigationDrawer/SettingsItems.dart';
 import 'package:grain_n_grace/Screens/Notifications/NotificationsListing.dart';
 
 import 'package:sizer/sizer.dart';
+import 'package:store_redirect/store_redirect.dart';
 import 'package:upgrader/upgrader.dart';
 
 import '../../Resource/Strings.dart';
@@ -437,6 +438,7 @@ class _HomeState extends State<Home> {
                       UpgradeAlert(
                         child: InkWell(
                           onTap: () {
+                            StoreRedirect.redirect(androidAppId: "com.salesspark",iOSAppId: "");
 
                           },
                           child: Container(
