@@ -301,6 +301,13 @@ class _ItemWiseForecastState extends State<ItemWiseForecast> {
                           ),
                         ],
                       ),
+                      controller.isLoading.value
+                            ? const Expanded(
+                                child: Center(
+                                  child: CircularProgressIndicator(),
+                                ),
+                              )
+                            :
                       Expanded(
                         child: SingleChildScrollView(
                           controller: scrollController,

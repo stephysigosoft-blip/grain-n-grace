@@ -36,7 +36,6 @@ class AttendanceController extends GetxController {
 
   @override
   void onInit() {
-    employeecodefetching();
     todaydate = DateFormat('yyyy-MM-dd').format(DateTime.now());
     attendanceCallBack(todaydate!);
     super.onInit();
