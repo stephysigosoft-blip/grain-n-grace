@@ -18,7 +18,6 @@ class _CartesianChartState extends State<CartesianChart> {
   @override
   Widget build(BuildContext context) {
     HomeController homeController = Get.put(HomeController());
-    showToast(homeController.salesChartList.length.toString());
     return
       GetBuilder<HomeController>(
           builder: (homeController) =>
