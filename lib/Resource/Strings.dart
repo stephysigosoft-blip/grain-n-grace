@@ -276,4 +276,5 @@ class Strings {
   static const String emailusat = "Email us at";
   static const String companyoffice = "Company Office";
   static const String forfeedback = "For feedback or suggestions";
+  static const String noResultsFound = "No results found";
 }

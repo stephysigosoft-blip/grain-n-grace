@@ -85,7 +85,8 @@ class PaymentOutStanding extends StatelessWidget {
               Container(
                 width: MediaQuery.of(context).size.width,
                 height: MediaQuery.of(context).size.height,
-                child: SingleChildScrollView(
+                child:
+                SingleChildScrollView(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
@@ -203,6 +204,19 @@ class PaymentOutStanding extends StatelessWidget {
                       SizedBox(
                         height: 10,
                       ),
+                      controller.message.length == 0 ?
+                      Container(
+                        margin: EdgeInsets.only(top: 220),
+                        child: Text(
+                          Strings.noResultsFound,
+                          style: TextStyle(
+                              fontFamily: "Poppins-Regular",
+                              fontWeight: FontWeight.bold,
+                              color: Colors.grey.shade800,
+                              fontSize: 18
+                          ),
+                        ),
+                      ) :
                       SingleChildScrollView(
                         physics: ScrollPhysics(),
                         child: ListView.builder(
