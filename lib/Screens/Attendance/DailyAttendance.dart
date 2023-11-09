@@ -402,15 +402,15 @@ class _DailyAttendanceState extends State<DailyAttendance> {
                                     }
                                   } else {
                                     showToast(
-                                        "Please choose either firsthalf or secondhalf");
+                                        "Please choose either first half or second half");
                                   }
                                 } else if (attendance.toString() == "null") {
                                   if (controller.secondHalf) {
-                                    showToast("Please mark firsthalf");
+                                    showToast("Please mark first half");
                                   } else {
                                     savename('date', controller.todaydate);
                                     savename('attendance', "firsthalf");
-                                    showToast("Firsthalf added");
+                                    showToast("First half added");
                                     print("saved");
                                     Get.back();
                                   }
@@ -421,7 +421,7 @@ class _DailyAttendanceState extends State<DailyAttendance> {
                                       await controller.addattendance();
                                     }
                                   } else {
-                                    showToast("Please mark secondhalf");
+                                    showToast("Please mark second half");
                                   }
                                 }
                               },
