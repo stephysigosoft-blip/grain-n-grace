@@ -188,9 +188,9 @@ class _LiveStockState extends State<LiveStock> {
                         ),
                         onChanged: (value) {
                           if (value != null) {
-                            controller.itemName = value?.itemName ?? "";
+                            controller.itemCode = value?.itemCode ?? "";
                           }
-                          if (controller.itemName!.isNotEmpty) {
+                          if (controller.itemCode!.isNotEmpty) {
                             controller.itemCount = 10;
                             controller.startCount = 0;
                             controller.liveStockData.clear();
@@ -235,7 +235,7 @@ class _LiveStockState extends State<LiveStock> {
                                                       child: Padding(
                                                         padding:
                                                             const EdgeInsets
-                                                                    .only(
+                                                                .only(
                                                                 top: 10.0,
                                                                 bottom: 10,
                                                                 left: 20,

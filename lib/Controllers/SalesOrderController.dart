@@ -434,8 +434,10 @@ class SalesOrderController extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
         "filters":
-            '{"item_name": "$itemName","limit":$itemCount,"start":$startCount}'
+            '{"item_code": "$itemCode","limit":$itemCount,"start":$startCount}'
       });
+      print(""""filters":
+            '{"item_code": "$itemCode","limit":$itemCount,"start":$startCount}'""");
       if (response.statusCode == 200) {
         print(response.data);
         LiveStocksModel result = LiveStocksModel.fromJson(response.data);
