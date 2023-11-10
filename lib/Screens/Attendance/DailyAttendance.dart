@@ -393,36 +393,39 @@ class _DailyAttendanceState extends State<DailyAttendance> {
                               onPressed: () async {
                                 var attendance =
                                     await getSavedObject('attendance');
-                                print(attendance);
-                                if (controller.halfDayCheck) {
-                                  if (controller.firstHalf ^
-                                      controller.secondHalf) {
-                                    if (formKey.currentState!.validate()) {
-                                      await controller.addattendance();
+                                if (controller.halfDayCheck ||
+                                    controller.firstHalf ||
+                                    controller.secondHalf) {
+                                  if (controller.halfDayCheck) {
+                                    if (controller.firstHalf ^
+                                        controller.secondHalf) {
+                                      if (formKey.currentState!.validate()) {
+                                        await controller.addattendance();
+                                      }
+                                    } else {
+                                      showToast(
+                                          "Please choose either first half or second half");
                                     }
-                                  } else {
-                                    showToast(
-                                        "Please choose either first half or second half");
-                                  }
-                                } else if (attendance.toString() == "null") {
-                                  if (controller.secondHalf) {
-                                    showToast("Please mark first half");
-                                  } else {
-                                    savename('date', controller.todaydate);
-                                    savename('attendance', "firsthalf");
-                                    showToast("First half added");
-                                    print("saved");
-                                    Get.back();
-                                  }
-                                } else if (attendance.toString() ==
-                                    "firsthalf") {
-                                  if (controller.secondHalf) {
-                                    if (formKey.currentState!.validate()) {
-                                      await controller.addattendance();
+                                  } else if (attendance.toString() == "null") {
+                                    if (controller.secondHalf) {
+                                      showToast("Please mark first half");
+                                    } else {
+                                      savename('date', controller.todaydate);
+                                      savename('attendance', "firsthalf");
+                                      showToast("First half added");
+                                      print("saved");
+                                      Get.back();
                                     }
-                                  } else {
-                                    showToast("Please mark second half");
+                                  } else if (attendance.toString() ==
+                                      "firsthalf") {
+                                    if (controller.secondHalf) {
+                                      await controller.addattendance();
+                                    } else {
+                                      showToast("Please mark second half");
+                                    }
                                   }
+                                } else {
+                                  showToast("Please mark first half");
                                 }
                               },
                               style: ElevatedButton.styleFrom(
