@@ -170,7 +170,47 @@ class HomeController extends GetxController {
         LineChartModel data = LineChartModel.fromJson(response.data);
         print("Resposne ..." + response.data.toString());
         salesChartList.clear();
-        data.message.forEach((element) {salesChartList.add(element);});
+        data.message.forEach((element) {
+          String month_short = "";
+          if(element.month == "January") {
+            month_short = "Jan";
+          }
+          else if(element.month == "February") {
+            month_short = "Feb";
+          }
+          else if(element.month == "March") {
+            month_short = "Mar";
+          }
+          else if(element.month == "April") {
+            month_short = "Apr";
+          }
+          else if(element.month == "May") {
+            month_short = "May";
+          }
+          else if(element.month == "June") {
+            month_short = "Jun";
+          }
+          else if(element.month == "July") {
+            month_short = "Jul";
+          }
+          else if(element.month == "August") {
+            month_short = "Aug";
+          }
+          else if(element.month == "September") {
+            month_short = "Sep";
+          }
+          else if(element.month == "October") {
+            month_short = "Oct";
+          }
+          else if(element.month == "November") {
+            month_short = "Nov";
+          }
+          else if(element.month == "December") {
+            month_short = "Dec";
+          }
+          Message message = Message(customer: element.customer, customerName: element.customerName, grandTotal: element.grandTotal, month: month_short);
+          salesChartList.add(message);
+        });
         salesChartList.refresh();
         update();
         print("Sales Chart List Size : " + data.message.length.toString());

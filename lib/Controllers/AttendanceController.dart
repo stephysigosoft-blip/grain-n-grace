@@ -44,6 +44,9 @@ class AttendanceController extends GetxController {
   attendanceCallBack(String date) async {
     attendance = await getSavedObject('attendance') ?? "null";
     var saveddate = await getSavedObject('date');
+    if (attendance.toString() == "firsthalf") {
+      firstHalf = true;
+    }
     print('save date value :$saveddate');
     print("current attendce data${attendance}");
     if (saveddate != date) {
@@ -62,6 +65,7 @@ class AttendanceController extends GetxController {
   addattendance() async {
     print(employeecode);
     try {
+      attendance = await getSavedObject('attendance') ?? "null";
       var token = await getSavedObject("token") ?? "";
       var url = ApiConfigs.BASE_URL + ApiEndPoints.attendance;
       Dio dio = Dio();
@@ -69,7 +73,7 @@ class AttendanceController extends GetxController {
         "employee": "${employeecode}",
         "from_date": "${today}",
         "to_date": "${today}",
-        "first_half": firstHalf ? 1 : 0,
+        "first_half": attendance.toString() == "firsthalf" ? 1 : 0,
         "second_half": secondHalf ? 1 : 0,
         "half_day": halfDayCheck ? 1 : 0,
         "explanation": "${commentcontroller.text}"
@@ -80,10 +84,7 @@ class AttendanceController extends GetxController {
       print(response.data);
       if (response.statusCode == 200) {
         showToast("Attendance Added");
-        if (firstHalf && !secondHalf) {
-          savename('date', todaydate);
-          savename('attendance', "firsthalf");
-        }
+        removename('attendance');
         Get.back();
       }
     } catch (error) {

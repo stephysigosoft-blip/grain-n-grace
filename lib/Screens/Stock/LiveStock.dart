@@ -188,6 +188,7 @@ class _LiveStockState extends State<LiveStock> {
                         ),
                         onChanged: (value) {
                           if (value != null) {
+                            controller.itemName = value?.itemName ?? "";
                             controller.itemCode = value?.itemCode ?? "";
                           }
                           if (controller.itemCode!.isNotEmpty) {

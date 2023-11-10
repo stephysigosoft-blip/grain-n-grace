@@ -241,7 +241,11 @@ class _ChefPerformanceState extends State<ChefPerformance> {
                         showSelectedItems: true,
                         showSearchBox: true,
                       ),
-                      items: ["Aprroved", "Not Aprroved", "No Response"],
+                      items: [
+                        "Approved",
+                        "Not Approved",
+                        "No Response",
+                      ],
                       dropdownDecoratorProps: DropDownDecoratorProps(
                         dropdownSearchDecoration: InputDecoration(
                           border: InputBorder.none,
@@ -365,7 +369,6 @@ class _ChefPerformanceState extends State<ChefPerformance> {
             );
           },
         ),
-       
       ),
     );
   }

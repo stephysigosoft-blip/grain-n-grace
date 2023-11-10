@@ -65,12 +65,12 @@ class _SplashState extends State<Splash> {
       MaintenanceModel maintenanceModel = MaintenanceModel.fromJson(response.data);
       if(maintenanceModel.data.settings[0].maintenance == 1) {
 
-          String reason = maintenanceModel.data.settings[0].maintenanceReason;
+           String reason = maintenanceModel.data.settings[0].maintenanceReason;
           AwesomeDialog(
               context: context,
-              dialogType: DialogType.INFO,
+              dialogType: DialogType.warning,
               headerAnimationLoop: false,
-              animType: AnimType.TOPSLIDE,
+              animType: AnimType.topSlide,
               dismissOnBackKeyPress: false,
               dismissOnTouchOutside: false,
               closeIcon: Icon(Icons.close_fullscreen_outlined,
