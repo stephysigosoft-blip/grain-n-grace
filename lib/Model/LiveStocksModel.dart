@@ -34,7 +34,7 @@ class LiveStockData {
   });
 
   factory LiveStockData.fromJson(Map<String, dynamic> json) => LiveStockData(
-        itemCode: json["item_code"] ?? "No Data",
+        itemCode: json["item_code"] ?? "No result",
         count: json["actual_qty"] == null
             ? "No result"
             : json["actual_qty"].toString(),

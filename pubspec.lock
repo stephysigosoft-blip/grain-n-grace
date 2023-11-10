@@ -1411,5 +1411,10 @@ packages:
     source: hosted
     version: "3.1.2"
 sdks:
+<<<<<<< HEAD
+  dart: ">=3.1.0-185.0.dev <4.0.0"
+  flutter: ">=3.10.0"
+=======
   dart: ">=3.1.0 <4.0.0"
   flutter: ">=3.13.0"
+>>>>>>> 8566b26f4268b90833d65e2c5aef866ba76d362c

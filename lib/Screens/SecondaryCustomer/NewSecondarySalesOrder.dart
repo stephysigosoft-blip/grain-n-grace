@@ -185,7 +185,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                             onChanged: (Customer? value) {
                               controller.distributorName = value!.customerId;
                               customer = value;
-                              print(controller.customer);
+                              print(controller.distributorName);
                             },
                             selectedItem: customer,
                           ),
