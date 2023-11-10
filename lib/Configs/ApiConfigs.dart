@@ -37,13 +37,13 @@ abstract class BaseUrlConfig {
 
 class GrainAndGrace implements BaseUrlConfig {
   @override
-  String get baseUrl => "https://fim.grainngrace.co/api/";
+  String get baseUrl => "https://fimuat.grainngrace.co/api/";
   //https://fim.grainngrace.co (live url)
   //https://fimuat.grainngrace.co(TEST URL)
 
   @override
   saveBaseUrl() async {
-    await savename('baseUrl', "https://fim.grainngrace.co/api/");
+    await savename('baseUrl', "https://fimuat.grainngrace.co/api/");
   }
 
   @override
@@ -51,7 +51,7 @@ class GrainAndGrace implements BaseUrlConfig {
 
   @override
   set baseUrl(String baseUrl) {
-    baseUrl = "https://fim.grainngrace.co/api/";
+    baseUrl = "https://fimuat.grainngrace.co/api/";
   }
 
   @override
