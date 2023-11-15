@@ -154,12 +154,12 @@ class _ProductDemoFeedbackState extends State<ProductDemoFeedback> {
                                               borderSide: BorderSide(
                                                   color: Colors.grey.shade300)),
                                           errorBorder: OutlineInputBorder(
-                                              borderRadius:
-                                                  const BorderRadius.all(
-                                                      Radius.circular(80)),
+                                              borderRadius: const BorderRadius.all(
+                                                  Radius.circular(80)),
                                               borderSide: BorderSide(
                                                   color: Colors.grey.shade300)),
-                                          focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                          focusedErrorBorder:
+                                              OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                           enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                           hintText: 'Product demo',
                                           floatingLabelBehavior: FloatingLabelBehavior.never,
@@ -215,12 +215,12 @@ class _ProductDemoFeedbackState extends State<ProductDemoFeedback> {
                                               borderSide: BorderSide(
                                                   color: Colors.grey.shade300)),
                                           errorBorder: OutlineInputBorder(
-                                              borderRadius:
-                                                  const BorderRadius.all(
-                                                      Radius.circular(80)),
+                                              borderRadius: const BorderRadius.all(
+                                                  Radius.circular(80)),
                                               borderSide: BorderSide(
                                                   color: Colors.grey.shade300)),
-                                          focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                          focusedErrorBorder:
+                                              OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                           enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                           hintText: Strings.chefname,
                                           floatingLabelBehavior: FloatingLabelBehavior.never,
@@ -276,12 +276,12 @@ class _ProductDemoFeedbackState extends State<ProductDemoFeedback> {
                                               borderSide: BorderSide(
                                                   color: Colors.grey.shade300)),
                                           errorBorder: OutlineInputBorder(
-                                              borderRadius:
-                                                  const BorderRadius.all(
-                                                      Radius.circular(80)),
+                                              borderRadius: const BorderRadius.all(
+                                                  Radius.circular(80)),
                                               borderSide: BorderSide(
                                                   color: Colors.grey.shade300)),
-                                          focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                          focusedErrorBorder:
+                                              OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                           enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                           hintText: Strings.primarycustomers,
                                           floatingLabelBehavior: FloatingLabelBehavior.never,
@@ -377,6 +377,16 @@ class _ProductDemoFeedbackState extends State<ProductDemoFeedback> {
                                     height: 10,
                                   ),
                                   TextFormField(
+                                    onTap: () async {
+                                      var dateTime =
+                                          await _selectMonth(context);
+                                      controller.dates =
+                                          DateFormat('yyyy-MM-dd')
+                                              .format(dateTime!);
+                                      controller.date.text =
+                                          DateFormat('dd MMM yyyy')
+                                              .format(dateTime);
+                                    },
                                     controller: controller.date,
                                     readOnly: true,
                                     decoration: InputDecoration(
@@ -603,7 +613,7 @@ class _ProductDemoFeedbackState extends State<ProductDemoFeedback> {
                                             color: Color(0xff554625)),
                                         child: Center(
                                           child: Text(
-                                             "ADD MORE",
+                                            "ADD MORE",
                                             style: TextStyle(
                                               fontFamily: "Poppins-Regular",
                                               fontWeight: FontWeight.w600,
@@ -701,14 +711,12 @@ class RadioGroupWidget extends State {
     return GetBuilder<ChefController>(
       initState: (_) {},
       builder: (controller) {
-        return Column(
-          children: <Widget>[
-            Container(
-              width: MediaQuery.of(context).size.width,
-              margin: EdgeInsets.symmetric(horizontal: 2),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[
+        return Container(
+          width: MediaQuery.of(context).size.width,
+          child: Row(
+            children: <Widget>[
+              Row(
+                children: [
                   Radio<Radiovalue>(
                     splashRadius: 1,
                     value: Radiovalue.Approve,
@@ -722,9 +730,13 @@ class RadioGroupWidget extends State {
                     },
                   ),
                   Text(
-                    ' Approved',
-                    style: new TextStyle(fontSize: 12.0),
+                    'Approved',
+                    style: new TextStyle(fontSize: 11.0),
                   ),
+                ],
+              ),
+              Row(
+                children: [
                   Radio<Radiovalue>(
                     value: Radiovalue.Notapproved,
                     groupValue: value,
@@ -739,30 +751,38 @@ class RadioGroupWidget extends State {
                   Text(
                     'Not Approved',
                     style: new TextStyle(
-                      fontSize: 12.0,
-                    ),
-                  ),
-                  Radio<Radiovalue>(
-                    value: Radiovalue.Noresponse,
-                    groupValue: value,
-                    onChanged: (val) {
-                      value = val;
-                      setState(() {
-                        controller.radioButtonItem = 'Not Approved';
-                        id = 3;
-                      });
-                    },
-                  ),
-                  Text(
-                    'No Response',
-                    style: new TextStyle(
-                      fontSize: 12.0,
+                      fontSize: 11.0,
                     ),
                   ),
                 ],
               ),
-            ),
-          ],
+              Expanded(
+                child: Row(
+                  children: [
+                    Radio<Radiovalue>(
+                      value: Radiovalue.Noresponse,
+                      groupValue: value,
+                      onChanged: (val) {
+                        value = val;
+                        setState(() {
+                          controller.radioButtonItem = 'Not Approved';
+                          id = 3;
+                        });
+                      },
+                    ),
+                    Text(
+                      'No Response',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: new TextStyle(
+                        fontSize: 11.0,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         );
       },
     );

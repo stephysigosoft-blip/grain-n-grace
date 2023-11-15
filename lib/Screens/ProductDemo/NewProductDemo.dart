@@ -133,7 +133,7 @@ class _NewProductDemoState extends State<NewProductDemo> {
                                           borderRadius: const BorderRadius.all(Radius.circular(80)),
                                           borderSide: BorderSide(color: Colors.grey.shade300)),
                                       enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
-                                      hintText: Strings.customerNamep,
+                                      hintText: Strings.chefname,
                                       floatingLabelBehavior: FloatingLabelBehavior.never,
                                       hintStyle: TextStyle(color: colorPrimary, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                                       contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
@@ -619,7 +619,7 @@ class _NewProductDemoState extends State<NewProductDemo> {
                                   InkWell(
                                     onTap: () async {
                                       if (controller.demoitems.isEmpty) {
-                                        showToast("please add item");                                        
+                                        showToast("please add item");
                                       } else {
                                         await controller.Addnewproductdemo();
                                       }
