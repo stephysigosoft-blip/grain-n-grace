@@ -325,6 +325,9 @@ class _ChefPerformanceState extends State<ChefPerformance> {
                             width: 120,
                             onPressed: () {
                               if (formKey.currentState!.validate()) {
+                                controller.chefsList.clear();
+                                controller.itemCount = 10;
+                                controller.startCount = 0;
                                 controller.viewChefPerfomance();
                               }
                             },
