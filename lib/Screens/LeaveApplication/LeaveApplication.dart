@@ -73,16 +73,18 @@ class _LeaveApplicationState extends State<LeaveApplication> {
           ),
           backgroundColor: bgGray,
           body: GetBuilder<LeaveController>(
-  init: LeaveController(),
-  initState: (_) {},
-  builder: (controller) {
-    return Obx(
-      () => controller.isLoading.value||controller.isLoadings.value
-          ? Center(
-              child: CircularProgressIndicator(
-                color: colorPrimary,
-              ),
-            ):Form(
+              init: LeaveController(),
+              initState: (_) {},
+              builder: (controller) {
+                return Obx(
+                  () => controller.isLoading.value ||
+                          controller.isLoadings.value
+                      ? Center(
+                          child: CircularProgressIndicator(
+                            color: colorPrimary,
+                          ),
+                        )
+                      : Form(
                           key: formKey,
                           child: Container(
                             width: MediaQuery.of(context).size.width,
@@ -111,7 +113,7 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                             MainAxisAlignment.center,
                                         children: [
                                           Text(
-                                            "Employee Code: ${controller.leaveApproverModel!.message.first.employee}",
+                                            "Employee Code: ${controller.leaveApproverModel!.message.isNotEmpty ? controller.leaveApproverModel?.message.first.employee : "No result"}",
                                             style: TextStyle(
                                                 fontFamily: "Poppins-Regular",
                                                 fontWeight: FontWeight.bold,
@@ -119,7 +121,7 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                                 color: Colors.grey.shade900),
                                           ),
                                           Text(
-                                            "Employee Name: ${controller.leaveApproverModel!.message.first.employeeName}",
+                                            "Employee Name: ${controller.leaveApproverModel!.message.isNotEmpty ? controller.leaveApproverModel?.message.first.employeeName : "No result"}",
                                             style: TextStyle(
                                                 fontFamily: "Poppins-Regular",
                                                 fontWeight: FontWeight.bold,
@@ -127,7 +129,7 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                                 color: Colors.grey.shade900),
                                           ),
                                           Text(
-                                            "Department Name: ${controller.leaveApproverModel!.message.first.department}",
+                                            "Department Name: ${controller.leaveApproverModel!.message.isNotEmpty ? controller.leaveApproverModel?.message.first.department : "No result"}",
                                             style: TextStyle(
                                                 fontFamily: "Poppins-Regular",
                                                 fontWeight: FontWeight.bold,
@@ -227,7 +229,10 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                         },
                                         onChanged: (Value) {
                                           controller.leavetype = Value!;
-                                          if(!controller.dateinput.text.isEmpty && !controller.dateinput1.text.isEmpty) {
+                                          if (!controller
+                                                  .dateinput.text.isEmpty &&
+                                              !controller
+                                                  .dateinput1.text.isEmpty) {
                                             controller.viewLeavebalance();
                                           }
                                         },
@@ -236,7 +241,6 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                                 ? null
                                                 : controller.leavetype),
                                   ),
-
                                   Padding(
                                     padding: const EdgeInsets.all(8.0),
                                     child: TextFormField(
@@ -263,11 +267,14 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                               setState(() {
                                                 controller.dateinput.text =
                                                     formattedDate;
-                                                  controller.calculateTotalDays();
-                                                  if(!controller.dateinput.text.isEmpty && !controller.dateinput1.text.isEmpty) {
-                                                    controller.viewLeavebalance();
-                                                  }
-                                            //set output date to TextField value.
+                                                controller.calculateTotalDays();
+                                                if (!controller.dateinput.text
+                                                        .isEmpty &&
+                                                    !controller.dateinput1.text
+                                                        .isEmpty) {
+                                                  controller.viewLeavebalance();
+                                                }
+                                                //set output date to TextField value.
                                               });
                                             } else {
                                               print("Date is not selected");
@@ -351,8 +358,8 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                               setState(() {
                                                 controller.dateinput1.text =
                                                     formattedDate; //set output date to TextField value.
-                                                    controller.calculateTotalDays();
-                                                    controller.viewLeavebalance();
+                                                controller.calculateTotalDays();
+                                                controller.viewLeavebalance();
                                               });
                                             } else {
                                               print("Date is not selected");
@@ -420,7 +427,7 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                       keyboardType: TextInputType.number,
                                       controller: controller.leavebalance,
                                       style:
-                                      const TextStyle(color: colorPrimary),
+                                          const TextStyle(color: colorPrimary),
                                       cursorColor: Colors.black,
                                       decoration: InputDecoration(
                                         fillColor: Colors.white,
@@ -431,32 +438,32 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                             color: colorPrimary,
                                             fontFamily: 'Poppins-Regular'),
                                         contentPadding:
-                                        const EdgeInsets.symmetric(
-                                            horizontal: 20),
+                                            const EdgeInsets.symmetric(
+                                                horizontal: 20),
                                         border: InputBorder.none,
                                         enabledBorder: OutlineInputBorder(
                                           borderRadius:
-                                          BorderRadius.circular(80),
+                                              BorderRadius.circular(80),
                                           borderSide: BorderSide(
                                             color: Colors.grey.shade300,
                                           ),
                                         ),
                                         focusedErrorBorder: OutlineInputBorder(
                                             borderRadius:
-                                            BorderRadius.circular(80),
+                                                BorderRadius.circular(80),
                                             borderSide: BorderSide(
                                               color: Colors.grey.shade300,
                                             )),
                                         errorBorder: OutlineInputBorder(
                                           borderRadius:
-                                          BorderRadius.circular(80),
+                                              BorderRadius.circular(80),
                                           borderSide: BorderSide(
                                             color: Colors.grey.shade300,
                                           ),
                                         ),
                                         focusedBorder: OutlineInputBorder(
                                             borderRadius:
-                                            BorderRadius.circular(80),
+                                                BorderRadius.circular(80),
                                             borderSide: BorderSide(
                                               color: Colors.grey.shade300,
                                             )),
@@ -548,20 +555,28 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                   SizedBox(
                                     height: 5,
                                   ),
-                                  DeatailsPage(LeaveApproverid:controller
-                                        .leaveApproverModel!
-                                        .message
-                                        .first
-                                        .leaveApproverId, approver_name: controller
-                                        .leaveApproverModel!
-                                        .message
-                                        .first
-                                        .leaveApproverName, employeename:controller
-                                        .leaveApproverModel!
-                                        .message
-                                        .first
-                                        .leaveApproverName, Date: controller.date, totaldays: controller.totalDays.toString(), 
-                                  
+                                  DeatailsPage(
+                                    LeaveApproverid: controller
+                                            .leaveApproverModel!
+                                            .message
+                                            .isNotEmpty
+                                        ? controller.leaveApproverModel!.message
+                                            .first.leaveApproverId
+                                        : "No result",
+                                    approver_name: controller
+                                            .leaveApproverModel!
+                                            .message
+                                            .isNotEmpty
+                                        ? controller.leaveApproverModel!.message
+                                            .first.leaveApproverName
+                                        : "No result",
+                                    employeename: controller.leaveApproverModel!
+                                            .message.isNotEmpty
+                                        ? controller.leaveApproverModel!.message
+                                            .first.leaveApproverName
+                                        : "No result",
+                                    Date: controller.date,
+                                    totaldays: controller.totalDays.toString(),
                                   ),
                                   SizedBox(
                                     height: 3,
@@ -598,7 +613,9 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                             ),
                                           ),
                                         ),
-                                        SizedBox(width: 10,),
+                                        SizedBox(
+                                          width: 10,
+                                        ),
                                         InkWell(
                                           onTap: () {
                                             if (formKey.currentState!
