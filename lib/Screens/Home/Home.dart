@@ -32,18 +32,29 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
+  final scaffoldKey = GlobalKey<ScaffoldState>();
   @override
   Widget build(BuildContext context) {
     return Sizer(
       builder: (context, orientation, deviceType) => Scaffold(
+          key: scaffoldKey,
           appBar: AppBar(
             backgroundColor: colorPrimary,
             titleSpacing: 0,
             elevation: 1,
             centerTitle: false,
-            // leading: InkWell(
-            //     onTap: () {},
-            //     child: SvgPicture.asset("lib/Assets/Images/menu.svg"))),
+            leading: InkWell(
+                onTap: () {
+                  if (scaffoldKey.currentState!.isDrawerOpen) {
+                    scaffoldKey.currentState!.closeDrawer();
+                  } else {
+                    scaffoldKey.currentState!.openDrawer();
+                  }
+                },
+                child: Icon(
+                  Icons.menu,
+                  color: Colors.white,
+                )),
             title: Text(
               Strings.dashboard,
               style: TextStyle(
@@ -157,9 +168,12 @@ class _HomeState extends State<Home> {
                       ExpansionTile(
                         expandedCrossAxisAlignment: CrossAxisAlignment.start,
                         expandedAlignment: Alignment.topLeft,
-                        leading: SvgPicture.asset(
-                          "lib/Assets/Images/SVG/customer.svg",
-                          width: 25,
+                        leading: Padding(
+                          padding: const EdgeInsets.only(right: 15),
+                          child: SvgPicture.asset(
+                            "lib/Assets/Images/SVG/customer.svg",
+                            width: 25,
+                          ),
                         ),
                         title: Transform(
                           transform: Matrix4.translationValues(-17, 0.0, 0.0),
@@ -180,9 +194,12 @@ class _HomeState extends State<Home> {
                         ],
                       ),
                       ExpansionTile(
-                        leading: SvgPicture.asset(
-                          "lib/Assets/Images/SVG/sales.svg",
-                          width: 25,
+                        leading: Padding(
+                          padding: const EdgeInsets.only(right: 15),
+                          child: SvgPicture.asset(
+                            "lib/Assets/Images/SVG/sales.svg",
+                            width: 25,
+                          ),
                         ),
                         title: Transform(
                           transform: Matrix4.translationValues(-17, 0.0, 0.0),
@@ -203,9 +220,12 @@ class _HomeState extends State<Home> {
                         ],
                       ),
                       ExpansionTile(
-                        leading: SvgPicture.asset(
-                          "lib/Assets/Images/SVG/employee.svg",
-                          width: 25,
+                        leading: Padding(
+                          padding: const EdgeInsets.only(right: 15),
+                          child: SvgPicture.asset(
+                            "lib/Assets/Images/SVG/employee.svg",
+                            width: 25,
+                          ),
                         ),
                         title: Transform(
                           transform: Matrix4.translationValues(-17, 0.0, 0.0),
@@ -226,9 +246,12 @@ class _HomeState extends State<Home> {
                         ],
                       ),
                       ExpansionTile(
-                        leading: SvgPicture.asset(
-                          "lib/Assets/Images/SVG/payment.svg",
-                          width: 25,
+                        leading: Padding(
+                          padding: const EdgeInsets.only(right: 15),
+                          child: SvgPicture.asset(
+                            "lib/Assets/Images/SVG/payment.svg",
+                            width: 25,
+                          ),
                         ),
                         title: Transform(
                           transform: Matrix4.translationValues(-17, 0.0, 0.0),
@@ -249,9 +272,12 @@ class _HomeState extends State<Home> {
                         ],
                       ),
                       ExpansionTile(
-                        leading: SvgPicture.asset(
-                          "lib/Assets/Images/SVG/expense.svg",
-                          width: 25,
+                        leading: Padding(
+                          padding: const EdgeInsets.only(right: 15),
+                          child: SvgPicture.asset(
+                            "lib/Assets/Images/SVG/expense.svg",
+                            width: 25,
+                          ),
                         ),
                         title: Transform(
                           transform: Matrix4.translationValues(-17, 0.0, 0.0),
@@ -272,10 +298,13 @@ class _HomeState extends State<Home> {
                         ],
                       ),
                       ExpansionTile(
-                        leading: SvgPicture.asset(
-                          "lib/Assets/Images/SVG/reports.svg",
-                          width: 25,
-                          color: Color(0xff554625),
+                        leading: Padding(
+                          padding: const EdgeInsets.only(right: 15),
+                          child: SvgPicture.asset(
+                            "lib/Assets/Images/SVG/reports.svg",
+                            width: 25,
+                            color: Color(0xff554625),
+                          ),
                         ),
                         title: Transform(
                           transform: Matrix4.translationValues(-17, 0.0, 0.0),
@@ -331,9 +360,12 @@ class _HomeState extends State<Home> {
                         height: 10,
                       ),
                       ExpansionTile(
-                        leading: SvgPicture.asset(
-                          "lib/Assets/Images/SVG/chef.svg",
-                          width: 25,
+                        leading: Padding(
+                          padding: const EdgeInsets.only(right: 15),
+                          child: SvgPicture.asset(
+                            "lib/Assets/Images/SVG/chef.svg",
+                            width: 25,
+                          ),
                         ),
                         title: Transform(
                           transform: Matrix4.translationValues(-17, 0.0, 0.0),
@@ -354,9 +386,12 @@ class _HomeState extends State<Home> {
                         ],
                       ),
                       ExpansionTile(
-                        leading: SvgPicture.asset(
-                          "lib/Assets/Images/SVG/competitor.svg",
-                          width: 25,
+                        leading: Padding(
+                          padding: const EdgeInsets.only(right: 15),
+                          child: SvgPicture.asset(
+                            "lib/Assets/Images/SVG/competitor.svg",
+                            width: 25,
+                          ),
                         ),
                         title: Transform(
                           transform: Matrix4.translationValues(-17, 0.0, 0.0),
@@ -410,9 +445,12 @@ class _HomeState extends State<Home> {
                         height: 10,
                       ),
                       ExpansionTile(
-                        leading: SvgPicture.asset(
-                          "lib/Assets/Images/SVG/settings.svg",
-                          width: 25,
+                        leading: Padding(
+                          padding: const EdgeInsets.only(right: 15),
+                          child: SvgPicture.asset(
+                            "lib/Assets/Images/SVG/settings.svg",
+                            width: 25,
+                          ),
                         ),
                         title: Transform(
                           transform: Matrix4.translationValues(-17, 0.0, 0.0),
@@ -436,19 +474,18 @@ class _HomeState extends State<Home> {
                         height: 20,
                       ),
                       UpgradeAlert(
-                        child: InkWell(
-                          onTap: () {
-                            StoreRedirect.redirect(androidAppId: "com.salesspark",iOSAppId: "");
-
-                          },
-                          child: Container(
-                            child: Align(
-                              alignment: Alignment.center,
-                              child: Text("Check for update"),
-                            ),
+                          child: InkWell(
+                        onTap: () {
+                          StoreRedirect.redirect(
+                              androidAppId: "com.salesspark", iOSAppId: "");
+                        },
+                        child: Container(
+                          child: Align(
+                            alignment: Alignment.center,
+                            child: Text("Check for update"),
                           ),
-                        )
-                      )
+                        ),
+                      ))
                     ],
                   ),
                 ),

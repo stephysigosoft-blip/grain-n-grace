@@ -208,7 +208,6 @@ class ChefController extends GetxController {
     };
     demoitems.add(data);
     selectedImage = null;
-    date.clear();
     itemName = "";
     itemCode = "";
     update();
@@ -314,7 +313,7 @@ class ChefController extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.productdemofeedback;
       Dio dio = Dio();
       var body = jsonEncode({
-        "product_demo":productdemo,
+        "product_demo": productdemo,
         "chef_name": Chefname,
         "demonstrated_date": date.text,
         "primary_customer": "${distributorName}",

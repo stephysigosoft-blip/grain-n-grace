@@ -106,8 +106,7 @@ class LeaveController extends GetxController {
       print(body);
       if (response.statusCode == 200) {
         LeaveReportmodel data = LeaveReportmodel.fromJson(response.data);
-       return data.message;
-       
+        return data.message;
       }
     } catch (error) {
       if (error is DioError) {
@@ -117,7 +116,7 @@ class LeaveController extends GetxController {
         }
       }
       throw Exception(error);
-    } 
+    }
     return null;
   }
 
@@ -141,7 +140,7 @@ class LeaveController extends GetxController {
       if (response.statusCode == 200) {
         LeaveApplicationModel res =
             LeaveApplicationModel.fromJson(response.data);
-         return res.data;
+        return res.data;
       }
     } catch (error) {
       if (error is DioError) {
@@ -151,7 +150,7 @@ class LeaveController extends GetxController {
         }
       }
       throw Exception(error);
-    } 
+    }
     return null;
   }
 
@@ -239,7 +238,7 @@ class LeaveController extends GetxController {
         url,
         queryParameters: body,
       );
-     print(response.data);
+      print(response.data);
       if (response.statusCode == 200) {
         print(response.data);
         LeaveApproverModel res = LeaveApproverModel.fromJson(response.data);
@@ -259,8 +258,7 @@ class LeaveController extends GetxController {
     return null;
   }
 
-
-   viewleaves() async {
+  viewleaves() async {
     try {
       isLoading(true);
       List<Message> data = await getLeave();
@@ -322,37 +320,41 @@ class LeaveController extends GetxController {
   }
 
   viewLeavebalance() async {
-
     try {
       var empid = await getSavedObject("employeeCode");
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.leaveBalanceList;
       Dio dio = new Dio();
       dio.options.headers["Authorization"] = "$token";
+
+      print(url);
       var body = {
-        "filters":'{"leave_type":"${leavetype}","employee_name":"${empid}","from_date":"${dateinput.text}","to_date":"${dateinput1.text}"}'
+        "filters": '{"leave_type":"${leavetype}","limit":"50","start":"0"}'
+        // "filters":'{"leave_type":"${leavetype}","employee_name":"${empid}","from_date":"${dateinput.text}","to_date":"${dateinput1.text}"}'
       };
       print("Body : " + body.toString());
 
-      Response response = await dio.get(url,queryParameters: body);
-      if(response.statusCode == 200) {
-       LeaveBalanceModel leaveBalanceModel = LeaveBalanceModel.fromJson(response.data);
-       if(leaveBalanceModel.message.isNotEmpty) {
-         leave_balance = leaveBalanceModel.message[0].leaveBalance.toString();
-         leavebalance.text = leave_balance;
-       }
-       else{
-         leavebalance.text = "0";
-       }
-       update();
+      Response response = await dio.get(url, queryParameters: body);
+      if (response.statusCode == 200) {
+        // LeaveBalanceModel leaveBalanceModel =
+        //     LeaveBalanceModel.fromJson(response.data);
+        if (response.data['message'].isNotEmpty) {
+          print(
+              'leave balance ${response.data['message'][0]['leave_balance']}');
+          leave_balance =
+              response.data['message'][0]['leave_balance'].toString();
+          leavebalance.text = leave_balance;
+        } else {
+          leavebalance.text = "0";
+        }
+        update();
       }
-
-
-    }
-    catch(e) {
+    } catch (e) {
+      if (e is DioException) {
+        print(e.response?.data);
+      }
       showToast(e.toString());
       print(e.toString());
     }
   }
 }
-

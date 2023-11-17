@@ -165,5 +165,5 @@ class ApiEndPoints {
   static String paymentOutstandingReport = "method/payment_outstanding_report";
   static String itemwiseforcast = "method/view_monthly_sales_forecast";
   static String defaultPriceList = "method/customer_default_price_list";
-  static String leaveBalanceList = "method/leave_balance_list";
+  static String leaveBalanceList = "method/leave_balance_report";
 }
