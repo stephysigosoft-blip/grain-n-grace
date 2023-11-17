@@ -53,7 +53,7 @@ class Message {
     endCustomer: json["end_customer"],
     route: json["route"],
     shopAddress: json["shop_address"],
-    mobileNo: json["mobile"],
+    mobileNo: json["mobile_no"],
     uploadPhoto: json["upload_photo"],
   );
 

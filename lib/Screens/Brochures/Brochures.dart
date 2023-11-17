@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
+import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
+import '../../Configs/ApiConfigs.dart';
 import '../../Controllers/BrochureController.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
@@ -70,13 +72,15 @@ class _BrochuresState extends State<Brochures> {
                 )
                 : controller.brochureList.length == 0
                 ? NoDataWidget()
-                : ListView.builder(
-                  itemCount: controller.brochureList.length,
-                  shrinkWrap: true,
-                  itemBuilder: (context, index) {
-                    return  BrochureItem(data:controller.brochureList[index]);
-                  },
-                );
+                : SfPdfViewer.network(
+                ApiConfigs.BASE_URL.replaceAll("/api/", '') +controller.brochureList.first,headers: {"Authorization":controller.token},);
+            // ListView.builder(
+            //       itemCount: controller.brochureList.length,
+            //       shrinkWrap: true,
+            //       itemBuilder: (context, index) {
+            //         return  BrochureItem(data:controller.brochureList[index]);
+            //       },
+            //     );
           },
         ));
   }
