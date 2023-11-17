@@ -339,7 +339,7 @@ class SecondaryCustomerController extends GetxController {
       var body = {
         "customer": distributor_code.toString(),
         "end_customer": nameController.text.trim().toString(),
-        "mobile": mobileController.text.trim().toString(),
+        "mobile_no": mobileController.text.trim().toString(),
         "route": route.toString(),
         "shop_address": shopAddressController.text.trim().toString(),
         "upload_photo": image_url.toString(),
@@ -414,7 +414,7 @@ class SecondaryCustomerController extends GetxController {
       var body = {
         "customer": distributor_code.toString(),
         "end_customer": nameController.text.trim().toString(),
-        "mobile": mobileController.text.trim().toString(),
+        "mobile_no": mobileController.text.trim().toString(),
         "route": route.toString(),
         "shop_address": shopAddressController.text.trim().toString(),
         "upload_photo": image_url.toString(),
