@@ -5,9 +5,13 @@
 import 'package:meta/meta.dart';
 import 'dart:convert';
 
-ViewExpenseReimbursementModel viewExpenseReimbursementModelFromJson(String str) => ViewExpenseReimbursementModel.fromJson(json.decode(str));
+ViewExpenseReimbursementModel viewExpenseReimbursementModelFromJson(
+        String str) =>
+    ViewExpenseReimbursementModel.fromJson(json.decode(str));
 
-String viewExpenseReimbursementModelToJson(ViewExpenseReimbursementModel data) => json.encode(data.toJson());
+String viewExpenseReimbursementModelToJson(
+        ViewExpenseReimbursementModel data) =>
+    json.encode(data.toJson());
 
 class ViewExpenseReimbursementModel {
   final List<Message> message;
@@ -16,13 +20,15 @@ class ViewExpenseReimbursementModel {
     required this.message,
   });
 
-  factory ViewExpenseReimbursementModel.fromJson(Map<String, dynamic> json) => ViewExpenseReimbursementModel(
-    message: List<Message>.from(json["message"].map((x) => Message.fromJson(x))),
-  );
+  factory ViewExpenseReimbursementModel.fromJson(Map<String, dynamic> json) =>
+      ViewExpenseReimbursementModel(
+        message:
+            List<Message>.from(json["message"].map((x) => Message.fromJson(x))),
+      );
 
   Map<String, dynamic> toJson() => {
-    "message": List<dynamic>.from(message.map((x) => x.toJson())),
-  };
+        "message": List<dynamic>.from(message.map((x) => x.toJson())),
+      };
 }
 
 class Message {
@@ -37,14 +43,15 @@ class Message {
   });
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
-    postingDate: DateTime.parse(json["posting_date"]),
-    grandTotal: json["total_claimed_amount"],
-    approvalStatus: json["approval_status"],
-  );
+        postingDate: DateTime.parse(json["posting_date"]),
+        grandTotal: json["grand_total"],
+        approvalStatus: json["approval_status"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "posting_date": "${postingDate.year.toString().padLeft(4, '0')}-${postingDate.month.toString().padLeft(2, '0')}-${postingDate.day.toString().padLeft(2, '0')}",
-    "grand_total": grandTotal,
-    "approval_status": approvalStatus,
-  };
+        "posting_date":
+            "${postingDate.year.toString().padLeft(4, '0')}-${postingDate.month.toString().padLeft(2, '0')}-${postingDate.day.toString().padLeft(2, '0')}",
+        "grand_total": grandTotal,
+        "approval_status": approvalStatus,
+      };
 }

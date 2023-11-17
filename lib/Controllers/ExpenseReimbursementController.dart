@@ -49,9 +49,9 @@ class ExpenseReimbursementController extends GetxController {
   TextEditingController toPlacenameController = TextEditingController();
   TextEditingController kilometerController = TextEditingController();
   TextEditingController fareController = TextEditingController();
-  TextEditingController designationController =  TextEditingController();
-  TextEditingController nameController =  TextEditingController();
-  TextEditingController dateController =  TextEditingController();
+  TextEditingController designationController = TextEditingController();
+  TextEditingController nameController = TextEditingController();
+  TextEditingController dateController = TextEditingController();
 
   File? attachment = null;
   final ImagePicker picker = ImagePicker();
@@ -63,6 +63,7 @@ class ExpenseReimbursementController extends GetxController {
     getNameAndDesignation();
     super.onInit();
   }
+
   //we can upload image from camera or from gallery based on parameter
   Future getImage(ImageSource media) async {
     var img = await picker.pickImage(source: media);
@@ -73,36 +74,35 @@ class ExpenseReimbursementController extends GetxController {
 
   CreateExpense() async {
     expenses.clear();
-    if (route=='') {
+    if (route == '') {
       showToast("Please enter your route");
-    }else  if (distributor_name=='') {
+    } else if (distributor_name == '') {
       showToast("Please enter your distributor name");
-    }else if (mode=='') {
+    } else if (mode == '') {
       showToast("Please enter your mode");
-    }
-    else if (fromPlacenameController.text.toString()=='') {
+    } else if (fromPlacenameController.text.toString() == '') {
       showToast("Please enter from place");
-    }else if (toPlacenameController.text.toString()=='') {
+    } else if (toPlacenameController.text.toString() == '') {
       showToast("Please enter to place");
-    }else if (kilometerController.text.toString()=='') {
+    } else if (kilometerController.text.toString() == '') {
       showToast("Please enter kilometer");
-    }else if (fareController.text.toString()=='') {
+    } else if (fareController.text.toString() == '') {
       showToast("Please enter fare");
-    }
-    else{
+    } else {
       bool status = false;
-      for(int i=0;i<claimTypeList.length;i++){
-        if(claimTypeList[i].amount==0.0||claimTypeList[i].amount=="0"||claimTypeList[i].amount==""){
-          showToast("Please enter "+claimTypeList[i].expense_type.toString());
+      for (int i = 0; i < claimTypeList.length; i++) {
+        if (claimTypeList[i].amount == 0.0 ||
+            claimTypeList[i].amount == "0" ||
+            claimTypeList[i].amount == "") {
+          showToast("Please enter " + claimTypeList[i].expense_type.toString());
           status = false;
           break;
-        }else{
+        } else {
           status = true;
         }
       }
 
-
-      if(status) {
+      if (status) {
         // claimTypeList.add(ClaimTypes(expense_type: "", amount: 0.0,from: fromPlacenameController.text,kilometer: double.parse(kilometerController.text),expense_mode: mode,to: toPlacenameController.text,fare: double.parse(fareController.text)));
         Map<String, dynamic> expense_data = {
           'expense_type': mode,
@@ -111,12 +111,12 @@ class ExpenseReimbursementController extends GetxController {
           'to': toPlacenameController.text,
           'fare': double.parse(fareController.text),
         };
-        for (int i =0; i < claimTypeList.length; i++ ) {
-                Map<String, dynamic> data = {
-                  'expense_type': claimTypeList[i].expense_type,
-                  'amount': claimTypeList[i].amount,
-                };
-                expenses.add(data);
+        for (int i = 0; i < claimTypeList.length; i++) {
+          Map<String, dynamic> data = {
+            'expense_type': claimTypeList[i].expense_type,
+            'amount': claimTypeList[i].amount,
+          };
+          expenses.add(data);
         }
         expenses.add(expense_data);
         print(expenses.toString());
@@ -126,13 +126,13 @@ class ExpenseReimbursementController extends GetxController {
   }
 
   Submit() async {
-    if (month==null) {
+    if (month == null) {
       showToast("Please choose month");
     }
     // else if (to_date =='') {
     //   showToast("Please choose to date");
     // }
-    else{
+    else {
       viewExpense();
     }
   }
@@ -159,11 +159,11 @@ class ExpenseReimbursementController extends GetxController {
       isLoading(false);
       update();
       var body = jsonEncode({
-        "posting_date":formattedDate,
+        "posting_date": formattedDate,
         "customer": distributor_code.toString(),
         "route": route.toString(),
         "mode": mode,
-        "attach":attachment.toString(),
+        "attach": attachment.toString(),
         "expenses": expenses
       });
       print(body);
@@ -197,13 +197,11 @@ class ExpenseReimbursementController extends GetxController {
         if (e.response?.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(
-              e.response?.data['exception']);
+          showToast(e.response?.data['exception']);
         }
       }
       update();
       throw Exception(error);
-
     }
     return null;
   }
@@ -222,15 +220,16 @@ class ExpenseReimbursementController extends GetxController {
       // };
       var body = {
         "filters":
-        '{"month":"${DateFormat("MMMM").format(month!)}","year":"${DateFormat("yyyy").format(month!)}"}'
+            '{"month":"${DateFormat("MMMM").format(month!)}","year":"${DateFormat("yyyy").format(month!)}", "limit":$itemCount, "start": $startCount}'
       };
+      print(url);
       print(body);
+      print(token);
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
-
       if (response.statusCode == 200) {
         ViewExpenseReimbursementModel result =
-        ViewExpenseReimbursementModel.fromJson(response.data);
+            ViewExpenseReimbursementModel.fromJson(response.data);
         return result.message;
       }
     } catch (error) {
@@ -249,6 +248,7 @@ class ExpenseReimbursementController extends GetxController {
     }
     return null;
   }
+
   viewExpense() async {
     try {
       isLoading1(true);
@@ -287,11 +287,14 @@ class ExpenseReimbursementController extends GetxController {
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
       var response =
-      await dio.get(url, queryParameters: {"limit_page_length": "500"});
+          await dio.get(url, queryParameters: {"limit_page_length": "500"});
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
         typeList.clear();
-        jsonData.map((e) => typeList.add(ClaimTypes(expense_type: e['name'], amount: 0.0))).toList();
+        jsonData
+            .map((e) =>
+                typeList.add(ClaimTypes(expense_type: e['name'], amount: 0.0)))
+            .toList();
       }
       claimTypeList = typeList;
       update();
@@ -308,8 +311,7 @@ class ExpenseReimbursementController extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getNameAndDesignation;
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
-      var response =
-      await dio.get(url);
+      var response = await dio.get(url);
       print(response);
       if (response.statusCode == 200) {
         var name = response.data['message']['employee_name'];
@@ -323,20 +325,19 @@ class ExpenseReimbursementController extends GetxController {
       rethrow;
     }
   }
-
 }
 
-class ClaimTypes{
+class ClaimTypes {
   dynamic expense_type;
-  dynamic amount=0.0;
+  dynamic amount = 0.0;
   // dynamic from;
   // double kilometer=0.0;
   // dynamic expense_mode;
   // dynamic to;
   // double fare=0.0;
 
-   // ClaimTypes({required this.expense_type,required this.amount,required this.from,required this.kilometer,required this.expense_mode,required this.to,required this.fare});
-  ClaimTypes({required this.expense_type,required this.amount});
+  // ClaimTypes({required this.expense_type,required this.amount,required this.from,required this.kilometer,required this.expense_mode,required this.to,required this.fare});
+  ClaimTypes({required this.expense_type, required this.amount});
 
 //    @override
 //    String toString(){

@@ -4,6 +4,7 @@ import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:get/instance_manager.dart';
 import 'package:get/route_manager.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
+import 'package:intl/intl.dart';
 
 import 'package:sizer/sizer.dart';
 import '../../Controllers/ChefController.dart';
@@ -91,6 +92,9 @@ class _NewProductDemoState extends State<NewProductDemo> {
                               .addAll(value));
                       controller.itemNameAndCode().then(
                           (value) => state.controller?.itemList.addAll(value));
+                      state.controller?.date.text =
+                          DateFormat('yyyy-MM-dd').format(DateTime.now());
+                      state.controller?.update();
                     },
                     builder: (controller) {
                       return Container(

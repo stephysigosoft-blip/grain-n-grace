@@ -30,28 +30,32 @@ class ChefPerfomaceModel {
 
 class ChefData {
   String chefName;
-  int positiveFeedback;
-  int noResponse;
-  int negativeFeedback;
+  String totalDemoScheduled;
+  String totalDemoDone;
+  String feedback;
+  String percentageOfAchievement;
 
   ChefData({
     required this.chefName,
-    required this.positiveFeedback,
-    required this.noResponse,
-    required this.negativeFeedback,
+    required this.totalDemoScheduled,
+    required this.totalDemoDone,
+    required this.feedback,
+    required this.percentageOfAchievement,
   });
 
   factory ChefData.fromJson(Map<String, dynamic> json) => ChefData(
         chefName: json["chef_name"],
-        positiveFeedback: json["positive_feedback"],
-        noResponse: json["no_response"],
-        negativeFeedback: json["negative_feedback"],
+        totalDemoScheduled: json["positive_feedback"].toString(),
+        totalDemoDone: json["no_response"].toString(),
+        feedback: json["negative_feedback"].toString(),
+        percentageOfAchievement: json["negative_feedback"].toString(),
       );
 
   Map<String, dynamic> toJson() => {
         "chef_name": chefName,
-        "positive_feedback": positiveFeedback,
-        "no_response": noResponse,
-        "negative_feedback": negativeFeedback,
+        "positive_feedback": totalDemoScheduled,
+        "no_response": totalDemoDone,
+        "negative_feedback": feedback,
+        "negative_feedback3": percentageOfAchievement,
       };
 }

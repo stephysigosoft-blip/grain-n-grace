@@ -5,12 +5,14 @@ import 'package:grain_n_grace/Controllers/HelperController.dart';
 import 'package:grain_n_grace/Controllers/ReportController.dart';
 import 'package:grain_n_grace/Screens/ChefPerfomance/ChefTile.dart';
 import 'package:grain_n_grace/Screens/Widgets/NoDataWidget.dart';
+import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
+import '../Pdf Viewer/PdfViewer.dart';
 import '../Widgets/GradientButton.dart';
 
 class ChefPerformance extends StatefulWidget {
@@ -287,13 +289,22 @@ class _ChefPerformanceState extends State<ChefPerformance> {
                         alignment: Alignment.topRight,
                         margin: EdgeInsets.only(right: 10),
                         child: InkWell(
-                          onTap: () {
-                            controller.downloadPdf([], title: [
+                          onTap: () async {
+                            var data = await controller
+                                .downloadPdf(controller.chefsList, title: [
                               "Percentage of Achievement",
                               Strings.feedback,
                               "Total Demo Done",
                               "Total Demo Scheduled"
                             ]);
+                            if (data.isNotEmpty) {
+                              Get.to(() => PdfPreviewPage(
+                                    title: "Chef Perfomance",
+                                    dataList: data,
+                                  ));
+                            } else {
+                              showToast(Strings.pdferror);
+                            }
                           },
                           overlayColor: MaterialStateProperty.all(Colors.grey),
                           child: Container(
@@ -363,7 +374,8 @@ class _ChefPerformanceState extends State<ChefPerformance> {
                                     physics: NeverScrollableScrollPhysics(),
                                     itemCount: controller.chefsList.length,
                                     itemBuilder: (_, i) {
-                                      return ChefTile();
+                                      return ChefTile(
+                                          data: controller.chefsList[i]);
                                     }),
                           ),
                         ))

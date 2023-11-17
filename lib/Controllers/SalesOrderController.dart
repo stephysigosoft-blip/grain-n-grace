@@ -121,18 +121,20 @@ class SalesOrderController extends GetxController {
     print(taxTemplateData?.taxTemplate ?? "NO");
     if (taxTemplateData != null) {
       taxTemplateData.taxes.forEach((e) {
-        Map<String, dynamic> taxdata = {
-          "dont_recompute_tax": 0,
-          "charge_type": "On Net Total",
-          "account_head": e.taxType,
-          "description": e.taxType.split(' ').first,
-          // "rate": e.taxRate,
-          // "tax_amount": 0,
-          // "total": "${basicAmountController.text.trim()}",
-          // "base_tax_amount": 0,
-          // "base_total": "${basicAmountController.text.trim()}",
-        };
-        taxesitems.add(taxdata);
+        if (!e.taxType.contains('INPUT')) {
+          Map<String, dynamic> taxdata = {
+            "dont_recompute_tax": 0,
+            "charge_type": "On Net Total",
+            "account_head": e.taxType,
+            "description": e.taxType.split(' ').first,
+            // "rate": e.taxRate,
+            // "tax_amount": 0,
+            // "total": "${basicAmountController.text.trim()}",
+            // "base_tax_amount": 0,
+            // "base_total": "${basicAmountController.text.trim()}",
+          };
+          taxesitems.add(taxdata);
+        }
       });
     }
     orderitems.add(data);

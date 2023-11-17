@@ -86,6 +86,7 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
       }
     });
   }
+
   ScrollController scrollController = ScrollController();
 
   @override
@@ -115,11 +116,10 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
   }
 
   Future<void> loadMoreItems() async {
-
     try {
       Get.find<ExpenseReimbursementController>().loadMore(true);
-      List<Message> data = await Get.find<ExpenseReimbursementController>()
-          .viewExpenseAPICall();
+      List<Message> data =
+          await Get.find<ExpenseReimbursementController>().viewExpenseAPICall();
       List<Message> newCustomerList = [];
       if (data.isNotEmpty) {
         for (var e in data) {
@@ -137,7 +137,6 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
       print(error.toString());
     }
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -236,9 +235,9 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
                                         child: Text(
                                           startdateformat == null
                                               ? DateFormat("MMMM yyyy")
-                                              .format(month_Controller!)
+                                                  .format(month_Controller!)
                                               : DateFormat("MMMM yyyy")
-                                              .format(startdateformat!),
+                                                  .format(startdateformat!),
                                           style: TextStyle(
                                               fontFamily: 'Poppins-Regular',
                                               fontSize: 13,
@@ -330,13 +329,15 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
                                 height: 45,
                                 width: 130,
                                 onPressed: () {
+                                  controller.itemCount = 10;
+                                  controller.startCount = 0;
                                   controller.expenseList.clear();
-                                  if(startdateformat == null){
+                                  if (startdateformat == null) {
                                     controller.month = month_Controller;
-                                  }else{
+                                  } else {
                                     controller.month = startdateformat;
                                   }
-                                 controller.Submit();
+                                  controller.Submit();
                                 },
                                 borderRadius: BorderRadius.circular(80),
                                 child: Text(Strings.view.toUpperCase(),
@@ -368,7 +369,10 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
                                                 physics:
                                                     BouncingScrollPhysics(),
                                                 itemBuilder: (context, i) {
-                                                  return ItemExpense(data: controller.expenseList[i],);
+                                                  return ItemExpense(
+                                                    data: controller
+                                                        .expenseList[i],
+                                                  );
                                                 },
                                               ),
                                               controller.loadMore.value

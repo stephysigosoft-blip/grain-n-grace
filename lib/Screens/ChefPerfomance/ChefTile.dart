@@ -1,14 +1,14 @@
-import 'dart:ui';
-
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/foundation/key.dart';
-import 'package:flutter/src/widgets/container.dart';
-import 'package:flutter/src/widgets/framework.dart';
+
+import 'package:grain_n_grace/Model/ChefPerformance.dart';
 import 'package:grain_n_grace/Resource/Strings.dart';
 
 class ChefTile extends StatelessWidget {
-  const ChefTile({Key? key}) : super(key: key);
+  final ChefData data;
+  const ChefTile({
+    Key? key,
+    required this.data,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +47,9 @@ class ChefTile extends StatelessWidget {
                     width: 20,
                   ),
                   Text(
-                    '7',
+                    data.totalDemoScheduled,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 12,
                       fontFamily: 'Poppins-Regular',
@@ -80,7 +82,9 @@ class ChefTile extends StatelessWidget {
                     width: 20,
                   ),
                   Text(
-                    '6',
+                    data.totalDemoDone,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 12,
                       fontFamily: 'Poppins-Regular',
@@ -113,7 +117,9 @@ class ChefTile extends StatelessWidget {
                     width: 21,
                   ),
                   Text(
-                    '3',
+                    data.feedback,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 12,
                       fontFamily: 'Poppins-Regular',
@@ -147,7 +153,9 @@ class ChefTile extends StatelessWidget {
                     width: 20,
                   ),
                   Text(
-                    '90',
+                    data.percentageOfAchievement,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 12,
                       fontFamily: 'Poppins-Regular',
