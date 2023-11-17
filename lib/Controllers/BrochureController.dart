@@ -16,10 +16,11 @@ import 'HelperController.dart';
 class BrochureController extends GetxController {
   RxBool isLoading = false.obs;
   List<String> brochureList = <String>[].obs;
+  var token;
 
   void onInit() {
     // TODO: implement onInit
-    getBrochures();
+    getToken();
     super.onInit();
   }
 
@@ -29,10 +30,9 @@ class BrochureController extends GetxController {
     isLoading(true);
 
     try {
-      var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getBrochures;
       Dio dio = Dio();
-      dio.options.headers["Authorization"] = "$token";
+      dio.options.headers["Authorization"] = "token b93a3c6496ca9e6:1867cb45bdedb69";
       var response = await dio.get(url, queryParameters: {
         "fields": '["*"]',
         // "filters": '[["default","=",0]]'
@@ -45,6 +45,7 @@ class BrochureController extends GetxController {
             .map((e) => brochureList.add(e['brochure']))
             .toList();
         isLoading(false);
+        log(brochureList.first);
         update();
       }
     } catch (error) {
@@ -52,6 +53,12 @@ class BrochureController extends GetxController {
       showErrorMessage(error);
       rethrow;
     }
+  }
+
+  Future<void> getToken() async {
+    token = await getSavedObject("token");
+    getBrochures();
+    log(token.toString());
   }
 
 }
