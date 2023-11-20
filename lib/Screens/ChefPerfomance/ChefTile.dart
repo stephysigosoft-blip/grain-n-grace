@@ -117,7 +117,7 @@ class ChefTile extends StatelessWidget {
                     width: 21,
                   ),
                   Text(
-                    data.feedback,
+                    data.feedback!,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -153,7 +153,7 @@ class ChefTile extends StatelessWidget {
                     width: 20,
                   ),
                   Text(
-                    data.percentageOfAchievement,
+                    data.percentageOfAchievement!,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(

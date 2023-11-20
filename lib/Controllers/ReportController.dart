@@ -229,7 +229,7 @@ class ReportController extends GetxController {
     Dio dio = Dio();
     var body = {
       "filters":
-          '{"from_date":"$fromDate","to_date":"$toData","chef_name":"$chefName","feedback":"$feedback"}'
+          '{"from_date":"$fromDate","to_date":"$toData","chef":"$chefName","feedback":"$feedback"}'
     };
     // var body = {
     //   "filters":
@@ -523,6 +523,11 @@ List<String> getListItems(data) {
         item.add((data).forecastQty.toString());
         item.add((data).achievedQuantity.toString());
         item.add((data).variance.toString());
+      case ChefData:
+        item.add((data as ChefData).totalDemoDone.toString());
+        item.add((data).totalDemoScheduled.toString());
+        item.add((data).percentageOfAchievement.toString());
+        item.add((data).feedback.toString());
     }
   } catch (e) {
     rethrow;

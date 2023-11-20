@@ -338,6 +338,7 @@ class LeaveController extends GetxController {
       if (response.statusCode == 200) {
         // LeaveBalanceModel leaveBalanceModel =
         //     LeaveBalanceModel.fromJson(response.data);
+        print("res:${response.data['message']}");
         if (response.data['message'].isNotEmpty) {
           print(
               'leave balance ${response.data['message'][0]['leave_balance']}');
@@ -351,9 +352,10 @@ class LeaveController extends GetxController {
       }
     } catch (e) {
       if (e is DioException) {
-        print(e.response?.data);
+        showToast(e.response?.data['exception']);
+      } else {
+        showToast(e.toString());
       }
-      showToast(e.toString());
       print(e.toString());
     }
   }

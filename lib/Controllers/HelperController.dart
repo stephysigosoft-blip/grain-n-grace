@@ -454,6 +454,31 @@ class HelperContrller extends GetxController {
       rethrow;
     }
   }
+
+  Future<List<String>> getBatchNoList(String itemCode) async {
+    List<String> batchNoList = [];
+    try {
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.batchNoList;
+      Dio dio = Dio();
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url, queryParameters: {
+        "filters": '{"item": "$itemCode","limit":"30","start":"0"}',
+      });
+      if (response.statusCode == 200) {
+        print('batchnolist:${response.data['message']}');
+        List<dynamic> jsonData = response.data['message'];
+        batchNoList.clear();
+        jsonData.map((e) => batchNoList.add(e['batch_no'])).toList();
+      }
+      return batchNoList;
+    } on DioException catch (error) {
+      showToast(error.response!.data['exception'].runtimeType == String
+          ? error.response!.data['exception']
+          : "Oops Something went wrong try again !!");
+      return batchNoList;
+    }
+  }
 }
 
 class Customer {

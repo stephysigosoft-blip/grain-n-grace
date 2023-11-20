@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/HelperController.dart';
 import 'package:grain_n_grace/Controllers/ReportController.dart';
+import 'package:grain_n_grace/Model/ChefPerformance.dart';
 import 'package:grain_n_grace/Screens/ChefPerfomance/ChefTile.dart';
 import 'package:grain_n_grace/Screens/Widgets/NoDataWidget.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
@@ -41,6 +42,47 @@ class _ChefPerformanceState extends State<ChefPerformance> {
   }
 
   final formKey = GlobalKey<FormState>();
+  ScrollController scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    scrollController.removeListener(scrollControllerAction);
+    scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    scrollController.addListener(scrollControllerAction);
+    super.initState();
+  }
+
+  scrollControllerAction() async {
+    if (scrollController.position.maxScrollExtent ==
+        scrollController.position.pixels) {
+      Get.find<ReportController>().itemCount =
+          Get.find<ReportController>().itemCount + 10;
+      Get.find<ReportController>().startCount =
+          Get.find<ReportController>().startCount + 10;
+      loadMoreItems();
+    }
+  }
+
+  Future<void> loadMoreItems() async {
+    try {
+      Get.find<ReportController>().loadMore(true);
+      List<ChefData> data =
+          await Get.find<ReportController>().viewChefPerfomanceAPICall();
+      if (data.isNotEmpty) {
+        Get.find<ReportController>().chefsList.addAll(data);
+        Get.find<ReportController>().update();
+      }
+      print('array length:${Get.find<ReportController>().chefsList.length}');
+      Get.find<ReportController>().loadMore(false);
+    } catch (error) {
+      print(error.toString());
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -244,8 +286,8 @@ class _ChefPerformanceState extends State<ChefPerformance> {
                         showSearchBox: true,
                       ),
                       items: [
-                        "Approved",
-                        "Not Approved",
+                        "Positive Feedback",
+                        "Negative Feedback",
                         "No Response",
                       ],
                       dropdownDecoratorProps: DropDownDecoratorProps(
@@ -292,10 +334,10 @@ class _ChefPerformanceState extends State<ChefPerformance> {
                           onTap: () async {
                             var data = await controller
                                 .downloadPdf(controller.chefsList, title: [
+                              "Total Demo Done",
+                              "Total Demo Scheduled",
                               "Percentage of Achievement",
                               Strings.feedback,
-                              "Total Demo Done",
-                              "Total Demo Scheduled"
                             ]);
                             if (data.isNotEmpty) {
                               Get.to(() => PdfPreviewPage(
@@ -363,6 +405,7 @@ class _ChefPerformanceState extends State<ChefPerformance> {
                         )
                       : Expanded(
                           child: SingleChildScrollView(
+                            controller: scrollController,
                             child: controller.chefsList.isEmpty
                                 ? NoDataWidget()
                                 : ListView.separated(

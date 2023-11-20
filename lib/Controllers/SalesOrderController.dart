@@ -38,6 +38,7 @@ class SalesOrderController extends GetxController {
 
   String distributorName = "";
   String deliveryStatus = "";
+  String batchNo= "";
 
   List<SalesData> salesData = <SalesData>[].obs;
 
@@ -71,6 +72,7 @@ class SalesOrderController extends GetxController {
   List<TaxTemplateData> totalTaxTemplateList = [];
   bool intialCallForTax = false;
 
+  List<String> batchNoList = [];
   @override
   void onInit() {
     super.onInit();
