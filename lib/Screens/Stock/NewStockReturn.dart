@@ -41,8 +41,8 @@ class _NewStockReturnState extends State<NewStockReturn> {
   @override
   void initState() {
     dateController.text = DateFormat('dd MMM yyyy').format(DateTime.now());
-    manufactureDateController.text =
-        DateFormat('dd MMM yyyy').format(DateTime.now());
+    // manufactureDateController.text =
+    //     DateFormat('dd MMM yyyy').format(DateTime.now());
     super.initState();
   }
 
@@ -52,6 +52,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
 
   ItemData? itemName;
   ItemData? itemCode;
+  BatchData? batchData;
   @override
   Widget build(BuildContext context) {
     return Sizer(builder: (context, orientation, deviceType) {
@@ -384,15 +385,14 @@ class _NewStockReturnState extends State<NewStockReturn> {
                                   controller.itemName = value?.itemName ?? "";
                                   controller.skuController.text =
                                       value?.stockUom ?? "";
-
                                   controller.batchNoList =
                                       await Get.find<HelperContrller>()
                                           .getBatchNoList(
                                               value?.itemCode ?? '');
-                                  controller.batchNo =
-                                      controller.batchNoList.isNotEmpty
-                                          ? controller.batchNoList.first
-                                          : "";
+                                  // controller.batchNo =
+                                  //     controller.batchNoList.isNotEmpty
+                                  //         ? controller.batchNoList.first.batchNo
+                                  //         : "";
                                   print('${value!.stockUom}');
                                   setState(() {});
                                 },
@@ -462,10 +462,10 @@ class _NewStockReturnState extends State<NewStockReturn> {
                                     controller.batchNoList =
                                         await Get.find<HelperContrller>()
                                             .getBatchNoList(value.itemCode);
-                                    controller.batchNo =
-                                        controller.batchNoList.isNotEmpty
-                                            ? controller.batchNoList.first
-                                            : "";
+                                    // controller.batchNo = controller
+                                    //         .batchNoList.isNotEmpty
+                                    //     ? controller.batchNoList.first.batchNo
+                                    //     : "";
                                     setState(() {});
                                   },
                                   selectedItem: itemName),
@@ -484,12 +484,13 @@ class _NewStockReturnState extends State<NewStockReturn> {
                             Padding(
                               padding:
                                   const EdgeInsets.symmetric(horizontal: 15),
-                              child: DropdownSearch<String>(
+                              child: DropdownSearch<BatchData>(
                                 popupProps: const PopupProps.menu(
                                   showSelectedItems: false,
                                   searchDelay: Duration(microseconds: 500),
                                   showSearchBox: true,
                                 ),
+                                itemAsString: (item) => item.batchNo,
                                 items: controller.batchNoList,
                                 dropdownDecoratorProps: DropDownDecoratorProps(
                                   dropdownSearchDecoration: InputDecoration(
@@ -527,12 +528,18 @@ class _NewStockReturnState extends State<NewStockReturn> {
                                 ),
                                 onChanged: (value) async {
                                   controller.batchNumberController.text =
-                                      value ?? "";
-                                  controller.batchNo = value ?? "";
+                                      value?.batchNo ?? "";
+                                  controller.batchNo = value?.batchNo ?? "";
+                                  batchData = value;
+                                  if (batchData != null) {
+                                    manufactureDate = DateFormat('yyyy-MM-dd')
+                                        .format(batchData!.manufacturingDate);
+                                    manufactureDateController.text =
+                                        DateFormat('dd MMM yyyy').format(
+                                            batchData!.manufacturingDate);
+                                  }
                                 },
-                                selectedItem: controller.batchNo.isEmpty
-                                    ? null
-                                    : controller.batchNo,
+                                selectedItem: batchData,
                               ),
                             ),
                             SizedBox(height: 15),

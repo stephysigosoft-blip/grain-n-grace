@@ -455,8 +455,8 @@ class HelperContrller extends GetxController {
     }
   }
 
-  Future<List<String>> getBatchNoList(String itemCode) async {
-    List<String> batchNoList = [];
+  Future<List<BatchData>> getBatchNoList(String itemCode) async {
+    List<BatchData> batchNoList = [];
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.batchNoList;
@@ -469,7 +469,11 @@ class HelperContrller extends GetxController {
         print('batchnolist:${response.data['message']}');
         List<dynamic> jsonData = response.data['message'];
         batchNoList.clear();
-        jsonData.map((e) => batchNoList.add(e['batch_no'])).toList();
+        jsonData
+            .map((e) => batchNoList.add(BatchData(
+                batchNo: e['batch_no'],
+                manufacturingDate: DateTime.parse(e['manufacturing_date']))))
+            .toList();
       }
       return batchNoList;
     } on DioException catch (error) {
@@ -501,4 +505,13 @@ class Modes {
   final dynamic fare;
 
   Modes({required this.name, required this.fare});
+}
+
+class BatchData {
+  final String batchNo;
+  final DateTime manufacturingDate;
+  BatchData({
+    required this.batchNo,
+    required this.manufacturingDate,
+  });
 }

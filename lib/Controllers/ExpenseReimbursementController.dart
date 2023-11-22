@@ -89,18 +89,19 @@ class ExpenseReimbursementController extends GetxController {
     } else if (fareController.text.toString() == '') {
       showToast("Please enter fare");
     } else {
-      bool status = false;
-      for (int i = 0; i < claimTypeList.length; i++) {
-        if (claimTypeList[i].amount == 0.0 ||
-            claimTypeList[i].amount == "0" ||
-            claimTypeList[i].amount == "") {
-          showToast("Please enter " + claimTypeList[i].expense_type.toString());
-          status = false;
-          break;
-        } else {
-          status = true;
-        }
-      }
+      bool status = true;
+      // bool status = false;
+      // for (int i = 0; i < claimTypeList.length; i++) {
+      //   if (claimTypeList[i].amount == 0.0 ||
+      //       claimTypeList[i].amount == "0" ||
+      //       claimTypeList[i].amount == "") {
+      //     showToast("Please enter " + claimTypeList[i].expense_type.toString());
+      //     status = false;
+      //     break;
+      //   } else {
+      //     status = true;
+      //   }
+      // }
 
       if (status) {
         // claimTypeList.add(ClaimTypes(expense_type: "", amount: 0.0,from: fromPlacenameController.text,kilometer: double.parse(kilometerController.text),expense_mode: mode,to: toPlacenameController.text,fare: double.parse(fareController.text)));

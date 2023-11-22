@@ -259,10 +259,8 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
                                                       .format(DateTime.tryParse(
                                                           controller.toDate)!);
                                                   controller.Viewdemofeedback();
-                                                    if (controller
-                                                          .feedbacktodate
-                                                          .text
-                                                          .isNotEmpty &&
+                                                  if (controller.feedbacktodate
+                                                          .text.isNotEmpty &&
                                                       controller.distributorName
                                                           .isNotEmpty) {
                                                     controller
@@ -391,6 +389,8 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
                                         return null;
                                       },
                                       onChanged: (value) {
+                                        controller.distributorName =
+                                            value ?? "";
                                         if (formKey.currentState!.validate()) {
                                           controller.Viewdemofeedback();
                                         }

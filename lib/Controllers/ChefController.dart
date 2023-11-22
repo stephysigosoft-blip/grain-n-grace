@@ -25,7 +25,7 @@ class ChefController extends GetxController {
   String fromDate = "";
   String productdemo = "";
   String toDate = "";
-  int itemCount = 0;
+  int itemCount = 10;
   int startCount = 0;
   String secondaryCustomer = "";
   String radioButtonItem = 'Approved';
@@ -235,7 +235,7 @@ class ChefController extends GetxController {
       var response = await dio.post(url, data: body);
       print(response.data);
       if (response.statusCode == 200) {
-        showToast("product Added Successfully");
+        showToast("Product Added Successfully");
         Get.back();
       }
     } catch (error) {
@@ -260,6 +260,7 @@ class ChefController extends GetxController {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.Viewdemofeedback;
       Dio dio = Dio();
+      print(url);
       var body = {
         'filters':
             '{"customer_type":"Primary Customer","from_date":"${feedbackfromdate.text}","to_date":"${feedbacktodate.text}","primary_customer":"${distributorName}","limit":"${itemCount}","start":"${startCount}"}'
@@ -267,12 +268,12 @@ class ChefController extends GetxController {
         //  '{"customer_type":"Primary Customer","from_date":"${feedbackfromdate.text}","to_date":"${feedbacktodate.text}","primary_customer":"${customer}","limit":"10","start":"0"}'
       };
       dio.options.headers["Authorization"] = "$token";
+      print(body);
       var response = await dio.get(
         url,
         queryParameters: body,
       );
       print(response.data);
-      print(body);
       if (response.statusCode == 200) {
         ProductdemofeedbackModel res =
             ProductdemofeedbackModel.fromJson(response.data);
@@ -282,9 +283,9 @@ class ChefController extends GetxController {
     } catch (error) {
       if (error is DioError) {
         DioError e = error;
-        if (e.response!.statusCode == 404) {
-          showToast("Error 404");
-        }
+        print(e.response!.data);
+
+        showToast(error.response?.data['exception']);
       }
       throw Exception(error);
     } finally {
@@ -318,7 +319,9 @@ class ChefController extends GetxController {
         "demonstrated_date": date.text,
         "primary_customer": "${distributorName}",
         "end_customer": '${secondaryCustomer}',
-        "item_feedback": itemfeedback,
+        "item_feedback": {
+          "item_feedback": itemfeedback,
+        },
       });
       print("bodyy${body}");
       print(Chefname);
@@ -329,7 +332,7 @@ class ChefController extends GetxController {
       var response = await dio.post(url, data: body);
       print(response.data);
       if (response.statusCode == 200) {
-        showToast("product Demo Added Successfully");
+        showToast("Product Demo Added Successfully");
       }
     } catch (error) {
       if (error is DioError) {

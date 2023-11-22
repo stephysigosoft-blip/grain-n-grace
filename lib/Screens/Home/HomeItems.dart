@@ -26,14 +26,13 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
   HelperContrller helperContrller = Get.put(HelperContrller());
   late TabController tabController;
   String value = "";
-  String payment = "";
+  String payment = "cash";
   String distributoroutlet = "";
   String monthoutlet = "";
   String distributorsales = "";
   String salesmonth = "";
 
   String currentMonth = DateFormat.y().format(DateTime.now());
-
 
   List<String> list2 = <String>[
     '2020',
@@ -49,7 +48,6 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
     '2030',
   ];
 
-
   @override
   void initState() {
     // homeController.pieChart(distributoroutlet, monthoutlet);
@@ -62,29 +60,25 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
     );
 
     tabController.addListener(() {
-      if(tabController.indexIsChanging) {
+      if (tabController.indexIsChanging) {
+        _addressControllerListener(tabController.index);
+      } else {
         _addressControllerListener(tabController.index);
       }
-      else {
-        _addressControllerListener(tabController.index);
-      }
-
     });
     salesmonth = DateFormat.y().format(DateTime.now());
-
   }
-
-
 
   void _addressControllerListener(int index) {
     if (index == 0) {
       payment = "cash";
-       homeController.collectionChart( homeController.distributors, payment, homeController.month);
+      homeController.collectionChart(
+          homeController.distributors, payment, homeController.month);
     } else {
       payment = "cheque";
-       homeController.collectionChart( homeController.distributors, payment,  homeController.month);
+      homeController.collectionChart(
+          homeController.distributors, payment, homeController.month);
     }
-
   }
 
   @override
@@ -94,7 +88,6 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
   }
 
   LineChartBarData? lineChartBarData;
-
 
   TabController? _controller;
 
@@ -172,42 +165,41 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                       color: colorPrimary.withOpacity(.4)),
                                   color: Color(0xffEDE7D1)),
                               child: Padding(
-                                padding: const EdgeInsets.only(left: 10),
-                                child: DropdownButtonHideUnderline(
-                                child : DropdownButton(
-                                  value: distributorsales.isEmpty
-                                      ? homeController.customerName[0]
-                                      : distributorsales,
-                                  style: TextStyle(
-                                      overflow: TextOverflow.ellipsis,
-                                      fontFamily: "Poppins-Regular",
-                                      fontSize: 12,
-                                      color: Colors.grey.shade800),
-                                    icon: Container(
-                                      margin: EdgeInsets.only(left: 10),
-                                      child: const Icon(
-                                        Icons.keyboard_arrow_down,
-                                        size: 20,
-                                      )),
-                                  items: homeController.customerName
-                                      .map<DropdownMenuItem<String>>(
-                                          (String value) {
-                                    return DropdownMenuItem<String>(
-                                      value: value,
-                                      child: Text(value),
-                                    );
-                                  }).toList(),
-                                  onChanged: (String? value) {
-                                    setState(() {
-                                      distributorsales = value!;
-                                    });
-                                    homeController.lineChart(
-                                        distributorsales, salesmonth);
-                                  },
-                                  isExpanded: true,
-                                ),
-                                )
-                              ),
+                                  padding: const EdgeInsets.only(left: 10),
+                                  child: DropdownButtonHideUnderline(
+                                    child: DropdownButton(
+                                      value: distributorsales.isEmpty
+                                          ? homeController.customerName[0]
+                                          : distributorsales,
+                                      style: TextStyle(
+                                          overflow: TextOverflow.ellipsis,
+                                          fontFamily: "Poppins-Regular",
+                                          fontSize: 12,
+                                          color: Colors.grey.shade800),
+                                      icon: Container(
+                                          margin: EdgeInsets.only(left: 10),
+                                          child: const Icon(
+                                            Icons.keyboard_arrow_down,
+                                            size: 20,
+                                          )),
+                                      items: homeController.customerName
+                                          .map<DropdownMenuItem<String>>(
+                                              (String value) {
+                                        return DropdownMenuItem<String>(
+                                          value: value,
+                                          child: Text(value),
+                                        );
+                                      }).toList(),
+                                      onChanged: (String? value) {
+                                        setState(() {
+                                          distributorsales = value!;
+                                        });
+                                        homeController.lineChart(
+                                            distributorsales, salesmonth);
+                                      },
+                                      isExpanded: true,
+                                    ),
+                                  )),
                             ),
                             Container(
                               margin: EdgeInsets.symmetric(horizontal: 10),
@@ -219,60 +211,58 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                       color: colorPrimary.withOpacity(.4)),
                                   color: Color(0xffEDE7D1)),
                               child: Padding(
-                                padding: const EdgeInsets.only(left: 10),
-                                child: DropdownButtonHideUnderline(
-                                  child: DropdownButton(
-                                    // Initial Value
-                                    value: salesmonth.isEmpty
-                                        ? list2.contains(currentMonth)
-                                        ? currentMonth
-                                        : ""
-                                        : salesmonth,
-                                    style: TextStyle(
-                                        overflow: TextOverflow.ellipsis,
-                                        fontFamily: "Poppins-Regular",
-                                        fontSize: 12,
-                                        color: Colors.grey.shade800),
+                                  padding: const EdgeInsets.only(left: 10),
+                                  child: DropdownButtonHideUnderline(
+                                    child: DropdownButton(
+                                      // Initial Value
+                                      value: salesmonth.isEmpty
+                                          ? list2.contains(currentMonth)
+                                              ? currentMonth
+                                              : ""
+                                          : salesmonth,
+                                      style: TextStyle(
+                                          overflow: TextOverflow.ellipsis,
+                                          fontFamily: "Poppins-Regular",
+                                          fontSize: 12,
+                                          color: Colors.grey.shade800),
 
-                                    // Down Arrow Icon
-                                    icon: Container(
-                                        margin: EdgeInsets.only(left: 10),
-                                        child: const Icon(
-                                          Icons.keyboard_arrow_down,
-                                          size: 20,
-                                        )),
-                                    items: list2.map<DropdownMenuItem<String>>(
-                                            (String val) {
-                                          return DropdownMenuItem<String>(
-                                            value: val,
-                                            child: Text(val),
-                                          );
-                                        }).toList(),
-
-                                    // Array list of items
-                                    onChanged: (String? val) {
-                                      // This is called when the user selects an item.
-                                      setState(() {
-                                        salesmonth = val!;
-                                      });
-                                      homeController.lineChart(
-                                          distributorsales, salesmonth);
-                                    },
-                                    isExpanded: true,
-                                    // After selecting the desired option,it will
-                                    // change button value to selected value
-                                  ),
-                                )
-                              ),
+                                      // Down Arrow Icon
+                                      icon: Container(
+                                          margin: EdgeInsets.only(left: 10),
+                                          child: const Icon(
+                                            Icons.keyboard_arrow_down,
+                                            size: 20,
+                                          )),
+                                      items: list2
+                                          .map<DropdownMenuItem<String>>(
+                                              (String val) {
+                                        return DropdownMenuItem<String>(
+                                          value: val,
+                                          child: Text(val),
+                                        );
+                                      }).toList(),
+                                      onChanged: (String? val) {
+                                        // This is called when the user selects an item.
+                                        setState(() {
+                                          salesmonth = val!;
+                                        });
+                                        homeController.lineChart(
+                                            distributorsales, salesmonth);
+                                      },
+                                      isExpanded: true,
+                                      // After selecting the desired option,it will
+                                      // change button value to selected value
+                                    ),
+                                  )),
                             )
                           ],
                         ),
                         SizedBox(
                           height: 20,
                         ),
-                       GetBuilder<HomeController>(
-                         builder: (value) => CartesianChart(),
-                       )
+                        GetBuilder<HomeController>(
+                          builder: (value) => CartesianChart(),
+                        )
                       ],
                     ),
                   ),
@@ -341,9 +331,9 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                     // Initial Value
                                     value: homeController.distributors.isEmpty
                                         ? homeController.customerName[0]
-                                        :  homeController.distributors,
+                                        : homeController.distributors,
                                     style: TextStyle(
-                                       overflow: TextOverflow.ellipsis,
+                                        overflow: TextOverflow.ellipsis,
                                         fontFamily: "Poppins-Regular",
                                         fontSize: 12,
                                         color: Colors.grey.shade800),
@@ -369,7 +359,10 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                       setState(() {
                                         homeController.distributors = value3!;
                                       });
-                                      homeController.collectionChart( homeController.distributors, payment,  homeController.month);
+                                      homeController.collectionChart(
+                                          homeController.distributors,
+                                          payment,
+                                          homeController.month);
                                     },
                                     isExpanded: true,
                                     // After selecting the desired option,it will
@@ -392,9 +385,11 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                 child: DropdownButtonHideUnderline(
                                   child: DropdownButton(
                                     // Initial Value
-                                    value:  homeController.month.isEmpty ? currentMonth :  homeController.month,
+                                    value: homeController.month.isEmpty
+                                        ? currentMonth
+                                        : homeController.month,
                                     style: TextStyle(
-                                       overflow: TextOverflow.ellipsis,
+                                        overflow: TextOverflow.ellipsis,
                                         fontFamily: "Poppins-Regular",
                                         fontSize: 12,
                                         color: Colors.grey.shade800),
@@ -420,7 +415,10 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                       setState(() {
                                         homeController.month = val4!;
                                       });
-                                      homeController.collectionChart( homeController.distributors, payment,  homeController.month);
+                                      homeController.collectionChart(
+                                          homeController.distributors,
+                                          payment,
+                                          homeController.month);
                                     },
                                     isExpanded: true,
                                     // After selecting the desired option,it will
@@ -444,7 +442,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                               child: Padding(
                                 padding: const EdgeInsets.only(bottom: 6),
                                 child: TabBar(
-                                  isScrollable: true,
+                                    isScrollable: true,
                                     labelColor: tabController.index == 0
                                         ? Colors.white
                                         : Colors.black,
@@ -478,13 +476,12 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                 controller: tabController,
                                 children: [
                               Container(
-                                margin: EdgeInsets.symmetric(
-                                    horizontal: 15, vertical: 15),
-                                width: 400,
-                                child:  GetBuilder<HomeController>(
-                                  builder: (value) => CartesianBarChart(),
-                                )
-                              ),
+                                  margin: EdgeInsets.symmetric(
+                                      horizontal: 15, vertical: 15),
+                                  width: 400,
+                                  child: GetBuilder<HomeController>(
+                                    builder: (value) => CartesianBarChart(),
+                                  )),
                               Container(
                                 margin: EdgeInsets.symmetric(
                                     horizontal: 15, vertical: 15),
@@ -556,14 +553,15 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                               child: Padding(
                                 padding: const EdgeInsets.only(left: 10),
                                 child: DropdownButtonHideUnderline(
-
                                   child: DropdownButton(
                                     // Initial Value
                                     value: distributoroutlet.isEmpty
-                                        ? homeController.secondaryCustomerName[0]??""
+                                        ? homeController
+                                                .secondaryCustomerName[0] ??
+                                            ""
                                         : distributoroutlet,
-                                    style: TextStyle( 
-                                       overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                        overflow: TextOverflow.ellipsis,
                                         fontFamily: "Poppins-Regular",
                                         fontSize: 12,
                                         color: Colors.grey.shade800),
@@ -620,7 +618,7 @@ class _HomeItemsState extends State<HomeItems> with TickerProviderStateMixin {
                                             : ""
                                         : monthoutlet,
                                     style: TextStyle(
-                                       overflow: TextOverflow.ellipsis,
+                                        overflow: TextOverflow.ellipsis,
                                         fontFamily: "Poppins-Regular",
                                         fontSize: 12,
                                         color: Colors.grey.shade800),

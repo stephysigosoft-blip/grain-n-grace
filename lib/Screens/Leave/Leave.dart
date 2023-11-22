@@ -364,7 +364,7 @@ class _LeaveState extends State<Leave> {
                                                   OutlineInputBorder(
                                                       borderRadius:
                                                           const BorderRadius
-                                                                  .all(
+                                                              .all(
                                                               Radius.circular(
                                                                   80)),
                                                       borderSide: BorderSide(
@@ -487,7 +487,8 @@ class _LeaveState extends State<Leave> {
                                                 if (formKey.currentState!
                                                     .validate()) {
                                                   controller.leavelist.clear();
-
+                                                  controller.itemCount = 10;
+                                                  controller.startCount = 0;
                                                   await controller.viewleaves();
                                                 }
                                               },

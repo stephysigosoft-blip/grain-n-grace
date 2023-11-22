@@ -129,7 +129,7 @@ class _ViewProductDemoState extends State<ViewProductDemo> {
               await Get.put(HelperContrller())
                   .itemNameAndCode()
                   .then((value) => state.controller?.itemList.addAll(value));
-              
+
               state.controller?.update();
             },
             builder: (controller) {
@@ -165,6 +165,9 @@ class _ViewProductDemoState extends State<ViewProductDemo> {
                                     if (controller.distributorName.isNotEmpty &&
                                         controller.itemName.isNotEmpty &&
                                         controller.toDate.isNotEmpty) {
+                                      controller.itemCount = 10;
+                                      controller.productDemoList.clear();
+                                      controller.startCount = 0;
                                       controller.viewProudctDemo();
                                     }
                                   }
@@ -209,6 +212,9 @@ class _ViewProductDemoState extends State<ViewProductDemo> {
                                     if (controller.distributorName.isNotEmpty &&
                                         controller.fromDate.isNotEmpty &&
                                         controller.itemName.isNotEmpty) {
+                                      controller.itemCount = 10;
+                                      controller.productDemoList.clear();
+                                      controller.startCount = 0;
                                       controller.viewProudctDemo();
                                     }
                                   }
@@ -300,6 +306,9 @@ class _ViewProductDemoState extends State<ViewProductDemo> {
                               if (controller.itemName.isNotEmpty &&
                                   controller.fromDate.isNotEmpty &&
                                   controller.toDate.isNotEmpty) {
+                                controller.itemCount = 10;
+                                controller.productDemoList.clear();
+                                controller.startCount = 0;
                                 controller.viewProudctDemo();
                               }
                               customer = value;
@@ -370,6 +379,9 @@ class _ViewProductDemoState extends State<ViewProductDemo> {
                               if (controller.distributorName.isNotEmpty &&
                                   controller.fromDate.isNotEmpty &&
                                   controller.toDate.isNotEmpty) {
+                                controller.itemCount = 10;
+                                controller.productDemoList.clear();
+                                controller.startCount = 0;
                                 controller.viewProudctDemo();
                               }
                               setState(() {});
