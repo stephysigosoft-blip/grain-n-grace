@@ -32,7 +32,7 @@ class BrochureController extends GetxController {
     try {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getBrochures;
       Dio dio = Dio();
-      dio.options.headers["Authorization"] = "token b93a3c6496ca9e6:1867cb45bdedb69";
+      dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
         "fields": '["*"]',
         // "filters": '[["default","=",0]]'
