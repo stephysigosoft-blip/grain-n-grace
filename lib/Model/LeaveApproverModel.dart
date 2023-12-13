@@ -47,14 +47,14 @@ class LeaveApprovaldata {
     });
 
     factory LeaveApprovaldata.fromJson(Map<String, dynamic> json) => LeaveApprovaldata(
-        employee: json["employee"],
-        employeeName: json["employee_name"],
-        userId: json["user_id"],
-        leaveApproverId: json["leave_approver_id"],
-        leaveApproverName: json["leave_approver_name"],
-        email: json["email"],
-        username: json["username"],
-        department: json["department"],
+        employee: json["employee"]??"",
+        employeeName: json["employee_name"]??"",
+        userId: json["user_id"]??"",
+        leaveApproverId: json["leave_approver_id"]??"",
+        leaveApproverName: json["leave_approver_name"]??"",
+        email: json["email"]??"",
+        username: json["username"]??"",
+        department: json["department"]??"",
     );
 
     Map<String, dynamic> toJson() => {

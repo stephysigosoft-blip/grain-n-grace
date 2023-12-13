@@ -3,6 +3,7 @@ import 'package:grain_n_grace/Utils/Utils.dart';
 enum BaseUrl {
   grainAndGrace,
   matrixIndia,
+  aromatrixIndia
 }
 
 abstract class BaseUrlConfig {
@@ -15,6 +16,8 @@ abstract class BaseUrlConfig {
         return GrainAndGrace();
       case BaseUrl.matrixIndia:
         return MatrixIndia();
+        case BaseUrl.aromatrixIndia:
+        return AroMatrixIndia();
       default:
         return GrainAndGrace();
     }
@@ -39,11 +42,11 @@ class GrainAndGrace implements BaseUrlConfig {
   //https://fim.grainngrace.co (live url)
   //https://fimuat.grainngrace.co(TEST URL)
   @override
-  String get baseUrl => "https://fimuat.grainngrace.co/api/";
+  String get baseUrl => "https://fim.grainngrace.co/api/";
 
   @override
   saveBaseUrl() async {
-    await savename('baseUrl', "https://fimuat.grainngrace.co/api/");
+    await savename('baseUrl', "https://fim.grainngrace.co/api/");
   }
 
   @override
@@ -51,7 +54,7 @@ class GrainAndGrace implements BaseUrlConfig {
 
   @override
   set baseUrl(String baseUrl) {
-    baseUrl = "https://fimuat.grainngrace.co/api/";
+    baseUrl = "https://fim.grainngrace.co/api/";
   }
 
   @override
@@ -80,6 +83,29 @@ class MatrixIndia implements BaseUrlConfig {
   @override
   set companyName(String _companyName) {
     companyName = "Matrix India";
+  }
+}
+
+class AroMatrixIndia implements BaseUrlConfig {
+  @override
+  String get baseUrl => 'https://aro.matrixindia.net.in/api/';
+
+  @override
+  String get companyName => "Aromatrix ";
+
+  @override
+  saveBaseUrl() async {
+    await savename('baseUrl', 'https://aro.matrixindia.net.in/api/');
+  }
+
+  @override
+  set baseUrl(String _baseUrl) {
+    baseUrl = 'https://aro.matrixindia.net.in/api/';
+  }
+
+  @override
+  set companyName(String _companyName) {
+    companyName = "Aromatrix";
   }
 }
 
@@ -119,7 +145,7 @@ class ApiEndPoints {
   static String createSecondaryCustomer = "resource/End Customer";
   static String editSecondaryCustomers = "resource/End Customer";
   static String viewSeondaryCustomer = "method/end_customer";
-  static String attendance = "resource/Attendance Request";
+  static String attendance = "method/create_attendance_request";
   static String getattendance = "method/monthly_attendance";
   static String viewSecondarySalesOrder = "method/new_secondary_sales_order";
   static String viewStockReturn = "method/view_daily_stock_return";
