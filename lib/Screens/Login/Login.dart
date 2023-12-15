@@ -148,7 +148,7 @@ class _LoginState extends State<Login> {
                                 fontSize: 14,
                                 color: colorPrimary,
                                 fontFamily: "Poppins-Regular"),
-                            items: [BaseUrl.grainAndGrace, BaseUrl.matrixIndia,BaseUrl.aromatrixIndia]
+                            items: [BaseUrl.grainAndGrace, BaseUrl.matrixIndia]
                                 .map((BaseUrl value) {
                               return DropdownMenuItem<BaseUrl>(
                                 value: value,

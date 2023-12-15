@@ -3,7 +3,6 @@ import 'package:grain_n_grace/Utils/Utils.dart';
 enum BaseUrl {
   grainAndGrace,
   matrixIndia,
-  aromatrixIndia
 }
 
 abstract class BaseUrlConfig {
@@ -16,8 +15,8 @@ abstract class BaseUrlConfig {
         return GrainAndGrace();
       case BaseUrl.matrixIndia:
         return MatrixIndia();
-        case BaseUrl.aromatrixIndia:
-        return AroMatrixIndia();
+        // case BaseUrl.aromatrixIndia:
+        // return AroMatrixIndia();
       default:
         return GrainAndGrace();
     }
@@ -86,28 +85,28 @@ class MatrixIndia implements BaseUrlConfig {
   }
 }
 
-class AroMatrixIndia implements BaseUrlConfig {
-  @override
-  String get baseUrl => 'https://aro.matrixindia.net.in/api/';
+// class AroMatrixIndia implements BaseUrlConfig {
+//   @override
+//   String get baseUrl => 'https://aro.matrixindia.net.in/api/';
 
-  @override
-  String get companyName => "Aromatrix ";
+//   @override
+//   String get companyName => "Aromatrix ";
 
-  @override
-  saveBaseUrl() async {
-    await savename('baseUrl', 'https://aro.matrixindia.net.in/api/');
-  }
+//   @override
+//   saveBaseUrl() async {
+//     await savename('baseUrl', 'https://aro.matrixindia.net.in/api/');
+//   }
 
-  @override
-  set baseUrl(String _baseUrl) {
-    baseUrl = 'https://aro.matrixindia.net.in/api/';
-  }
+//   @override
+//   set baseUrl(String _baseUrl) {
+//     baseUrl = 'https://aro.matrixindia.net.in/api/';
+//   }
 
-  @override
-  set companyName(String _companyName) {
-    companyName = "Aromatrix";
-  }
-}
+//   @override
+//   set companyName(String _companyName) {
+//     companyName = "Aromatrix";
+//   }
+// }
 
 class ApiConfigs {
   static String BASE_URL = '';
