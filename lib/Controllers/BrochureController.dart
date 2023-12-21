@@ -31,14 +31,14 @@ class BrochureController extends GetxController {
 
     try {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getBrochures;
+      print(url);
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
-      var response = await dio.get(url, queryParameters: {
-        "fields": '["*"]',
-        // "filters": '[["default","=",0]]'
-      });
+      var response = await dio.get(url);
       print(response.data);
-      List<dynamic> jsonData = response.data['data'];
+      List<dynamic> jsonData = response.data['message'];
+      print(jsonData.toString());
+
       if (response.statusCode == 200) {
         brochureList.clear();
         jsonData
