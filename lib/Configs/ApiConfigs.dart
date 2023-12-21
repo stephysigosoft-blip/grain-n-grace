@@ -15,8 +15,8 @@ abstract class BaseUrlConfig {
         return GrainAndGrace();
       case BaseUrl.matrixIndia:
         return MatrixIndia();
-        // case BaseUrl.aromatrixIndia:
-        // return AroMatrixIndia();
+      // case BaseUrl.aromatrixIndia:
+      // return AroMatrixIndia();
       default:
         return GrainAndGrace();
     }
@@ -159,7 +159,7 @@ class ApiEndPoints {
   static String getClaimTypes = "resource/Expense Claim Type";
   static String getModes = "resource/Expense Mode";
   static String createExpenseReimbursement = "resource/Expense Claim";
-  static String stockReturns = "resource/Daily Stock Return";
+  static String stockReturns = "method/dsr_creation";
   static String viewBudget = "method/budget_actual_report";
   static String getNameAndDesignation = "method/employee_designation";
   static String priceList = "method/latest_item_price";
