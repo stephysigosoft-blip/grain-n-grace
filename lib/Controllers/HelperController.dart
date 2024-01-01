@@ -409,8 +409,8 @@ class HelperContrller extends GetxController {
   }
 
   Future<String> priceListName({required String customerName}) async {
+    String priceList = '';
     try {
-      String priceList = '';
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.defaultPriceList;
       Dio dio = Dio();
@@ -419,15 +419,15 @@ class HelperContrller extends GetxController {
       var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
         print(response.data);
-        priceList = response.data['message'][0]['default_price_list'];
+        priceList = response.data['message'][0]['default_price_list'] ==null?  "": response.data['message'][0]['default_price_list'];
       }
-      return priceList;
     } on DioException catch (error) {
       showToast(error.response!.data['exception'].runtimeType == String
           ? error.response!.data['exception']
           : "Oops Something went wrong try again !!");
       rethrow;
     }
+    return priceList;
   }
 
   Future<List<String>> getChefName() async {

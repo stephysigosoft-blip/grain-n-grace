@@ -67,7 +67,8 @@ class NewCompetitorAnalysis extends StatelessWidget {
               initState: (_) {},
               didChangeDependencies: (state) async {
                 await Get.put(HelperContrller()).getCompetitorType().then(
-                        (value) => state.controller?.competitorTypeData.addAll(value));
+                    (value) =>
+                        state.controller?.competitorTypeData.addAll(value));
               },
               builder: (controller) {
                 return controller.isLoading.value
@@ -117,7 +118,8 @@ class NewCompetitorAnalysis extends StatelessWidget {
                               Container(
                                 width: double.infinity,
                                 height: 65,
-                                margin: EdgeInsets.only(top: 1.h, left: 15, right: 15),
+                                margin: EdgeInsets.only(
+                                    top: 1.h, left: 15, right: 15),
                                 padding: EdgeInsets.only(
                                   left: 15,
                                   right: 15,
@@ -126,8 +128,10 @@ class NewCompetitorAnalysis extends StatelessWidget {
                                 // 10),
                                 decoration: BoxDecoration(
                                     color: Colors.white,
-                                    borderRadius: BorderRadius.all(Radius.circular(80)),
-                                    border: Border.all(color: Colors.grey.shade300)),
+                                    borderRadius:
+                                        BorderRadius.all(Radius.circular(80)),
+                                    border: Border.all(
+                                        color: Colors.grey.shade300)),
                                 child: DropdownSearch<String>(
                                   popupProps: PopupProps.menu(
                                     showSelectedItems: true,
@@ -139,13 +143,15 @@ class NewCompetitorAnalysis extends StatelessWidget {
                                     //     fontWeight: FontWeight.bold),
                                   ),
                                   items: controller.competitorTypeData,
-                                  dropdownDecoratorProps: DropDownDecoratorProps(
+                                  dropdownDecoratorProps:
+                                      DropDownDecoratorProps(
                                     dropdownSearchDecoration: InputDecoration(
                                       border: InputBorder.none,
                                       label: Text(
                                         Strings.competitor_type,
                                         style: TextStyle(
-                                            color: colorPrimary.withOpacity(0.5),
+                                            color:
+                                                colorPrimary.withOpacity(0.5),
                                             fontSize: 12,
                                             fontFamily: 'Poppins-Regular',
                                             fontWeight: FontWeight.bold),
@@ -163,16 +169,77 @@ class NewCompetitorAnalysis extends StatelessWidget {
                                   onChanged: (value) {
                                     controller.competitor_type = value!;
                                   },
-                                  selectedItem: controller.competitorTypeData.isNotEmpty
-                                      ? controller.competitor_type
-                                      : "Choose competitor type",
+                                  selectedItem:
+                                      controller.competitorTypeData.isNotEmpty
+                                          ? controller.competitor_type
+                                          : "Choose competitor type",
                                 ),
                               ),
-                              CustomTextField(
-                                controller: controller.competitor_name,
-                                label: Strings.competitor_name,
-                                isRequired: false,
+                              Container(
+                                width: double.infinity,
+                                height: 65,
+                                margin: EdgeInsets.only(
+                                    top: 1.h, left: 15, right: 15),
+                                padding: EdgeInsets.only(
+                                  left: 15,
+                                  right: 15,
+                                ),
+                                // margin: EdgeInsets.only(bottom:
+                                // 10),
+                                decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius:
+                                        BorderRadius.all(Radius.circular(80)),
+                                    border: Border.all(
+                                        color: Colors.grey.shade300)),
+                                child: DropdownSearch<String>(
+                                  popupProps: PopupProps.menu(
+                                    showSelectedItems: true,
+                                    showSearchBox: true,
+                                    // textStyle: TextStyle(
+                                    //     color: colorPrimary.withOpacity(0.5),
+                                    //     fontSize: 12,
+                                    //     fontFamily: 'Poppins-Regular',
+                                    //     fontWeight: FontWeight.bold),
+                                  ),
+                                  items: controller.competitorList,
+                                  dropdownDecoratorProps:
+                                      DropDownDecoratorProps(
+                                    dropdownSearchDecoration: InputDecoration(
+                                      border: InputBorder.none,
+                                      label: Text(
+                                        Strings.competitive_name,
+                                        style: TextStyle(
+                                            color:
+                                                colorPrimary.withOpacity(0.5),
+                                            fontSize: 12,
+                                            fontFamily: 'Poppins-Regular',
+                                            fontWeight: FontWeight.bold),
+                                      ),
+                                    ),
+                                  ),
+                                  dropdownButtonProps: DropdownButtonProps(
+                                    icon: Image.asset(
+                                      'lib/Assets/Images/upanddownarrow.png',
+                                      height: 14,
+                                      width: 14,
+                                      color: Colors.grey.shade900,
+                                    ),
+                                  ),
+                                  onChanged: (value) {
+                                    controller.competitor_name.text = value!;
+                                  },
+                                  selectedItem:
+                                      controller.competitorTypeData.isNotEmpty
+                                          ? controller.competitor_name.text
+                                          : "Choose competitor name",
+                                ),
                               ),
+                              // CustomTextField(
+                              //   controller: controller.competitor_name,
+                              //   label: Strings.competitor_name,
+                              //   isRequired: false,
+                              // ),
                               CustomTextField(
                                 controller: controller.cmp_adavantage,
                                 label: Strings.competitive_advantage,

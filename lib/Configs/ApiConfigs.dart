@@ -63,20 +63,22 @@ class GrainAndGrace implements BaseUrlConfig {
 }
 
 class MatrixIndia implements BaseUrlConfig {
+//Test: https://arouat.matrixindia.net.in/api/
+//live: https://aro.matrixindia.net.in/api/
   @override
-  String get baseUrl => 'https://arouat.matrixindia.net.in/api/';
+  String get baseUrl => 'https://aro.matrixindia.net.in/api/';
 
   @override
   String get companyName => "Matrix India";
 
   @override
   saveBaseUrl() async {
-    await savename('baseUrl', 'https://arouat.matrixindia.net.in/api/');
+    await savename('baseUrl', 'https://aro.matrixindia.net.in/api/');
   }
 
   @override
   set baseUrl(String _baseUrl) {
-    baseUrl = 'https://arouat.matrixindia.net.in/api/';
+    baseUrl = 'https://aro.matrixindia.net.in/api/';
   }
 
   @override
@@ -192,4 +194,5 @@ class ApiEndPoints {
   static String defaultPriceList = "method/customer_default_price_list";
   static String leaveBalanceList = "method/leave_balance_report";
   static String batchNoList = "method/batch_no_list";
+  static String getCompetitorList = "method/get_competitor_profile_list";
 }
