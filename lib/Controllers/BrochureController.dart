@@ -50,7 +50,7 @@ class BrochureController extends GetxController {
       }
     } catch (error) {
       isLoading(false);
-      showErrorMessage(error);
+      // showErrorMessage(error);
       rethrow;
     }
   }
