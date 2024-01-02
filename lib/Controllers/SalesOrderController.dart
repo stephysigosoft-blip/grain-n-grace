@@ -305,13 +305,12 @@ class SalesOrderController extends GetxController {
         "delivery_date": "${selectedDate}",
         "customer": "${distributorName}",
         "secondary_sales_order":
-            "0", //primary order creation value will be 0 and on secodary order careatin value will be 1
+            "0", //primary order creation value will be 0 and on secodary order creation value will be 1
         "items": orderitems,
         "taxes": taxesitems,
         // "total_taxes_and_charges": "${totalTaxRate.toStringAsFixed(2)}",
         // "base_grand_total": "${finalAmountController.text.trim()}"
       });
-      print(body);
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.post(url, data: body);
       print(response.data);
@@ -372,6 +371,37 @@ class SalesOrderController extends GetxController {
       isLoading(false);
     }
     return null;
+  }
+
+  Future<String> getSalesPersonName() async {
+    String name = '';
+    try {
+      var token = await getSavedObject("token") ?? "";
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.getSalesPersonName;
+      Dio dio = Dio();
+      print(url);
+      var body = {'filters': '{"limit":10,"start":0}'};
+      dio.options.headers["Authorization"] = "$token";
+      var response = await dio.get(url, queryParameters: body);
+      print(response.data);
+      if (response.statusCode == 200) {
+        if (response.data['message'].isNotEmpty) {
+          name = response.data['message'][0]['name'];
+        }
+        return name;
+      }
+    } catch (error) {
+      if (error is DioException) {
+        DioException e = error;
+        print('error on view salesorder:${e.response!.data}');
+        if (e.response!.statusCode == 404) {
+          showToast("Error 404");
+        } else {
+          showToast(e.response!.data['exception'] ?? "Error occured");
+        }
+      }
+    }
+    return name;
   }
 
   viewLiveStock() async {

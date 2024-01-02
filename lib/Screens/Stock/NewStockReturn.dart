@@ -100,9 +100,11 @@ class _NewStockReturnState extends State<NewStockReturn> {
             init: SalesOrderController(),
             initState: (_) {},
             didChangeDependencies: (state) async {
-              await getSavedObject('fullName').then((value) {
-                state.controller?.salePersonController.text = value ?? "";
-              });
+              // await getSavedObject('fullName').then((value) {
+              //   state.controller?.salePersonController.text = value ?? "";
+              // });
+              state.controller?.salePersonController.text =
+                  await state.controller?.getSalesPersonName() ?? "";
               await Get.put(HelperContrller()).customerIdAndName().then(
                   (value) => state.controller?.customerIdAndName.addAll(value));
               await Get.put(HelperContrller()).itemNameAndCode().then((value) {
@@ -427,12 +429,12 @@ class _NewStockReturnState extends State<NewStockReturn> {
                                             borderSide: BorderSide(
                                                 color: Colors.grey.shade300)),
                                         errorBorder: OutlineInputBorder(
-                                            borderRadius: const BorderRadius.all(
-                                                Radius.circular(80)),
+                                            borderRadius:
+                                                const BorderRadius.all(
+                                                    Radius.circular(80)),
                                             borderSide: BorderSide(
                                                 color: Colors.grey.shade300)),
-                                        focusedErrorBorder:
-                                            OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                        focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                         enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                         label: RichText(text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.itemName, children: [])),
                                         contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),

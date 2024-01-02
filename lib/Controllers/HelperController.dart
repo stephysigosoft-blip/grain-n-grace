@@ -388,7 +388,6 @@ class HelperContrller extends GetxController {
       print('pricelist body:$body');
       var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
-        // print(response.data);
         PriceListModel result = PriceListModel.fromJson(response.data);
         // result.message.forEach((element) {
         //   if (element.itemCode == itemCode) {
@@ -419,7 +418,7 @@ class HelperContrller extends GetxController {
       var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
         print(response.data);
-        priceList = response.data['message'][0]['default_price_list'] ==null?  "": response.data['message'][0]['default_price_list'];
+        response.data['message'].map((e) => priceList = e == null ? "" : e);
       }
     } on DioException catch (error) {
       showToast(error.response!.data['exception'].runtimeType == String

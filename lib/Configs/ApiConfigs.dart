@@ -195,4 +195,5 @@ class ApiEndPoints {
   static String leaveBalanceList = "method/leave_balance_report";
   static String batchNoList = "method/batch_no_list";
   static String getCompetitorList = "method/get_competitor_profile_list";
+  static String getSalesPersonName = "method/sales_person_list";
 }

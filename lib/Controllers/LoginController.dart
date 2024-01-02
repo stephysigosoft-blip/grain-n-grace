@@ -1,4 +1,4 @@
- import 'dart:async';
+import 'dart:async';
 import 'dart:io';
 
 import 'package:cookie_jar/cookie_jar.dart';
@@ -85,7 +85,7 @@ class LoginController extends GetxController {
       }
     } catch (error) {
       if (error is DioError) {
-        print(error.response!.data);
+        print(error.response?.data);
         showToast(error.response?.data['message'].runtimeType == String
             ? error.response?.data['message']
             : 'Oops Something went wrong try again !');
