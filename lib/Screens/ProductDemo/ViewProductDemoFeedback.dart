@@ -258,7 +258,6 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
                                                           'yyyy-MM-dd')
                                                       .format(DateTime.tryParse(
                                                           controller.toDate)!);
-                                                  controller.Viewdemofeedback();
                                                   if (controller.feedbacktodate
                                                           .text.isNotEmpty &&
                                                       controller.distributorName
@@ -395,7 +394,10 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
                                           controller.Viewdemofeedback();
                                         }
                                       },
-                                      selectedItem: controller.distributorName,
+                                      selectedItem:
+                                          controller.distributorName.isEmpty
+                                              ? null
+                                              : controller.distributorName,
                                     ),
                                   ),
                                   Expanded(
