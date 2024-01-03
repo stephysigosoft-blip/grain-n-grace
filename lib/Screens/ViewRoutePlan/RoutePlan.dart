@@ -24,7 +24,6 @@ class route extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 10),
       child: Container(
-        height: 280,
         margin: EdgeInsets.symmetric(horizontal: 15),
         width: MediaQuery.of(context).size.width,
         decoration: BoxDecoration(
@@ -187,21 +186,14 @@ class route extends StatelessWidget {
             SizedBox(
               height: 20,
             ),
-            Expanded(
-                child: SingleChildScrollView(
-              physics: const ClampingScrollPhysics(),
-              child: ListView.builder(
-                  itemCount: data.routePlan.length,
-                  physics: const ClampingScrollPhysics(),
-                  shrinkWrap: true,
-                  itemBuilder: (BuildContext context, i) {
-                    return CustomRouts(
-                        routes: data.routePlan[i].route,
-                        date: DateFormat('yyyy MMM dd')
-                            .format(data.routePlan[i].date));
-                  }),
-                  
-            ))
+            Column(
+              children: List.generate(
+                  data.routePlan.length,
+                  (index) => CustomRouts(
+                      routes: data.routePlan[index].route,
+                      date: DateFormat('yyyy MMM dd')
+                          .format(data.routePlan[index].date))),
+            )
           ],
         ),
       ),

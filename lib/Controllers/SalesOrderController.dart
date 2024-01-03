@@ -121,9 +121,11 @@ class SalesOrderController extends GetxController {
     };
     TaxTemplateData? taxTemplateData = getTaxTemplateFromItemName(tax);
     print(taxTemplateData?.taxTemplate ?? "NO");
+    final isItemPresentInList = orderitems.firstWhereOrNull(
+        (element) => element['item_tax_template'] == data["item_tax_template"]);
     if (taxTemplateData != null) {
       taxTemplateData.taxes.forEach((e) {
-        if (!e.taxType.contains('INPUT')) {
+        if (!e.taxType.contains('INPUT') && isItemPresentInList == null) {
           Map<String, dynamic> taxdata = {
             "dont_recompute_tax": 0,
             "charge_type": "On Net Total",
@@ -334,7 +336,6 @@ class SalesOrderController extends GetxController {
           showToast(e.response?.data['exception'] ?? "Error occured");
         }
       }
-      Get.back();
       print(error.toString());
       throw Exception(error);
     } finally {
@@ -373,7 +374,7 @@ class SalesOrderController extends GetxController {
     return null;
   }
 
-  Future<String> getSalesPersonName() async {
+  Future<String?> getSalesPersonName() async {
     String name = '';
     try {
       var token = await getSavedObject("token") ?? "";
