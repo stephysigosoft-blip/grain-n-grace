@@ -154,6 +154,7 @@ class ApiEndPoints {
   static String viewExpensereport = "method/expense_list";
   static String leavereport = "method/leave_report";
   static String leaveapplication = "resource/Leave Application";
+  static String addleaveapplication = "resource/Leave Application";
   static String leavetype = "resource/Leave Type";
   static String viewDailyConsolidation = "method/view_daily_consolidation";
   static String editDailyConsolidation = "resource/Daily Consolidation";

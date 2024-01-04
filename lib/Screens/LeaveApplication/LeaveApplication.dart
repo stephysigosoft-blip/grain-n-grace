@@ -620,7 +620,14 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                           onTap: () {
                                             if (formKey.currentState!
                                                 .validate()) {
-                                              controller.LeaveApplication();
+                                              controller.LeaveApplication(
+                                                  controller.leaveApproverModel!
+                                                      .message.first.employee,
+                                                  controller
+                                                      .leaveApproverModel!
+                                                      .message
+                                                      .first
+                                                      .leaveApproverName,);
                                             }
                                           },
                                           child: Container(

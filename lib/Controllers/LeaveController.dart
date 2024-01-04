@@ -125,18 +125,21 @@ class LeaveController extends GetxController {
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.leaveapplication;
+      print(url);
       Dio dio = Dio();
+      print(token);
       var body = {
-        "filters": '[["leave_type","=","${leavetype}"]]',
         "fields": '["*"]',
-        "limit_page_length": itemCount
+        "filters": '[["from_date","=","2023-02-20"],["to_date","=","2023-02-20"],["leave_type","=","Leave Without Pay"]]',
+        "limit_page_length": 10
       };
+      print(body);
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(
         url,
         queryParameters: body,
       );
-      print(response.data);
+      print("res${response.data}");
       if (response.statusCode == 200) {
         LeaveApplicationModel res =
             LeaveApplicationModel.fromJson(response.data);
@@ -145,6 +148,7 @@ class LeaveController extends GetxController {
     } catch (error) {
       if (error is DioError) {
         DioError e = error;
+        print(e.response);
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         }
@@ -154,19 +158,32 @@ class LeaveController extends GetxController {
     return null;
   }
 
-  LeaveApplication() async {
+  LeaveApplication(
+      String employee, String leave_approver,) async {
     try {
+      String currentdate = DateFormat('yyyy-MM-dd').format(DateTime.now());
       var token = await getSavedObject("token") ?? "";
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.leaveapplication;
+      var company = await getSavedObject("companyname");
+      print(company);
+      print(leave_approver);
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.addleaveapplication;
       Dio dio = Dio();
       var body = jsonEncode({
+        "employee": employee,
         "leave_type": "${leavetype}",
         "from_date": "${dateinput.text}",
+        "company": company,
         "to_date": "${dateinput1.text}",
+        "status": "Open",
+        "leave_approver": leave_approver,
+        "posting_date": currentdate,
+        "total_leave_days": totalDays.toString(),
         "half_day": '${dayleave.value ? 1 : "0"}',
         "description": "${leavereason.text}",
-        "leave_balance": "${leavebalance.text}",
+        "leave_balance": "${leavebalance.text}"
       });
+
+  
       print(body);
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.post(url, data: body);
