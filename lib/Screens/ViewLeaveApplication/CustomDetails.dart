@@ -10,11 +10,11 @@ import 'package:grain_n_grace/Resource/colors.dart';
 import 'package:intl/intl.dart';
 
 class CustomDetails extends StatelessWidget {
-final Datum data;
-  const CustomDetails(
-      {Key? key, required this.data,
-     })
-      : super(key: key);
+  final Datum data;
+  const CustomDetails({
+    Key? key,
+    required this.data,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -129,7 +129,8 @@ final Datum data;
                     ),
                     Expanded(
                       flex: 3,
-                      child: Text(DateFormat("dd MMM yyyy").format(data.fromDate),
+                      child: Text(
+                          DateFormat("dd MMM yyyy").format(data.fromDate),
                           textAlign: TextAlign.start,
                           style: TextStyle(
                               fontFamily: "Poppins-Regular", fontSize: 13)),
@@ -201,7 +202,7 @@ final Datum data;
                     ),
                     Expanded(
                       flex: 3,
-                      child: Text(data.description.toString(),
+                      child: Text(data.description ?? "No result found",
                           textAlign: TextAlign.start,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -236,14 +237,15 @@ final Datum data;
                     width: 90,
                     height: 30,
                     decoration: BoxDecoration(
-                        color:data. status == "Approved"
+                        color: data.status == "Approved"
                             ? Color(0xffBCFFCB)
                             : data.status == "Open"
                                 ? Color.fromARGB(255, 120, 198, 227)
                                 : Color(0xffFFBCBC),
                         borderRadius: BorderRadius.circular(100)),
                     child: Center(
-                        child: Text(data .status == "Open" ? "Pending" :data. status,
+                        child: Text(
+                            data.status == "Open" ? "Pending" : data.status,
                             style: TextStyle(
                                 color: Colors.grey.shade900,
                                 fontFamily: "Poppins-Regular",

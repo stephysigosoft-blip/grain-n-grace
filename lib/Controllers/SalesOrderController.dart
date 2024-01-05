@@ -336,6 +336,7 @@ class SalesOrderController extends GetxController {
           showToast(e.response?.data['exception'] ?? "Error occured");
         }
       }
+      Get.back();
       print(error.toString());
       throw Exception(error);
     } finally {

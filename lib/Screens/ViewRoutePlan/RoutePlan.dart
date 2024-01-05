@@ -191,8 +191,10 @@ class route extends StatelessWidget {
                   data.routePlan.length,
                   (index) => CustomRouts(
                       routes: data.routePlan[index].route,
-                      date: DateFormat('yyyy MMM dd')
-                          .format(data.routePlan[index].date))),
+                      date: data.routePlan[index].date == null
+                          ? "No result"
+                          : DateFormat('yyyy MMM dd')
+                              .format(data.routePlan[index].date!))),
             )
           ],
         ),

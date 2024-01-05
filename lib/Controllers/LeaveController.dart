@@ -121,7 +121,6 @@ class LeaveController extends GetxController {
   }
 
   getLeaveApplication() async {
-    print("getleaveapplication");
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.leaveapplication;
@@ -130,7 +129,7 @@ class LeaveController extends GetxController {
       print(token);
       var body = {
         "fields": '["*"]',
-        "filters": '[["from_date","=","2023-02-20"],["to_date","=","2023-02-20"],["leave_type","=","Leave Without Pay"]]',
+        "filters": '[["leave_type","=","${leavetype}"]]',
         "limit_page_length": 10
       };
       print(body);
@@ -159,7 +158,9 @@ class LeaveController extends GetxController {
   }
 
   LeaveApplication(
-      String employee, String leave_approver,) async {
+    String employee,
+    String leave_approver,
+  ) async {
     try {
       String currentdate = DateFormat('yyyy-MM-dd').format(DateTime.now());
       var token = await getSavedObject("token") ?? "";
@@ -183,7 +184,6 @@ class LeaveController extends GetxController {
         "leave_balance": "${leavebalance.text}"
       });
 
-  
       print(body);
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.post(url, data: body);
