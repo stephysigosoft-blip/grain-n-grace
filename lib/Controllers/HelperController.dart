@@ -379,13 +379,13 @@ class HelperContrller extends GetxController {
       Dio dio = Dio();
       print('customer name :$customerName');
       String priceList = await priceListName(customerName: customerName);
-      print(priceList);
+      print('pricelist name :$priceList');
       dio.options.headers["Authorization"] = "$token";
       var body = {
         "filters":
             '{"customer": "${customerId}","default_price_list": "$priceList"}'
       };
-      print('pricelist body:$body');
+      print('pricelist api body:$body');
       var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
         PriceListModel result = PriceListModel.fromJson(response.data);
@@ -417,8 +417,9 @@ class HelperContrller extends GetxController {
       var body = {"filters": '{"customer_name": "${customerName}"}'};
       var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
-        print(response.data);
-        response.data['message'].map((e) => priceList = e == null ? "" : e);
+        if (response.data['message'].isNotEmpty) {
+          priceList = response.data['message'][0]['default_price_list'] ?? "";
+        }
       }
     } on DioException catch (error) {
       showToast(error.response!.data['exception'].runtimeType == String
