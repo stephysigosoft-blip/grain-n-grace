@@ -62,6 +62,7 @@ class _DailyConsolidationState extends State<DailyConsolidation> {
         print(
             'array length:${Get.find<SalesOrderController>().salesData.length}');
         Get.find<SalesOrderController>().loadMore(false);
+        Get.find<SalesOrderController>().update();
       }
     } catch (error) {
       print(error.toString());

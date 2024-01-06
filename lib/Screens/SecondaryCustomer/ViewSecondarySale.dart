@@ -64,6 +64,7 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
       print(
           'array length:${Get.find<SalesOrderController>().secondarySalesOrderList.length}');
       Get.find<SalesOrderController>().loadMore(false);
+      Get.find<SalesOrderController>().update();
     } catch (error) {
       print(error.toString());
     }

@@ -72,6 +72,7 @@ class _LeaveState extends State<Leave> {
       }
       print('array length:${Get.find<LeaveController>().leavelist.length}');
       Get.find<LeaveController>().loadMore(false);
+      Get.find<LeaveController>().update();
     } catch (error) {
       print(error.toString());
     }
@@ -364,7 +365,7 @@ class _LeaveState extends State<Leave> {
                                                   OutlineInputBorder(
                                                       borderRadius:
                                                           const BorderRadius
-                                                              .all(
+                                                                  .all(
                                                               Radius.circular(
                                                                   80)),
                                                       borderSide: BorderSide(

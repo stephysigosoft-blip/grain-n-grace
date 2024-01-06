@@ -79,6 +79,7 @@ class _ChefPerformanceState extends State<ChefPerformance> {
       }
       print('array length:${Get.find<ReportController>().chefsList.length}');
       Get.find<ReportController>().loadMore(false);
+      Get.find<ReportController>().update();
     } catch (error) {
       print(error.toString());
     }

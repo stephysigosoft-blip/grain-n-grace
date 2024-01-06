@@ -28,9 +28,9 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
   final formKey = GlobalKey<FormState>();
   ScrollController scrollController = ScrollController();
 
-@override
+  @override
   void initState() {
-  scrollController.addListener(scrollControllerAction);
+    scrollController.addListener(scrollControllerAction);
     super.initState();
   }
 
@@ -50,7 +50,8 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
   Future<void> loadMoreItems() async {
     try {
       Get.find<LeaveController>().loadMore(true);
-      List<Datum> data = await Get.find<LeaveController>().getLeaveApplication();
+      List<Datum> data =
+          await Get.find<LeaveController>().getLeaveApplication();
       List<Datum> routeList = [];
       if (data.isNotEmpty) {
         for (var e in data) {
@@ -59,13 +60,14 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
         Get.find<LeaveController>().leaveapplicationlist.addAll(routeList);
         Get.find<LeaveController>().update();
       }
-      print('array length:${Get.find<LeaveController>().leaveapplicationlist.length}');
+      print(
+          'array length:${Get.find<LeaveController>().leaveapplicationlist.length}');
       Get.find<LeaveController>().loadMore(false);
+      Get.find<LeaveController>().update();
     } catch (error) {
       print(error.toString());
     }
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -228,7 +230,9 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
                                           onTap: () async {
                                             if (formKey.currentState!
                                                 .validate()) {
-                                                  leaveController.leaveapplicationlist.clear();
+                                              leaveController
+                                                  .leaveapplicationlist
+                                                  .clear();
                                               await leaveController
                                                   .viewleaveapplication();
                                             }
@@ -261,24 +265,27 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
                                 ),
                                 SingleChildScrollView(
                                   controller: scrollController,
-                                  child: leaveController.leaveapplicationlist.isEmpty
+                                  child: leaveController
+                                          .leaveapplicationlist.isEmpty
                                       ? NoDataWidget()
                                       : ListView.builder(
                                           itemCount: leaveController
                                               .leaveapplicationlist.length,
                                           shrinkWrap: true,
-                                          physics: NeverScrollableScrollPhysics(),
+                                          physics:
+                                              NeverScrollableScrollPhysics(),
                                           itemBuilder: (context, i) {
-                                            return CustomDetails(data: leaveController.leaveapplicationlist[i],
-                                             
+                                            return CustomDetails(
+                                              data: leaveController
+                                                  .leaveapplicationlist[i],
                                             );
                                           }),
                                 ),
-                                        leaveController.loadMore.value
-                                  ? const Center(
-                                      child: CircularProgressIndicator(),
-                                    )
-                                  : SizedBox()
+                                leaveController.loadMore.value
+                                    ? const Center(
+                                        child: CircularProgressIndicator(),
+                                      )
+                                    : SizedBox()
                               ],
                             ),
                           ),

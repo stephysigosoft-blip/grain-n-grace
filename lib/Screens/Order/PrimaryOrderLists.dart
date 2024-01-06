@@ -78,6 +78,7 @@ class _PrimaryOrderListsState extends State<PrimaryOrderLists> {
         print(
             'array length:${Get.find<ReportController>().primaryOrderList.length}');
         Get.find<ReportController>().loadMore(false);
+        Get.find<ReportController>().update();
       }
     } catch (error) {
       print(error.toString());

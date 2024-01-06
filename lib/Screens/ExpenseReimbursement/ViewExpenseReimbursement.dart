@@ -133,6 +133,7 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
       print(
           'array length:${Get.find<ExpenseReimbursementController>().expenseList.length}');
       Get.find<ExpenseReimbursementController>().loadMore(false);
+      Get.find<ExpenseReimbursementController>().update();
     } catch (error) {
       print(error.toString());
     }

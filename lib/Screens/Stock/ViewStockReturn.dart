@@ -54,6 +54,7 @@ class _ViewStockReturnState extends State<ViewStockReturn> {
       print(
           'array length:${Get.find<SalesOrderController>().stockReturnList.length}');
       Get.find<SalesOrderController>().loadMore(false);
+      Get.find<SalesOrderController>().update();
     } catch (error) {
       print(error.toString());
     }

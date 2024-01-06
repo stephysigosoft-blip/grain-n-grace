@@ -77,6 +77,7 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
       print(
           'array length:${Get.find<ChefController>().viewproductdemofeedbacklist.length}');
       Get.find<ChefController>().loadMore(false);
+      Get.find<ChefController>().update();
     } catch (error) {
       print(error.toString());
     }

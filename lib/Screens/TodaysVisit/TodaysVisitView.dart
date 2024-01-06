@@ -70,6 +70,7 @@ class _TodaysVisitView extends State<TodaysVisitView> {
       print(
           'array length:${Get.find<ReportController>().todaysVisitList.length}');
       Get.find<ReportController>().loadMore(false);
+      Get.find<ReportController>().update();
     } catch (error) {
       print(error.toString());
     }
@@ -308,8 +309,6 @@ class _TodaysVisitView extends State<TodaysVisitView> {
                                       'End Time'
                                     ]);
                                 if (data.isNotEmpty) {
-
-
                                   Get.to(() => PdfPreviewPage(
                                         title: "Todays Visit",
                                         dataList: data,

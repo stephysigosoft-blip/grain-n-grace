@@ -1,4 +1,3 @@
-
 // ignore_for_file: prefer_const_constructors
 
 import 'package:dropdown_search/dropdown_search.dart';
@@ -83,6 +82,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
       print(
           'array length:${Get.find<PrimaryCustomerListingController>().customerList.length}');
       Get.find<PrimaryCustomerListingController>().loadMore(false);
+      Get.find<PrimaryCustomerListingController>().update();
     } catch (error) {
       print(error.toString());
     }
@@ -712,15 +712,13 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                                 Expanded(
                                                                   flex: 1,
                                                                   child: Text(
-                                                                      controller
-                                                                          .customerList[
-                                                                              i]
-                                                                          .address_line1
-                                                                          .toString()=="null"?"":controller
-                                                                          .customerList[
-                                                                      i]
-                                                                          .address_line1
-                                                                          .toString(),
+                                                                      controller.customerList[i].address_line1.toString() == "null"
+                                                                          ? ""
+                                                                          : controller
+                                                                              .customerList[
+                                                                                  i]
+                                                                              .address_line1
+                                                                              .toString(),
                                                                       textAlign:
                                                                           TextAlign
                                                                               .start,
@@ -787,15 +785,13 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                                 Expanded(
                                                                   flex: 1,
                                                                   child: Text(
-                                                                      controller
-                                                                          .customerList[
-                                                                              i]
-                                                                          .address_line2
-                                                                          .toString()=="null"?"":controller
-                                                                          .customerList[
-                                                                      i]
-                                                                          .address_line2
-                                                                          .toString(),
+                                                                      controller.customerList[i].address_line2.toString() == "null"
+                                                                          ? ""
+                                                                          : controller
+                                                                              .customerList[
+                                                                                  i]
+                                                                              .address_line2
+                                                                              .toString(),
                                                                       textAlign:
                                                                           TextAlign
                                                                               .start,
@@ -862,15 +858,13 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                                 Expanded(
                                                                   flex: 1,
                                                                   child: Text(
-                                                                      controller
-                                                                          .customerList[
-                                                                              i]
-                                                                          .city
-                                                                          .toString()=="null"?"":controller
-                                                                          .customerList[
-                                                                      i]
-                                                                          .city
-                                                                          .toString(),
+                                                                      controller.customerList[i].city.toString() == "null"
+                                                                          ? ""
+                                                                          : controller
+                                                                              .customerList[
+                                                                                  i]
+                                                                              .city
+                                                                              .toString(),
                                                                       textAlign:
                                                                           TextAlign
                                                                               .start,
@@ -937,15 +931,13 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                                 Expanded(
                                                                   flex: 1,
                                                                   child: Text(
-                                                                      controller
-                                                                          .customerList[
-                                                                      i]
-                                                                          .state
-                                                                          .toString()=="null"?"":controller
-                                                                          .customerList[
-                                                                      i]
-                                                                          .state
-                                                                          .toString(),
+                                                                      controller.customerList[i].state.toString() == "null"
+                                                                          ? ""
+                                                                          : controller
+                                                                              .customerList[
+                                                                                  i]
+                                                                              .state
+                                                                              .toString(),
                                                                       textAlign:
                                                                           TextAlign
                                                                               .start,
@@ -1240,8 +1232,11 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                                     alignment:
                                                                         Alignment
                                                                             .topLeft,
-                                                                    child: controller.customerList[i].image ==
-                                                                            null||controller.customerList[i].image ==""||controller.customerList[i].image =="null"
+                                                                    child: controller.customerList[i].image == null ||
+                                                                            controller.customerList[i].image ==
+                                                                                "" ||
+                                                                            controller.customerList[i].image ==
+                                                                                "null"
                                                                         ? Image
                                                                             .asset(
                                                                             'lib/Assets/Images/photo.png',
@@ -1313,7 +1308,8 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                                                                             // side: BorderSide(color: colorPrimary),
                                                                           ))),
                                                                       onPressed: () => {
-                                                                        print("image "+controller.customerList[i].image.toString()),
+                                                                            print("image " +
+                                                                                controller.customerList[i].image.toString()),
                                                                             Get.to(EditPrimaryCustomer(data: controller.customerList[i]))?.then((value) =>
                                                                                 controller.viewPrimaryCustomers())
                                                                           }),

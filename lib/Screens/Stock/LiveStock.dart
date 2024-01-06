@@ -59,6 +59,7 @@ class _LiveStockState extends State<LiveStock> {
       print(
           'array length:${Get.find<SalesOrderController>().liveStockData.length}');
       Get.find<SalesOrderController>().loadMore(false);
+      Get.find<SalesOrderController>().update();
     } catch (error) {
       print(error.toString());
     }

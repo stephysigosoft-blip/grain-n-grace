@@ -77,7 +77,7 @@ class _ViewCompetitorAnalysisState extends State<ViewCompetitorAnalysis> {
       }
       print(
           'array length:${Get.find<CompetitorAnalysisController>().customerList.length}');
-      Get.find<CompetitorAnalysisController>().loadMore(false);
+      Get.find<CompetitorAnalysisController>().loadMore(false); Get.find<CompetitorAnalysisController>().update();
     } catch (error) {
       print(error.toString());
     }

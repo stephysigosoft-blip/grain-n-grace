@@ -70,6 +70,7 @@ class _MonthlyAttendanceState extends State<MonthlyAttendance> {
       print(
           'array length:${Get.find<AttendanceController>().attendlist.length}');
       Get.find<AttendanceController>().loadMore(false);
+      Get.find<AttendanceController>().update();
     } catch (error) {
       print(error.toString());
     }

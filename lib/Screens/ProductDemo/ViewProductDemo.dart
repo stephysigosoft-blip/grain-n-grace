@@ -69,6 +69,7 @@ class _ViewProductDemoState extends State<ViewProductDemo> {
       print(
           'array length:${Get.find<ChefController>().productDemoList.length}');
       Get.find<ChefController>().loadMore(false);
+      Get.find<ChefController>().update();
     } catch (error) {
       print(error.toString());
     }

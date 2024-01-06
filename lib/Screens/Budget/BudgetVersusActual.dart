@@ -99,6 +99,7 @@ class _BudgetVersusActualState extends State<BudgetVersusActual> {
       print(
           'array length:${Get.find<BudgetReportController>().budgetList.length}');
       Get.find<BudgetReportController>().loadMore(false);
+      Get.find<BudgetReportController>().update();
     } catch (error) {
       print(error.toString());
     }

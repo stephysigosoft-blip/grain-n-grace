@@ -74,6 +74,7 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
       print(
           'array length:${Get.find<SecondaryCustomerListingController>().customerList.length}');
       Get.find<SecondaryCustomerListingController>().loadMore(false);
+      Get.find<SecondaryCustomerListingController>().update();
     } catch (error) {
       print(error.toString());
     }

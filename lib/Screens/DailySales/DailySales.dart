@@ -68,6 +68,7 @@ class _DailySalesState extends State<DailySales> {
       print(
           'array length:${Get.find<ReportController>().dailySalesList.length}');
       Get.find<ReportController>().loadMore(false);
+      Get.find<ReportController>().update();
     } catch (error) {
       print(error.toString());
     }

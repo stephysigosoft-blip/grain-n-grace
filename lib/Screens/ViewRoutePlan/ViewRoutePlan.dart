@@ -70,6 +70,7 @@ class _ViewRRoutePlanState extends State<ViewRRoutePlan> {
       }
       print('array length:${Get.find<RouteplanController>().routeList.length}');
       Get.find<RouteplanController>().loadMore(false);
+      Get.find<RouteplanController>().update();
     } catch (error) {
       print(error.toString());
     }
@@ -125,7 +126,7 @@ class _ViewRRoutePlanState extends State<ViewRRoutePlan> {
                     ),
                   )
                 : SingleChildScrollView(
-                  controller: scrollController,
+                    controller: scrollController,
                     child: routeplanController.routeList == 0
                         ? NoDataWidget()
                         : Column(
