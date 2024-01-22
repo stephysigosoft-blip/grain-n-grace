@@ -233,7 +233,12 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                                   .dateinput.text.isEmpty &&
                                               !controller
                                                   .dateinput1.text.isEmpty) {
-                                            controller.viewLeavebalance();
+                                            if (controller.leaveApproverModel!
+                                                .message.isNotEmpty) {
+                                              controller.viewLeavebalance(
+                                                  controller.leaveApproverModel!
+                                                      .message.first.employee);
+                                            }
                                           }
                                         },
                                         selectedItem:
@@ -272,7 +277,17 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                                         .isEmpty &&
                                                     !controller.dateinput1.text
                                                         .isEmpty) {
-                                                  controller.viewLeavebalance();
+                                                  if (controller
+                                                      .leaveApproverModel!
+                                                      .message
+                                                      .isNotEmpty) {
+                                                    controller.viewLeavebalance(
+                                                        controller
+                                                            .leaveApproverModel!
+                                                            .message
+                                                            .first
+                                                            .employee);
+                                                  }
                                                 }
                                                 //set output date to TextField value.
                                               });
@@ -359,7 +374,17 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                                 controller.dateinput1.text =
                                                     formattedDate; //set output date to TextField value.
                                                 controller.calculateTotalDays();
-                                                controller.viewLeavebalance();
+                                                if (controller
+                                                    .leaveApproverModel!
+                                                    .message
+                                                    .isNotEmpty) {
+                                                  controller.viewLeavebalance(
+                                                      controller
+                                                          .leaveApproverModel!
+                                                          .message
+                                                          .first
+                                                          .employee);
+                                                }
                                               });
                                             } else {
                                               print("Date is not selected");
@@ -621,13 +646,14 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                             if (formKey.currentState!
                                                 .validate()) {
                                               controller.LeaveApplication(
-                                                  controller.leaveApproverModel!
-                                                      .message.first.employee,
-                                                  controller
-                                                      .leaveApproverModel!
-                                                      .message
-                                                      .first
-                                                      .leaveApproverName,);
+                                                controller.leaveApproverModel!
+                                                    .message.first.employee,
+                                                controller
+                                                    .leaveApproverModel!
+                                                    .message
+                                                    .first
+                                                    .leaveApproverName,
+                                              );
                                             }
                                           },
                                           child: Container(

@@ -336,34 +336,39 @@ class LeaveController extends GetxController {
     return null;
   }
 
-  viewLeavebalance() async {
+  viewLeavebalance(
+    String employee,
+  ) async {
     try {
-      var empid = await getSavedObject("employeeCode");
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.leaveBalanceList;
       Dio dio = new Dio();
       dio.options.headers["Authorization"] = "$token";
+      var body = {
+        "leave_type": leavetype,
+        "limit": "50",
+        "start": "0",
+        "to_date": dateinput1.text,
+        "from_date": dateinput.text,
+        "employee": employee
+      };
 
       print(url);
-      var body = {
-        "filters": '{"leave_type":"${leavetype}","limit":"50","start":"0"}'
-        // "filters":'{"leave_type":"${leavetype}","employee_name":"${empid}","from_date":"${dateinput.text}","to_date":"${dateinput1.text}"}'
-      };
+      print(token);
       print("Body : " + body.toString());
-
-      Response response = await dio.get(url, queryParameters: body);
+      Response response = await dio.get(url, data: body);
+      print(response.data);
       if (response.statusCode == 200) {
-        // LeaveBalanceModel leaveBalanceModel =
-        //     LeaveBalanceModel.fromJson(response.data);
         print("res:${response.data['message']}");
-        if (response.data['message'].isNotEmpty) {
-          print(
-              'leave balance ${response.data['message'][0]['leave_balance']}');
-          leave_balance =
-              response.data['message'][0]['leave_balance'].toString();
-          leavebalance.text = leave_balance;
+        if (response.data['message'].runtimeType == List<dynamic>) {
+          if (response.data['message'].isNotEmpty) {
+            print(
+                'leave balance ${response.data['message'][0]['leave_balance']}');
+            leavebalance.text =
+                response.data['message'][0]['leave_balance'].toString();
+          }
         } else {
-          leavebalance.text = "0";
+          leavebalance.text = response.data['message'].toString();
         }
         update();
       }
