@@ -222,8 +222,10 @@ class LeaveController extends GetxController {
       );
       print(response.statusCode);
       if (response.statusCode == 200) {
-        LeaveTypeModel res = LeaveTypeModel.fromJson(response.data);
-        leavetypelist.assignAll(res.data.map((data) => data.name).toList());
+        // LeaveTypeModel res = LeaveTypeModel.fromJson(response.data);
+        // leavetypelist.assignAll(res.data.map((data) => data.name).toList());
+
+        response.data['message'].map((e) => leavetypelist.add(e)).toList();
       }
     } catch (error) {
       if (error is DioError) {

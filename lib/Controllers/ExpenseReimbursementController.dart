@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:developer';
-import 'dart:ffi';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -12,8 +11,6 @@ import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
 import '../Configs/ApiConfigs.dart';
-import '../Model/DistributorModel.dart';
-import '../Model/TerritoryModel.dart';
 
 import '../Model/ViewExpenseReimbursementModel.dart';
 import '../Utils/GeneralDateFormat.dart';
@@ -116,6 +113,7 @@ class ExpenseReimbursementController extends GetxController {
           Map<String, dynamic> data = {
             'expense_type': claimTypeList[i].expense_type,
             'amount': claimTypeList[i].amount,
+            'expense_mode': mode,
           };
           expenses.add(data);
         }
@@ -163,7 +161,7 @@ class ExpenseReimbursementController extends GetxController {
         "posting_date": formattedDate,
         "customer": distributor_code.toString(),
         "route": route.toString(),
-        "mode": mode,
+        // "mode": mode,
         "attach": attachment.toString(),
         "expenses": expenses
       });
@@ -234,8 +232,8 @@ class ExpenseReimbursementController extends GetxController {
         return result.message;
       }
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print('error on view expense:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
@@ -264,8 +262,8 @@ class ExpenseReimbursementController extends GetxController {
       }
       print('array length:${expenseList.length}');
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print('error on view expense:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
@@ -285,6 +283,7 @@ class ExpenseReimbursementController extends GetxController {
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getClaimTypes;
+      print(url);
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
       var response =
@@ -315,10 +314,12 @@ class ExpenseReimbursementController extends GetxController {
       var response = await dio.get(url);
       print(response);
       if (response.statusCode == 200) {
-        var name = response.data['message']['employee_name'];
-        var designation = response.data['message']['designation'];
-        nameController.text = name.toString();
-        designationController.text = designation.toString();
+        if (response.data['message'].isNotEmpty) {
+          var name = response.data['message']['employee_name'];
+          var designation = response.data['message']['designation'];
+          nameController.text = name.toString();
+          designationController.text = designation.toString();
+        }
       }
       update();
     } catch (error) {
