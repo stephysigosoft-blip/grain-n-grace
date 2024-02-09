@@ -103,7 +103,8 @@ class ExpenseReimbursementController extends GetxController {
       if (status) {
         // claimTypeList.add(ClaimTypes(expense_type: "", amount: 0.0,from: fromPlacenameController.text,kilometer: double.parse(kilometerController.text),expense_mode: mode,to: toPlacenameController.text,fare: double.parse(fareController.text)));
         Map<String, dynamic> expense_data = {
-          'expense_type': mode,
+          'expense_type': "Travel",
+          "expense_mode":mode,
           'from': fromPlacenameController.text,
           'kilometer': double.parse(kilometerController.text),
           'to': toPlacenameController.text,
@@ -113,7 +114,6 @@ class ExpenseReimbursementController extends GetxController {
           Map<String, dynamic> data = {
             'expense_type': claimTypeList[i].expense_type,
             'amount': claimTypeList[i].amount,
-            'expense_mode': mode,
           };
           expenses.add(data);
         }
