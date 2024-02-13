@@ -121,8 +121,8 @@ class SalesOrderController extends GetxController {
     };
     TaxTemplateData? taxTemplateData = getTaxTemplateFromItemName(tax);
     print(taxTemplateData?.taxTemplate ?? "NO");
-    final isItemPresentInList = orderitems.firstWhereOrNull(
-        (element) => element['item_tax_template'] == data["item_tax_template"]);
+    final isItemPresentInList = taxesitems.firstWhereOrNull((element) =>
+        element['tax_template'] == data["item_tax_template"].split(' ').first);
     if (taxTemplateData != null) {
       taxTemplateData.taxes.forEach((e) {
         if (!e.taxType.contains('INPUT') && isItemPresentInList == null) {
@@ -131,6 +131,7 @@ class SalesOrderController extends GetxController {
             "charge_type": "On Net Total",
             "account_head": e.taxType,
             "description": e.taxType.split(' ').first,
+            "tax_template": data["item_tax_template"].split(' ').first,
             // "rate": e.taxRate,
             // "tax_amount": 0,
             // "total": "${basicAmountController.text.trim()}",
@@ -303,6 +304,9 @@ class SalesOrderController extends GetxController {
       orderitems.forEach((element) {
         element.remove('item_tax_template');
       });
+      taxesitems.forEach((element) {
+        element.remove('tax_template');
+      });
       var body = jsonEncode({
         "delivery_date": "${selectedDate}",
         "customer": "${distributorName}",
@@ -314,8 +318,8 @@ class SalesOrderController extends GetxController {
         // "base_grand_total": "${finalAmountController.text.trim()}"
       });
       dio.options.headers["Authorization"] = "$token";
+      print(body);
       var response = await dio.post(url, data: body);
-      print(response.data);
       if (response.statusCode == 200) {
         taxController.clear();
         dateController.clear();
