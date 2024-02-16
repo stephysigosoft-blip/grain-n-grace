@@ -108,7 +108,7 @@ class ExpenseReimbursementController extends GetxController {
           'from': fromPlacenameController.text,
           'kilometer': double.parse(kilometerController.text),
           'to': toPlacenameController.text,
-          'fare': double.parse(fareController.text),
+          'custom_fare': double.parse(fareController.text),
         };
         for (int i = 0; i < claimTypeList.length; i++) {
           Map<String, dynamic> data = {
