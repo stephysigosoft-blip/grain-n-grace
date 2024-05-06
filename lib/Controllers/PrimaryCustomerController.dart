@@ -637,8 +637,8 @@ class PrimaryCustomerController extends GetxController {
 
   void getStates() {
     stateData = [
-      'Andaman and Nicobar Islands'
-          'Andhra Pradesh',
+      'Andaman and Nicobar Islands',
+      'Andhra Pradesh',
       'Arunachal Pradesh',
       'Assam',
       'Bihar',

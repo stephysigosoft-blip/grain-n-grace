@@ -280,9 +280,9 @@ class HelperContrller extends GetxController {
         items.clear();
         jsonData
             .map((e) => items.add(ItemData(
-                itemCode: e['item_code'],
-                itemName: e['item_name'],
-                stockUom: e['stock_uom'])))
+            itemCode: e['item_code'],
+            itemName: e['item_name'],
+            stockUom: e['stock_uom'])))
             .toList();
       }
       return items;
@@ -370,8 +370,8 @@ class HelperContrller extends GetxController {
 
   Future<PriceItem> priceList(
       {required String customerId,
-      required String itemCode,
-      String customerName = ''}) async {
+        required String itemCode,
+        String customerName = ''}) async {
     PriceItem price = PriceItem(itemCode: itemCode, name: "", rate: "0.00");
     try {
       var token = await getSavedObject("token");
@@ -383,7 +383,7 @@ class HelperContrller extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       var body = {
         "filters":
-            '{"customer": "${customerId}","default_price_list": "$priceList"}'
+        '{"customer": "${customerId}","default_price_list": "$priceList"}'
       };
       print('pricelist api body:$body');
       var response = await dio.get(url, queryParameters: body);
@@ -395,7 +395,7 @@ class HelperContrller extends GetxController {
         //   }
         // });
         price = result.message
-                .firstWhereOrNull((element) => element.itemCode == itemCode) ??
+            .firstWhereOrNull((element) => element.itemCode == itemCode) ??
             PriceItem(itemCode: itemCode, name: "", rate: "0.00");
       }
       return price;
@@ -471,8 +471,8 @@ class HelperContrller extends GetxController {
         batchNoList.clear();
         jsonData
             .map((e) => batchNoList.add(BatchData(
-                batchNo: e['batch_no'],
-                manufacturingDate: DateTime.parse(e['manufacturing_date']))))
+            batchNo: e['batch_no'],
+            manufacturingDate: DateTime.parse(e['manufacturing_date']))))
             .toList();
       }
       return batchNoList;

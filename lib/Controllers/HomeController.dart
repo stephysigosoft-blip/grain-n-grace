@@ -51,12 +51,17 @@ class HomeController extends GetxController {
       customerName.addAll(value);
       // customerName.insert(0, "All Distributors");
     });
-    distributors = customerName[0];
+    print("Customer Name: " + customerName.toString());
+    if(customerName.length>0)  {
+      distributors = customerName[0];
+    }
     mainloading(false);
     String currentYear = DateFormat.y().format(DateTime.now());
     month = currentYear;
-    lineChart(customerName[0], currentYear);
-    collectionChart(customerName[0],"cash",currentYear);
+    if(customerName.length>0) {
+      lineChart(customerName[0], currentYear);
+      collectionChart(customerName[0], "cash", currentYear);
+    }
     update();
   }
 
@@ -78,7 +83,7 @@ class HomeController extends GetxController {
       Dio dio = Dio();
       var body = {
         'filters':
-            '{"customer_name": "$distributors","mode_of_payment":"$modeofpayment","year":"$year"}'
+        '{"customer_name": "$distributors","mode_of_payment":"$modeofpayment","year":"$year"}'
       };
       print("collection chart Body : " + body.toString());
       dio.options.headers["Authorization"] = "$token";
@@ -86,7 +91,7 @@ class HomeController extends GetxController {
           queryParameters: body);
       if (response.statusCode == 200) {
         CollectionchartModel data =
-            CollectionchartModel.fromJson(response.data);
+        CollectionchartModel.fromJson(response.data);
         print(response.data);
         collectionChartList.clear();
         data.message.forEach((element) {collectionChartList.add(element);});
@@ -121,20 +126,26 @@ class HomeController extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url,
           queryParameters: body);
+      print("Resposne Code Pie Chart: " + response!.statusCode.toString());
       if (response.statusCode == 200) {
+        print("Resposne of Pie Chart: " +response.data["message"]);
+        if(response.data["message"] == "No Record Found") {
+          outletChartList.clear();
+        }
+        else {
           PiechartModel data = PiechartModel.fromJson(response.data);
           print(response.data);
           // if (data.message[0].total!=null) {
           outletChartList.clear();
           data.message.forEach((element) {
             outletChartList.addAll({
-              if(element.month!=null && element.grandTotal!=null)
-              element.month! : element.grandTotal!
+              if(element.month != null && element.grandTotal != null)
+                element.month!: element.grandTotal!
             });
-            print("Outlet Chart List Size...."+ outletChartList.length.toString());
           });
+        }
         // }
-          update();
+        update();
       }
     } catch (error) {
       if (error is DioError) {
@@ -144,6 +155,7 @@ class HomeController extends GetxController {
         }
       }
       outletChartList.clear();
+      loading(false);
       update();
       throw Exception(error);
     } finally {
@@ -160,7 +172,7 @@ class HomeController extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.linechart;
       Dio dio = Dio();
       var body = {
-         'filters': '{"customer_name":"$distributorsales","year":"$year"}'
+        'filters': '{"customer_name":"$distributorsales","year":"$year"}'
       };
       print("Body : " + body.toString());
       dio.options.headers["Authorization"] = "$token";
