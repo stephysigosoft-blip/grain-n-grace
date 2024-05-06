@@ -137,8 +137,8 @@ class _DailyAttendanceState extends State<DailyAttendance> {
                                     formatButtonVisible: false,
                                     titleCentered: true),
                                 focusedDay: controller.today,
-                                firstDay: DateTime.utc(2015, 10, 16),
-                                lastDay: DateTime.utc(2030, 3, 14),
+                                firstDay: DateTime.now(),
+                                lastDay: DateTime.now(),
                                 onDaySelected: _onDaySelected,
                                 selectedDayPredicate: (day) =>
                                     isSameDay(day, controller.today),

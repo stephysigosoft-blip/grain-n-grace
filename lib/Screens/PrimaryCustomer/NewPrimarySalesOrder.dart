@@ -344,17 +344,19 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                       .quantityController
                                                       .text
                                                       .isEmpty
-                                                  ? "1"
+                                                  ? ""
                                                   : controller
                                                       .quantityController.text;
-
-                                              controller.basicAmountController
-                                                  .text = (double.parse(
-                                                          data.rate) *
-                                                      double.parse(controller
-                                                          .quantityController
-                                                          .text))
-                                                  .toStringAsFixed(2);
+                                              if (controller.quantityController
+                                                  .text.isNotEmpty) {
+                                                controller.basicAmountController
+                                                    .text = (double.parse(
+                                                            data.rate) *
+                                                        double.parse(controller
+                                                            .quantityController
+                                                            .text))
+                                                    .toStringAsFixed(2);
+                                              }
                                               controller.getTaxAndItems(
                                                   taxItemCode:
                                                       controller.itemCode);
@@ -453,18 +455,23 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                         .quantityController
                                                         .text
                                                         .isEmpty
-                                                    ? "1"
+                                                    ? ""
                                                     : controller
                                                         .quantityController
                                                         .text;
-
-                                                controller.basicAmountController
-                                                    .text = (double.parse(
-                                                            data.rate) *
-                                                        double.parse(controller
-                                                            .quantityController
-                                                            .text))
-                                                    .toStringAsFixed(2);
+                                                if (controller
+                                                    .quantityController
+                                                    .text
+                                                    .isNotEmpty) {
+                                                  controller
+                                                      .basicAmountController
+                                                      .text = (double.parse(
+                                                              data.rate) *
+                                                          double.parse(controller
+                                                              .quantityController
+                                                              .text))
+                                                      .toStringAsFixed(2);
+                                                }
                                                 controller.getTaxAndItems(
                                                     taxItemCode:
                                                         controller.itemCode);

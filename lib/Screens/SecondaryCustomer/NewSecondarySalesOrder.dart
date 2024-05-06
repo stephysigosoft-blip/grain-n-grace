@@ -357,14 +357,17 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                       controller
                                           .quantityController.text = controller
                                               .quantityController.text.isEmpty
-                                          ? "1"
+                                          ? ""
                                           : controller.quantityController.text;
-
-                                      controller.basicAmountController.text =
-                                          (double.parse(data.rate) *
-                                                  double.parse(controller
-                                                      .quantityController.text))
-                                              .toStringAsFixed(2);
+                                      if (controller
+                                          .quantityController.text.isNotEmpty) {
+                                        controller.basicAmountController.text =
+                                            (double.parse(data.rate) *
+                                                    double.parse(controller
+                                                        .quantityController
+                                                        .text))
+                                                .toStringAsFixed(2);
+                                      }
                                       setState(() {});
                                     }
                                   },
@@ -457,14 +460,17 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                       controller
                                           .quantityController.text = controller
                                               .quantityController.text.isEmpty
-                                          ? "1"
+                                          ? ""
                                           : controller.quantityController.text;
-
-                                      controller.basicAmountController.text =
-                                          (double.parse(data.rate) *
-                                                  double.parse(controller
-                                                      .quantityController.text))
-                                              .toStringAsFixed(2);
+                                      if (controller
+                                          .quantityController.text.isNotEmpty) {
+                                        controller.basicAmountController.text =
+                                            (double.parse(data.rate) *
+                                                    double.parse(controller
+                                                        .quantityController
+                                                        .text))
+                                                .toStringAsFixed(2);
+                                      }
                                       setState(() {});
                                     }
                                   },

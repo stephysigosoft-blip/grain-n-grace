@@ -30,12 +30,13 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         inputDecorationTheme: InputDecorationTheme(
-            border:
-                OutlineInputBorder(borderSide: BorderSide(color: colorPrimary)),
-            enabledBorder:
-                OutlineInputBorder(borderSide: BorderSide(color: colorPrimary)),
-            focusedBorder: OutlineInputBorder(
-                borderSide: BorderSide(color: colorPrimary))),
+          border:
+              OutlineInputBorder(borderSide: BorderSide(color: colorPrimary)),
+          // enabledBorder:
+          //     OutlineInputBorder(borderSide: BorderSide(color: colorPrimary)),
+          // focusedBorder: OutlineInputBorder(
+          //     borderSide: BorderSide(color: colorPrimary))
+        ),
         dividerColor: Colors.transparent,
         scaffoldBackgroundColor: Colors.white,
         primaryColor: colorPrimary,
