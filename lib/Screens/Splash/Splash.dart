@@ -78,7 +78,7 @@ class _SplashState extends State<Splash> {
               title: 'Maintenance',
               btnOk: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  primary: colorPrimary,
+                  backgroundColor: colorPrimary,
                 ),
                 onPressed: () {
                   SystemNavigator.pop();

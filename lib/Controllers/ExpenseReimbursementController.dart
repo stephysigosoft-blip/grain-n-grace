@@ -104,7 +104,7 @@ class ExpenseReimbursementController extends GetxController {
         // claimTypeList.add(ClaimTypes(expense_type: "", amount: 0.0,from: fromPlacenameController.text,kilometer: double.parse(kilometerController.text),expense_mode: mode,to: toPlacenameController.text,fare: double.parse(fareController.text)));
         Map<String, dynamic> expense_data = {
           'expense_type': "Travel",
-          "expense_mode":mode,
+          "expense_mode": mode,
           'from': fromPlacenameController.text,
           'kilometer': double.parse(kilometerController.text),
           'to': toPlacenameController.text,
@@ -312,9 +312,9 @@ class ExpenseReimbursementController extends GetxController {
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url);
-      print(response);
       if (response.statusCode == 200) {
-        if (response.data['message'].isNotEmpty) {
+        if ((response.data is Map && response.data.containsKey("message")) &&
+            response.data['message'].isNotEmpty) {
           var name = response.data['message']['employee_name'];
           var designation = response.data['message']['designation'];
           nameController.text = name.toString();
