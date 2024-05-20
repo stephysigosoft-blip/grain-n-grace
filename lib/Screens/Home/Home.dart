@@ -485,7 +485,10 @@ class _HomeState extends State<Home> {
                             child: Text("Check for update"),
                           ),
                         ),
-                      ))
+                      )),
+                      SizedBox(
+                        height: 20,
+                      )
                     ],
                   ),
                 ),

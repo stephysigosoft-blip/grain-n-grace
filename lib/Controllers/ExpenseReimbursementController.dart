@@ -34,6 +34,7 @@ class ExpenseReimbursementController extends GetxController {
   String mode = '';
   String distributor_name = '';
   String distributor_code = '';
+  String employee_code = '';
   List<String> routeList = [];
   List<Customer> distributorList = [];
   List<Modes> modesList = [];
@@ -104,11 +105,11 @@ class ExpenseReimbursementController extends GetxController {
         // claimTypeList.add(ClaimTypes(expense_type: "", amount: 0.0,from: fromPlacenameController.text,kilometer: double.parse(kilometerController.text),expense_mode: mode,to: toPlacenameController.text,fare: double.parse(fareController.text)));
         Map<String, dynamic> expense_data = {
           'expense_type': "Travel",
-          "expense_mode": mode,
+          // "expense_mode": mode,
           'from': fromPlacenameController.text,
           'kilometer': double.parse(kilometerController.text),
           'to': toPlacenameController.text,
-          'custom_fare': double.parse(fareController.text),
+          'amount': double.parse(fareController.text),
         };
         for (int i = 0; i < claimTypeList.length; i++) {
           Map<String, dynamic> data = {
@@ -162,6 +163,7 @@ class ExpenseReimbursementController extends GetxController {
         "customer": distributor_code.toString(),
         "route": route.toString(),
         // "mode": mode,
+        "employee": "$employee_code",
         "attach": attachment.toString(),
         "expenses": expenses
       });
@@ -181,6 +183,7 @@ class ExpenseReimbursementController extends GetxController {
 
       log("data " + body.toString());
       if (response.statusCode == 200) {
+        print(response.data);
         isLoading(false);
         showToast("Expense reimbursement added successfully");
         Get.back();
@@ -316,6 +319,7 @@ class ExpenseReimbursementController extends GetxController {
         if ((response.data is Map && response.data.containsKey("message")) &&
             response.data['message'].isNotEmpty) {
           var name = response.data['message']['employee_name'];
+          employee_code = response.data['message']['name'] ?? "";
           var designation = response.data['message']['designation'];
           nameController.text = name.toString();
           designationController.text = designation.toString();
