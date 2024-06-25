@@ -8,8 +8,10 @@ import 'package:get/get_instance/get_instance.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:grain_n_grace/Resource/Strings.dart';
+import 'package:grain_n_grace/Utils/GeneralDateFormat.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Controllers/ExpenseReimbursementController.dart';
@@ -23,6 +25,7 @@ class NewExpenseReimbursment extends StatelessWidget {
   NewExpenseReimbursment({Key? key}) : super(key: key);
   Customer? customer;
 
+  DateTime? selectedDate;
   @override
   Widget build(BuildContext context) {
     return Sizer(
@@ -162,8 +165,23 @@ class NewExpenseReimbursment extends StatelessWidget {
                                       )),
                                   child: Padding(
                                     padding: const EdgeInsets.only(left: 20),
-                                    child: TextField(
+                                    child: TextFormField(
                                       readOnly: true,
+                                      onTap: () async {
+                                        selectedDate = await showDatePicker(
+                                            context: context,
+                                            initialDate:
+                                                selectedDate ?? DateTime.now(),
+                                            firstDate: DateTime.now().subtract(
+                                                new Duration(days: 90)),
+                                            lastDate: DateTime.now()
+                                                .add(Duration(days: 400)));
+                                        if (selectedDate != null) {
+                                          controller.dateController.text =
+                                              DateFormat('dd MMM yyyy')
+                                                  .format(selectedDate!);
+                                        }
+                                      },
                                       controller: controller.dateController,
                                       decoration: InputDecoration(
                                           border: InputBorder.none,
@@ -207,8 +225,8 @@ class NewExpenseReimbursment extends StatelessWidget {
                                                   errorBorder: OutlineInputBorder(
                                                       borderRadius: const BorderRadius.all(
                                                           Radius.circular(80)),
-                                                      borderSide:
-                                                          BorderSide(color: Colors.grey.shade300)),
+                                                      borderSide: BorderSide(
+                                                          color: Colors.grey.shade300)),
                                                   focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                                   enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                                   hintText: Strings.route,

@@ -57,69 +57,67 @@ class _SplashState extends State<Splash> {
   }
 
   checkMaintenance() async {
-     var apiname = "https://ourworks.co.in/sigo-apps-backend/public/api/admin/grain_n_graceData";
-     Dio dio = new Dio();
-     Response response = await dio.get(apiname);
+    var apiname =
+        "https://ourworks.co.in/sigo-apps-backend/public/api/admin/grain_n_graceData";
+    Dio dio = new Dio();
+    Response response = await dio.get(apiname);
 
-     if(response.statusCode == 200) {
-      MaintenanceModel maintenanceModel = MaintenanceModel.fromJson(response.data);
-      if(maintenanceModel.data.settings[0].maintenance == 1) {
-
-           String reason = maintenanceModel.data.settings[0].maintenanceReason;
-          AwesomeDialog(
-              context: context,
-              dialogType: DialogType.warning,
-              headerAnimationLoop: false,
-              animType: AnimType.topSlide,
-              dismissOnBackKeyPress: false,
-              dismissOnTouchOutside: false,
-              closeIcon: Icon(Icons.close_fullscreen_outlined,
-              color: colorPrimary,),
-              title: 'Maintenance',
-              btnOk: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: colorPrimary,
-                ),
-                onPressed: () {
-                  SystemNavigator.pop();
-                },
-                child: Center(
-                  child: Text("OK",
-                      style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 12,
-                          fontFamily: 'Poppins-Regular',
-                          fontWeight: FontWeight.w600)),
-                ),
+    if (response.statusCode == 200) {
+      MaintenanceModel maintenanceModel =
+          MaintenanceModel.fromJson(response.data);
+      if (maintenanceModel.data.settings[0].maintenance == 1) {
+        String reason = maintenanceModel.data.settings[0].maintenanceReason;
+        AwesomeDialog(
+            context: context,
+            dialogType: DialogType.warning,
+            headerAnimationLoop: false,
+            animType: AnimType.topSlide,
+            dismissOnBackKeyPress: false,
+            dismissOnTouchOutside: false,
+            closeIcon: Icon(
+              Icons.close_fullscreen_outlined,
+              color: colorPrimary,
+            ),
+            title: 'Maintenance',
+            btnOk: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: colorPrimary,
               ),
-              body: Padding(
-                  padding: const EdgeInsets.only(top: 10, right: 10, left: 10),
-                  child: Column(children: <Widget>[
-                    Center(
-                      child: Text(
-                        reason,
-                        style: TextStyle(
-                            fontStyle: FontStyle.normal,
-                            fontFamily: 'Poppins-Regular',
-                            fontSize: 12.0),
-                      ),
+              onPressed: () {
+                SystemNavigator.pop();
+              },
+              child: Center(
+                child: Text("OK",
+                    style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 12,
+                        fontFamily: 'Poppins-Regular',
+                        fontWeight: FontWeight.w600)),
+              ),
+            ),
+            body: Padding(
+                padding: const EdgeInsets.only(top: 10, right: 10, left: 10),
+                child: Column(children: <Widget>[
+                  Center(
+                    child: Text(
+                      reason,
+                      style: TextStyle(
+                          fontStyle: FontStyle.normal,
+                          fontFamily: 'Poppins-Regular',
+                          fontSize: 12.0),
                     ),
-                  ])),
+                  ),
+                ])),
 
-              // btnCancelOnPress: () {
-              //
-              // },
-              btnOkOnPress: () {})
-            ..show();
-
-
-      }
-      else {
+            // btnCancelOnPress: () {
+            //
+            // },
+            btnOkOnPress: () {})
+          ..show();
+      } else {
         startTime();
       }
-
-     }
-
+    }
   }
 
   @override

@@ -88,11 +88,11 @@ class OrderExpansionTile extends StatefulWidget {
 class _OrderExpansionTileState extends State<OrderExpansionTile>
     with SingleTickerProviderStateMixin {
   static final Animatable<double> _easeOutTween =
-  CurveTween(curve: Curves.easeOut);
+      CurveTween(curve: Curves.easeOut);
   static final Animatable<double> _easeInTween =
-  CurveTween(curve: Curves.easeIn);
+      CurveTween(curve: Curves.easeIn);
   static final Animatable<double> _halfTween =
-  Tween<double>(begin: 0.0, end: 0.5);
+      Tween<double>(begin: 0.0, end: 0.5);
 
   final ColorTween _borderColorTween = ColorTween();
   final ColorTween _headerColorTween = ColorTween();
@@ -152,9 +152,8 @@ class _OrderExpansionTileState extends State<OrderExpansionTile>
   }
 
   Widget _buildChildren(BuildContext context, Widget? child) {
-
     return Container(
-      padding: EdgeInsets.only(left: 10,right: 10,top: 10),
+      padding: EdgeInsets.only(left: 10, right: 10, top: 10),
       child: Card(
         elevation: 2,
         shape: RoundedRectangleBorder(
@@ -177,26 +176,28 @@ class _OrderExpansionTileState extends State<OrderExpansionTile>
                   trailing: widget.trailing ??
                       RotationTransition(
                         turns: _iconTurns,
-                        child: _isExpanded?Container(
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: colorPrimaryDark,
-                            border: Border.all(color: colorPrimaryDark),
-                          ),
-                          child: Icon(
-                            Icons.expand_more,
-                            color: Colors.white,
-                          ),
-                        ):Container(
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(color: colorPrimaryDark),
-                          ),
-                          child: Icon(
-                            Icons.expand_more,
-                            color: colorPrimaryDark,
-                          ),
-                        ),
+                        child: _isExpanded
+                            ? Container(
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: colorPrimaryDark,
+                                  border: Border.all(color: colorPrimaryDark),
+                                ),
+                                child: Icon(
+                                  Icons.expand_more,
+                                  color: Colors.white,
+                                ),
+                              )
+                            : Container(
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  border: Border.all(color: colorPrimaryDark),
+                                ),
+                                child: Icon(
+                                  Icons.expand_more,
+                                  color: colorPrimaryDark,
+                                ),
+                              ),
                       ),
                 ),
               ),
@@ -267,7 +268,7 @@ class _OrderExpansionTileState extends State<OrderExpansionTile>
     final ThemeData theme = Theme.of(context);
     _borderColorTween..end = theme.dividerColor;
     _headerColorTween
-      ..begin = theme.textTheme.subtitle1!.color
+      ..begin = theme.textTheme.bodyMedium!.color
       ..end = theme.colorScheme.secondary;
     _iconColorTween
       ..begin = theme.unselectedWidgetColor

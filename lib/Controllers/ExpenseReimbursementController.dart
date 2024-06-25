@@ -55,7 +55,7 @@ class ExpenseReimbursementController extends GetxController {
   final ImagePicker picker = ImagePicker();
   List<Map<String, dynamic>> expenses = [];
   void onInit() {
-    dateController.text = getDateFromTimeSTamp(DateTime.now().toString());
+    dateController.text = DateFormat('dd MMM yyyy').format(DateTime.now());
     // TODO: implement onInit
     getClaimTypes();
     getNameAndDesignation();
