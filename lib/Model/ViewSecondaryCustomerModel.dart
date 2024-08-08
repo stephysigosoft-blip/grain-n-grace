@@ -5,35 +5,39 @@
 import 'package:meta/meta.dart';
 import 'dart:convert';
 
-ViewSecondaryCustomerModel viewSecondaryCustomerModelFromJson(String str) => ViewSecondaryCustomerModel.fromJson(json.decode(str));
+ViewSecondaryCustomerModel viewSecondaryCustomerModelFromJson(String str) =>
+    ViewSecondaryCustomerModel.fromJson(json.decode(str));
 
-String viewSecondaryCustomerModelToJson(ViewSecondaryCustomerModel data) => json.encode(data.toJson());
+String viewSecondaryCustomerModelToJson(ViewSecondaryCustomerModel data) =>
+    json.encode(data.toJson());
 
 class ViewSecondaryCustomerModel {
-   List<Message> message;
+  List<Message> message;
 
   ViewSecondaryCustomerModel({
     required this.message,
   });
 
-  factory ViewSecondaryCustomerModel.fromJson(Map<String, dynamic> json) => ViewSecondaryCustomerModel(
-    message: List<Message>.from(json["message"].map((x) => Message.fromJson(x))),
-  );
+  factory ViewSecondaryCustomerModel.fromJson(Map<String, dynamic> json) =>
+      ViewSecondaryCustomerModel(
+        message:
+            List<Message>.from(json["message"].map((x) => Message.fromJson(x))),
+      );
 
   Map<String, dynamic> toJson() => {
-    "message": List<dynamic>.from(message.map((x) => x.toJson())),
-  };
+        "message": List<dynamic>.from(message.map((x) => x.toJson())),
+      };
 }
 
 class Message {
   dynamic name;
-   dynamic customer;
-   dynamic end_customer_id;
-   dynamic endCustomer;
-   dynamic route;
-   dynamic shopAddress;
-   dynamic mobileNo;
-   dynamic uploadPhoto;
+  dynamic customer;
+  dynamic end_customer_id;
+  dynamic endCustomer;
+  dynamic route;
+  dynamic shopAddress;
+  dynamic mobileNo;
+  dynamic uploadPhoto;
 
   Message({
     required this.name,
@@ -47,24 +51,24 @@ class Message {
   });
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
-    name:json["customer_name"],
-    customer: json["customer"],
-    end_customer_id: json["end_customer_id"],
-    endCustomer: json["end_customer"],
-    route: json["route"],
-    shopAddress: json["shop_address"],
-    mobileNo: json["mobile_no"],
-    uploadPhoto: json["upload_photo"],
-  );
+        name: json["customer_name"] ?? "",
+        customer: json["customer"] ?? "",
+        end_customer_id: json["end_customer_id"],
+        endCustomer: json["end_customer"],
+        route: json["route"],
+        shopAddress: json["shop_address"] ?? "",
+        mobileNo: json["mobile_no"] ?? "",
+        uploadPhoto: json["upload_photo"] ?? "",
+      );
 
   Map<String, dynamic> toJson() => {
-    "name": name,
-    "customer": customer,
-    "end_customer_id":end_customer_id,
-    "end_customer": endCustomer,
-    "route": route,
-    "shop_address": shopAddress,
-    "mobile_no": mobileNo,
-    "upload_photo": uploadPhoto,
-  };
+        "name": name,
+        "customer": customer,
+        "end_customer_id": end_customer_id,
+        "end_customer": endCustomer,
+        "route": route,
+        "shop_address": shopAddress,
+        "mobile_no": mobileNo,
+        "upload_photo": uploadPhoto,
+      };
 }

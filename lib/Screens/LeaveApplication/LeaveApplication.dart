@@ -261,10 +261,9 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                                 await showDatePicker(
                                               context: context,
                                               initialDate: DateTime.now(),
-                                              firstDate: DateTime.now()
-                                                  .subtract(Duration(days: 30)),
+                                              firstDate: DateTime(1900),
                                               lastDate: DateTime.now()
-                                                  .add(Duration(days: 100)),
+                                                  .add(Duration(days: 600)),
                                             );
                                             if (pickedDate != null) {
                                               String formattedDate =
@@ -363,10 +362,9 @@ class _LeaveApplicationState extends State<LeaveApplication> {
                                                 await showDatePicker(
                                               context: context,
                                               initialDate: DateTime.now(),
-                                              firstDate: DateTime.now()
-                                                  .subtract(Duration(days: 30)),
+                                              firstDate: DateTime(1900),
                                               lastDate: DateTime.now()
-                                                  .add(Duration(days: 100)),
+                                                  .add(Duration(days: 600)),
                                             );
                                             if (pickedDate != null) {
                                               String formattedDate =

@@ -124,346 +124,340 @@ class _CollectionOfPaymentChequeState extends State<CollectionOfPaymentCheque> {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<PaymentController>(
-        initState: (_) {
-          paymentController.paymentAmtController.clear();
-          paymentController.emailAddressController.clear();
-          paymentController.remarksController.clear();
-          paymentController.clientNameController.clear();
-          paymentController.month_controller.clear();
-          paymentController.assignCustomerName();
-        },
-        builder: (paymentController) {
-          return Container(
-            color: bgGray,
-            width: MediaQuery.of(context).size.width,
-            height: MediaQuery.of(context).size.height,
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Container(
-                    margin: EdgeInsets.symmetric(horizontal: 15),
-                    width: MediaQuery.of(context).size.width,
-                    height: 45,
-                    decoration: BoxDecoration(
-                        color: Colors.white,
+    return GetBuilder<PaymentController>(initState: (_) {
+      paymentController.paymentAmtController.clear();
+      paymentController.emailAddressController.clear();
+      paymentController.remarksController.clear();
+      paymentController.clientNameController.clear();
+      paymentController.month_controller.clear();
+      paymentController.assignCustomerName();
+    }, builder: (paymentController) {
+      return Container(
+        color: bgGray,
+        width: MediaQuery.of(context).size.width,
+        height: MediaQuery.of(context).size.height,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Container(
+                margin: EdgeInsets.symmetric(horizontal: 15),
+                width: MediaQuery.of(context).size.width,
+                height: 45,
+                decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(100),
+                    border: Border.all(color: Colors.grey.shade300)),
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 20, right: 5),
+                  child: TextField(
+                    showCursor: false,
+                    controller: paymentController.month_controller,
+                    decoration: InputDecoration(
+                        border: InputBorder.none,
+                        enabledBorder: InputBorder.none,
+                        hintText: Strings.date + " *",
+                        hintStyle: TextStyle(
+                            fontWeight: FontWeight.w500,
+                            fontFamily: "Poppins-Regular",
+                            fontSize: 14),
+                        suffixIcon: InkWell(
+                          onTap: () {
+                            _selectMonth(context);
+                          },
+                          child: ImageIcon(
+                            AssetImage("lib/Assets/Images/calendar1.png"),
+                            color: Colors.grey.shade900,
+                          ),
+                        )),
+                  ),
+                ),
+              ),
+              SizedBox(
+                height: 10,
+              ),
+              Container(
+                  margin: EdgeInsets.symmetric(horizontal: 15),
+                  padding: EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(100),
+                    border: Border.all(color: Colors.grey.shade300),
+                    color: Colors.white,
+                  ),
+                  width: MediaQuery.of(context).size.width,
+                  height: 45,
+                  child: DropdownButtonHideUnderline(
+                    child: DropdownButton(
+                      // Initial Value
+                      value: paymentController.customerNames.isEmpty
+                          ? paymentController.customerName[0]
+                          : paymentController.customerNames,
+                      style: TextStyle(
+                          overflow: TextOverflow.ellipsis,
+                          fontFamily: "Poppins-Regular",
+                          fontSize: 12,
+                          color: Colors.grey.shade800),
+                      // Down Arrow Icon
+                      icon: Container(
+                          margin: EdgeInsets.only(left: 10),
+                          child: const Icon(
+                            Icons.keyboard_arrow_down,
+                            size: 20,
+                          )),
+                      items: paymentController.customerName
+                          .map<DropdownMenuItem<String>>((String value3) {
+                        return DropdownMenuItem<String>(
+                          value: value3,
+                          child: Text(value3),
+                        );
+                      }).toList(),
+
+                      // Array list of items
+                      onChanged: (String? value3) {
+                        // This is called when the user selects an item.
+                        setState(() {
+                          paymentController.customerNames = value3!;
+                          for (Customer customer
+                              in paymentController.customerIDName) {
+                            if (paymentController.customerNames ==
+                                customer.customerName) {
+                              paymentController.id = customer.customerId;
+                            }
+                          }
+                        });
+                      },
+                      isExpanded: true,
+                      // After selecting the desired option,it will
+                      // change button value to selected value
+                    ),
+                  )),
+              SizedBox(
+                height: 10,
+              ),
+              Container(
+                margin: EdgeInsets.symmetric(horizontal: 15),
+                width: MediaQuery.of(context).size.width,
+                height: 45,
+                child: TextField(
+                  controller: paymentController.paymentAmtController,
+                  decoration: InputDecoration(
+                    contentPadding: EdgeInsets.only(left: 20, right: 10),
+                    fillColor: Colors.white,
+                    filled: true,
+                    focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(100),
-                        border: Border.all(color: Colors.grey.shade300)),
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 20, right: 5),
-                      child: TextField(
-                        showCursor: false,
-                        controller: paymentController.month_controller,
-                        decoration: InputDecoration(
-                            border: InputBorder.none,
-                            hintText: Strings.date + " *",
-                            hintStyle: TextStyle(
+                        borderSide: BorderSide(color: Colors.grey.shade300)),
+                    enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(100),
+                        borderSide: BorderSide(color: Colors.grey.shade300)),
+                    border: InputBorder.none,
+                    label: RichText(
+                        text: TextSpan(
+                            text: Strings.paymentAmount,
+                            style: TextStyle(
+                                color: Colors.grey.shade700,
                                 fontWeight: FontWeight.w500,
                                 fontFamily: "Poppins-Regular",
                                 fontSize: 14),
-                            suffixIcon: InkWell(
-                              onTap: () {
-                                _selectMonth(context);
-                              },
-                              child: ImageIcon(
-                                AssetImage("lib/Assets/Images/calendar1.png"),
-                                color: Colors.grey.shade900,
-                              ),
-                            )),
-                      ),
-                    ),
+                            children: [
+                          TextSpan(
+                              text: "*",
+                              style: TextStyle(color: Colors.grey.shade700))
+                        ])),
                   ),
-                  SizedBox(
-                    height: 10,
-                  ),
-                  Container(
-                      margin: EdgeInsets.symmetric(horizontal: 15),
-                      padding: EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(100),
-                        border: Border.all(color: Colors.grey.shade300),
-                        color: Colors.white,
-                      ),
-                      width: MediaQuery.of(context).size.width,
-                      height: 45,
-                      child: DropdownButtonHideUnderline(
-                        child: DropdownButton(
-                          // Initial Value
-                          value: paymentController.customerNames.isEmpty
-                              ? paymentController.customerName[0]
-                              : paymentController.customerNames,
-                          style: TextStyle(
-                              overflow: TextOverflow.ellipsis,
-                              fontFamily: "Poppins-Regular",
-                              fontSize: 12,
-                              color: Colors.grey.shade800),
-                          // Down Arrow Icon
-                          icon: Container(
-                              margin: EdgeInsets.only(left: 10),
-                              child: const Icon(
-                                Icons.keyboard_arrow_down,
-                                size: 20,
-                              )),
-                          items: paymentController.customerName
-                              .map<DropdownMenuItem<String>>((String value3) {
-                            return DropdownMenuItem<String>(
-                              value: value3,
-                              child: Text(value3),
-                            );
-                          }).toList(),
-
-                          // Array list of items
-                          onChanged: (String? value3) {
-                            // This is called when the user selects an item.
-                            setState(() {
-                              paymentController.customerNames = value3!;
-                              for (Customer customer
-                                  in paymentController.customerIDName) {
-                                if (paymentController.customerNames ==
-                                    customer.customerName) {
-                                  paymentController.id = customer.customerId;
-                                }
-                              }
-                            });
-                          },
-                          isExpanded: true,
-                          // After selecting the desired option,it will
-                          // change button value to selected value
-                        ),
-                      )),
-                  SizedBox(
-                    height: 10,
-                  ),
-                  Container(
-                    margin: EdgeInsets.symmetric(horizontal: 15),
-                    width: MediaQuery.of(context).size.width,
-                    height: 45,
-                    child: TextField(
-                      controller: paymentController.paymentAmtController,
-                      decoration: InputDecoration(
-                        contentPadding: EdgeInsets.only(left: 20, right: 10),
-                        fillColor: Colors.white,
-                        filled: true,
-                        focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(100),
-                            borderSide:
-                                BorderSide(color: Colors.grey.shade300)),
-                        enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(100),
-                            borderSide:
-                                BorderSide(color: Colors.grey.shade300)),
-                        border: InputBorder.none,
-                        label: RichText(
-                            text: TextSpan(
-                                text: Strings.paymentAmount,
-                                style: TextStyle(
-                                    color: Colors.grey.shade700,
-                                    fontWeight: FontWeight.w500,
-                                    fontFamily: "Poppins-Regular",
-                                    fontSize: 14),
-                                children: [
-                              TextSpan(
-                                  text: "*",
-                                  style: TextStyle(color: Colors.grey.shade700))
-                            ])),
-                      ),
-                    ),
-                  ),
-                  SizedBox(
-                    height: 10,
-                  ),
-                  Container(
-                    margin: EdgeInsets.symmetric(horizontal: 15),
-                    width: MediaQuery.of(context).size.width,
-                    height: 45,
-                    child: TextField(
-                      controller: paymentController.emailAddressController,
-                      decoration: InputDecoration(
-                        contentPadding: EdgeInsets.only(left: 20, right: 10),
-                        fillColor: Colors.white,
-                        filled: true,
-                        focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(100),
-                            borderSide:
-                                BorderSide(color: Colors.grey.shade300)),
-                        enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(100),
-                            borderSide:
-                                BorderSide(color: Colors.grey.shade300)),
-                        border: InputBorder.none,
-                        label: RichText(
-                            text: TextSpan(
-                                text: Strings.reciversemail,
-                                style: TextStyle(
-                                    color: Colors.grey.shade700,
-                                    fontWeight: FontWeight.w500,
-                                    fontFamily: "Poppins-Regular",
-                                    fontSize: 14),
-                                children: [
-                              TextSpan(
-                                  text: "*", style: TextStyle(color: Colors.grey.shade700))
-                            ])),
-                      ),
-                    ),
-                  ),
-                  SizedBox(
-                    height: 10,
-                  ),
-                  Container(
-                    margin: EdgeInsets.symmetric(horizontal: 15),
-                    width: MediaQuery.of(context).size.width,
-                    height: 45,
-                    child: TextField(
-                      controller: paymentController.remarksController,
-                      decoration: InputDecoration(
-                        contentPadding: EdgeInsets.only(left: 20, right: 10),
-                        fillColor: Colors.white,
-                        filled: true,
-                        focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(100),
-                            borderSide:
-                                BorderSide(color: Colors.grey.shade300)),
-                        enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(100),
-                            borderSide:
-                                BorderSide(color: Colors.grey.shade300)),
-                        border: InputBorder.none,
-                        label: RichText(
-                            text: TextSpan(
-                                text: Strings.remarks,
-                                style: TextStyle(
-                                    color: Colors.grey.shade700,
-                                    fontWeight: FontWeight.w500,
-                                    fontFamily: "Poppins-Regular",
-                                    fontSize: 14),
-                                children: [
-                              TextSpan(
-                                  text: "*", style: TextStyle(color: Colors.grey.shade700))
-                            ])),
-                      ),
-                    ),
-                  ),
-                  SizedBox(
-                    height: 10,
-                  ),
-                  Container(
-                    margin: EdgeInsets.symmetric(horizontal: 15),
-                    width: MediaQuery.of(context).size.width,
-                    height: 100,
-                    decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(10),
-                        border:
-                            Border.all(color: Colors.grey.shade400, width: 1)),
-                    child: Row(
-                      children: [
-                        InkWell(
-                          onTap: (() {
-                            showDialouge(context);
-                          }),
-                          child: paymentController.cheque == null
-                              ? Container(
-                                  margin: EdgeInsets.only(left: 5),
-                                  child: Image(
-                                    image: AssetImage(
-                                        "lib/Assets/Images/addPhoto.png"),
-                                    width: 80,
-                                    height: 80,
-                                  ),
-                                )
-                              : Container(
-                                  margin: EdgeInsets.only(left: 5),
-                                  child: Image.file(
-                                    paymentController.cheque!,
-                                    width: 80,
-                                    height: 80,
-                                  ),
-                                ),
-                        ),
-                        SizedBox(
-                          width: 20,
-                        ),
-                        Text(
-                          Strings.takeSnapshotCheque + " *",
-                          style: TextStyle(
-                              fontFamily: "Poppins-Regular",
-                              fontSize: 13,
-                              color: Colors.grey.shade800,
-                              fontWeight: FontWeight.bold),
-                        )
-                      ],
-                    ),
-                  ),
-                  SizedBox(
-                    height: 40,
-                  ),
-                  Container(
-                    margin: EdgeInsets.symmetric(horizontal: 15),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        SizedBox(
-                          width: 20,
-                        ),
-                        InkWell(
-                          onTap: () {
-                            Get.back();
-                          },
-                          child: Container(
-                            width: 150,
-                            height: 40,
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(100),
-                                border: Border.all(
-                                    color: Color(0xff554625), width: 2),
-                                color: Colors.white),
-                            child: Center(
-                              child: Text(
-                                Strings.cancel,
-                                style: TextStyle(
-                                  fontFamily: "Poppins-Regular",
-                                  fontWeight: FontWeight.w600,
-                                  color: Color(0xff554625),
-                                  fontSize: 15,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                        SizedBox(
-                          width: 20,
-                        ),
-                        InkWell(
-                          onTap: () {
-                            paymentController.submitCheque();
-                          },
-                          child: Container(
-                            width: 150,
-                            height: 40,
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(100),
-                                color: Color(0xff554625)),
-                            child: Center(
-                              child: Text(
-                                Strings.submit,
-                                style: TextStyle(
-                                  fontFamily: "Poppins-Regular",
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.white,
-                                  fontSize: 15,
-                                ),
-                              ),
-                            ),
-                          ),
-                        )
-                      ],
-                    ),
-                  )
-                ],
+                ),
               ),
-            ),
-          );
-        });
+              SizedBox(
+                height: 10,
+              ),
+              Container(
+                margin: EdgeInsets.symmetric(horizontal: 15),
+                width: MediaQuery.of(context).size.width,
+                height: 45,
+                child: TextField(
+                  controller: paymentController.emailAddressController,
+                  decoration: InputDecoration(
+                    contentPadding: EdgeInsets.only(left: 20, right: 10),
+                    fillColor: Colors.white,
+                    filled: true,
+                    focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(100),
+                        borderSide: BorderSide(color: Colors.grey.shade300)),
+                    enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(100),
+                        borderSide: BorderSide(color: Colors.grey.shade300)),
+                    border: InputBorder.none,
+                    label: RichText(
+                        text: TextSpan(
+                            text: Strings.reciversemail,
+                            style: TextStyle(
+                                color: Colors.grey.shade700,
+                                fontWeight: FontWeight.w500,
+                                fontFamily: "Poppins-Regular",
+                                fontSize: 14),
+                            children: [
+                          TextSpan(
+                              text: "*",
+                              style: TextStyle(color: Colors.grey.shade700))
+                        ])),
+                  ),
+                ),
+              ),
+              SizedBox(
+                height: 10,
+              ),
+              Container(
+                margin: EdgeInsets.symmetric(horizontal: 15),
+                width: MediaQuery.of(context).size.width,
+                height: 45,
+                child: TextField(
+                  controller: paymentController.remarksController,
+                  decoration: InputDecoration(
+                    contentPadding: EdgeInsets.only(left: 20, right: 10),
+                    fillColor: Colors.white,
+                    filled: true,
+                    focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(100),
+                        borderSide: BorderSide(color: Colors.grey.shade300)),
+                    enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(100),
+                        borderSide: BorderSide(color: Colors.grey.shade300)),
+                    border: InputBorder.none,
+                    label: RichText(
+                        text: TextSpan(
+                            text: Strings.remarks,
+                            style: TextStyle(
+                                color: Colors.grey.shade700,
+                                fontWeight: FontWeight.w500,
+                                fontFamily: "Poppins-Regular",
+                                fontSize: 14),
+                            children: [
+                          TextSpan(
+                              text: "*",
+                              style: TextStyle(color: Colors.grey.shade700))
+                        ])),
+                  ),
+                ),
+              ),
+              SizedBox(
+                height: 10,
+              ),
+              Container(
+                margin: EdgeInsets.symmetric(horizontal: 15),
+                width: MediaQuery.of(context).size.width,
+                height: 100,
+                decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: Colors.grey.shade400, width: 1)),
+                child: Row(
+                  children: [
+                    InkWell(
+                      onTap: (() {
+                        showDialouge(context);
+                      }),
+                      child: paymentController.cheque == null
+                          ? Container(
+                              margin: EdgeInsets.only(left: 5),
+                              child: Image(
+                                image: AssetImage(
+                                    "lib/Assets/Images/addPhoto.png"),
+                                width: 80,
+                                height: 80,
+                              ),
+                            )
+                          : Container(
+                              margin: EdgeInsets.only(left: 5),
+                              child: Image.file(
+                                paymentController.cheque!,
+                                width: 80,
+                                height: 80,
+                              ),
+                            ),
+                    ),
+                    SizedBox(
+                      width: 20,
+                    ),
+                    Text(
+                      Strings.takeSnapshotCheque + " *",
+                      style: TextStyle(
+                          fontFamily: "Poppins-Regular",
+                          fontSize: 13,
+                          color: Colors.grey.shade800,
+                          fontWeight: FontWeight.bold),
+                    )
+                  ],
+                ),
+              ),
+              SizedBox(
+                height: 40,
+              ),
+              Container(
+                margin: EdgeInsets.symmetric(horizontal: 15),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      width: 20,
+                    ),
+                    InkWell(
+                      onTap: () {
+                        Get.back();
+                      },
+                      child: Container(
+                        width: 150,
+                        height: 40,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(100),
+                            border:
+                                Border.all(color: Color(0xff554625), width: 2),
+                            color: Colors.white),
+                        child: Center(
+                          child: Text(
+                            Strings.cancel,
+                            style: TextStyle(
+                              fontFamily: "Poppins-Regular",
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xff554625),
+                              fontSize: 15,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      width: 20,
+                    ),
+                    InkWell(
+                      onTap: () {
+                        paymentController.submitCheque();
+                      },
+                      child: Container(
+                        width: 150,
+                        height: 40,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(100),
+                            color: Color(0xff554625)),
+                        child: Center(
+                          child: Text(
+                            Strings.submit,
+                            style: TextStyle(
+                              fontFamily: "Poppins-Regular",
+                              fontWeight: FontWeight.w600,
+                              color: Colors.white,
+                              fontSize: 15,
+                            ),
+                          ),
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              )
+            ],
+          ),
+        ),
+      );
+    });
   }
 }

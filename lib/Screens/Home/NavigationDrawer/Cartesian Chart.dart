@@ -4,7 +4,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/get_instance.dart';
 import 'package:grain_n_grace/Controllers/HomeController.dart';
 import 'package:grain_n_grace/Model/LIneChartModel.dart';
-import 'package:grain_n_grace/Utils/Utils.dart';
+import 'package:grain_n_grace/Resource/colors.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
 class CartesianChart extends StatefulWidget {
@@ -17,50 +17,39 @@ class CartesianChart extends StatefulWidget {
 class _CartesianChartState extends State<CartesianChart> {
   @override
   Widget build(BuildContext context) {
-    HomeController homeController = Get.put(HomeController());
-    return
-      GetBuilder<HomeController>(
-          builder: (homeController) =>
-          homeController.salesChartList.length>0 ?
-              Container(
-                  width: MediaQuery
-                      .of(context)
-                      .size
-                      .width,
-                  height: 90,
-                  child: SfCartesianChart(
-                      primaryXAxis: CategoryAxis(),
-                      series: <ChartSeries>[
-                        // Initialize line series
-                        LineSeries<Message, String>(
-                            dataSource: homeController.salesChartList,
-                            /*dataSource: [
-                    // Bind data source
-                    ChartData('Jan', 35),
-                    ChartData('Feb', 28),
-                    ChartData('Mar', 34),
-                    ChartData('Apr', 32),
-                    ChartData('May', 40)
-                   ],*/
-                            xValueMapper: (Message data, _) => data.month,
-                            yValueMapper: (Message data, _) => data.grandTotal
-                          /* xValueMapper: (ChartData data, _) => data.x,
-                  yValueMapper: (ChartData data, _) => data.y*/
-                        )
-                      ]
-                  )
-              ) :
-          Container(
-              child: Center(
-                child: Text("Nothing to show",
-                  style: TextStyle(color: Colors.black,
-                      fontWeight: FontWeight.bold),),
-              )
-          )
-      );
+    return GetBuilder<HomeController>(
+        builder: (homeController) => homeController.salesChartList.isNotEmpty
+            ? Container(
+                width: MediaQuery.of(context).size.width,
+                height: 145,
+                child: SfCartesianChart(
+                    primaryXAxis: CategoryAxis(),
+                    series: <ChartSeries>[
+                      LineSeries<Message, String>(
+                          dataSource: homeController.salesChartList,
+                          color: colorPrimary,
+                          markerSettings: MarkerSettings(
+                            color: colorPrimary,
+                            isVisible: true,
+                            shape: DataMarkerType.circle,
+                            width: 3,
+                            height: 3,
+                          ),
+                          xValueMapper: (Message data, _) => data.month,
+                          yValueMapper: (Message data, _) => data.grandTotal)
+                    ]))
+            : Container(
+                height: 130,
+                child: Center(
+                  child: Text(
+                    "Nothing to show",
+                    style: TextStyle(
+                        color: Colors.black, fontWeight: FontWeight.bold),
+                  ),
+                )));
   }
+}
 
-  }
 class ChartData {
   ChartData(this.x, this.y);
   final String x;

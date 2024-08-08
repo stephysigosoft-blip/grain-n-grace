@@ -19,7 +19,8 @@ import '../Notifications/NotificationsListing.dart';
 import '../Widgets/CustomTextField.dart';
 
 class EditCompetitorAnalysis extends StatefulWidget {
-  EditCompetitorAnalysis({Key? key, required Message this.data}) : super(key: key);
+  EditCompetitorAnalysis({Key? key, required Message this.data})
+      : super(key: key);
 
   Message data;
 
@@ -77,247 +78,263 @@ class _EditCompetitorAnalysisState extends State<EditCompetitorAnalysis> {
               didChangeDependencies: (state) async {
                 state.controller?.competitorTypeData.clear();
                 await Get.put(HelperContrller()).getCompetitorType().then(
-                        (value) => state.controller?.competitorTypeData.addAll(value));
-                  state.controller?.competitorname = widget.data.competitorName;
-                  state.controller?.companyNameController = TextEditingController(text: widget.data.companyName);
-                  state.controller?.competitor_name = TextEditingController(text: widget.data.competitorName);
-                  state.controller?.cmp_adavantage = TextEditingController(text: widget.data.competitiveAdvantage);
-                  state.controller?.target_market =
-                      TextEditingController(text: widget.data.targetMarket);
-                  state.controller?.marketing_strategies =
-                      TextEditingController(text: widget.data.marketingStrategies);
-                  state.controller?.pdtAndServices =
-                      TextEditingController(text: widget.data.productsAndServices);
-                  state.controller?.pricingAndCosts = TextEditingController(text: widget.data.pricingAndCosts);
-                  state.controller?.cmp_takeQuantity = TextEditingController(text: widget.data.competitorProductWiseOffTakeQuantity);
-                  state.controller?.socialMediaPresence = TextEditingController(text: widget.data.socialMediaPresence);
-                  //from edit page
-                  for (int i = 0; i < state.controller!.competitorTypeData.length; i++) {
-                    if (widget.data.competitotType != null &&
-                        widget.data.competitotType == state.controller!.competitorTypeData[i]) {
-                      state.controller!.competitor_type = state.controller!.competitorTypeData[i];
-                    }
+                    (value) =>
+                        state.controller?.competitorTypeData.addAll(value));
+                state.controller?.competitorname = widget.data.competitorName;
+                state.controller?.companyNameController =
+                    TextEditingController(text: widget.data.companyName);
+                state.controller?.competitor_name =
+                    TextEditingController(text: widget.data.competitorName);
+                state.controller?.cmp_adavantage = TextEditingController(
+                    text: widget.data.competitiveAdvantage);
+                state.controller?.target_market =
+                    TextEditingController(text: widget.data.targetMarket);
+                state.controller?.marketing_strategies = TextEditingController(
+                    text: widget.data.marketingStrategies);
+                state.controller?.pdtAndServices = TextEditingController(
+                    text: widget.data.productsAndServices);
+                state.controller?.pricingAndCosts =
+                    TextEditingController(text: widget.data.pricingAndCosts);
+                state.controller?.cmp_takeQuantity = TextEditingController(
+                    text: widget.data.competitorProductWiseOffTakeQuantity);
+                state.controller?.socialMediaPresence = TextEditingController(
+                    text: widget.data.socialMediaPresence);
+                //from edit page
+                for (int i = 0;
+                    i < state.controller!.competitorTypeData.length;
+                    i++) {
+                  if (widget.data.competitotType != null &&
+                      widget.data.competitotType ==
+                          state.controller!.competitorTypeData[i]) {
+                    state.controller!.competitor_type =
+                        state.controller!.competitorTypeData[i];
                   }
+                }
 
                 if (widget.data.competitotType == null) {
                   state.controller!.competitor_type = '';
                 }
 
-                setState(() {
-
-                });
-
+                setState(() {});
               },
               builder: (controller) {
                 return controller.isLoading.value
                     ? Center(
-                      child: CircularProgressIndicator(),
-                    )
+                        child: CircularProgressIndicator(),
+                      )
                     : Container(
-                  width: MediaQuery.of(context).size.width,
-                  height: MediaQuery.of(context).size.height,
-                  child: SingleChildScrollView(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        SizedBox(
-                          height: 10,
-                        ),
-                        Container(
-                          margin: EdgeInsets.symmetric(horizontal: 15),
-                          width: MediaQuery.of(context).size.width,
-                          decoration: BoxDecoration(
-                              color: Color(0xffD9D9D9),
-                              borderRadius: BorderRadius.circular(100),
-                              border: Border.all(
-                                color: Colors.grey.shade400,
-                              )),
-                          child: Padding(
-                            padding: const EdgeInsets.only(left: 20),
-                            child: TextField(
-                              readOnly: true,
-                              controller:
-                              controller.companyNameController,
-                              style: TextStyle(
-                                fontFamily: "Poppins-Regular",
-                                fontSize: 12,
-                              ),
-                              decoration: InputDecoration(
-                                  border: InputBorder.none,
-                                  // hintText: 'Your Profile (company name)',
-                                  hintStyle: TextStyle(
-                                    fontFamily: "Poppins-Regular",
-                                    fontSize: 14,
-                                  )),
-                            ),
-                          ),
-                        ),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        Container(
-                          width: double.infinity,
-                          height: 65,
-                          margin: EdgeInsets.only(top: 1.h, left: 15, right: 15),
-                          padding: EdgeInsets.only(
-                            left: 15,
-                            right: 15,
-                          ),
-                          // margin: EdgeInsets.only(bottom:
-                          // 10),
-                          decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.all(Radius.circular(80)),
-                              border: Border.all(color: Colors.grey.shade300)),
-                          child: DropdownSearch<String>(
-                            popupProps: PopupProps.menu(
-                              showSelectedItems: true,
-                              showSearchBox: true,
-                              // textStyle: TextStyle(
-                              //     color: colorPrimary.withOpacity(0.5),
-                              //     fontSize: 12,
-                              //     fontFamily: 'Poppins-Regular',
-                              //     fontWeight: FontWeight.bold),
-                            ),
-                            items: controller.competitorTypeData,
-                            dropdownDecoratorProps: DropDownDecoratorProps(
-                              dropdownSearchDecoration: InputDecoration(
-                                border: InputBorder.none,
-                                label: Text(
-                                  Strings.competitor_type,
-                                  style: TextStyle(
-                                      color: colorPrimary.withOpacity(0.5),
-                                      fontSize: 12,
-                                      fontFamily: 'Poppins-Regular',
-                                      fontWeight: FontWeight.bold),
-                                ),
-                              ),
-                            ),
-                            dropdownButtonProps: DropdownButtonProps(
-                              icon: Image.asset(
-                                'lib/Assets/Images/upanddownarrow.png',
-                                height: 14,
-                                width: 14,
-                                color: Colors.grey.shade900,
-                              ),
-                            ),
-                            onChanged: (value) {
-                              controller.competitor_type = value!;
-                              // showToast(controller.competitor_type);
-                            },
-                            selectedItem: controller.competitorTypeData.isNotEmpty
-                                ? controller.competitor_type
-                                : "Choose competitor type",
-                          ),
-                        ),
-                        CustomTextField(
-                          controller: controller.competitor_name,
-                          label: Strings.competitor_name,
-                          readOnly: true,
-                          isRequired: false,
-                        ),
-                        CustomTextField(
-                          controller: controller.cmp_adavantage,
-                          label: Strings.competitive_advantage,
-                          isRequired: false,
-                        ),
-                        CustomTextField(
-                          controller: controller.target_market,
-                          label: Strings.target_market,
-                          isRequired: false,
-                        ),
-                        CustomTextField(
-                          controller: controller.marketing_strategies,
-                          label: Strings.marketing_strategies,
-                          isRequired: false,
-                        ),
-                        CustomTextField(
-                          controller: controller.pdtAndServices,
-                          label: Strings.product_services,
-                          isRequired: false,
-                        ),
-                        CustomTextField(
-                          controller: controller.pricingAndCosts,
-                          label: Strings.pricing_costs,
-                          isRequired: false,
-                        ),
-                        CustomTextField(
-                          controller: controller.cmp_takeQuantity,
-                          label: Strings.competitor_product,
-                          isRequired: false,
-                        ),
-                        CustomTextField(
-                          controller: controller.socialMediaPresence,
-                          label: Strings.social_media,
-                          isRequired: false,
-                        ),
-                        SizedBox(
-                          height: 40,
-                        ),
-                        Container(
-                          margin: EdgeInsets.symmetric(horizontal: 15),
-                          child: Row(
-                            mainAxisAlignment:
-                            MainAxisAlignment.spaceBetween,
+                        width: MediaQuery.of(context).size.width,
+                        height: MediaQuery.of(context).size.height,
+                        child: SingleChildScrollView(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
                             children: [
-                              InkWell(
-                                onTap: () {
-                                  Get.back();
-                                },
-                                child: Container(
-                                  width: 170,
-                                  height: 40,
-                                  decoration: BoxDecoration(
-                                      borderRadius:
-                                      BorderRadius.circular(100),
-                                      border: Border.all(
-                                          color: Color(0xff554625),
-                                          width: 2),
-                                      color: Colors.white),
-                                  child: Center(
-                                    child: Text(
-                                      Strings.cancel,
-                                      style: TextStyle(
-                                        fontFamily: "Poppins-Regular",
-                                        fontWeight: FontWeight.w600,
-                                        color: Color(0xff554625),
-                                        fontSize: 15,
-                                      ),
+                              SizedBox(
+                                height: 10,
+                              ),
+                              Container(
+                                margin: EdgeInsets.symmetric(horizontal: 15),
+                                width: MediaQuery.of(context).size.width,
+                                decoration: BoxDecoration(
+                                    color: Color(0xffD9D9D9),
+                                    borderRadius: BorderRadius.circular(100),
+                                    border: Border.all(
+                                      color: Colors.grey.shade400,
+                                    )),
+                                child: Padding(
+                                  padding: const EdgeInsets.only(left: 20),
+                                  child: TextField(
+                                    readOnly: true,
+                                    controller:
+                                        controller.companyNameController,
+                                    style: TextStyle(
+                                      fontFamily: "Poppins-Regular",
+                                      fontSize: 12,
                                     ),
+                                    decoration: InputDecoration(
+                                        border: InputBorder.none,
+                                        enabledBorder: InputBorder.none,
+                                        // hintText: 'Your Profile (company name)',
+                                        hintStyle: TextStyle(
+                                          fontFamily: "Poppins-Regular",
+                                          fontSize: 14,
+                                        )),
                                   ),
                                 ),
                               ),
-                              InkWell(
-                                onTap: () {
-                                  controller.addClick();
-                                },
-                                child: Container(
-                                  width: 170,
-                                  height: 40,
-                                  decoration: BoxDecoration(
-                                      borderRadius:
-                                      BorderRadius.circular(100),
-                                      color: Color(0xff554625)),
-                                  child: Center(
-                                    child: Text(
-                                      Strings.submit,
-                                      style: TextStyle(
-                                        fontFamily: "Poppins-Regular",
-                                        fontWeight: FontWeight.w600,
-                                        color: Colors.white,
-                                        fontSize: 15,
+                              SizedBox(
+                                height: 10,
+                              ),
+                              Container(
+                                width: double.infinity,
+                                height: 65,
+                                margin: EdgeInsets.only(
+                                    top: 1.h, left: 15, right: 15),
+                                padding: EdgeInsets.only(
+                                  left: 15,
+                                  right: 15,
+                                ),
+                                // margin: EdgeInsets.only(bottom:
+                                // 10),
+                                decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius:
+                                        BorderRadius.all(Radius.circular(80)),
+                                    border: Border.all(
+                                        color: Colors.grey.shade300)),
+                                child: DropdownSearch<String>(
+                                  popupProps: PopupProps.menu(
+                                    showSelectedItems: true,
+                                    showSearchBox: true,
+                                    // textStyle: TextStyle(
+                                    //     color: colorPrimary.withOpacity(0.5),
+                                    //     fontSize: 12,
+                                    //     fontFamily: 'Poppins-Regular',
+                                    //     fontWeight: FontWeight.bold),
+                                  ),
+                                  items: controller.competitorTypeData,
+                                  dropdownDecoratorProps:
+                                      DropDownDecoratorProps(
+                                    dropdownSearchDecoration: InputDecoration(
+                                      border: InputBorder.none,
+                                      enabledBorder: InputBorder.none,
+                                      label: Text(
+                                        Strings.competitor_type,
+                                        style: TextStyle(
+                                            color:
+                                                colorPrimary.withOpacity(0.5),
+                                            fontSize: 12,
+                                            fontFamily: 'Poppins-Regular',
+                                            fontWeight: FontWeight.bold),
                                       ),
                                     ),
                                   ),
+                                  dropdownButtonProps: DropdownButtonProps(
+                                    icon: Image.asset(
+                                      'lib/Assets/Images/upanddownarrow.png',
+                                      height: 14,
+                                      width: 14,
+                                      color: Colors.grey.shade900,
+                                    ),
+                                  ),
+                                  onChanged: (value) {
+                                    controller.competitor_type = value!;
+                                    // showToast(controller.competitor_type);
+                                  },
+                                  selectedItem:
+                                      controller.competitorTypeData.isNotEmpty
+                                          ? controller.competitor_type
+                                          : "Choose competitor type",
                                 ),
-                              )
+                              ),
+                              CustomTextField(
+                                controller: controller.competitor_name,
+                                label: Strings.competitor_name,
+                                readOnly: true,
+                                isRequired: false,
+                              ),
+                              CustomTextField(
+                                controller: controller.cmp_adavantage,
+                                label: Strings.competitive_advantage,
+                                isRequired: false,
+                              ),
+                              CustomTextField(
+                                controller: controller.target_market,
+                                label: Strings.target_market,
+                                isRequired: false,
+                              ),
+                              CustomTextField(
+                                controller: controller.marketing_strategies,
+                                label: Strings.marketing_strategies,
+                                isRequired: false,
+                              ),
+                              CustomTextField(
+                                controller: controller.pdtAndServices,
+                                label: Strings.product_services,
+                                isRequired: false,
+                              ),
+                              CustomTextField(
+                                controller: controller.pricingAndCosts,
+                                label: Strings.pricing_costs,
+                                isRequired: false,
+                              ),
+                              CustomTextField(
+                                controller: controller.cmp_takeQuantity,
+                                label: Strings.competitor_product,
+                                isRequired: false,
+                              ),
+                              CustomTextField(
+                                controller: controller.socialMediaPresence,
+                                label: Strings.social_media,
+                                isRequired: false,
+                              ),
+                              SizedBox(
+                                height: 40,
+                              ),
+                              Container(
+                                margin: EdgeInsets.symmetric(horizontal: 15),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    InkWell(
+                                      onTap: () {
+                                        Get.back();
+                                      },
+                                      child: Container(
+                                        width: 170,
+                                        height: 40,
+                                        decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(100),
+                                            border: Border.all(
+                                                color: Color(0xff554625),
+                                                width: 2),
+                                            color: Colors.white),
+                                        child: Center(
+                                          child: Text(
+                                            Strings.cancel,
+                                            style: TextStyle(
+                                              fontFamily: "Poppins-Regular",
+                                              fontWeight: FontWeight.w600,
+                                              color: Color(0xff554625),
+                                              fontSize: 15,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    InkWell(
+                                      onTap: () {
+                                        controller.addClick();
+                                      },
+                                      child: Container(
+                                        width: 170,
+                                        height: 40,
+                                        decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(100),
+                                            color: Color(0xff554625)),
+                                        child: Center(
+                                          child: Text(
+                                            Strings.submit,
+                                            style: TextStyle(
+                                              fontFamily: "Poppins-Regular",
+                                              fontWeight: FontWeight.w600,
+                                              color: Colors.white,
+                                              fontSize: 15,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    )
+                                  ],
+                                ),
+                              ),
                             ],
                           ),
                         ),
-                      ],
-                    ),
-                  ),
-                );
+                      );
               })),
     );
   }

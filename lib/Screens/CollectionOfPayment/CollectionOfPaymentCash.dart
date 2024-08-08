@@ -43,7 +43,6 @@ class _CollectionOfPaymentCashState extends State<CollectionOfPaymentCash> {
       });
   }
 
-
   @override
   Widget build(BuildContext context) {
     return GetBuilder<PaymentController>(
@@ -79,7 +78,8 @@ class _CollectionOfPaymentCashState extends State<CollectionOfPaymentCash> {
                         controller: paymentController.month_controller,
                         decoration: InputDecoration(
                             border: InputBorder.none,
-                            hintText: Strings.date + " *" ,
+                            enabledBorder: InputBorder.none,
+                            hintText: Strings.date + " *",
                             hintStyle: TextStyle(
                                 fontWeight: FontWeight.w500,
                                 fontFamily: "Poppins-Regular",
@@ -190,7 +190,7 @@ class _CollectionOfPaymentCashState extends State<CollectionOfPaymentCash> {
                                 children: [
                               TextSpan(
                                   text: "*",
-                                  style: TextStyle(color:  Colors.grey.shade700))
+                                  style: TextStyle(color: Colors.grey.shade700))
                             ])),
                       ),
                     ),
@@ -228,7 +228,8 @@ class _CollectionOfPaymentCashState extends State<CollectionOfPaymentCash> {
                                     fontSize: 14),
                                 children: [
                               TextSpan(
-                                  text: "*", style: TextStyle(color : Colors.grey.shade700))
+                                  text: "*",
+                                  style: TextStyle(color: Colors.grey.shade700))
                             ])),
                       ),
                     ),
@@ -265,7 +266,8 @@ class _CollectionOfPaymentCashState extends State<CollectionOfPaymentCash> {
                                     fontSize: 14),
                                 children: [
                               TextSpan(
-                                  text: "*", style: TextStyle(color :Colors.grey.shade700))
+                                  text: "*",
+                                  style: TextStyle(color: Colors.grey.shade700))
                             ])),
                       ),
                     ),

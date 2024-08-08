@@ -1,18 +1,12 @@
-import 'dart:convert';
-
 import 'package:dio/dio.dart';
-import 'package:fl_chart/fl_chart.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/NotificationController.dart';
 import 'package:grain_n_grace/Model/CollectionChartModel.dart';
-import 'package:grain_n_grace/Model/ViewSalesOrderModel.dart';
-import 'package:grain_n_grace/Screens/Home/NavigationDrawer/Cartesian%20Chart.dart';
 import 'package:intl/intl.dart';
 
 import '../Configs/ApiConfigs.dart';
 import '../Model/LIneChartModel.dart';
 import '../Model/PieChartModel.dart';
-import '../Utils/InternetAvailability.dart';
 import '../Utils/Utils.dart';
 import 'HelperController.dart';
 
@@ -27,12 +21,13 @@ class HomeController extends GetxController {
   RxBool mainloading = false.obs;
 
   List<String> customerName = [];
-  List<String>secondaryCustomerName = [];
-  RxList<Message>salesChartList = <Message>[].obs;
+  List<String> secondaryCustomerName = [];
+  RxList<Message> salesChartList = <Message>[].obs;
   RxList<Collection> collectionChartList = <Collection>[].obs;
-  Map<String,double> outletChartList = {};
+  Map<String, double> outletChartList = {};
   String month = '';
   String distributors = '';
+  String secondaryCustomerValue = '';
   NotificationController notificationController = NotificationController();
 
   @override
@@ -52,26 +47,26 @@ class HomeController extends GetxController {
       // customerName.insert(0, "All Distributors");
     });
     print("Customer Name: " + customerName.toString());
-    if(customerName.length>0)  {
+    if (customerName.length > 0) {
       distributors = customerName[0];
     }
     mainloading(false);
     String currentYear = DateFormat.y().format(DateTime.now());
     month = currentYear;
-    if(customerName.length>0) {
+    if (customerName.length > 0) {
       lineChart(customerName[0], currentYear);
       collectionChart(customerName[0], "cash", currentYear);
     }
     update();
   }
 
-  assignSecondaryName() async{
+  assignSecondaryName() async {
     await Get.put(HelperContrller()).getSecondaryCustomer().then((value) {
       secondaryCustomerName.addAll(value);
     });
+    secondaryCustomerValue = secondaryCustomerName.elementAtOrNull(0) ?? "";
     String currentYear = DateFormat.y().format(DateTime.now());
     pieChart(secondaryCustomerName[0], currentYear);
-
   }
 
   collectionChart(
@@ -83,18 +78,20 @@ class HomeController extends GetxController {
       Dio dio = Dio();
       var body = {
         'filters':
-        '{"customer_name": "$distributors","mode_of_payment":"$modeofpayment","year":"$year"}'
+            '{"customer_name": "$distributors","mode_of_payment":"$modeofpayment","year":"$year"}'
       };
       print("collection chart Body : " + body.toString());
       dio.options.headers["Authorization"] = "$token";
-      var response = await dio.get(url,
-          queryParameters: body);
+      var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
+        print(response.data);
         CollectionchartModel data =
-        CollectionchartModel.fromJson(response.data);
+            CollectionchartModel.fromJson(response.data);
         print(response.data);
         collectionChartList.clear();
-        data.message.forEach((element) {collectionChartList.add(element);});
+        data.message.forEach((element) {
+          collectionChartList.add(element);
+        });
         collectionChartList.refresh();
         update();
       }
@@ -124,22 +121,20 @@ class HomeController extends GetxController {
       print("filter : " + body.toString());
       // var bodys = {'fields': '{"["*"]"}'};
       dio.options.headers["Authorization"] = "$token";
-      var response = await dio.get(url,
-          queryParameters: body);
+      var response = await dio.get(url, queryParameters: body);
       print("Resposne Code Pie Chart: " + response!.statusCode.toString());
       if (response.statusCode == 200) {
-        print("Resposne of Pie Chart: " +response.data["message"]);
-        if(response.data["message"] == "No Record Found") {
+        print("Resposne of Pie Chart: " + response.data["message"]);
+        if (response.data["message"] == "No Record Found") {
           outletChartList.clear();
-        }
-        else {
+        } else {
           PiechartModel data = PiechartModel.fromJson(response.data);
           print(response.data);
           // if (data.message[0].total!=null) {
           outletChartList.clear();
           data.message.forEach((element) {
             outletChartList.addAll({
-              if(element.month != null && element.grandTotal != null)
+              if (element.month != null && element.grandTotal != null)
                 element.month!: element.grandTotal!
             });
           });
@@ -176,60 +171,48 @@ class HomeController extends GetxController {
       };
       print("Body : " + body.toString());
       dio.options.headers["Authorization"] = "$token";
-      var response = await dio.get(url,
-          queryParameters: body);
+      var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
         LineChartModel data = LineChartModel.fromJson(response.data);
         print("Resposne ..." + response.data.toString());
         salesChartList.clear();
-        data.message.forEach((element) {
+        data.message.map((element) {
           String month_short = "";
-          if(element.month == "January") {
+          if (element.month == "January") {
             month_short = "Jan";
-          }
-          else if(element.month == "February") {
+          } else if (element.month == "February") {
             month_short = "Feb";
-          }
-          else if(element.month == "March") {
+          } else if (element.month == "March") {
             month_short = "Mar";
-          }
-          else if(element.month == "April") {
+          } else if (element.month == "April") {
             month_short = "Apr";
-          }
-          else if(element.month == "May") {
+          } else if (element.month == "May") {
             month_short = "May";
-          }
-          else if(element.month == "June") {
+          } else if (element.month == "June") {
             month_short = "Jun";
-          }
-          else if(element.month == "July") {
+          } else if (element.month == "July") {
             month_short = "Jul";
-          }
-          else if(element.month == "August") {
+          } else if (element.month == "August") {
             month_short = "Aug";
-          }
-          else if(element.month == "September") {
+          } else if (element.month == "September") {
             month_short = "Sep";
-          }
-          else if(element.month == "October") {
+          } else if (element.month == "October") {
             month_short = "Oct";
-          }
-          else if(element.month == "November") {
+          } else if (element.month == "November") {
             month_short = "Nov";
-          }
-          else if(element.month == "December") {
+          } else if (element.month == "December") {
             month_short = "Dec";
           }
-          Message message = Message(customer: element.customer, customerName: element.customerName, grandTotal: element.grandTotal, month: month_short);
+          Message message = Message(
+              customer: element.customer,
+              customerName: element.customerName,
+              grandTotal: element.grandTotal,
+              month: month_short);
           salesChartList.add(message);
-        });
-        salesChartList.refresh();
+        }).toList();
         update();
         print("Sales Chart List Size : " + data.message.length.toString());
       }
-
-
-
     } catch (error) {
       if (error is DioError) {
         DioError e = error;

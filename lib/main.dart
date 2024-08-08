@@ -10,8 +10,6 @@ import 'Resource/colors.dart';
 
 import 'Screens/Splash/Splash.dart';
 
-import 'Utils/Utils.dart';
-
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
@@ -22,7 +20,6 @@ void main() async {
 class MyApp extends StatelessWidget {
   const MyApp({Key? key}) : super(key: key);
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
@@ -30,12 +27,8 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         inputDecorationTheme: InputDecorationTheme(
-          border:
+          enabledBorder:
               OutlineInputBorder(borderSide: BorderSide(color: colorPrimary)),
-          // enabledBorder:
-          //     OutlineInputBorder(borderSide: BorderSide(color: colorPrimary)),
-          // focusedBorder: OutlineInputBorder(
-          //     borderSide: BorderSide(color: colorPrimary))
         ),
         dividerColor: Colors.transparent,
         scaffoldBackgroundColor: Colors.white,
@@ -45,13 +38,8 @@ class MyApp extends StatelessWidget {
                 primarySwatch: getMaterialColor(colorPrimary))
             .copyWith(background: Colors.white),
       ),
-      initialRoute: isInDebugMode ? Splash.routeName : Splash.routeName,
-      routes: {
-        Splash.routeName: (context) => Splash()
-        // Splash.routeName: (context) => CustomerDetails(),
-        // Splash.routeName: (context) => ViewExpenseReimbursement(),
-      },
-      // navigatorObservers: <NavigatorObserver>[MyRouteObserver()],
+      initialRoute: Splash.routeName,
+      routes: {Splash.routeName: (context) => Splash()},
       builder: EasyLoading.init(),
     );
   }

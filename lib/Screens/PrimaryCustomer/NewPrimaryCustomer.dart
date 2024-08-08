@@ -513,6 +513,8 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                                                           Colors.grey.shade600,
                                                       fontFamily:
                                                           'Poppins-Regular'),
+                                                  enabledBorder:
+                                                      InputBorder.none,
                                                   border: InputBorder.none,
                                                   // counterText: "",
                                                   // enabledBorder: OutlineInputBorder(

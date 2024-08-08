@@ -2,14 +2,11 @@ import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/container.dart';
-import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/get_instance.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:grain_n_grace/Resource/Strings.dart';
-import 'package:grain_n_grace/Utils/GeneralDateFormat.dart';
-import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
@@ -115,6 +112,7 @@ class NewExpenseReimbursment extends StatelessWidget {
                                       controller: controller.nameController,
                                       decoration: InputDecoration(
                                           border: InputBorder.none,
+                                          enabledBorder: InputBorder.none,
                                           hintText: Strings.name,
                                           hintStyle: TextStyle(
                                             fontFamily: "Poppins-Regular",
@@ -142,6 +140,7 @@ class NewExpenseReimbursment extends StatelessWidget {
                                       controller:
                                           controller.designationController,
                                       decoration: InputDecoration(
+                                          enabledBorder: InputBorder.none,
                                           border: InputBorder.none,
                                           hintText: Strings.designation,
                                           hintStyle: TextStyle(
@@ -172,10 +171,8 @@ class NewExpenseReimbursment extends StatelessWidget {
                                             context: context,
                                             initialDate:
                                                 selectedDate ?? DateTime.now(),
-                                            firstDate: DateTime.now().subtract(
-                                                new Duration(days: 90)),
-                                            lastDate: DateTime.now()
-                                                .add(Duration(days: 400)));
+                                            firstDate: DateTime(1900),
+                                            lastDate: DateTime(2100));
                                         if (selectedDate != null) {
                                           controller.dateController.text =
                                               DateFormat('dd MMM yyyy')
@@ -185,6 +182,7 @@ class NewExpenseReimbursment extends StatelessWidget {
                                       controller: controller.dateController,
                                       decoration: InputDecoration(
                                           border: InputBorder.none,
+                                          enabledBorder: InputBorder.none,
                                           hintText: Strings.date,
                                           hintStyle: TextStyle(
                                             fontFamily: "Poppins-Regular",
@@ -521,7 +519,6 @@ class NewExpenseReimbursment extends StatelessWidget {
                                           right: 10,
                                           top: 10,
                                           bottom: 10),
-                                      // margin: EdgeInsets.only(bottom: 10),
                                       decoration: BoxDecoration(
                                           color: Colors.white,
                                           // ignore: prefer_const_constructors
@@ -689,7 +686,6 @@ class NewExpenseReimbursment extends StatelessWidget {
                                 Icon(Icons.image),
                                 Text('  From Gallery',
                                     style: TextStyle(
-                                        color: Colors.white,
                                         fontSize: 12,
                                         fontFamily: 'Poppins-Regular',
                                         fontWeight: FontWeight.bold)),
@@ -707,7 +703,6 @@ class NewExpenseReimbursment extends StatelessWidget {
                                 Icon(Icons.camera),
                                 Text('  From Camera',
                                     style: TextStyle(
-                                        color: Colors.white,
                                         fontSize: 12,
                                         fontFamily: 'Poppins-Regular',
                                         fontWeight: FontWeight.bold)),

@@ -199,7 +199,7 @@ class SalesOrderController extends GetxController {
     } catch (error, stackTrace) {
       print(stackTrace);
       if (error is DioException) {
-        print(error.response?.data);
+        print("erroPricelist: ${error.response!.data}");
         showToast(error.response?.data['exception'] ?? "Error occured");
       }
       showErrorMessage(error);

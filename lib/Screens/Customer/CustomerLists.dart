@@ -126,6 +126,7 @@ class _CustomerListsState extends State<CustomerLists> {
                           dropdownDecoratorProps: DropDownDecoratorProps(
                             dropdownSearchDecoration: InputDecoration(
                               border: InputBorder.none,
+                              enabledBorder: InputBorder.none,
                               label: Text(
                                 Strings.distributor_name,
                                 style: TextStyle(

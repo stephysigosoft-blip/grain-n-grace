@@ -147,6 +147,7 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                         dropdownDecoratorProps: DropDownDecoratorProps(
                           dropdownSearchDecoration: InputDecoration(
                             border: InputBorder.none,
+                            enabledBorder: InputBorder.none,
                             hintText: Strings.distributor_name,
                             label: Text(
                               Strings.distributor_name,
@@ -206,6 +207,7 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                         dropdownDecoratorProps: DropDownDecoratorProps(
                           dropdownSearchDecoration: InputDecoration(
                             border: InputBorder.none,
+                            enabledBorder: InputBorder.none,
                             hintText: Strings.delivery_status,
                             label: Text(
                               Strings.delivery_status,

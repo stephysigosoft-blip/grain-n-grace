@@ -144,10 +144,10 @@ class SettingsItem extends StatelessWidget {
             ],
           ),
         ),
-         const SizedBox(
+        const SizedBox(
           height: 10,
         ),
-         InkWell(
+        InkWell(
           onTap: () {
             Get.back();
             logoutDialog(context);

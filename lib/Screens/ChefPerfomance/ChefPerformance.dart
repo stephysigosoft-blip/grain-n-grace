@@ -239,6 +239,7 @@ class _ChefPerformanceState extends State<ChefPerformance> {
                       dropdownDecoratorProps: DropDownDecoratorProps(
                         dropdownSearchDecoration: InputDecoration(
                           border: InputBorder.none,
+                          enabledBorder: InputBorder.none,
                           label: Text(
                             Strings.chefname,
                             style: TextStyle(
@@ -294,6 +295,7 @@ class _ChefPerformanceState extends State<ChefPerformance> {
                       dropdownDecoratorProps: DropDownDecoratorProps(
                         dropdownSearchDecoration: InputDecoration(
                           border: InputBorder.none,
+                          enabledBorder: InputBorder.none,
                           label: Text(
                             Strings.feedback,
                             style: TextStyle(

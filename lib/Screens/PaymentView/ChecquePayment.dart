@@ -48,6 +48,7 @@ class ChequePayment extends StatelessWidget {
             dropdownDecoratorProps: DropDownDecoratorProps(
               dropdownSearchDecoration: InputDecoration(
                 border: InputBorder.none,
+                enabledBorder: InputBorder.none,
                 hintText: Strings.customerGroup,
                 floatingLabelBehavior: FloatingLabelBehavior.never,
                 hintStyle: const TextStyle(

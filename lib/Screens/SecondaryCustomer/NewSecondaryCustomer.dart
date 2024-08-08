@@ -333,6 +333,7 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                                               color: Colors.grey.shade600,
                                               fontFamily: 'Poppins-Regular'),
                                           border: InputBorder.none,
+                                          enabledBorder: InputBorder.none,
                                           // counterText: "",
                                           // enabledBorder: OutlineInputBorder(
                                           //   borderRadius:

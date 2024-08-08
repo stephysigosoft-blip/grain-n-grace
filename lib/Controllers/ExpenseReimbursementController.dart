@@ -5,7 +5,6 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/get_navigation.dart';
-import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:get/state_manager.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -65,8 +64,33 @@ class ExpenseReimbursementController extends GetxController {
   //we can upload image from camera or from gallery based on parameter
   Future getImage(ImageSource media) async {
     var img = await picker.pickImage(source: media);
-    // image = img;
     attachment = File(img!.path);
+    /*
+    var img = await picker.pickMultiImage();
+    attachment = img.map((e) => File(e.path)).toList();
+    widget 
+    Wrap(
+ spacing: 10,
+  runSpacing: 10,
+  children: List.generate(
+    controller.attachment.length,
+    (i) => Container(
+      height: 100,
+      width: 100,
+      decoration: BoxDecoration(
+          borderRadius:
+              BorderRadius
+                  .circular(15),
+          image: DecorationImage(
+              fit: BoxFit.cover,
+              image: FileImage(
+                  controller
+                          .attachment[
+                      i]!))),
+    ),
+  ),
+   ))
+    */
     update();
   }
 
@@ -158,13 +182,14 @@ class ExpenseReimbursementController extends GetxController {
     try {
       isLoading(false);
       update();
+      var fileContents = await attachment?.readAsBytes();
       var body = jsonEncode({
         "posting_date": formattedDate,
         "customer": distributor_code.toString(),
         "route": route.toString(),
         // "mode": mode,
         "employee": "$employee_code",
-        "attach": attachment.toString(),
+        "attach": base64Encode(fileContents!),
         "expenses": expenses
       });
       print(body);

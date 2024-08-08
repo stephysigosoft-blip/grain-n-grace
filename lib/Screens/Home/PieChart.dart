@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_instance/get_instance.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
-import 'package:grain_n_grace/Controllers/HomeController.dart';
-import 'package:grain_n_grace/Resource/colors.dart';
 import 'package:pie_chart/pie_chart.dart';
 
+import 'package:grain_n_grace/Controllers/HomeController.dart';
+
 class PieCharts extends StatelessWidget {
-  HomeController homeController=Get.put(HomeController());
+  HomeController homeController = Get.put(HomeController());
   Map<String, double> dataMap = {
     "ECUST0002": 2,
     "ECUST0018": 1,
@@ -24,34 +21,33 @@ class PieCharts extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  Scaffold(
-      body:
-      GetBuilder<HomeController>(
-        builder: (homeController) =>
-        homeController.outletChartList.length>0 ?
-            PieChart(
-      chartType: ChartType.disc,
-      colorList: colorList,
-      dataMap: homeController.outletChartList,
-      chartRadius: MediaQuery.of(context).size.width / 1.1,
-      legendOptions: LegendOptions(
-          legendPosition: LegendPosition.right,
-          legendShape: BoxShape.circle,
-          legendTextStyle: TextStyle(
-            fontFamily: "Poppins-Regular",
-          )),
-      chartValuesOptions: ChartValuesOptions(
-        showChartValues: false,
-        showChartValuesInPercentage: false,
-      ),
-    ) :
-        Container(
-          child: Center(
-            child: Text("Nothing to show",
-              style: TextStyle(color: Colors.black,
-                  fontWeight: FontWeight.bold),),
-          )
-        ))
-    );
+    return Scaffold(
+        body: GetBuilder<HomeController>(
+            builder: (homeController) =>
+                homeController.outletChartList.isNotEmpty
+                    ? PieChart(
+                        chartType: ChartType.disc,
+                        colorList: colorList,
+                        dataMap: homeController.outletChartList,
+                        chartRadius: MediaQuery.of(context).size.width / 1.1,
+                        legendOptions: LegendOptions(
+                            legendPosition: LegendPosition.right,
+                            legendShape: BoxShape.circle,
+                            legendTextStyle: TextStyle(
+                              fontFamily: "Poppins-Regular",
+                            )),
+                        chartValuesOptions: ChartValuesOptions(
+                          showChartValues: false,
+                          showChartValuesInPercentage: false,
+                        ),
+                      )
+                    : Container(
+                        child: Center(
+                        child: Text(
+                          "Nothing to show",
+                          style: TextStyle(
+                              color: Colors.black, fontWeight: FontWeight.bold),
+                        ),
+                      ))));
   }
 }

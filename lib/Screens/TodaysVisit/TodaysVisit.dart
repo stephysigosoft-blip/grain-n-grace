@@ -141,6 +141,7 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                       controller: controller.dateController,
                                       decoration: InputDecoration(
                                           border: InputBorder.none,
+                                          enabledBorder: InputBorder.none,
                                           hintText: "Today’s Date",
                                           hintStyle: TextStyle(
                                             fontFamily: "Poppins-Regular",

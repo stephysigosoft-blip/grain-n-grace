@@ -103,6 +103,7 @@ class NewCompetitorAnalysis extends StatelessWidget {
                                     controller:
                                         controller.companyNameController,
                                     decoration: InputDecoration(
+                                        enabledBorder: InputBorder.none,
                                         border: InputBorder.none,
                                         // hintText: 'Your Profile (company name)',
                                         hintStyle: TextStyle(
@@ -147,6 +148,7 @@ class NewCompetitorAnalysis extends StatelessWidget {
                                       DropDownDecoratorProps(
                                     dropdownSearchDecoration: InputDecoration(
                                       border: InputBorder.none,
+                                      enabledBorder: InputBorder.none,
                                       label: Text(
                                         Strings.competitor_type,
                                         style: TextStyle(
@@ -207,6 +209,7 @@ class NewCompetitorAnalysis extends StatelessWidget {
                                       DropDownDecoratorProps(
                                     dropdownSearchDecoration: InputDecoration(
                                       border: InputBorder.none,
+                                      enabledBorder: InputBorder.none,
                                       label: Text(
                                         Strings.competitive_name,
                                         style: TextStyle(

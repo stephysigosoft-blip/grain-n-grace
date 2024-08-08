@@ -1,16 +1,10 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/foundation/key.dart';
-import 'package:flutter/src/widgets/container.dart';
-import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 
 import '../../../Resource/Strings.dart';
-import '../../CollectionOfPayment/CollectionOfPayment.dart';
 import '../../Entry/Entry.dart';
 import '../../PaymentOutStanding/PaymentOutStanding.dart';
-import '../../ViewLeaveApplication/ViewLeaveApplication.dart';
 
 class PaymentItems extends StatelessWidget {
   const PaymentItems({Key? key}) : super(key: key);
@@ -21,7 +15,7 @@ class PaymentItems extends StatelessWidget {
       children: [
         InkWell(
           onTap: (() {
-             Get.to(Entry());
+            Get.to(Entry());
           }),
           child: Row(
             children: [

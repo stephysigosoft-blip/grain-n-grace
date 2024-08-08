@@ -174,6 +174,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                           dropdownDecoratorProps: DropDownDecoratorProps(
                             dropdownSearchDecoration: InputDecoration(
                               border: InputBorder.none,
+                              enabledBorder: InputBorder.none,
                               label: Text(
                                 Strings.distributor_name,
                                 style: TextStyle(
@@ -233,6 +234,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                           dropdownDecoratorProps: DropDownDecoratorProps(
                             dropdownSearchDecoration: InputDecoration(
                               border: InputBorder.none,
+                              enabledBorder: InputBorder.none,
                               label: Text(
                                 Strings.territory,
                                 style: TextStyle(

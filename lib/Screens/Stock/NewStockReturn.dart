@@ -1,10 +1,10 @@
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grain_n_grace/Screens/Widgets/GradientButton.dart';
-import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
+
+import 'package:grain_n_grace/Screens/Widgets/GradientButton.dart';
 
 import '../../Controllers/HelperController.dart';
 import '../../Controllers/SalesOrderController.dart';
@@ -104,7 +104,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
               //   state.controller?.salePersonController.text = value ?? "";
               // });
               String? name = await state.controller?.getSalesPersonName() ?? "";
-              state.controller?.salePersonController.text = name ?? "";
+              state.controller?.salePersonController.text = name;
               await Get.put(HelperContrller()).customerIdAndName().then(
                   (value) => state.controller?.customerIdAndName.addAll(value));
               await Get.put(HelperContrller()).itemNameAndCode().then((value) {
@@ -429,12 +429,12 @@ class _NewStockReturnState extends State<NewStockReturn> {
                                             borderSide: BorderSide(
                                                 color: Colors.grey.shade300)),
                                         errorBorder: OutlineInputBorder(
-                                            borderRadius:
-                                                const BorderRadius.all(
-                                                    Radius.circular(80)),
+                                            borderRadius: const BorderRadius.all(
+                                                Radius.circular(80)),
                                             borderSide: BorderSide(
                                                 color: Colors.grey.shade300)),
-                                        focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                        focusedErrorBorder:
+                                            OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                         enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                         label: RichText(text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.itemName, children: [])),
                                         contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),

@@ -38,7 +38,7 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
   @override
   void initState() {
     controller.customer = widget.salesData.customer;
-    controller.distributorName= widget.salesData.customer;
+    controller.distributorName = widget.salesData.customer;
     controller.itemCode = widget.salesData.itemCode;
     controller.itemName = widget.salesData.itemName;
     customer = Customer(
@@ -362,7 +362,10 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                                   .priceList(
                                                       customerId: controller
                                                           .distributorName,
-                                                      itemCode: value.itemCode ,customerName: customer?.customerName??"");
+                                                      itemCode: value.itemCode,
+                                                      customerName: customer
+                                                              ?.customerName ??
+                                                          "");
                                           print('rate ${data.rate}');
                                           controller.rateController.text =
                                               double.parse(data.rate)
@@ -459,7 +462,10 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                                 .priceList(
                                                     customerId: controller
                                                         .distributorName,
-                                                    itemCode: value.itemCode,customerName: customer?.customerName??"");
+                                                    itemCode: value.itemCode,
+                                                    customerName: customer
+                                                            ?.customerName ??
+                                                        "");
                                             print('rate ${data.rate}');
                                             controller.rateController.text =
                                                 double.parse(data.rate)
@@ -605,7 +611,8 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                           onChanged:
                                               (TaxTemplateData? value) async {
                                             controller.taxTemplate = value;
-                                            controller.tax = controller.taxTemplate!.taxTemplate;
+                                            controller.tax = controller
+                                                .taxTemplate!.taxTemplate;
                                             tax = value;
                                             setState(() {});
                                           },

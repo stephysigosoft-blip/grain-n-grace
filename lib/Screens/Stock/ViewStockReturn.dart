@@ -152,6 +152,7 @@ class _ViewStockReturnState extends State<ViewStockReturn> {
                               dropdownDecoratorProps: DropDownDecoratorProps(
                                 dropdownSearchDecoration: InputDecoration(
                                   border: InputBorder.none,
+                                  enabledBorder: InputBorder.none,
                                   label: Text(
                                     Strings.distributor_name,
                                     style: TextStyle(

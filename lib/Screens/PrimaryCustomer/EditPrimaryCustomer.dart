@@ -510,7 +510,7 @@ class _EditPrimaryCustomerState extends State<EditPrimaryCustomer> {
                                   fontSize: 0,
                                   color: Colors.grey.shade600,
                                   fontFamily: 'Poppins-Regular'),
-                              border: InputBorder.none,
+                              border: InputBorder.none,  enabledBorder: InputBorder.none,
 
                             ),
                             keyboardType: TextInputType.number,
