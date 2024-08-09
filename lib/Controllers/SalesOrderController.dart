@@ -49,7 +49,7 @@ class SalesOrderController extends GetxController {
   List<String> secondaryCustomerNameList = [];
   List<Customer> customerIdAndName = [];
   List<Customer> secondaryCustomerIdAndName = [];
-
+  List<String> salesOrderList = [];
   String itemCode = '';
   String itemName = '';
   String secondaryCustomer = "";
@@ -1044,5 +1044,54 @@ class SalesOrderController extends GetxController {
       Get.back();
     }
     return null;
+  }
+
+  getSalesOrderList() async {
+    try {
+      var token = await getSavedObject("token");
+      print(token);
+      var url =
+          'https://gfiuat.frappe.cloud//api/method/grain_n_grace.grain_n_grace.api.document.get_sales_orders';
+      Dio dio = Dio();
+      dio.options.headers["Authorization"] = "$token";
+
+      var response = await dio.get(url);
+      if (response.statusCode == 200) {
+        print(jsonEncode(response.data));
+        response.data['message']['sales_orders']
+            .map((e) => salesOrderList.add(e))
+            .toList();
+        update();
+      }
+    } catch (error, stackTrace) {
+      print(stackTrace);
+      if (error is DioException) {
+        print("erroPricelist: ${error.response!.data}");
+        showToast(error.response?.data['exception'] ?? "Error occured");
+      }
+      showErrorMessage(error);
+    }
+  }
+
+  getPerfomaInvoice(String orderId) async {
+    try {
+      var token = await getSavedObject("token");
+      print(token);
+      var url = ApiConfigs.BASE_URL;
+      Dio dio = Dio();
+      dio.options.headers["Authorization"] = "$token";
+
+      var response = await dio.get(url);
+      if (response.statusCode == 200) {
+        print(jsonEncode(response.data));
+      }
+    } catch (error, stackTrace) {
+      print(stackTrace);
+      if (error is DioException) {
+        print("erroPricelist: ${error.response!.data}");
+        showToast(error.response?.data['exception'] ?? "Error occured");
+      }
+      showErrorMessage(error);
+    }
   }
 }
