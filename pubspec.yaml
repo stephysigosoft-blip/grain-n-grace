@@ -77,6 +77,8 @@ dependencies:
   upgrader: ^8.2.0
   store_redirect: ^2.0.1
   syncfusion_flutter_pdfviewer: ^21.2.10
+  share_plus: ^7.2.2
+
 
 dev_dependencies:
   flutter_test:

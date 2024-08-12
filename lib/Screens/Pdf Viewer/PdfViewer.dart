@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:folder_file_saver/folder_file_saver.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +9,7 @@ import 'package:grain_n_grace/Resource/colors.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
+import 'package:share_plus/share_plus.dart';
 
 class PdfPreviewPage extends StatefulWidget {
   final String title;
@@ -30,6 +32,28 @@ class _PdfPreviewPageState extends State<PdfPreviewPage> {
     savePdf();
     super.initState();
   }
+
+  void _onSharePDFFile(BuildContext context, String pdfFilePath) async {
+    final box = context.findRenderObject() as RenderBox?;
+    try {
+      final pdfFile = File(pdfFilePath);
+      if (!await pdfFile.exists()) {
+       showToast("PDF file not found!");
+        
+        return;
+      }
+       await Share.shareXFiles(
+        [
+          XFile(pdfFilePath),
+        ],
+        sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
+      );
+
+    } catch (e) {
+    showToast( "Failed to share PDF file: $e");
+    }
+  }
+
 
   bool isLoading = true;
   writeOnPdf() {
@@ -168,17 +192,32 @@ class _PdfPreviewPageState extends State<PdfPreviewPage> {
                       )
               ],
             ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: FutureBuilder<PDFViewController>(
         future: _controller.future,
         builder: (context, AsyncSnapshot<PDFViewController> snapshot) {
           if (snapshot.hasData) {
-            return FloatingActionButton.extended(
-              label: Text("${currentPage + 1} out of $totalPage pages"),
-              onPressed: () async {
-                if (currentPage < totalPage) {
-                  await snapshot.data!.setPage(currentPage + 1);
-                }
-              },
+            return Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  FloatingActionButton(
+                    onPressed: () {
+                      _onSharePDFFile(context, filePath);
+                    },
+                    child: Icon(Icons.share),
+                  ),
+                  FloatingActionButton.extended(
+                    label: Text("${currentPage + 1} out of $totalPage pages"),
+                    onPressed: () async {
+                      if (currentPage < totalPage) {
+                        await snapshot.data!.setPage(currentPage + 1);
+                      }
+                    },
+                  ),
+                ],
+              ),
             );
           }
 
