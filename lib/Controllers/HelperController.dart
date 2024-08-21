@@ -1,6 +1,11 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
-import 'package:get/get_rx/src/rx_types/rx_types.dart';
+import 'package:cookie_jar/cookie_jar.dart';
+import 'package:dio/dio.dart';
+import 'package:dio_cookie_manager/dio_cookie_manager.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 
 import '../Configs/ApiConfigs.dart';
@@ -8,12 +13,25 @@ import '../Model/PriceListModel.dart';
 import '../Utils/Utils.dart';
 
 class HelperContrller extends GetxController {
+  Dio dio = Dio();
+  @override
+  void onInit() async {
+    await addCookiesonRequest();
+    super.onInit();
+  }
+
+  // addCookiesonRequest() async {
+  //   Directory appPath = await getApplicationDocumentsDirectory();
+  //   var cookieJar = PersistCookieJar(
+  //       ignoreExpires: true, storage: FileStorage(appPath.path + '/.cookies/'));
+  //   dio.interceptors.add(CookieManager(cookieJar));
+  // }
+
   Future<List<String>> getDistributors() async {
     List<String> distributorList = [];
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getDistributors;
-      Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url,
           queryParameters: {"fields": '["name"]', "limit_page_length": "500"});
@@ -36,7 +54,7 @@ class HelperContrller extends GetxController {
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getRoutes;
-      Dio dio = Dio();
+
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url,
           queryParameters: {"fields": '["name"]', "limit_page_length": "500"});
@@ -59,7 +77,7 @@ class HelperContrller extends GetxController {
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getItem;
-      Dio dio = Dio();
+
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
         'fields': '["item_code"]',
@@ -84,7 +102,7 @@ class HelperContrller extends GetxController {
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getItem;
-      Dio dio = Dio();
+
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
         "fields": '["item_name"]',
@@ -109,7 +127,8 @@ class HelperContrller extends GetxController {
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getDistributors;
-      Dio dio = Dio();
+      print(url);
+
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
         "fields": '["customer_name"]',
@@ -134,7 +153,7 @@ class HelperContrller extends GetxController {
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getDistributors;
-      Dio dio = Dio();
+
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
         "fields": '["name"]',
@@ -159,7 +178,7 @@ class HelperContrller extends GetxController {
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getSecondaryCustomer;
-      Dio dio = Dio();
+
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url,
           queryParameters: {"fields": '["name"]', "limit_page_length": "500"});
@@ -182,7 +201,7 @@ class HelperContrller extends GetxController {
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getSecondaryCustomer;
-      Dio dio = Dio();
+
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
         "fields": '["end_customer"]',
@@ -209,7 +228,7 @@ class HelperContrller extends GetxController {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getDistributors;
       print(url);
-      Dio dio = Dio();
+
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
         "fields": '["name","customer_name"]',
@@ -239,7 +258,7 @@ class HelperContrller extends GetxController {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getSecondaryCustomer;
       print(url);
-      Dio dio = Dio();
+
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
         "fields": '["name","end_customer"]',
@@ -269,7 +288,7 @@ class HelperContrller extends GetxController {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getItem;
       print(url);
-      Dio dio = Dio();
+
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
         "fields": '["item_code","item_name","stock_uom"]',
@@ -299,7 +318,7 @@ class HelperContrller extends GetxController {
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getModes;
-      Dio dio = Dio();
+
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
         "fields": '["name","fare"]',
@@ -326,7 +345,7 @@ class HelperContrller extends GetxController {
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getCompetitor;
-      Dio dio = Dio();
+
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
         "fields": '["competitor_name"]',
@@ -351,7 +370,7 @@ class HelperContrller extends GetxController {
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getCompetitorType;
-      Dio dio = Dio();
+
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url);
       List<dynamic> jsonData = response.data['data'];
@@ -376,7 +395,7 @@ class HelperContrller extends GetxController {
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.priceList;
-      Dio dio = Dio();
+
       print('customer name :$customerName');
       String priceList = await priceListName(customerName: customerName);
       print('pricelist name :$priceList');
@@ -413,7 +432,7 @@ class HelperContrller extends GetxController {
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.defaultPriceList;
-      Dio dio = Dio();
+
       dio.options.headers["Authorization"] = "$token";
       var body = {"filters": '{"customer_name": "${customerName}"}'};
       var response = await dio.get(url, queryParameters: body);
@@ -436,7 +455,7 @@ class HelperContrller extends GetxController {
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getchefName;
-      Dio dio = Dio();
+
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
         "fields": '["chef_name"]',
@@ -461,7 +480,7 @@ class HelperContrller extends GetxController {
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.batchNoList;
-      Dio dio = Dio();
+
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
         "filters": '{"item": "$itemCode","limit":"30","start":"0"}',

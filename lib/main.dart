@@ -6,6 +6,7 @@ import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:upgrader/upgrader.dart';
 
+import 'Configs/ApiConfigs.dart';
 import 'Resource/colors.dart';
 
 import 'Screens/Splash/Splash.dart';
@@ -13,6 +14,7 @@ import 'Screens/Splash/Splash.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  await ApiConfigs.loadPersistedCompany();
   await Upgrader.clearSavedSettings();
   runApp(const MyApp());
 }

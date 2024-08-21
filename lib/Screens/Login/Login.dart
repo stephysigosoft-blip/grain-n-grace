@@ -156,13 +156,15 @@ class _LoginState extends State<Login> {
                               );
                             }).toList(),
                             onChanged: (BaseUrl? newValue) async {
-                              url = newValue;
-                              BaseUrlConfig config = BaseUrlConfig(newValue!);
-                              config.saveBaseUrl();
-                              ApiConfigs.BASE_URL = config.baseUrl;
-                              print(config.companyName);
-                              await savename("companyname", config.companyName);
-                              setState(() {});
+                              if (newValue != null) {
+                                url = newValue;
+                                BaseUrlConfig config = BaseUrlConfig(newValue);
+                                await ApiConfigs.persistSelectedCompany(
+                                    newValue);
+                                await savename(
+                                    "companyname", config.companyName);
+                                setState(() {});
+                              }
                             },
                           ),
                         )),

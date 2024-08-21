@@ -1,17 +1,14 @@
 import 'dart:async';
-import 'dart:io';
 import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/instance_manager.dart';
 import 'package:get/route_manager.dart';
-import 'package:grain_n_grace/Configs/ApiConfigs.dart';
 import 'package:grain_n_grace/Controllers/InternetController.dart';
 import 'package:grain_n_grace/Controllers/LoginController.dart';
 import 'package:grain_n_grace/Model/MaintenanceModel.dart';
 import 'package:grain_n_grace/Screens/Home/Home.dart';
-import 'package:sizer/sizer.dart';
 
 import '../../Resource/colors.dart';
 import '../../Utils/Utils.dart';
@@ -31,27 +28,12 @@ class _SplashState extends State<Splash> {
   void initState() {
     super.initState();
     checkMaintenance();
-    // loginController.checkUserStatus();
   }
 
   startTime() async {
     var token = await getSavedObject("token");
-    var url = await getSavedObject("baseUrl") ?? "";
-    ApiConfigs.BASE_URL = url;
     if (token != null) {
       Timer(const Duration(seconds: 3), () => Get.offAll(const Home()));
-      /* Timer(Duration(seconds: 3),
-              () =>
-              Navigator.pushReplacement(
-                  context, MaterialPageRoute(builder: (context) => SelectLanguage())));*/
-      // Navigator.pushAndRemoveUntil<dynamic>(
-      //   context,
-      //   MaterialPageRoute<dynamic>(
-      //     builder: (BuildContext context) => TabsPage(selectedIndex: 0),
-      //   ),
-      //       (
-      //       route) => false, //if you want to disable back feature set to false
-      // );
     } else {
       Timer(const Duration(seconds: 3), () => Get.offAll(const Login()));
     }

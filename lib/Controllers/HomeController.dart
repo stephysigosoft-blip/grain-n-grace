@@ -1,4 +1,9 @@
+import 'dart:io';
+
+import 'package:cookie_jar/cookie_jar.dart';
 import 'package:dio/dio.dart';
+import 'package:dio_cookie_manager/dio_cookie_manager.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/NotificationController.dart';
 import 'package:grain_n_grace/Model/CollectionChartModel.dart';
@@ -19,7 +24,7 @@ class HomeController extends GetxController {
   RxBool loading = false.obs;
   RxBool dataloading = false.obs;
   RxBool mainloading = false.obs;
-
+  Dio dio = Dio();
   List<String> customerName = [];
   List<String> secondaryCustomerName = [];
   RxList<Message> salesChartList = <Message>[].obs;
@@ -31,7 +36,8 @@ class HomeController extends GetxController {
   NotificationController notificationController = NotificationController();
 
   @override
-  void onInit() {
+  void onInit() async {
+    await addCookiesonRequest();
     getSavedObject('fullName').then((value) => userName.value = value);
     assignName();
     assignSecondaryName();
@@ -39,6 +45,13 @@ class HomeController extends GetxController {
     notificationController.initialize();
     super.onInit();
   }
+
+  // addCookiesonRequest() async {
+  //   Directory appPath = await getApplicationDocumentsDirectory();
+  //   var cookieJar = PersistCookieJar(
+  //       ignoreExpires: true, storage: FileStorage(appPath.path + '/.cookies/'));
+  //   dio.interceptors.add(CookieManager(cookieJar));
+  // }
 
   assignName() async {
     mainloading(true);
@@ -75,7 +88,7 @@ class HomeController extends GetxController {
       isLoading(true);
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.collectionchart;
-      Dio dio = Dio();
+
       var body = {
         'filters':
             '{"customer_name": "$distributors","mode_of_payment":"$modeofpayment","year":"$year"}'
@@ -114,7 +127,7 @@ class HomeController extends GetxController {
       loading(true);
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.piechart;
-      Dio dio = Dio();
+
       var body = {
         'filters': '{"secondary_customer":"$distributoroutlet","year":"$year"}'
       };
@@ -165,7 +178,6 @@ class HomeController extends GetxController {
       dataloading(true);
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.linechart;
-      Dio dio = Dio();
       var body = {
         'filters': '{"customer_name":"$distributorsales","year":"$year"}'
       };

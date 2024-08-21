@@ -171,11 +171,7 @@ class LoginController extends GetxController {
       if (network) {
         var result = await dio.get(url);
         if (result.statusCode == 200) {
-          removename('employeeCode');
-          removename('token');
-          removename('fullName');
-          removename('companyname');
-          removename('baseUrl');
+          await clearStorage();
           Get.offAll(const Login());
         }
       } else {

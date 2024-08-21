@@ -1,4 +1,5 @@
 import 'package:grain_n_grace/Utils/Utils.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 enum BaseUrl {
   grainAndGrace,
@@ -6,114 +7,86 @@ enum BaseUrl {
 }
 
 abstract class BaseUrlConfig {
-  late String baseUrl;
-  late String companyName;
-  void saveBaseUrl();
+  String get baseUrl;
+  String get companyName;
+  Future<void> saveBaseUrl();
+
   factory BaseUrlConfig(BaseUrl url) {
     switch (url) {
       case BaseUrl.grainAndGrace:
         return GrainAndGrace();
       case BaseUrl.matrixIndia:
         return MatrixIndia();
-      // case BaseUrl.aromatrixIndia:
-      // return AroMatrixIndia();
       default:
-        return GrainAndGrace();
+        throw ArgumentError('Unknown BaseUrl: $url');
     }
   }
 }
-// class GrainAndGrace implements BaseUrlConfig {
-//   @override
-//   String get baseUrl => "https://fimuat.grainngrace.co/api/";
-
-//   @override
-//   set baseUrl(String baseUrl) {
-//     baseUrl = "https://fimuat.grainngrace.co/api/";
-//   }
-
-//   @override
-//   saveBaseUrl() async {
-//     await savename('baseUrl', "https://fimuat.grainngrace.co/api/");
-//   }
-// }
 
 class GrainAndGrace implements BaseUrlConfig {
-  //https://fim.grainngrace.co (live url)
+  //https://gfiuat.frappe.cloud (live url)
   //https://fimuat.grainngrace.co(TEST URL)
-  @override
-  String get baseUrl => "https://fim.grainngrace.co/api/";
+  static const String url = 'https://fim.grainngrace.co';
 
   @override
-  saveBaseUrl() async {
-    await savename('baseUrl', "https://fim.grainngrace.co/api/");
-  }
+  String get baseUrl => "$url/api/";
 
   @override
   String get companyName => "Grain N Grace";
 
   @override
-  set baseUrl(String baseUrl) {
-    baseUrl = "https://fim.grainngrace.co/api/";
-  }
-
-  @override
-  set companyName(String companyName) {
-    companyName = "Grain N Grace";
+  Future<void> saveBaseUrl() async {
+    await savename('baseUrl', baseUrl);
   }
 }
 
 class MatrixIndia implements BaseUrlConfig {
 //Test: https://arouat.matrixindia.net.in/api/
 //live: https://aro.matrixindia.net.in/api/
+  static const String url = 'https://aro.matrixindia.net.in';
+
   @override
-  String get baseUrl => 'https://aro.matrixindia.net.in/api/';
+  String get baseUrl => '$url/api/';
 
   @override
   String get companyName => "Matrix India";
 
   @override
-  saveBaseUrl() async {
-    await savename('baseUrl', 'https://aro.matrixindia.net.in/api/');
-  }
-
-  @override
-  set baseUrl(String _baseUrl) {
-    baseUrl = 'https://aro.matrixindia.net.in/api/';
-  }
-
-  @override
-  set companyName(String _companyName) {
-    companyName = "Matrix India";
+  Future<void> saveBaseUrl() async {
+    await savename('baseUrl', baseUrl);
   }
 }
 
-// class AroMatrixIndia implements BaseUrlConfig {
-//   @override
-//   String get baseUrl => 'https://aro.matrixindia.net.in/api/';
-
-//   @override
-//   String get companyName => "Aromatrix ";
-
-//   @override
-//   saveBaseUrl() async {
-//     await savename('baseUrl', 'https://aro.matrixindia.net.in/api/');
-//   }
-
-//   @override
-//   set baseUrl(String _baseUrl) {
-//     baseUrl = 'https://aro.matrixindia.net.in/api/';
-//   }
-
-//   @override
-//   set companyName(String _companyName) {
-//     companyName = "Aromatrix";
-//   }
-// }
-
 class ApiConfigs {
-  static String BASE_URL = '';
-  // static String API_URL = BASE_URL + "api/method/";
-  static String IMAGE_URL = "";
+  static String BASE_URL = "";
+  static void updateConfigs(BaseUrl selectedCompany) {
+    var config = BaseUrlConfig(selectedCompany);
+    BASE_URL = config.baseUrl;
+  }
+
+  static Future<void> persistSelectedCompany(BaseUrl selectedCompany) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setString('selectedCompany', selectedCompany.toString());
+    updateConfigs(selectedCompany);
+  }
+
+  static Future<void> loadPersistedCompany() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String? companyString = prefs.getString('selectedCompany');
+
+    if (companyString != null) {
+      BaseUrl selectedCompany = BaseUrl.values.firstWhere(
+          (e) => e.toString() == companyString,
+          orElse: () => BaseUrl.grainAndGrace);
+      updateConfigs(selectedCompany);
+    }
+  }
+
+  static Future<void> clearPersistedCompany() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.remove('selectedCompany');
+    BASE_URL = "";
+  }
 }
 
 class ApiEndPoints {

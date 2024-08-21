@@ -53,6 +53,15 @@ removename(String key) async {
   }
 }
 
+clearStorage() async {
+  try {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.clear();
+  } catch (e) {
+    throw e;
+  }
+}
+
 showErrorMessage(error) {
   if (isInDebugMode) {
     print("Error is :" + error.toString());
