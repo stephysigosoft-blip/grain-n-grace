@@ -16,7 +16,7 @@ class HelperContrller extends GetxController {
   Dio dio = Dio();
   @override
   void onInit() async {
-    await addCookiesonRequest();
+    // await addCookiesonRequest();
     super.onInit();
   }
 

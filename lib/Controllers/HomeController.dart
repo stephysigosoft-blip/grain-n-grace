@@ -37,7 +37,7 @@ class HomeController extends GetxController {
 
   @override
   void onInit() async {
-    await addCookiesonRequest();
+    // await addCookiesonRequest();
     getSavedObject('fullName').then((value) => userName.value = value);
     assignName();
     assignSecondaryName();

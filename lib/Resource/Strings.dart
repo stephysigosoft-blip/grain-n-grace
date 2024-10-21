@@ -279,4 +279,6 @@ class Strings {
   static const String companyoffice = "Company Office";
   static const String forfeedback = "For feedback or suggestions";
   static const String noResultsFound = "No results found";
+  static const String view_Third_sales = "View Third Sales Orders";
+  static const String thirdCustomername = "Third customer name";
 }

@@ -4,6 +4,7 @@ import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Screens/SecondaryCustomer/ViewSecondarySale.dart';
 import 'package:grain_n_grace/Screens/Stock/NewStockReturn.dart';
 import 'package:grain_n_grace/Screens/Stock/ViewStockReturn.dart';
+import 'package:grain_n_grace/Screens/Third%20Customer/ViewThirdSalesOrder.dart';
 
 import '../../../Resource/Strings.dart';
 import '../../DailyConsolidation/DailyConsolidation.dart';
@@ -93,6 +94,27 @@ class SalesOderItems extends StatelessWidget {
                   margin: const EdgeInsets.only(left: 55),
                   child: const Text(
                     Strings.view_secondary_sale,
+                    style: TextStyle(
+                        fontFamily: "Poppins-Regular",
+                        color: Color(0xff554625),
+                        fontSize: 12),
+                  )),
+            ],
+          ),
+        ),
+           const SizedBox(
+          height: 20,
+        ),
+        InkWell(
+          onTap: (() {
+            Get.to(ViewthirdSalesOrder());
+          }),
+          child: Row(
+            children: [
+              Container(
+                  margin: const EdgeInsets.only(left: 55),
+                  child: const Text(
+                    Strings.view_Third_sales,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
                         color: Color(0xff554625),
