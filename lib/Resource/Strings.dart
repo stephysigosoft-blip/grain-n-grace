@@ -290,6 +290,7 @@ class Strings {
   static const String addressfield = "Address";
   static const String addOfficeExpense = "Add Office Expense";
   static const String addExpense = "Add Expense";
-    static const String thirdCustomer = "Third Customer";
-
+  static const String thirdCustomer = "Third Customer";
+  static const String view_Third_sales = "View Third Sales Orders";
+  static const String thirdCustomername = "Third customer name";
 }
