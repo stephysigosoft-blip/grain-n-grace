@@ -8,8 +8,10 @@ import 'package:grain_n_grace/Screens/PrimaryCustomer/PrimaryCustomersListing.da
 
 import '../../../Resource/Strings.dart';
 import '../../ProformaInvoice/ProformaInvoice.dart';
+import '../../SalarySlip/SalarySlip.dart';
 import '../../SecondaryCustomer/NewSecondaryCustomer.dart';
 import '../../SecondaryCustomer/SecondaryCustomersListing.dart';
+import '../../ThirdCustomer/ThirdCustomer.dart';
 
 class CustomerItems extends StatelessWidget {
   const CustomerItems({Key? key}) : super(key: key);
@@ -51,6 +53,29 @@ class CustomerItems extends StatelessWidget {
                   margin: const EdgeInsets.only(left: 55),
                   child: const Text(
                     Strings.newSecondaryCustomers,
+                    style: TextStyle(
+                        fontFamily: "Poppins-Regular",
+                        color: Color(0xff554625),
+                        fontSize: 12),
+                  )),
+            ],
+          ),
+        ),
+
+             const SizedBox(
+          height: 15,
+        ),
+        InkWell(
+          onTap: (() {
+            Get.back();
+            Get.to(const NewThirdCustomer());
+          }),
+          child: Row(
+            children: [
+              Container(
+                  margin: const EdgeInsets.only(left: 55),
+                  child: const Text(
+                    Strings.newThirdCustomer,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
                         color: Color(0xff554625),
@@ -125,6 +150,9 @@ class CustomerItems extends StatelessWidget {
             ],
           ),
         ),
+         const SizedBox(
+          height: 15,
+        ),
         InkWell(
           onTap: (() {
             Get.back();
@@ -136,6 +164,28 @@ class CustomerItems extends StatelessWidget {
                   margin: const EdgeInsets.only(left: 55),
                   child: const Text(
                     Strings.perfomainvoice,
+                    style: TextStyle(
+                        fontFamily: "Poppins-Regular",
+                        color: Color(0xff554625),
+                        fontSize: 12),
+                  )),
+            ],
+          ),
+        ),
+ const SizedBox(
+          height: 15,
+        ),
+         InkWell(
+          onTap: (() {
+            Get.back();
+            Get.to(Salaryslip());
+          }),
+          child: Row(
+            children: [
+              Container(
+                  margin: const EdgeInsets.only(left: 55),
+                  child: const Text(
+                    "Salary slip",
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
                         color: Color(0xff554625),

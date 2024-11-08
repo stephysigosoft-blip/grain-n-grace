@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:grain_n_grace/Screens/Expense/OfficeVisitExpense.dart';
 
 import '../../../Resource/Strings.dart';
 import '../../ExpenseReimbursement/NewExpenseReimbursment.dart';
@@ -22,7 +23,28 @@ class ExpenseItem extends StatelessWidget {
               Container(
                   margin: EdgeInsets.only(left: 55),
                   child: Text(
-                    Strings.add,
+                    Strings.addExpense,
+                    style: TextStyle(
+                        fontFamily: "Poppins-Regular",
+                        color: Color(0xff554625),
+                        fontSize: 12),
+                  )),
+            ],
+          ),
+        ),
+        SizedBox(
+          height: 20,
+        ),
+        InkWell(
+          onTap: (() {
+            Get.to(OfficeVisitExpense());
+          }),
+          child: Row(
+            children: [
+              Container(
+                  margin: EdgeInsets.only(left: 55),
+                  child: Text(
+                    Strings.addOfficeExpense,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
                         color: Color(0xff554625),

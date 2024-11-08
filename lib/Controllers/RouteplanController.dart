@@ -21,7 +21,6 @@ class RouteplanController extends GetxController {
 
 
   routeplan() async {
-    print("called");
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.routeplan;

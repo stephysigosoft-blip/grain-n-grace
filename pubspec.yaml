@@ -65,7 +65,7 @@ dependencies:
   folder_file_saver: ^2.0.5
   cookie_jar: ^3.0.1
   path_provider: ^2.0.15
-  dio_cookie_manager: ^2.0.0
+  dio_cookie_manager: ^2.1.4
   permission_handler: ^10.4.3
   flutter_svg: any
   month_picker_dialog: ^2.0.2
@@ -78,6 +78,7 @@ dependencies:
   store_redirect: ^2.0.1
   syncfusion_flutter_pdfviewer: ^21.2.10
   share_plus: ^7.2.2
+  saf: ^1.0.3+4
 
 
 dev_dependencies:

@@ -132,6 +132,95 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
                                 SizedBox(
                                   height: 10,
                                 ),
+                                    Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: DropdownSearch<String>(
+                                      popupProps: PopupProps.menu(
+                                        showSelectedItems: true,
+                                        showSearchBox: true,
+                                        // textStyle: TextStyle(
+                                        //     color: colorPrimary.withOpacity(0.5),
+                                        //     fontSize: 12,
+                                        //     fontFamily: 'Poppins-Regular',
+                                        //     fontWeight: FontWeight.bold),
+                                      ),
+                                      items: leaveController.leavetypelist,
+                                      dropdownDecoratorProps:
+                                          DropDownDecoratorProps(
+                                        dropdownSearchDecoration:
+                                            InputDecoration(
+                                          fillColor: Colors.white,
+                                          filled: true,
+                                          border: OutlineInputBorder(
+                                              borderRadius:
+                                                  const BorderRadius.all(
+                                                      Radius.circular(80)),
+                                              borderSide: BorderSide(
+                                                  color: Colors.grey.shade300)),
+                                          focusedBorder: OutlineInputBorder(
+                                              borderRadius:
+                                                  const BorderRadius.all(
+                                                      Radius.circular(80)),
+                                              borderSide: BorderSide(
+                                                  color: Colors.grey.shade300)),
+                                          errorBorder: OutlineInputBorder(
+                                              borderRadius:
+                                                  const BorderRadius.all(
+                                                      Radius.circular(80)),
+                                              borderSide: BorderSide(
+                                                  color: Colors.grey.shade300)),
+                                          focusedErrorBorder:
+                                              OutlineInputBorder(
+                                                  borderRadius:
+                                                      const BorderRadius.all(
+                                                          Radius.circular(80)),
+                                                  borderSide: BorderSide(
+                                                      color: Colors
+                                                          .grey.shade300)),
+                                          enabledBorder: OutlineInputBorder(
+                                              borderRadius:
+                                                  const BorderRadius.all(
+                                                      Radius.circular(80)),
+                                              borderSide: BorderSide(
+                                                  color: Colors.grey.shade300)),
+                                          label: Text(
+                                            'Employee',
+                                            style: TextStyle(
+                                                color: colorPrimary
+                                                    .withOpacity(0.5),
+                                                fontSize: 12,
+                                                fontFamily: 'Poppins-Regular',
+                                                fontWeight: FontWeight.bold),
+                                          ),
+                                        ),
+                                      ),
+                                      dropdownButtonProps: DropdownButtonProps(
+                                        icon: Image.asset(
+                                          'lib/Assets/Images/upanddownarrow.png',
+                                          height: 14,
+                                          width: 14,
+                                          color: Colors.grey.shade900,
+                                        ),
+                                      ),
+                                      autoValidateMode:
+                                          AutovalidateMode.onUserInteraction,
+                                      validator: (value) {
+                                        if (value == null) {
+                                          return "Please select a leave type";
+                                        }
+                                        return null;
+                                      },
+                                      onChanged: (Value) {
+                                        leaveController.leavetype = Value!;
+                                      },
+                                      selectedItem:
+                                          leaveController.leavetype.isEmpty
+                                              ? null
+                                              : leaveController.leavetype),
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
                                 Padding(
                                   padding: const EdgeInsets.all(8.0),
                                   child: DropdownSearch<String>(
@@ -221,6 +310,7 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
                                 SizedBox(
                                   height: 10,
                                 ),
+                              
                                 Container(
                                   margin: EdgeInsets.symmetric(horizontal: 15),
                                   child: Row(

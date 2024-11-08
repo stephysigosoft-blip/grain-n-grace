@@ -279,4 +279,17 @@ class Strings {
   static const String companyoffice = "Company Office";
   static const String forfeedback = "For feedback or suggestions";
   static const String noResultsFound = "No results found";
+  static const String foodBill = "Food Bill";
+  static const String transportationBill = "Transportation Bill";
+  static const String officeVisitExpense = "Office Visit Expense";
+  static const String editexpensereimbursement = "Edit Expense Reimbursement";
+  static const String newThirdCustomer = "New Third Customers";
+  static const String sampleOrderpackage = "Sample order packaging size";
+  static const String brandName = "Brand name";
+  static const String deliveryAddress = "Delivery address";
+  static const String addressfield = "Address";
+  static const String addOfficeExpense = "Add Office Expense";
+  static const String addExpense = "Add Expense";
+    static const String thirdCustomer = "Third Customer";
+
 }

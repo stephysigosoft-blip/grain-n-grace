@@ -37,7 +37,7 @@ class HomeController extends GetxController {
 
   @override
   void onInit() async {
-    await addCookiesonRequest();
+    // await addCookiesonRequest();
     getSavedObject('fullName').then((value) => userName.value = value);
     assignName();
     assignSecondaryName();
@@ -88,7 +88,6 @@ class HomeController extends GetxController {
       isLoading(true);
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.collectionchart;
-
       var body = {
         'filters':
             '{"customer_name": "$distributors","mode_of_payment":"$modeofpayment","year":"$year"}'
@@ -127,7 +126,6 @@ class HomeController extends GetxController {
       loading(true);
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.piechart;
-
       var body = {
         'filters': '{"secondary_customer":"$distributoroutlet","year":"$year"}'
       };

@@ -16,7 +16,7 @@ class HelperContrller extends GetxController {
   Dio dio = Dio();
   @override
   void onInit() async {
-    await addCookiesonRequest();
+    // await addCookiesonRequest();
     super.onInit();
   }
 
@@ -265,6 +265,8 @@ class HelperContrller extends GetxController {
         "limit_page_length": "10000"
       });
       print(url);
+      print('Query Parameters: ${response.requestOptions.queryParameters}');
+print(response.data);
       if (response.statusCode == 200) {
         List<dynamic> jsonData = response.data['data'];
         customerList.clear();
@@ -294,6 +296,9 @@ class HelperContrller extends GetxController {
         "fields": '["item_code","item_name","stock_uom"]',
         "limit_page_length": "50000"
       });
+      print(url);
+print('Query Parameters: ${response.requestOptions.queryParameters}');
+      print(response.data);
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
         items.clear();
@@ -325,6 +330,10 @@ class HelperContrller extends GetxController {
         "limit_page_length": "500"
       });
       List<dynamic> jsonData = response.data['data'];
+      print('Query Parameters: ${response.requestOptions.queryParameters}');
+print(url);
+print(response.data);
+print(token);
       if (response.statusCode == 200) {
         modesList.clear();
         jsonData
@@ -406,6 +415,8 @@ class HelperContrller extends GetxController {
       };
       print('pricelist api body:$body');
       var response = await dio.get(url, queryParameters: body);
+      print("url${response.data}");
+      print("lll${url}");
       if (response.statusCode == 200) {
         PriceListModel result = PriceListModel.fromJson(response.data);
         // result.message.forEach((element) {

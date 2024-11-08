@@ -176,6 +176,56 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                               border: InputBorder.none,
                               enabledBorder: InputBorder.none,
                               label: Text(
+                                Strings.employee,
+                                style: TextStyle(
+                                    color: colorPrimary.withOpacity(0.5),
+                                    fontSize: 12,
+                                    fontFamily: 'Poppins-Regular',
+                                    fontWeight: FontWeight.bold),
+                              ),
+                            ),
+                          ),
+                          dropdownButtonProps: DropdownButtonProps(
+                            icon: Image.asset(
+                              'lib/Assets/Images/upanddownarrow.png',
+                              height: 14,
+                              width: 14,
+                              color: Colors.grey.shade900,
+                            ),
+                          ),
+                          onChanged: (value) {},
+                        ),
+                      ),
+                      Container(
+                        width: double.infinity,
+                        height: 65,
+                        margin: EdgeInsets.only(top: 2.h, left: 15, right: 15),
+                        padding: EdgeInsets.only(
+                          left: 15,
+                          right: 15,
+                        ),
+                        // margin: EdgeInsets.only(bottom:
+                        // 10),
+                        decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.all(Radius.circular(80)),
+                            border: Border.all(color: Colors.grey.shade300)),
+                        child: DropdownSearch<String>(
+                          popupProps: PopupProps.menu(
+                            showSelectedItems: true,
+                            showSearchBox: true,
+                            // textStyle: TextStyle(
+                            //     color: colorPrimary.withOpacity(0.5),
+                            //     fontSize: 12,
+                            //     fontFamily: 'Poppins-Regular',
+                            //     fontWeight: FontWeight.bold),
+                          ),
+                          items: controller.distributorsData,
+                          dropdownDecoratorProps: DropDownDecoratorProps(
+                            dropdownSearchDecoration: InputDecoration(
+                              border: InputBorder.none,
+                              enabledBorder: InputBorder.none,
+                              label: Text(
                                 Strings.distributor_name,
                                 style: TextStyle(
                                     color: colorPrimary.withOpacity(0.5),

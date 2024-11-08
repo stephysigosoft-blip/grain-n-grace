@@ -27,7 +27,8 @@ class _SplashState extends State<Splash> {
   @override
   void initState() {
     super.initState();
-    checkMaintenance();
+    startTime();
+    //checkMaintenance();
   }
 
   startTime() async {

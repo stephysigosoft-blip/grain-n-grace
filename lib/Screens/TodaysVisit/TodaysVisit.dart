@@ -457,6 +457,66 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                           selectedItem: secondaryCustomer,
                                         ),
                                       ),
+                                     
+                                        Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 15),
+                                        child: DropdownSearch<Customer>(
+                                          key: secondaryCustomerDropDown,
+                                          popupProps: const PopupProps.menu(
+                                            showSearchBox: true,
+                                          ),
+                                          itemAsString: (Customer item) =>
+                                              item.customerName,
+                                         
+                                          dropdownDecoratorProps:
+                                              DropDownDecoratorProps(
+                                            dropdownSearchDecoration: InputDecoration(
+                                                fillColor: Colors.white,
+                                                filled: true,
+                                                border: OutlineInputBorder(
+                                                    borderRadius: const BorderRadius.all(
+                                                        Radius.circular(80)),
+                                                    borderSide: BorderSide(
+                                                        color: Colors
+                                                            .grey.shade300)),
+                                                focusedBorder: OutlineInputBorder(
+                                                    borderRadius: const BorderRadius.all(
+                                                        Radius.circular(80)),
+                                                    borderSide: BorderSide(
+                                                        color: Colors
+                                                            .grey.shade300)),
+                                                errorBorder: OutlineInputBorder(
+                                                    borderRadius: const BorderRadius.all(
+                                                        Radius.circular(80)),
+                                                    borderSide: BorderSide(color: Colors.grey.shade300)),
+                                                focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                                enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                                hintText: Strings.thirdCustomer,
+                                                floatingLabelBehavior: FloatingLabelBehavior.never,
+                                                hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
+                                                contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
+                                          ),
+                                          validator: (value) {
+                                            if (value == null) {
+                                              return "Select third customer";
+                                            }
+                                            return null;
+                                          },
+                                          dropdownButtonProps:
+                                              DropdownButtonProps(
+                                            icon: Image.asset(
+                                              'lib/Assets/Images/upanddownarrow.png',
+                                              height: 14,
+                                              width: 14,
+                                              color: Colors.grey.shade900,
+                                            ),
+                                          ),
+                                          onChanged: (Customer? value) {
+                                           
+                                          },
+                                        ),
+                                      ),
                                       SizedBox(
                                         height: 10,
                                       ),

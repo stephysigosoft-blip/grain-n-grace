@@ -1,11 +1,17 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/HelperController.dart';
 import 'package:grain_n_grace/Model/ViewSalesOrderModel.dart';
+import 'package:grain_n_grace/Screens/SalarySlip/SalarySlip.dart';
 import 'package:intl/intl.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:saf/saf.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../Configs/ApiConfigs.dart';
 import '../Model/DailyConsolidationModel.dart';
@@ -19,6 +25,7 @@ class SalesOrderController extends GetxController {
   String? selectedCountryCode;
   String selectedDate = DateFormat('yyyy-MM-dd').format(DateTime.now());
   String orderStatus = "";
+  String filePath = '';
   TextEditingController dateController = TextEditingController();
   TextEditingController itemNameController = TextEditingController();
   TextEditingController quantityController = TextEditingController();
@@ -71,6 +78,7 @@ class SalesOrderController extends GetxController {
   List<ItemData> itemCodeType = [];
   List<TaxTemplateData> totalTaxTemplateList = [];
   bool intialCallForTax = false;
+  bool downloadStatus = false;
 
   List<BatchData> batchNoList = [];
   @override
@@ -156,6 +164,7 @@ class SalesOrderController extends GetxController {
   }
 
   getTaxAndItems({String taxItemCode = '', String limit = "50"}) async {
+    print("taaxx");
     try {
       var token = await getSavedObject("token");
       print(token);
@@ -1073,25 +1082,116 @@ class SalesOrderController extends GetxController {
     }
   }
 
-  getPerfomaInvoice(String orderId) async {
-    try {
-      var token = await getSavedObject("token");
-      print(token);
-      var url = ApiConfigs.BASE_URL;
-      Dio dio = Dio();
-      dio.options.headers["Authorization"] = "$token";
+  Future<Directory?> getDownloadsDirectory() async {
+    if (Platform.isAndroid) {
+      return Directory('/storage/emulated/0/Download');
+    } else {
+      return await getExternalStorageDirectory();
+    }
+  }
 
-      var response = await dio.get(url);
-      if (response.statusCode == 200) {
-        print(jsonEncode(response.data));
+  Saf saf = Saf('/Download/');
+  List<String>? paths = [];
+
+  PdfDownloadProvider() {
+    loadPath();
+  }
+
+  // updatePath() async {
+  //   Permission.storage.request();
+  //   bool? isGranted = await saf.getDirectoryPermission(isDynamic: true);
+  //   if (isGranted != null && isGranted) {
+  //     paths?.clear();
+  //     paths = await Saf.getPersistedPermissionDirectories();
+  //     if (paths?.isNotEmpty ?? false) {
+  //       showToast("wokless");
+  //       // notifyListeners();
+  //     }
+  //   }
+  // }
+
+  bool fileExists(String filePath) {
+    final file = File(filePath);
+    return file.existsSync();
+  }
+
+  loadPath() async {
+    paths?.clear();
+    paths = await Saf.getPersistedPermissionDirectories();
+    if (paths?.isNotEmpty ?? false) {
+      return paths?.first ?? "n/a";
+    }
+  }
+
+  Future<void> requestPermission() async {
+    Permission.storage.request();
+    bool? isGranted = await saf.getDirectoryPermission(isDynamic: true);
+    if (isGranted != null && isGranted) {
+    } else {
+      throw 'Failed to get the permission';
+    }
+  }
+
+  Future<void> downloadPdf(String url, String fileName, Pdfmethods type) async {
+    showDialog(
+      context: Get.context!,
+      builder: (context) {
+        return Center(
+          child: Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              shape: BoxShape.circle,
+            ),
+            alignment: Alignment.center,
+            padding: EdgeInsets.all(10),
+            width: 50,
+            height: 50,
+            child: CircularProgressIndicator(),
+          ),
+        );
+      },
+      barrierDismissible: false,
+    );
+    try {
+            var token = await getSavedObject("token");
+
+      var permission = await Saf.getPersistedPermissionDirectories();
+      if (permission?.isEmpty ?? true) {
+        await requestPermission();
       }
-    } catch (error, stackTrace) {
-      print(stackTrace);
-      if (error is DioException) {
-        print("erroPricelist: ${error.response!.data}");
-        showToast(error.response?.data['exception'] ?? "Error occured");
+      permission = await Saf.getPersistedPermissionDirectories();
+      String savePath = '/storage/emulated/0/${permission!.first}/$fileName';
+      if (fileExists(savePath)) {
+        print("path${savePath}");
+        showToast("Already downloaded to $savePath");
+        if (type == Pdfmethods.share) {
+          onSharePDFFile(Get.context!, savePath);
+          return;
+        }
+      } else {
+        Dio dio = Dio();
+        dio.options.headers["Authorization"] = token;
+        await dio.download(url, savePath, onReceiveProgress: (received, total) {
+          if (total != -1) {
+            double progress = received / total * 100;
+            print("Download progress: ${progress.toStringAsFixed(0)}%");
+            if (progress == 100) {
+              showToast("Download complete!");
+            }
+          }
+        });
+
+        // if (fileExists(savePath)) {
+        //   showToast("File successfully downloaded");
+        // } else {
+        //   showToast("Download completed, but file does not exist!");
+        // }
+        return;
       }
-      showErrorMessage(error);
+    } catch (e) {
+      showToast("Download failed: $e");
+    } finally {
+      Get.back();
     }
   }
 }

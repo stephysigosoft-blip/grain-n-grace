@@ -503,6 +503,78 @@ class NewExpenseReimbursment extends StatelessWidget {
                                 //   label: Strings.couriersothers,
                                 //   isRequired: false,
                                 // ),
+                                ListView.builder(
+                                  shrinkWrap: true,
+                                  itemCount: controller.attachmentslist.length,
+                                  itemBuilder:  (context, i) {
+                                return InkWell(
+                                    onTap: () {
+                                      showDialouge(context);
+                                    },
+                                    child: Container(
+                                      width: double.infinity,
+                                      margin: EdgeInsets.only(
+                                          top: 2.h, left: 15, right: 15),
+                                      padding: const EdgeInsets.only(
+                                          left: 10,
+                                          right: 10,
+                                          top: 10,
+                                          bottom: 10),
+                                      decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          // ignore: prefer_const_constructors
+                                          borderRadius: BorderRadius.all(
+                                              Radius.circular(10)),
+                                          border: Border.all(
+                                              color: colorPrimaryDark
+                                                  .withOpacity(0.2))),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        children: [
+                                          // controller.attachment == null
+                                          //     ? Image.asset(
+                                          //         "lib/Assets/Images/addPhoto.png",
+                                          //         height: 100,
+                                          //         width: 100,
+                                          //         fit: BoxFit.fill,
+                                          //       )
+                                            //  : 
+                                              Image.file(
+                                                  controller.attachmentslist[i]!,
+                                                  height: 100,
+                                                  width: 100,
+                                                  // width: 100,
+                                                ),
+                                          SizedBox(
+                                            width: 10,
+                                          ),
+                                          Expanded(
+                                              child: Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              Text(
+                                                Strings.attachbillifany,
+                                                style: TextStyle(
+                                                    color: colorPrimaryDark,
+                                                    fontSize: 15,
+                                                    fontFamily:
+                                                        'Poppins-Regular',
+                                                    fontWeight:
+                                                        FontWeight.normal),
+                                              ),
+                                            ],
+                                          ))
+                                        ],
+                                      ),
+                                ));
+                                }),
                                 SizedBox(
                                   height: 10,
                                 ),
@@ -533,19 +605,20 @@ class NewExpenseReimbursment extends StatelessWidget {
                                         crossAxisAlignment:
                                             CrossAxisAlignment.center,
                                         children: [
-                                          controller.attachment == null
-                                              ? Image.asset(
+                                          // controller.attachment == null
+                                          //     ? 
+                                              Image.asset(
                                                   "lib/Assets/Images/addPhoto.png",
                                                   height: 100,
                                                   width: 100,
                                                   fit: BoxFit.fill,
-                                                )
-                                              : Image.file(
-                                                  controller.attachment!,
-                                                  height: 100,
-                                                  width: 100,
-                                                  // width: 100,
                                                 ),
+                                              // : Image.file(
+                                              //     controller.attachment!,
+                                              //     height: 100,
+                                              //     width: 100,
+                                              //     // width: 100,
+                                              //   ),
                                           SizedBox(
                                             width: 10,
                                           ),

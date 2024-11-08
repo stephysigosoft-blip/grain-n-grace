@@ -195,71 +195,125 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          SizedBox(
-                            height: 10,
-                          ),
-                          InkWell(
-                            onTap: () {
-                              _selectDateRange(context);
-                            },
-                            child: Container(
-                              width: double.infinity,
-                              height: 45,
-                              decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(100),
-                                  border:
-                                      Border.all(color: Colors.grey.shade400)),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Column(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Padding(
-                                        padding:
-                                            const EdgeInsets.only(left: 15),
-                                        child: Text(
-                                          Strings.month,
-                                          style: TextStyle(
-                                              color: Colors.grey.shade600,
-                                              fontFamily: 'Poppins-Regular',
-                                              fontSize: 12),
-                                        ),
-                                      ),
-                                      Padding(
-                                        padding:
-                                            const EdgeInsets.only(left: 15),
-                                        child: Text(
-                                          startdateformat == null
-                                              ? DateFormat("MMMM yyyy")
-                                                  .format(month_Controller!)
-                                              : DateFormat("MMMM yyyy")
-                                                  .format(startdateformat!),
-                                          style: TextStyle(
-                                              fontFamily: 'Poppins-Regular',
-                                              fontSize: 13,
-                                              color: Colors.grey.shade800,
-                                              fontWeight: FontWeight.bold),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  IconButton(
-                                      onPressed: () {
-                                        _selectDateRange(context);
-                                      },
-                                      icon: Icon(
-                                        Icons.calendar_today_outlined,
-                                        color: Colors.grey.shade700,
-                                      ))
-                                ],
-                              ),
-                            ),
-                          ),
+                          DropdownSearch(
+  popupProps: PopupProps.menu(
+    showSelectedItems: false,
+    showSearchBox: true,
+    searchDelay: Duration(microseconds: 500),
+  ),
+  items: [],
+  dropdownDecoratorProps: DropDownDecoratorProps(
+    dropdownSearchDecoration: InputDecoration(
+      fillColor: Colors.white,
+      filled: true,
+      border: OutlineInputBorder(
+        borderRadius: const BorderRadius.all(Radius.circular(80)),
+        borderSide: BorderSide(color: Colors.grey.shade300),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: const BorderRadius.all(Radius.circular(80)),
+        borderSide: BorderSide(color: Colors.grey.shade300),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderRadius: const BorderRadius.all(Radius.circular(80)),
+        borderSide: BorderSide(color: Colors.grey.shade300),
+      ),
+      focusedErrorBorder: OutlineInputBorder(
+        borderRadius: const BorderRadius.all(Radius.circular(80)),
+        borderSide: BorderSide(color: Colors.grey.shade300),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: const BorderRadius.all(Radius.circular(80)),
+        borderSide: BorderSide(color: Colors.grey.shade300),
+      ),
+      hintText: Strings.employee,
+      label: RichText(
+        text: TextSpan(
+          style: const TextStyle(color: Colors.black),
+          text: Strings.employee,
+          children: [],
+        ),
+      ),
+      contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15), // Adjusted padding to match InkWell height
+    ),
+  ),
+  autoValidateMode: AutovalidateMode.onUserInteraction,
+  dropdownButtonProps: DropdownButtonProps(
+    icon: Image.asset(
+      'lib/Assets/Images/upanddownarrow.png',
+      height: 14,
+      width: 14,
+      color: Colors.grey.shade900,
+    ),
+  ),
+  validator: (value) {
+    if (value == null) {
+      return "Enter ${Strings.employee}";
+    }
+    return null;
+  },
+),
+SizedBox(height: 15),
+InkWell(
+  onTap: () {
+    _selectDateRange(context);
+  },
+  child: Container(
+    width: double.infinity,
+    height: 53, // Same height as DropdownSearch's adjusted height
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(100),
+      border: Border.all(color: Colors.grey.shade400),
+    ),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(left: 15),
+              child: Text(
+                Strings.month,
+                style: TextStyle(
+                  color: Colors.grey.shade600,
+                  fontFamily: 'Poppins-Regular',
+                  fontSize: 12,
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(left: 15),
+              child: Text(
+                startdateformat == null
+                    ? DateFormat("MMMM yyyy").format(month_Controller!)
+                    : DateFormat("MMMM yyyy").format(startdateformat!),
+                style: TextStyle(
+                  fontFamily: 'Poppins-Regular',
+                  fontSize: 13,
+                  color: Colors.grey.shade800,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
+        ),
+        IconButton(
+          onPressed: () {
+            _selectDateRange(context);
+          },
+          icon: Icon(
+            Icons.calendar_today_outlined,
+            color: Colors.grey.shade700,
+          ),
+        ),
+      ],
+    ),
+  ),
+),
+                   
                           // SizedBox(
                           //   height: 10,
                           // ),

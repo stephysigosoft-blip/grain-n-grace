@@ -1,7 +1,10 @@
 // ignore_for_file: prefer_const_constructors
 
 import 'package:flutter/material.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Model/ViewExpenseReimbursementModel.dart';
+import 'package:grain_n_grace/Screens/ExpenseReimbursement/EditExpenseReimbursement.dart';
 
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
@@ -13,7 +16,9 @@ class ItemExpense extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-        onTap: () {},
+        onTap: () {
+          print(data.approvalStatus);
+        },
         child: Container(
             margin: EdgeInsets.only(top: 5),
             child: Card(
@@ -131,34 +136,70 @@ class ItemExpense extends StatelessWidget {
                         ),
                         Expanded(
                             flex: 1,
-                            child: Container(
-                              margin: EdgeInsets.only(right: 35),
-                              padding: EdgeInsets.only(top: 5, bottom: 5),
-                              decoration: BoxDecoration(
-                                  color: data.approvalStatus
-                                              .toString()
-                                              .toUpperCase() ==
-                                          "APPROVED"
-                                      ? lightgreen
-                                      : lightred,
-                                  border: Border.all(
-                                    color: data.approvalStatus
-                                                .toString()
-                                                .toUpperCase() ==
-                                            "APPROVED"
-                                        ? lightgreen
-                                        : lightred,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Container(
+                                  decoration: BoxDecoration(
+                                      color: data.approvalStatus
+                                                  .toString()
+                                                  .toUpperCase() ==
+                                              "APPROVED"
+                                          ? lightgreen
+                                          : lightred,
+                                      border: Border.all(
+                                        color: data.approvalStatus
+                                                    .toString()
+                                                    .toUpperCase() ==
+                                                "APPROVED"
+                                            ? lightgreen
+                                            : lightred,
+                                      ),
+                                      borderRadius: BorderRadius.all(
+                                          Radius.circular(20))),
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 10, vertical: 2),
+                                    child: Text(
+                                        data.approvalStatus
+                                            .toString()
+                                            .toUpperCase(),
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                            color: Colors.black,
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.bold,
+                                            fontFamily: "Poppins-Regular")),
                                   ),
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(20))),
-                              child: Text(
-                                  data.approvalStatus.toString().toUpperCase(),
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                      color: Colors.black,
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.bold,
-                                      fontFamily: "Poppins-Regular")),
+                                ),
+                                data.approvalStatus.toString().toUpperCase() ==
+                                        "DRAFT"
+                                    ? GestureDetector(
+                                        onTap: () => Get.to(EditExpenseReimbursment()),
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                              color: Color(0xFFEDE7D1),
+                                              border: Border.all(
+                                                color: Color(0xFF5546254D),
+                                              ),
+                                              borderRadius: BorderRadius.all(
+                                                  Radius.circular(20))),
+                                          child: Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 10, vertical: 2),
+                                            child: Text("Edit",
+                                                textAlign: TextAlign.center,
+                                                style: TextStyle(
+                                                    color: Colors.black,
+                                                    fontSize: 13,
+                                                    fontWeight: FontWeight.bold,
+                                                    fontFamily:
+                                                        "Poppins-Regular")),
+                                          ),
+                                        ),
+                                      )
+                                    : Container()
+                              ],
                             )),
                       ],
                     ),

@@ -51,6 +51,8 @@ class ExpenseReimbursementController extends GetxController {
   TextEditingController dateController = TextEditingController();
 
   File? attachment = null;
+  List<File?> attachmentslist = [];
+
   final ImagePicker picker = ImagePicker();
   List<Map<String, dynamic>> expenses = [];
   void onInit() {
@@ -65,6 +67,7 @@ class ExpenseReimbursementController extends GetxController {
   Future getImage(ImageSource media) async {
     var img = await picker.pickImage(source: media);
     attachment = File(img!.path);
+    attachmentslist.add(File(img.path));
     /*
     var img = await picker.pickMultiImage();
     attachment = img.map((e) => File(e.path)).toList();
@@ -195,7 +198,6 @@ class ExpenseReimbursementController extends GetxController {
       print(body);
       var token = await getSavedObject("token") ?? "";
       var url = ApiConfigs.BASE_URL + ApiEndPoints.createExpenseReimbursement;
-
       Dio dio = new Dio();
       dio.options.headers["Authorization"] = "$token";
       Response response = await dio.post(
@@ -254,6 +256,7 @@ class ExpenseReimbursementController extends GetxController {
       print(token);
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
+      print("Expensee${response.data}");
       if (response.statusCode == 200) {
         ViewExpenseReimbursementModel result =
             ViewExpenseReimbursementModel.fromJson(response.data);
@@ -340,6 +343,8 @@ class ExpenseReimbursementController extends GetxController {
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url);
+      print(url);
+      print(response.data);
       if (response.statusCode == 200) {
         if ((response.data is Map && response.data.containsKey("message")) &&
             response.data['message'].isNotEmpty) {

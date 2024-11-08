@@ -138,7 +138,9 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        SizedBox(height: 25,),
+                        SizedBox(
+                          height: 25,
+                        ),
                         Container(
                           padding: EdgeInsets.symmetric(horizontal: 15),
                           height: 65,
@@ -148,7 +150,7 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                               showSearchBox: true,
                             ),
                             itemAsString: (Customer customer) =>
-                            customer.customerName,
+                                customer.customerName,
                             items: controller.customerIdAndName,
                             dropdownDecoratorProps: DropDownDecoratorProps(
                               dropdownSearchDecoration: InputDecoration(
@@ -157,28 +159,101 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                 border: OutlineInputBorder(
                                     borderRadius: const BorderRadius.all(
                                         Radius.circular(80)),
-                                    borderSide:
-                                    BorderSide(color: Colors.grey.shade300)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
                                 focusedBorder: OutlineInputBorder(
                                     borderRadius: const BorderRadius.all(
                                         Radius.circular(80)),
-                                    borderSide:
-                                    BorderSide(color: Colors.grey.shade300)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
                                 errorBorder: OutlineInputBorder(
                                     borderRadius: const BorderRadius.all(
                                         Radius.circular(80)),
-                                    borderSide:
-                                    BorderSide(color: Colors.grey.shade300)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
                                 focusedErrorBorder: OutlineInputBorder(
                                     borderRadius: const BorderRadius.all(
                                         Radius.circular(80)),
-                                    borderSide:
-                                    BorderSide(color: Colors.grey.shade300)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
                                 enabledBorder: OutlineInputBorder(
                                     borderRadius: const BorderRadius.all(
                                         Radius.circular(80)),
-                                    borderSide:
-                                    BorderSide(color: Colors.grey.shade300)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
+                                label: Text(
+                                  Strings.employee,
+                                  style: TextStyle(
+                                      color: colorPrimary.withOpacity(0.5),
+                                      fontSize: 12,
+                                      fontFamily: 'Poppins-Regular',
+                                      fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                            ),
+                            dropdownButtonProps: DropdownButtonProps(
+                              icon: Image.asset(
+                                'lib/Assets/Images/upanddownarrow.png',
+                                height: 14,
+                                width: 14,
+                                color: Colors.grey.shade900,
+                              ),
+                            ),
+                            onChanged: (Customer? value) {
+                              controller.customer = value!.customerId;
+                              customer = value;
+                              controller.customers = value;
+                              controller.distibutor_name = value.customerName;
+                              controller.customerList.clear();
+                              controller.viewSecondaryCustomers();
+                              print(controller.customer);
+                            },
+                            selectedItem: controller.customers,
+                          ),
+                        ),
+                        SizedBox(
+                          height: 10,
+                        ),
+                        Container(
+                          padding: EdgeInsets.symmetric(horizontal: 15),
+                          height: 65,
+                          child: DropdownSearch<Customer>(
+                            popupProps: PopupProps.menu(
+                              showSelectedItems: false,
+                              showSearchBox: true,
+                            ),
+                            itemAsString: (Customer customer) =>
+                                customer.customerName,
+                            items: controller.customerIdAndName,
+                            dropdownDecoratorProps: DropDownDecoratorProps(
+                              dropdownSearchDecoration: InputDecoration(
+                                fillColor: Colors.white,
+                                filled: true,
+                                border: OutlineInputBorder(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(80)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
+                                focusedBorder: OutlineInputBorder(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(80)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
+                                errorBorder: OutlineInputBorder(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(80)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
+                                focusedErrorBorder: OutlineInputBorder(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(80)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
+                                enabledBorder: OutlineInputBorder(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(80)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
                                 label: Text(
                                   Strings.distributor_name,
                                   style: TextStyle(
@@ -209,6 +284,79 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                             selectedItem: controller.customers,
                           ),
                         ),
+                        SizedBox(
+                          height: 10,
+                        ),
+                        // Container(
+                        //   padding: EdgeInsets.symmetric(horizontal: 15),
+                        //   height: 65,
+                        //   child: DropdownSearch<Customer>(
+                        //     popupProps: PopupProps.menu(
+                        //       showSelectedItems: false,
+                        //       showSearchBox: true,
+                        //     ),
+                        //     itemAsString: (Customer customer) =>
+                        //         customer.customerName,
+                        //     items: controller.customerIdAndName,
+                        //     dropdownDecoratorProps: DropDownDecoratorProps(
+                        //       dropdownSearchDecoration: InputDecoration(
+                        //         fillColor: Colors.white,
+                        //         filled: true,
+                        //         border: OutlineInputBorder(
+                        //             borderRadius: const BorderRadius.all(
+                        //                 Radius.circular(80)),
+                        //             borderSide: BorderSide(
+                        //                 color: Colors.grey.shade300)),
+                        //         focusedBorder: OutlineInputBorder(
+                        //             borderRadius: const BorderRadius.all(
+                        //                 Radius.circular(80)),
+                        //             borderSide: BorderSide(
+                        //                 color: Colors.grey.shade300)),
+                        //         errorBorder: OutlineInputBorder(
+                        //             borderRadius: const BorderRadius.all(
+                        //                 Radius.circular(80)),
+                        //             borderSide: BorderSide(
+                        //                 color: Colors.grey.shade300)),
+                        //         focusedErrorBorder: OutlineInputBorder(
+                        //             borderRadius: const BorderRadius.all(
+                        //                 Radius.circular(80)),
+                        //             borderSide: BorderSide(
+                        //                 color: Colors.grey.shade300)),
+                        //         enabledBorder: OutlineInputBorder(
+                        //             borderRadius: const BorderRadius.all(
+                        //                 Radius.circular(80)),
+                        //             borderSide: BorderSide(
+                        //                 color: Colors.grey.shade300)),
+                        //         label: Text(
+                        //           Strings.territory,
+                        //           style: TextStyle(
+                        //               color: colorPrimary.withOpacity(0.5),
+                        //               fontSize: 12,
+                        //               fontFamily: 'Poppins-Regular',
+                        //               fontWeight: FontWeight.bold),
+                        //         ),
+                        //       ),
+                        //     ),
+                        //     dropdownButtonProps: DropdownButtonProps(
+                        //       icon: Image.asset(
+                        //         'lib/Assets/Images/upanddownarrow.png',
+                        //         height: 14,
+                        //         width: 14,
+                        //         color: Colors.grey.shade900,
+                        //       ),
+                        //     ),
+                        //     onChanged: (Customer? value) {
+                        //       controller.customer = value!.customerId;
+                        //       customer = value;
+                        //       controller.customers = value;
+                        //       controller.distibutor_name = value.customerName;
+                        //       controller.customerList.clear();
+                        //       controller.viewSecondaryCustomers();
+                        //       print(controller.customer);
+                        //     },
+                        //     selectedItem: controller.customers,
+                        //   ),
+                        // ),
                         // Container(
                         //   width: double.infinity,
                         //   height: 65,
@@ -281,26 +429,27 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                   controller: scrollController,
                                   child: controller.customerList.length == 0
                                       ? Container(
-                                    // color: Colors.white,
-                                      alignment: Alignment.center,
-                                      margin: const EdgeInsets.only(
-                                          left: 15, right: 15, top: 100),
-                                      child: SafeArea(
-                                          child: Stack(
+                                          // color: Colors.white,
+                                          alignment: Alignment.center,
+                                          margin: const EdgeInsets.only(
+                                              left: 15, right: 15, top: 100),
+                                          child: SafeArea(
+                                              child: Stack(
                                             children: <Widget>[
                                               Column(
                                                 mainAxisAlignment:
-                                                MainAxisAlignment.center,
+                                                    MainAxisAlignment.center,
                                                 crossAxisAlignment:
-                                                CrossAxisAlignment.center,
+                                                    CrossAxisAlignment.center,
                                                 children: [
                                                   Container(
                                                     alignment: Alignment.center,
-                                                    margin: const EdgeInsets.only(
-                                                        bottom: 50,
-                                                        // top: 100,
-                                                        left: 40,
-                                                        right: 40),
+                                                    margin:
+                                                        const EdgeInsets.only(
+                                                            bottom: 50,
+                                                            // top: 100,
+                                                            left: 40,
+                                                            right: 40),
                                                     child: Image.asset(
                                                       "lib/Assets/Images/nodata.png",
                                                     ),
@@ -315,9 +464,9 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                             color: Colors.black,
                                                             fontSize: 22,
                                                             fontWeight:
-                                                            FontWeight.bold,
+                                                                FontWeight.bold,
                                                             fontFamily:
-                                                            'Poppins-Regular',
+                                                                'Poppins-Regular',
                                                           ),
                                                         ),
                                                         const SizedBox(
@@ -327,12 +476,13 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                           "There is no result to show",
                                                           style: TextStyle(
                                                               fontFamily:
-                                                              'Poppins-Regular',
+                                                                  'Poppins-Regular',
                                                               fontSize: 16,
-                                                              color: Colors.black,
+                                                              color:
+                                                                  Colors.black,
                                                               fontWeight:
-                                                              FontWeight
-                                                                  .normal),
+                                                                  FontWeight
+                                                                      .normal),
                                                         ),
                                                         const SizedBox(
                                                           height: 3,
@@ -341,12 +491,13 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                           "you right now.",
                                                           style: TextStyle(
                                                               fontFamily:
-                                                              'Poppins-Regular',
+                                                                  'Poppins-Regular',
                                                               fontSize: 16,
-                                                              color: Colors.black,
+                                                              color:
+                                                                  Colors.black,
                                                               fontWeight:
-                                                              FontWeight
-                                                                  .normal),
+                                                                  FontWeight
+                                                                      .normal),
                                                         ),
                                                       ],
                                                     ),
@@ -378,11 +529,12 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                 return ExpansionTileCustom(
                                                     editClick: () {
                                                       Get.to(EditSecondaryCustomer(
-                                                          data: controller
-                                                              .customerList[
-                                                          i]))
-                                                          ?.then((value) => controller
-                                                          .viewSecondaryCustomers());
+                                                              data: controller
+                                                                      .customerList[
+                                                                  i]))
+                                                          ?.then((value) =>
+                                                              controller
+                                                                  .viewSecondaryCustomers());
                                                     },
                                                     headerBackgroundColor:
                                                         Colors.white,
@@ -450,8 +602,10 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                                     flex: 1,
                                                                     child: Text(
                                                                         controller
-                                                                            .customerList[i]
-                                                                            .shopAddress.toString(),
+                                                                            .customerList[
+                                                                                i]
+                                                                            .shopAddress
+                                                                            .toString(),
                                                                         textAlign:
                                                                             TextAlign
                                                                                 .start,
@@ -515,21 +669,19 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                                   Expanded(
                                                                     flex: 1,
                                                                     child: Text(
-                                                                        controller
-                                                                            .customerList[i]
-                                                                            .mobileNo.toString()=="null"?"": controller
-                                                                            .customerList[i]
-                                                                            .mobileNo.toString(),
+                                                                        controller.customerList[i].mobileNo.toString() ==
+                                                                                "null"
+                                                                            ? ""
+                                                                            : controller.customerList[i].mobileNo
+                                                                                .toString(),
                                                                         textAlign:
                                                                             TextAlign
                                                                                 .start,
                                                                         style: TextStyle(
-                                                                            color: Colors
-                                                                                .black,
-                                                                            fontSize:
-                                                                                13,
-                                                                            fontWeight:
-                                                                                FontWeight.bold,
+                                                                            color:
+                                                                                Colors.black,
+                                                                            fontSize: 13,
+                                                                            fontWeight: FontWeight.bold,
                                                                             fontFamily: "Poppins-Regular")),
                                                                   ),
                                                                 ],
@@ -650,8 +802,10 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                                     flex: 1,
                                                                     child: Text(
                                                                         controller
-                                                                            .customerList[i]
-                                                                            .route.toString(),
+                                                                            .customerList[
+                                                                                i]
+                                                                            .route
+                                                                            .toString(),
                                                                         textAlign:
                                                                             TextAlign
                                                                                 .start,
@@ -723,30 +877,29 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                                   ),
                                                                   Expanded(
                                                                     flex: 1,
-                                                                    child: Align(
+                                                                    child:
+                                                                        Align(
                                                                       alignment:
-                                                                      Alignment
-                                                                          .topLeft,
-                                                                      child: controller.customerList[i].uploadPhoto ==
-                                                                          null||controller.customerList[i].uploadPhoto ==""||controller.customerList[i].uploadPhoto =="null"
+                                                                          Alignment
+                                                                              .topLeft,
+                                                                      child: controller.customerList[i].uploadPhoto == null ||
+                                                                              controller.customerList[i].uploadPhoto ==
+                                                                                  "" ||
+                                                                              controller.customerList[i].uploadPhoto ==
+                                                                                  "null"
                                                                           ? Image
-                                                                          .asset(
-                                                                        'lib/Assets/Images/photo.png',
-                                                                        width:
-                                                                        100,
-                                                                        height:
-                                                                        100,
-                                                                      )
+                                                                              .asset(
+                                                                              'lib/Assets/Images/photo.png',
+                                                                              width: 100,
+                                                                              height: 100,
+                                                                            )
                                                                           : Image
-                                                                          .network(
-                                                                        ApiConfigs.BASE_URL.replaceAll("/api/", '') +
-                                                                            controller.customerList[i].uploadPhoto,
-                                                                        height:
-                                                                        100,
-                                                                        width:
-                                                                        100,
-                                                                        // width: 100,
-                                                                      ),
+                                                                              .network(
+                                                                              ApiConfigs.BASE_URL.replaceAll("/api/", '') + controller.customerList[i].uploadPhoto,
+                                                                              height: 100,
+                                                                              width: 100,
+                                                                              // width: 100,
+                                                                            ),
                                                                     ),
                                                                   ),
                                                                 ],
@@ -797,8 +950,7 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                                               // side: BorderSide(color: colorPrimary),
                                                                             ))),
                                                                         onPressed: () => {
-                                                                          Get.to(EditSecondaryCustomer(data: controller.customerList[i]))?.then((value) =>
-                                                                              controller.viewSecondaryCustomers())
+                                                                              Get.to(EditSecondaryCustomer(data: controller.customerList[i]))?.then((value) => controller.viewSecondaryCustomers())
                                                                               // Navigator.pop(context)
                                                                             }),
                                                                   ),
@@ -862,7 +1014,11 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                               Expanded(
                                                                 flex: 3,
                                                                 child: Text(
-                                                                    controller.customerList[i].name.toString(),
+                                                                    controller
+                                                                        .customerList[
+                                                                            i]
+                                                                        .name
+                                                                        .toString(),
                                                                     textAlign:
                                                                         TextAlign
                                                                             .start,
@@ -931,7 +1087,11 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                               Expanded(
                                                                 flex: 3,
                                                                 child: Text(
-                                                                    controller.customerList[i].endCustomer.toString(),
+                                                                    controller
+                                                                        .customerList[
+                                                                            i]
+                                                                        .endCustomer
+                                                                        .toString(),
                                                                     textAlign:
                                                                         TextAlign
                                                                             .start,
@@ -957,13 +1117,14 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                       ],
                                                     )));
                                               },
-                                              itemCount: controller.customerList.length,
+                                              itemCount: controller
+                                                  .customerList.length,
                                             ),
                                             controller.loadMore.value
                                                 ? const Center(
-                                              child:
-                                              CircularProgressIndicator(),
-                                            )
+                                                    child:
+                                                        CircularProgressIndicator(),
+                                                  )
                                                 : SizedBox()
                                           ],
                                         ),

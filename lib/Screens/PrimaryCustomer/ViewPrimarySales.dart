@@ -148,6 +148,63 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                           dropdownSearchDecoration: InputDecoration(
                             border: InputBorder.none,
                             enabledBorder: InputBorder.none,
+                            hintText: Strings.employee,
+                            label: Text(
+                              Strings.employee,
+                              style: TextStyle(
+                                  color: colorPrimary.withOpacity(0.5),
+                                  fontSize: 12,
+                                  fontFamily: 'Poppins-Regular',
+                                  fontWeight: FontWeight.bold),
+                            ),
+                          ),
+                        ),
+                        dropdownButtonProps: DropdownButtonProps(
+                          icon: Image.asset(
+                            'lib/Assets/Images/upanddownarrow.png',
+                            height: 14,
+                            width: 14,
+                            color: Colors.grey.shade900,
+                          ),
+                        ),
+                        onChanged: (value) {
+                          controller.distributorName = value!;
+                          if (controller.deliveryStatus.isNotEmpty &&
+                              controller.distributorName.isNotEmpty) {
+                            controller.salesData.clear();
+                            controller.itemCount = 10;
+                            controller.startCount = 0;
+                            controller.viewSalesOrder();
+                          }
+                        },
+                        selectedItem: controller.distributorName.isEmpty
+                            ? null
+                            : controller.distributorName,
+                      ),
+                    ),
+                    Container(
+                      width: double.infinity,
+                      height: 65,
+                      margin: EdgeInsets.only(top: 1.h, left: 15, right: 15),
+                      padding: const EdgeInsets.only(
+                        left: 15,
+                        right: 15,
+                      ),
+                      decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(80)),
+                          border: Border.all(color: Colors.grey.shade300)),
+                      child: DropdownSearch<String>(
+                        popupProps: const PopupProps.menu(
+                          showSelectedItems: true,
+                          showSearchBox: true,
+                        ),
+                        items: controller.customerNameList,
+                        dropdownDecoratorProps: DropDownDecoratorProps(
+                          dropdownSearchDecoration: InputDecoration(
+                            border: InputBorder.none,
+                            enabledBorder: InputBorder.none,
                             hintText: Strings.distributor_name,
                             label: Text(
                               Strings.distributor_name,
@@ -242,6 +299,73 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                             : controller.deliveryStatus,
                       ),
                     ),
+
+                    // Padding(
+                    //   padding:  EdgeInsets.only(left: 15, right: 15,top: 1.h),
+                    //   child: TextFormField(
+                    //     controller: controller.dateController,
+                    //     readOnly: true,
+                    //     validator: (value) {
+                    //       if (value!.isEmpty) {
+                    //         return "Enter the Date";
+                    //       }
+                    //       return null;
+                    //     },
+                    //     onTap: () {
+                    //       controller.selectDatePicker(context);
+                    //     },
+                    //     decoration: InputDecoration(
+                    //       contentPadding: const EdgeInsets.symmetric(
+                    //           vertical: 20.0, horizontal: 20.0),
+                    //       border: InputBorder.none,
+                    //       fillColor: Colors.white,
+                    //       filled: true,
+                    //       enabledBorder: OutlineInputBorder(
+                    //         borderRadius:
+                    //             const BorderRadius.all(Radius.circular(30.0)),
+                    //         borderSide: BorderSide(
+                    //             color: colorPrimaryDark.withOpacity(0.2),
+                    //             width: 1),
+                    //       ),
+                    //       errorBorder: OutlineInputBorder(
+                    //         borderRadius:
+                    //             const BorderRadius.all(Radius.circular(30.0)),
+                    //         borderSide: BorderSide(
+                    //             color: colorPrimaryDark.withOpacity(0.2),
+                    //             width: 1),
+                    //       ),
+                    //       focusedErrorBorder: OutlineInputBorder(
+                    //         borderRadius:
+                    //             const BorderRadius.all(Radius.circular(30.0)),
+                    //         borderSide: BorderSide(
+                    //             color: colorPrimaryDark.withOpacity(0.2),
+                    //             width: 1),
+                    //       ),
+                    //       focusedBorder: OutlineInputBorder(
+                    //         borderRadius:
+                    //             const BorderRadius.all(Radius.circular(30.0)),
+                    //         borderSide: BorderSide(
+                    //             color: colorPrimaryDark.withOpacity(0.2),
+                    //             width: 1),
+                    //       ),
+                    //       suffixIcon: Icon(Icons.calendar_today_outlined),
+                    //       label: Text(
+                    //         "Month",
+                    //         style: TextStyle(
+                    //             color: colorPrimary.withOpacity(0.5),
+                    //             fontSize: 12,
+                    //             fontFamily: 'Poppins-Regular',
+                    //             fontWeight: FontWeight.bold),
+                    //       ),
+                    //       hintText: "Month",
+                    //       hintStyle: TextStyle(
+                    //           color: colorPrimary.withOpacity(0.5),
+                    //           fontSize: 12,
+                    //           fontFamily: 'Poppins-Regular',
+                    //           fontWeight: FontWeight.bold),
+                    //     ),
+                    //   ),
+                    // ),
                     Obx(() => controller.isLoading.value
                         ? const Expanded(
                             child: Center(

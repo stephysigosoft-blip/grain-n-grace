@@ -651,13 +651,13 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                           // },
                         ),
                         SizedBox(height: 15),
-                        CustomTextField(
-                          fillColor: Colors.white,
-                          padding: EdgeInsets.symmetric(horizontal: 15),
-                          controller: controller.schemeController,
-                          textInputType: TextInputType.number,
-                          label: Strings.scheme,
-                        ),
+                        // CustomTextField(
+                        //   fillColor: Colors.white,
+                        //   padding: EdgeInsets.symmetric(horizontal: 15),
+                        //   controller: controller.schemeController,
+                        //   textInputType: TextInputType.number,
+                        //   label: Strings.scheme,
+                        // ),
                         SizedBox(height: 15),
 
                         Container(

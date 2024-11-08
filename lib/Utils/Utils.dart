@@ -1,7 +1,9 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 saveObject(String key, value) async {
@@ -122,3 +124,23 @@ RichText getRequiredLabel(String fieldName) {
         TextSpan(text: ' *', style: TextStyle(color: Colors.red))
       ]));
 }
+ void onSharePDFFile(BuildContext context, String pdfFilePath) async {
+    final box = context.findRenderObject() as RenderBox?;
+    try {
+      final pdfFile = File(pdfFilePath);
+      if (!await pdfFile.exists()) {
+       showToast("PDF file not found!");
+        
+        return;
+      }
+       await Share.shareXFiles(
+        [
+          XFile(pdfFilePath),
+        ],
+        sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
+      );
+
+    } catch (e) {
+    showToast( "Failed to share PDF file: $e");
+    }
+  }

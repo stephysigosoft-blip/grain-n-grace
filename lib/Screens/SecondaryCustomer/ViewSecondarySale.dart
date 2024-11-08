@@ -146,6 +146,78 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           mainAxisSize: MainAxisSize.min,
                           children: [
+                              Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 15),
+                              child: DropdownSearch<Customer>(
+                                popupProps: PopupProps.menu(
+                                  showSelectedItems: false,
+                                  showSearchBox: true,
+                                  searchDelay: Duration(microseconds: 500),
+                                ),
+                                itemAsString: (Customer customer) =>
+                                    customer.customerName,
+                                items: controller.customerIdAndName,
+                                dropdownDecoratorProps: DropDownDecoratorProps(
+                                  dropdownSearchDecoration: InputDecoration(
+                                      fillColor: Colors.white,
+                                      filled: true,
+                                      border: OutlineInputBorder(
+                                          borderRadius: const BorderRadius.all(
+                                              Radius.circular(80)),
+                                          borderSide: BorderSide(
+                                              color: Colors.grey.shade300)),
+                                      focusedBorder: OutlineInputBorder(
+                                          borderRadius: const BorderRadius.all(
+                                              Radius.circular(80)),
+                                          borderSide: BorderSide(
+                                              color: Colors.grey.shade300)),
+                                      errorBorder: OutlineInputBorder(
+                                          borderRadius: const BorderRadius.all(
+                                              Radius.circular(80)),
+                                          borderSide: BorderSide(
+                                              color: Colors.grey.shade300)),
+                                      focusedErrorBorder: OutlineInputBorder(
+                                          borderRadius: const BorderRadius.all(Radius.circular(80)),
+                                          borderSide: BorderSide(color: Colors.grey.shade300)),
+                                      enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                      hintText: Strings.employee,
+                                      label: RichText(text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.employee, children: [])),
+                                      contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
+                                ),
+                                autoValidateMode:
+                                    AutovalidateMode.onUserInteraction,
+                                dropdownButtonProps: DropdownButtonProps(
+                                  icon: Image.asset(
+                                    'lib/Assets/Images/upanddownarrow.png',
+                                    height: 14,
+                                    width: 14,
+                                    color: Colors.grey.shade900,
+                                  ),
+                                ),
+                                validator: (value) {
+                                  if (value == null) {
+                                    return "Enter ${Strings.employee}";
+                                  }
+                                  return null;
+                                },
+                                onChanged: (Customer? value) {
+                                  controller.customer = value!.customerId;
+                                  customer = value;
+                                  if (controller.itemName.isNotEmpty &&
+                                      controller.secondaryCustomer.isNotEmpty) {
+                                    controller.secondarySalesOrderList.clear();
+                                    controller.itemCount = 10;
+                                    controller.startCount = 0;
+                                    controller.viewSecondarySalesOrder();
+                                  }
+
+                                  print(controller.customer);
+                                },
+                                selectedItem: customer,
+                              ),
+                            ),
+                            SizedBox(height: 15),
                             Padding(
                               padding:
                                   const EdgeInsets.symmetric(horizontal: 15),
@@ -259,7 +331,7 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                                         Strings.secondarycustomers,
                                         style: TextStyle(
                                             color: Colors.black,
-                                            fontSize: 14.0,
+                                            fontSize: 13.0,
                                             fontFamily: "Poppins-Regular"),
                                       ),
                                       hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),

@@ -1,5 +1,6 @@
 // ignore_for_file: prefer_const_constructors
 
+import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
@@ -142,6 +143,70 @@ class _TodaysVisitView extends State<TodaysVisitView> {
                       SizedBox(
                         height: 20,
                       ),
+
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 15),
+                        child: DropdownSearch(
+                          popupProps: PopupProps.menu(
+                            showSelectedItems: false,
+                            showSearchBox: true,
+                            searchDelay: Duration(microseconds: 500),
+                          ),
+                          items: [],
+                          dropdownDecoratorProps: DropDownDecoratorProps(
+                            dropdownSearchDecoration: InputDecoration(
+                              fillColor: Colors.white,
+                              filled: true,
+                              border: OutlineInputBorder(
+                                borderRadius: const BorderRadius.all(Radius.circular(80)),
+                                borderSide: BorderSide(color: Colors.grey.shade300),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: const BorderRadius.all(Radius.circular(80)),
+                                borderSide: BorderSide(color: Colors.grey.shade300),
+                              ),
+                              errorBorder: OutlineInputBorder(
+                                borderRadius: const BorderRadius.all(Radius.circular(80)),
+                                borderSide: BorderSide(color: Colors.grey.shade300),
+                              ),
+                              focusedErrorBorder: OutlineInputBorder(
+                                borderRadius: const BorderRadius.all(Radius.circular(80)),
+                                borderSide: BorderSide(color: Colors.grey.shade300),
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: const BorderRadius.all(Radius.circular(80)),
+                                borderSide: BorderSide(color: Colors.grey.shade300),
+                              ),
+                              hintText: Strings.employee,
+                              label: RichText(
+                                text: TextSpan(
+                                  style: const TextStyle(color: Colors.black),
+                                  text: Strings.employee,
+                                  children: [],
+                                ),
+                              ),
+                              contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15), // Adjusted padding to match InkWell height
+                            ),
+                          ),
+                          autoValidateMode: AutovalidateMode.onUserInteraction,
+                          dropdownButtonProps: DropdownButtonProps(
+                            icon: Image.asset(
+                              'lib/Assets/Images/upanddownarrow.png',
+                              height: 14,
+                              width: 14,
+                              color: Colors.grey.shade900,
+                            ),
+                          ),
+                          validator: (value) {
+                            if (value == null) {
+                              return "Enter ${Strings.employee}";
+                            }
+                            return null;
+                          },
+                        ),
+                      ),
+SizedBox(height: 15),
+
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 15),
                         child: Row(
