@@ -1,5 +1,8 @@
 import 'package:dropdown_search/dropdown_search.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Configs/ApiConfigs.dart';
 import 'package:grain_n_grace/Controllers/HelperController.dart';
@@ -12,6 +15,7 @@ import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
+import '../Widgets/CustomTextField.dart';
 
 class Proformainvoice extends StatefulWidget {
   const Proformainvoice({super.key});
@@ -22,6 +26,9 @@ class Proformainvoice extends StatefulWidget {
 
 class _ProformainvoiceState extends State<Proformainvoice> {
   String selectedOrderId = '';
+  int totalPages = 0;
+  int currentPage = 0;
+  String errorMessage = '';
   var token;
   @override
   Widget build(BuildContext context) {
@@ -29,8 +36,6 @@ class _ProformainvoiceState extends State<Proformainvoice> {
       init: SalesOrderController(),
       initState: (_) {},
       didChangeDependencies: (state) async {
-        state.controller?.getSalesOrderList();
-        token = await getSavedObject("token");
       },
       builder: (controller) {
         return Scaffold(
@@ -60,7 +65,8 @@ class _ProformainvoiceState extends State<Proformainvoice> {
             actions: [
               InkWell(
                 onTap: () {
-                  Get.to(NotificationsListing());
+                  controller.getSalesOrderList();
+                  // Get.to(NotificationsListing());
                 },
                 child: Container(
                   margin: const EdgeInsets.only(right: 15),
@@ -73,122 +79,98 @@ class _ProformainvoiceState extends State<Proformainvoice> {
               )
             ],
           ),
-          body: Column(
-            children: [
-              Container(
-                width: double.infinity,
-                height: 65,
-                margin: EdgeInsets.only(top: 2.h, left: 15, right: 15),
-                padding: EdgeInsets.only(
-                  left: 15,
-                  right: 15,
+          body:SafeArea(
+            child: Column(
+              children: [
+                CustomTextField(
+                  controller: controller.idController,
+                  label: Strings.orderId,
                 ),
-                decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.all(Radius.circular(80)),
-                    border: Border.all(color: Colors.grey.shade300)),
-                child: DropdownSearch<String>(
-                  popupProps: PopupProps.menu(
-                    showSelectedItems: true,
-                    showSearchBox: true,
-                  ),
-                  items: controller.salesOrderList,
-                  dropdownDecoratorProps: DropDownDecoratorProps(
-                    dropdownSearchDecoration: InputDecoration(
-                      border: InputBorder.none,
-                      enabledBorder: InputBorder.none,
-                      label: Text(
-                        "Order Id",
-                        style: TextStyle(
-                            color: colorPrimary.withOpacity(0.5),
-                            fontSize: 18,
-                            fontFamily: 'Poppins-Regular',
-                            fontWeight: FontWeight.bold),
-                      ),
-                    ),
-                  ),
-                  dropdownButtonProps: DropdownButtonProps(
-                    icon: Image.asset(
-                      'lib/Assets/Images/upanddownarrow.png',
-                      height: 14,
-                      width: 14,
-                      color: Colors.grey.shade900,
-                    ),
-                  ),
-                  onChanged: (value) {
-                    setState(() {
-                      selectedOrderId = "SOS23240019";
-                      // selectedOrderId = value!;
-                    });
-                  },
-                  selectedItem: selectedOrderId,
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(15),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    OutlinedButton(
+                Padding(
+                  padding: const EdgeInsets.all(15),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      OutlinedButton(
                         style: OutlinedButton.styleFrom(
-                            side: BorderSide(color: colorPrimary, width: 1.3)),
+                          side: BorderSide(color: colorPrimary, width: 1.3),
+                        ),
                         onPressed: () {
-                          // controller.downloadPdf(
-                          //   ""
-                          //     '${ApiConfigs.BASE_URL}${ApiEndPoints.perfomaInvoice}?docname=$selectedOrderId',
-                          //     "${selectedOrderId}.pdf",
-                          //     Pdfmethods.download);
+                        controller.downloadPDF(
+                            "https://gfiuat.frappe.cloud//api/method/grain_n_grace.grain_n_grace.api.document.generate_so_pdf",
+                             "SOS23240019",
+                            "41d023e4401bc4c",
+                            "f4cfa20cfbed140"
+                        );
                         },
                         child: Text(
                           "DOWNLOAD",
                           style: Theme.of(context)
                               .textTheme
                               .bodyLarge!
-                              .copyWith(
-                                  color: colorPrimary,
-                                  fontWeight: FontWeight.bold),
-                        )),
-                    SizedBox(width: 10),
-                    ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                            backgroundColor: colorPrimary),
+                              .copyWith(color: colorPrimary, fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                      SizedBox(width: 10),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(backgroundColor: colorPrimary),
                         onPressed: () {
-                          setState(() {
-                            selectedOrderId = "SOS23240019";
-                          });
+                          if (controller.idController.text.isNotEmpty) {
+                            controller.fetchingProformaInvoice(
+                                controller.idController.text,
+                            );
+                          } else {
+                            showToast("ID Must Not Be Empty");
+                          }
                         },
                         child: Text(
-                          "View".toUpperCase(),
+                          "VIEW".toUpperCase(),
                           style: Theme.of(context)
                               .textTheme
                               .bodyLarge!
-                              .copyWith(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold),
-                        ))
-                  ],
+                              .copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              // selectedOrderId.isEmpty
-              //     ? Container()
-              //     : Expanded(
-              //         child: SfPdfViewer.network(
-              //           '${ApiConfigs.BASE_URL}${ApiEndPoints.perfomaInvoice}?docname=$selectedOrderId',
-              //           headers: {
-              //             "Authorization": token,
-              //           },
-              //         ),
-              //       )
-            ],
+                Obx(() {
+                  return Expanded(
+                    child: Container(
+                      padding: const EdgeInsets.all(8.0),
+                      child: controller.isReady.value
+                          ? PDFView(
+                        filePath: controller.filePath1.value,
+                        autoSpacing: false,
+                        enableSwipe: true,
+                        pageSnap: true,
+                        swipeHorizontal: true,
+                        onRender: (pages) {
+                          // Optionally, you can handle total pages if needed
+                          totalPages = pages ?? 0;
+                        },
+                        onError: (error) {
+                          print("PDF Render Error: $error");
+                        },
+                        onPageError: (page, error) {
+                          print("Page $page Error: $error");
+                        },
+                        onPageChanged: (page, total) {
+                          print('Page $page of $total');
+                        },
+                      )
+                          : Center(child: CircularProgressIndicator()), // Loading state
+                    ),
+                  );
+                }),
+              ],
+            ),
           ),
           floatingActionButton: selectedOrderId.isEmpty
               ? Container()
               : FloatingActionButton.extended(
                   onPressed: () {
-                    // controller.downloadPdf(
-                    //     '${ApiConfigs.BASE_URL}${ApiEndPoints.perfomaInvoice}?docname=$selectedOrderId',
-                    //     "${selectedOrderId}.pdf",
-                    //     Pdfmethods.share);
+                    
                   },
                   label: Icon(Icons.share),
                 ),

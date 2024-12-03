@@ -137,7 +137,9 @@ class LoginController extends GetxController {
               result.data['message'].runtimeType == List<dynamic>) {
             await savename('token',
                 'token ${result.data['message'][0]['token_key']}:${result.data['message'][0]['secret_code']}');
-
+            await savename('Basic',
+                '${result.data['message'][0]['token_key']}:${result.data['message'][0]['secret_code']}');
+            print('Basic${await getSavedObject('Basic')}');
             print('token${await getSavedObject('token')}');
             print('api success');
           } else {

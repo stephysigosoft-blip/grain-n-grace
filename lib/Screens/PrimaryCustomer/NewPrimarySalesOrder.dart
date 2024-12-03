@@ -88,6 +88,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
               state.controller?.dateController.text =
                   DateFormat('dd MMM yyyy').format(DateTime.now());
               state.controller?.update();
+              Get.put(SalesOrderController()).fetchCustomerAddress();
             },
             builder: (controller) {
               return controller.itemCodeType.isEmpty ||
@@ -260,7 +261,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                             Duration(microseconds: 500),
                                         showSearchBox: true,
                                       ),
-                                      items: controller.itemCodeType,
+                                      items: controller.customerAddresses,
                                       dropdownDecoratorProps:
                                           DropDownDecoratorProps(
                                         dropdownSearchDecoration: InputDecoration(

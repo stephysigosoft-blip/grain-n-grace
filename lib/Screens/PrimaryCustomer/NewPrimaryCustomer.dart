@@ -152,7 +152,6 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                                                                   Colors.red),
                                                         )
                                                       ])),
-                                                      // floatingLabelBehavior: FloatingLabelBehavior.never,
                                                       hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                                                       contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                                             ),
@@ -541,62 +540,9 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                                       controller: controller.emailIdController,
                                       label: Strings.emailID,
                                     ),
-                                    Padding(
-                                      padding: const EdgeInsets.only(
-                                          left: 15, right: 15, top: 10),
-                                      child: DropdownSearch<String>(
-                                        popupProps: const PopupProps.menu(
-                                          showSelectedItems: true,
-                                          showSearchBox: true,
-                                        ),
-                                        dropdownDecoratorProps:
-                                            DropDownDecoratorProps(
-                                          dropdownSearchDecoration:
-                                              InputDecoration(
-                                                  fillColor: Colors.white,
-                                                  filled: true,
-                                                  border: OutlineInputBorder(
-                                                      borderRadius: const BorderRadius.all(
-                                                          Radius.circular(80)),
-                                                      borderSide: BorderSide(
-                                                          color: Colors
-                                                              .grey.shade300)),
-                                                  focusedBorder: OutlineInputBorder(
-                                                      borderRadius: const BorderRadius.all(
-                                                          Radius.circular(30)),
-                                                      borderSide: BorderSide(
-                                                          color: Colors
-                                                              .grey.shade300)),
-                                                  errorBorder: OutlineInputBorder(
-                                                      borderRadius: const BorderRadius.all(
-                                                          Radius.circular(30)),
-                                                      borderSide: BorderSide(
-                                                          color: Colors.grey.shade300)),
-                                                  focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(30)), borderSide: BorderSide(color: Colors.grey.shade300)),
-                                                  enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(30)), borderSide: BorderSide(color: Colors.grey.shade300)),
-                                                  label: RichText(text: TextSpan(text: Strings.deliveryAddress, style: TextStyle(color: Colors.black), children: [])),
-                                                  // floatingLabelBehavior: FloatingLabelBehavior.never,
-                                                  hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
-                                                  contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
-                                        ),
-                                        autoValidateMode:
-                                            AutovalidateMode.onUserInteraction,
-                                        dropdownButtonProps:
-                                            DropdownButtonProps(
-                                          icon: Image.asset(
-                                            'lib/Assets/Images/upanddownarrow.png',
-                                            height: 14,
-                                            width: 14,
-                                            color: Colors.grey.shade900,
-                                          ),
-                                        ),
-                                        onChanged: (value) {
-                                          controller.route = value!;
-                                        },
-                                        selectedItem: controller.route.isEmpty
-                                            ? null
-                                            : controller.route,
-                                      ),
+                                    CustomTextField(
+                                      controller: controller.emailIdController,
+                                      label: Strings.deliveryAddress,
                                     ),
                                     Padding(
                                       padding: const EdgeInsets.only(
@@ -667,6 +613,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
 
                                     InkWell(
                                         onTap: () {
+                                          // print("The distributor name to be sent is${controller.distibutor_name}");
                                           showDialouge(context);
                                         },
                                         child: Container(

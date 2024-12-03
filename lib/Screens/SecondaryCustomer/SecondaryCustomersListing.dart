@@ -1,4 +1,4 @@
-import 'package:dropdown_search/dropdown_search.dart';
+    import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -63,7 +63,7 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
   Future<void> loadMoreItems() async {
     try {
       Get.find<SecondaryCustomerListingController>().loadMore(true);
-      List<Message> data = await Get.find<SecondaryCustomerListingController>()
+      List<Message1> data = await Get.find<SecondaryCustomerListingController>()
           .viewSecondaryCustomersAPICall();
       if (data.isNotEmpty) {
         Get.find<SecondaryCustomerListingController>()

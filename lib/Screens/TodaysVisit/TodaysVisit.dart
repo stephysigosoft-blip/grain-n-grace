@@ -12,6 +12,7 @@ import '../../Controllers/EmployeeController.dart';
 import '../../Resource/Strings.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
+import '../Third Customer/widgets.dart';
 
 class TodaysVisit extends StatefulWidget {
   const TodaysVisit({Key? key}) : super(key: key);
@@ -81,31 +82,40 @@ class _TodaysVisitState extends State<TodaysVisit> {
             ),
             body: GetBuilder<EmployeeController>(
               init: EmployeeController(),
-              initState: (_) {},
+              initState: (state) {
+                 Get.put(HelperContrller()).fetchThirdCustomers().then(
+                        (value) => state.controller?.thirdCustomer.addAll(value));
+                 Get.put(HelperContrller()).customerIdAndName().then(
+                         (value) =>
+                         state.controller?.customerIdAndName.addAll(value));
+                 Get.put(HelperContrller()).customerIdAndName().then(
+                         (value) =>
+                         state.controller?.secondaryCustomerIdAndName.addAll(value));
+                 // Get.put(HelperContrller())
+                 //     .secondaryCustomerIdAndName()
+                 //     .then((value) => state
+                 //     .controller?.secondaryCustomerIdAndName
+                 //     .addAll(value));
+              },
               didChangeDependencies: (state) async {
-                await Get.put(HelperContrller()).customerIdAndName().then(
-                    (value) =>
-                        state.controller?.customerIdAndName.addAll(value));
                 await Get.put(HelperContrller())
                     .getRoutes()
                     .then((value) => state.controller?.routeList.addAll(value));
-                await Get.put(HelperContrller())
-                    .secondaryCustomerIdAndName()
-                    .then((value) => state
-                        .controller?.secondaryCustomerIdAndName
-                        .addAll(value));
                 state.controller?.dateController.text =
                     DateFormat('dd MMM yyyy').format(DateTime.now());
                 state.controller?.update();
               },
               builder: (controller) {
-                return controller.secondaryCustomerIdAndName.isEmpty ||
-                        controller.routeList.isEmpty ||
-                        controller.customerIdAndName.isEmpty
-                    ? Center(
-                        child: CircularProgressIndicator(),
-                      )
-                    : SizedBox(
+                return
+                  // controller.secondaryCustomerIdAndName.isEmpty ||
+                  //       controller.routeList.isEmpty ||
+                  //       controller.customerIdAndName.isEmpty
+                  //   ? Center(
+                  //       child: CircularProgressIndicator(),
+                  //     )
+                  //   :
+
+                SizedBox(
                         width: MediaQuery.of(context).size.width,
                         height: MediaQuery.of(context).size.height,
                         child: SingleChildScrollView(
@@ -430,12 +440,12 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                                 hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                                                 contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                                           ),
-                                          validator: (value) {
-                                            if (value == null) {
-                                              return "Select secondary customer";
-                                            }
-                                            return null;
-                                          },
+                                          // validator: (value) {
+                                          //   if (value == null) {
+                                          //     return "Select secondary customer";
+                                          //   }
+                                          //   return null;
+                                          // },
                                           dropdownButtonProps:
                                               DropdownButtonProps(
                                             icon: Image.asset(
@@ -457,66 +467,27 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                           selectedItem: secondaryCustomer,
                                         ),
                                       ),
-                                     
-                                        Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 15),
-                                        child: DropdownSearch<Customer>(
-                                          key: secondaryCustomerDropDown,
-                                          popupProps: const PopupProps.menu(
-                                            showSearchBox: true,
-                                          ),
-                                          itemAsString: (Customer item) =>
-                                              item.customerName,
-                                         
-                                          dropdownDecoratorProps:
-                                              DropDownDecoratorProps(
-                                            dropdownSearchDecoration: InputDecoration(
-                                                fillColor: Colors.white,
-                                                filled: true,
-                                                border: OutlineInputBorder(
-                                                    borderRadius: const BorderRadius.all(
-                                                        Radius.circular(80)),
-                                                    borderSide: BorderSide(
-                                                        color: Colors
-                                                            .grey.shade300)),
-                                                focusedBorder: OutlineInputBorder(
-                                                    borderRadius: const BorderRadius.all(
-                                                        Radius.circular(80)),
-                                                    borderSide: BorderSide(
-                                                        color: Colors
-                                                            .grey.shade300)),
-                                                errorBorder: OutlineInputBorder(
-                                                    borderRadius: const BorderRadius.all(
-                                                        Radius.circular(80)),
-                                                    borderSide: BorderSide(color: Colors.grey.shade300)),
-                                                focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
-                                                enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
-                                                hintText: Strings.thirdCustomer,
-                                                floatingLabelBehavior: FloatingLabelBehavior.never,
-                                                hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
-                                                contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
-                                          ),
-                                          validator: (value) {
-                                            if (value == null) {
-                                              return "Select third customer";
-                                            }
-                                            return null;
-                                          },
-                                          dropdownButtonProps:
-                                              DropdownButtonProps(
-                                            icon: Image.asset(
-                                              'lib/Assets/Images/upanddownarrow.png',
-                                              height: 14,
-                                              width: 14,
-                                              color: Colors.grey.shade900,
-                                            ),
-                                          ),
-                                          onChanged: (Customer? value) {
-                                           
-                                          },
+                                      DropDownWidgetWithStringValue(
+                                        hintText: Strings.thirdCustomername,
+                                        labelText: Strings.thirdCustomername,
+                                        icon: Image.asset(
+                                          'lib/Assets/Images/upanddownarrow.png',
+                                          height: 14,
+                                          width: 14,
+                                          color: Colors.grey.shade900,
                                         ),
-                                      ),
+                                        itemAsString:(String item) =>
+                                        item,
+                                        items: controller.thirdCustomer,
+                                        validation: (value) {
+                                          if (value == null) {
+                                            return "select a Third customer";
+                                          }
+                                        },
+                                        onChanged: (p0) {
+
+                                        },),
+
                                       SizedBox(
                                         height: 10,
                                       ),

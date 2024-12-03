@@ -13,7 +13,7 @@ import 'HelperController.dart';
 class SecondaryCustomerListingController extends GetxController {
   RxBool isLoading = false.obs;
   List<String> distributorsData = <String>[].obs;
-  List<Message> customerList = <Message>[].obs;
+  List<Message1> customerList = <Message1>[].obs;
   List<Customer> customerIdAndName = [];
   String customer = "";
   Customer? customers;
@@ -161,9 +161,9 @@ class SecondaryCustomerListingController extends GetxController {
     startCount = 0;
     try {
       isLoading1(true);
-      List<Message> data = await viewSecondaryCustomersAPICall();
+      List<Message1> data = await viewSecondaryCustomersAPICall();
       if (data.isNotEmpty) {
-        List<Message> newSalesList = [];
+        List<Message1> newSalesList = [];
         for (var e in data) {
           newSalesList.add(e);
         }

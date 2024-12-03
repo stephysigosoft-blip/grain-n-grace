@@ -528,12 +528,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                 label: Strings.basic_amount, readOnly: true,
                                 fillColor: Colors.grey[300]!,
                                 textInputType: TextInputType.number,
-                                // validator: (value) {
-                                //   if (value!.isEmpty) {
-                                //     return "Enter the basic amount";
-                                //   }
-                                //   return null;
-                                // },
+
                               ),
                               SizedBox(height: 15),
                               Padding(

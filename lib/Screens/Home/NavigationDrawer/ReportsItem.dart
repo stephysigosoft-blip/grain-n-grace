@@ -14,6 +14,7 @@ import '../../DailySales/DailySales.dart';
 import '../../Expense/Expense.dart';
 import '../../Forecast/ItemWiseForecast.dart';
 import '../../Leave/Leave.dart';
+import '../../TodaysVisit/TodaysVisit.dart';
 import '../../TodaysVisit/TodaysVisitView.dart';
 
 class ReportsItems extends StatelessWidget {
@@ -235,7 +236,7 @@ class ReportsItems extends StatelessWidget {
         ),
         InkWell(
           onTap: (() {
-            Get.to(const TodaysVisitView());
+            Get.to(const TodaysVisit());
           }),
           child: Row(
             children: [

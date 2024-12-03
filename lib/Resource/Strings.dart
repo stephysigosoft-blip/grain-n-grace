@@ -37,6 +37,7 @@ class Strings {
   static const String leaves = "Leaves";
   static const String addnewproductdemo = "Add NewProduct Demo";
   static const String add = "Add";
+  static const String addBill = "Add Bill";
   static const String expense = "Expense";
   static const String lastonemonth = "Last 1 Month";
   static const String lastthreemonth = "Last 3 Month";
@@ -55,6 +56,7 @@ class Strings {
   static const String addnewleaveapplication = 'Add New Leave Application';
   static const String settings = 'Settings';
   static const String newsecondarysalesorder = 'New Secondary Sales Order';
+  static const String newthirdSalesOrder = 'New Third Sales Order';
   static const String reports = 'Reports';
   static const String or = 'OR';
   static const String loginwithpswd = 'Login With Password';
@@ -143,6 +145,7 @@ class Strings {
   static const String rate = "Rate";
   static const String basic_amount = "Basic Amount";
   static const String viewPrimaryCustomers = "View Primary Customers";
+  static const String viewThirdCustomer = "View Third Customers";
   static const String tax = "Tax";
   static const String final_amount = "Final Amount";
   static const String scheme_discount = "Scheme or Discount";
@@ -293,4 +296,9 @@ class Strings {
   static const String thirdCustomer = "Third Customer";
   static const String view_Third_sales = "View Third Sales Orders";
   static const String thirdCustomername = "Third customer name";
+  static const String mobileBill = "Mobile Bill";
+  static const String internetorXerox = "Internet/Xerox";
+  static const String couriersorOthers = "Couriers/Others";
+  static const String orderId= "Order Id";
+  static const String year="Year";
 }

@@ -29,6 +29,7 @@ class EmployeeController extends GetxController {
   List<String> distributorList = [];
   List<String> secondaryCustomerList = [];
   List<String> routeList = [];
+  List<String> thirdCustomer = [];
 
   List<Customer> customerIdAndName = [];
   List<Customer> secondaryCustomerIdAndName = [];

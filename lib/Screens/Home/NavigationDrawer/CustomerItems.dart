@@ -5,6 +5,7 @@ import 'package:get/get_navigation/get_navigation.dart';
 import 'package:grain_n_grace/Screens/Feedback/FeedbackScreen.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/NewPrimaryCustomer.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/PrimaryCustomersListing.dart';
+import 'package:grain_n_grace/Screens/Third%20Customer/ViewThirdCustomer.dart';
 
 import '../../../Resource/Strings.dart';
 import '../../ProformaInvoice/ProformaInvoice.dart';
@@ -120,6 +121,26 @@ class CustomerItems extends StatelessWidget {
                   margin: const EdgeInsets.only(left: 55),
                   child: const Text(
                     Strings.viewSecondaryCustomers,
+                    style: TextStyle(
+                        fontFamily: "Poppins-Regular",
+                        color: Color(0xff554625),
+                        fontSize: 12),
+                  )),
+            ],
+          ),
+        ),
+        const SizedBox(height: 15,),
+        InkWell(
+          onTap: (() {
+            Get.back();
+            Get.to(const ViewThirdCustomer());
+          }),
+          child: Row(
+            children: [
+              Container(
+                  margin: const EdgeInsets.only(left: 55),
+                  child: const Text(
+                    Strings.viewThirdCustomer,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
                         color: Color(0xff554625),

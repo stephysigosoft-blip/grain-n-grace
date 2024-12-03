@@ -49,7 +49,7 @@ class PrimaryCustomerController extends GetxController {
   String state = '';
   String image_url = '';
   String gstCategoryController = '';
-  Message? data;
+  Message?data;
 
   PrimaryCustomerController(this.data);
 
@@ -412,6 +412,8 @@ class PrimaryCustomerController extends GetxController {
 
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getRoute;
+      print(url);
+      log(url);
       Dio dio = new Dio();
       dio.options.headers["Authorization"] = "$token";
       print(url);

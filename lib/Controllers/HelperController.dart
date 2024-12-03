@@ -10,10 +10,12 @@ import 'package:get/get_state_manager/get_state_manager.dart';
 
 import '../Configs/ApiConfigs.dart';
 import '../Model/PriceListModel.dart';
+import '../Model/ViewThirdCustomerModel.dart';
 import '../Utils/Utils.dart';
 
 class HelperContrller extends GetxController {
   Dio dio = Dio();
+
   @override
   void onInit() async {
     // await addCookiesonRequest();
@@ -178,10 +180,11 @@ class HelperContrller extends GetxController {
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getSecondaryCustomer;
-
+      print("The url for Secondary Customer$url");
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url,
           queryParameters: {"fields": '["name"]', "limit_page_length": "500"});
+      print(response);
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
         customerList.clear();
@@ -266,7 +269,7 @@ class HelperContrller extends GetxController {
       });
       print(url);
       print('Query Parameters: ${response.requestOptions.queryParameters}');
-print(response.data);
+      print(response.data);
       if (response.statusCode == 200) {
         List<dynamic> jsonData = response.data['data'];
         customerList.clear();
@@ -297,13 +300,14 @@ print(response.data);
         "limit_page_length": "50000"
       });
       print(url);
-print('Query Parameters: ${response.requestOptions.queryParameters}');
+      print('Query Parameters: ${response.requestOptions.queryParameters}');
       print(response.data);
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
         items.clear();
         jsonData
-            .map((e) => items.add(ItemData(
+            .map((e) =>
+            items.add(ItemData(
                 itemCode: e['item_code'],
                 itemName: e['item_name'],
                 stockUom: e['stock_uom'])))
@@ -331,9 +335,9 @@ print('Query Parameters: ${response.requestOptions.queryParameters}');
       });
       List<dynamic> jsonData = response.data['data'];
       print('Query Parameters: ${response.requestOptions.queryParameters}');
-print(url);
-print(response.data);
-print(token);
+      print(url);
+      print(response.data);
+      print(token);
       if (response.statusCode == 200) {
         modesList.clear();
         jsonData
@@ -396,10 +400,9 @@ print(token);
     }
   }
 
-  Future<PriceItem> priceList(
-      {required String customerId,
-      required String itemCode,
-      String customerName = ''}) async {
+  Future<PriceItem> priceList({required String customerId,
+    required String itemCode,
+    String customerName = ''}) async {
     PriceItem price = PriceItem(itemCode: itemCode, name: "", rate: "0.00");
     try {
       var token = await getSavedObject("token");
@@ -411,7 +414,7 @@ print(token);
       dio.options.headers["Authorization"] = "$token";
       var body = {
         "filters":
-            '{"customer": "${customerId}","default_price_list": "$priceList"}'
+        '{"customer": "${customerId}","default_price_list": "$priceList"}'
       };
       print('pricelist api body:$body');
       var response = await dio.get(url, queryParameters: body);
@@ -425,7 +428,7 @@ print(token);
         //   }
         // });
         price = result.message
-                .firstWhereOrNull((element) => element.itemCode == itemCode) ??
+            .firstWhereOrNull((element) => element.itemCode == itemCode) ??
             PriceItem(itemCode: itemCode, name: "", rate: "");
       }
       return price;
@@ -501,7 +504,8 @@ print(token);
         List<dynamic> jsonData = response.data['message'];
         batchNoList.clear();
         jsonData
-            .map((e) => batchNoList.add(BatchData(
+            .map((e) =>
+            batchNoList.add(BatchData(
                 batchNo: e['batch_no'],
                 manufacturingDate: DateTime.parse(e['manufacturing_date']))))
             .toList();
@@ -514,9 +518,58 @@ print(token);
       return batchNoList;
     }
   }
+
+  Future<List<String>> fetchThirdCustomers() async {
+    List<String> thirdCustomerNames = [];
+    Dio dio = Dio();
+    var token = await getSavedObject("token") ?? "";
+    String apiUrl = ApiConfigs.BASE_URL + ApiEndPoints.viewThirdCustomer+'?fields=["*"]';
+    var body = {
+      'filters':
+      {"is_third_customer": 1}
+    };
+    try {
+      dio.options.headers["Authorization"] = "$token";
+      print("Fetching data from: $apiUrl");
+      print("Using token: $token");
+      var response = await dio.get(apiUrl,queryParameters: body);
+      if (response.statusCode == 200) {
+        if (response.data != null && response.data['data'] != null) {
+          List<dynamic> data = response.data['data'];
+          print("Raw data fetched: $data");
+
+          if (data.isNotEmpty) {
+            thirdCustomerNames = data
+                .map((json) =>
+            ViewThirdCustomerModel
+                .fromJson(json)
+                .customerName)
+                .where((name) => name != null) // Filter out null names
+                .cast<String>() // Cast to non-nullable List<String>
+                .toList();
+
+            if (thirdCustomerNames.isNotEmpty) {
+              print("Third customer names: $thirdCustomerNames");
+            } else {
+              print("No third customer names available.");
+            }
+          } else {
+            print("No data available in the response.");
+          }
+        } else {
+          print("Error: No 'data' field found in the response.");
+        }
+      } else {
+        print("Error: ${response.statusCode}");
+      }
+    } catch (e) {
+      print("Failed to fetch data: $e");
+    }
+    return thirdCustomerNames;
+  }
 }
 
-class Customer {
+  class Customer {
   String customerId;
   String customerName;
 

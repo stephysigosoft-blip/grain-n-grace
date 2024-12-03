@@ -9,7 +9,6 @@ import 'package:grain_n_grace/Screens/Widgets/GradientButton.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sizer/sizer.dart';
-
 import '../../Controllers/HelperController.dart';
 import '../../Controllers/SecondaryCustomerController.dart';
 import '../../Resource/Strings.dart';
@@ -72,7 +71,10 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
           ),
           body: GetBuilder<SecondaryCustomerController>(
               init: SecondaryCustomerController(null),
-              initState: (_) {},
+              initState: (state) {
+                Get.put(HelperContrller()).customerIdAndName().then(
+                        (value) => state.controller?.customerIdAndName.addAll(value));
+              },
               builder: (controller) {
                 return controller.isLoading.value
                     ? const Center(
@@ -157,6 +159,7 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                             //       )),
                             // ),
                             CustomTextField(
+                              controller: controller.nameController,
                               label: Strings.fullName,
                               isRequired: true,
                             ),
@@ -174,7 +177,7 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                                 padding: const EdgeInsets.only(left: 20),
                                 child: TextField(
                                   readOnly: true,
-                                  controller: controller.nameController,
+                                  controller: controller.companyNameController,
                                   decoration: InputDecoration(
                                       border: InputBorder.none,
                                       enabledBorder: InputBorder.none,
@@ -191,11 +194,14 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                                   EdgeInsets.only(left: 15, right: 15, top: 10),
                               child: Container(
                                 height: 50,
-                                child: DropdownSearch<String>(
+                                child: DropdownSearch<Customer>(
                                   popupProps: PopupProps.menu(
                                     showSelectedItems: false,
                                     showSearchBox: true,
                                   ),
+                                  itemAsString:(Customer customer) =>
+                                  customer.customerName,
+                                  items: controller.customerIdAndName,
                                   dropdownDecoratorProps:
                                       DropDownDecoratorProps(
                                     dropdownSearchDecoration: InputDecoration(
@@ -238,6 +244,8 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                                                   TextStyle(color: Colors.red),
                                             )
                                           ])),
+                                      hintStyle:  TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
+                                      contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
                                     ),
                                   ),
                                   dropdownButtonProps: DropdownButtonProps(
@@ -248,11 +256,13 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                                       color: Colors.grey.shade900,
                                     ),
                                   ),
-                                  onChanged: (value) {},
+                                  onChanged: (value) {
+
+                                  },
+
                                 ),
                               ),
                             ),
-
                             Padding(
                               padding:
                                   EdgeInsets.only(left: 15, right: 15, top: 10),
@@ -263,6 +273,7 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                                     showSelectedItems: false,
                                     showSearchBox: true,
                                   ),
+                                  items: controller.customerGroupData,
                                   dropdownDecoratorProps:
                                       DropDownDecoratorProps(
                                     dropdownSearchDecoration: InputDecoration(
@@ -305,6 +316,8 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                                                   TextStyle(color: Colors.red),
                                             )
                                           ])),
+                                      hintStyle:  TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
+                                      contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
                                     ),
                                   ),
                                   dropdownButtonProps: DropdownButtonProps(
@@ -315,7 +328,10 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                                       color: Colors.grey.shade900,
                                     ),
                                   ),
-                                  onChanged: (value) {},
+                                  onChanged: (value) {
+                                    controller.customerGroup=value;
+                                  },
+                                  selectedItem: controller.customerGroup,
                                 ),
                               ),
                             ),
@@ -329,6 +345,7 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                                     showSelectedItems: false,
                                     showSearchBox: true,
                                   ),
+                                  items: controller.territoryData,
                                   dropdownDecoratorProps:
                                       DropDownDecoratorProps(
                                     dropdownSearchDecoration: InputDecoration(
@@ -371,6 +388,8 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                                                   TextStyle(color: Colors.red),
                                             )
                                           ])),
+                                      hintStyle:  TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
+                                      contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
                                     ),
                                   ),
                                   dropdownButtonProps: DropdownButtonProps(
@@ -381,11 +400,14 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                                       color: Colors.grey.shade900,
                                     ),
                                   ),
-                                  onChanged: (value) {},
+                                  onChanged: (value) {
+                                    controller.territoryTosend=value;
+                                  },
                                 ),
                               ),
                             ),
                             CustomTextField(
+                              controller: controller.taxIdController,
                               label: Strings.taxID,
                               isRequired: false,
                             ),
@@ -399,6 +421,7 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                                     showSelectedItems: false,
                                     showSearchBox: true,
                                   ),
+                                  items: controller.gstCategoryData,
                                   dropdownDecoratorProps:
                                       DropDownDecoratorProps(
                                     dropdownSearchDecoration: InputDecoration(
@@ -441,6 +464,8 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                                                   TextStyle(color: Colors.red),
                                             )
                                           ])),
+                                      hintStyle:  TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
+                                      contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
                                       // label: Text(
                                       //   Strings.distributor_name,
                                       //   style: TextStyle(
@@ -460,19 +485,21 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                                     ),
                                   ),
                                   onChanged: (value) {
-                                    controller.route = value!;
+                                    controller.gstCategory = value!;
                                   },
-                                  selectedItem: controller.route.isEmpty
+                                  selectedItem: controller.gstCategory==null
                                       ? null
-                                      : controller.route,
+                                      : controller.gstCategory,
                                 ),
                               ),
                             ),
                             CustomTextField(
+                              controller: controller.primaryAddressController,
                               label: Strings.addressline1,
                               isRequired: true,
                             ),
                             CustomTextField(
+                              controller: controller.shopAddressController,
                               label: Strings.addressline2,
                               isRequired: true,
                             ),
@@ -480,9 +507,65 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                               label: Strings.city,
                               isRequired: true,
                             ),
-                            CustomTextField(
-                              label: Strings.stateorprovince,
-                              isRequired: true,
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                  left: 15, right: 15, top: 10),
+                              child:  DropdownSearch<String>(
+                                popupProps: const PopupProps.menu(
+                                  showSelectedItems: true,
+                                  showSearchBox: true,
+                                ),
+                                items: controller.stateData,
+                                dropdownDecoratorProps:
+                                DropDownDecoratorProps(
+                                  dropdownSearchDecoration:
+                                  InputDecoration(
+                                      fillColor: Colors.white,
+                                      filled: true,
+                                      border: OutlineInputBorder(
+                                          borderRadius: const BorderRadius.all(Radius.circular(
+                                              80)),
+                                          borderSide: BorderSide(
+                                              color: Colors.grey
+                                                  .shade300)),
+                                      focusedBorder: OutlineInputBorder(
+                                          borderRadius: const BorderRadius.all(
+                                              Radius.circular(
+                                                  80)),
+                                          borderSide: BorderSide(
+                                              color: Colors.grey
+                                                  .shade300)),
+                                      errorBorder: OutlineInputBorder(
+                                          borderRadius: const BorderRadius.all(Radius.circular(80)),
+                                          borderSide: BorderSide(color: Colors.grey.shade300)),
+                                      focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                      enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                      hintText: Strings.stateorprovince,
+                                      label: RichText(
+                                          text: TextSpan(text: Strings.stateorprovince, style: TextStyle(color: Colors.black), children: [
+                                            TextSpan(
+                                              text: ' *',
+                                              style: TextStyle(
+                                                  color:
+                                                  Colors.red),
+                                            )
+                                          ])),
+                                      // floatingLabelBehavior: FloatingLabelBehavior.never,
+                                      hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
+                                      contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
+                                ),
+                                autoValidateMode: AutovalidateMode
+                                    .onUserInteraction,
+                                dropdownButtonProps:
+                                DropdownButtonProps(
+                                  icon: Image.asset(
+                                    'lib/Assets/Images/upanddownarrow.png',
+                                    height: 14,
+                                    width: 14,
+                                    color: Colors.grey.shade900,
+                                  ),
+                                ),
+                              ),
                             ),
                             Container(
                               margin:
@@ -593,10 +676,10 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                               ),
                             ),
                             CustomTextField(
+                              controller: controller.emailIdController,
                               label: Strings.emailID,
                               isRequired: false,
                             ),
-
                             Padding(
                               padding:
                                   EdgeInsets.only(left: 15, right: 15, top: 10),

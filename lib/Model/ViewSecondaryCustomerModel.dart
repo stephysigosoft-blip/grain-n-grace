@@ -12,7 +12,7 @@ String viewSecondaryCustomerModelToJson(ViewSecondaryCustomerModel data) =>
     json.encode(data.toJson());
 
 class ViewSecondaryCustomerModel {
-  List<Message> message;
+  List<Message1> message;
 
   ViewSecondaryCustomerModel({
     required this.message,
@@ -21,7 +21,7 @@ class ViewSecondaryCustomerModel {
   factory ViewSecondaryCustomerModel.fromJson(Map<String, dynamic> json) =>
       ViewSecondaryCustomerModel(
         message:
-            List<Message>.from(json["message"].map((x) => Message.fromJson(x))),
+            List<Message1>.from(json["message"].map((x) => Message1.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -29,7 +29,7 @@ class ViewSecondaryCustomerModel {
       };
 }
 
-class Message {
+class Message1 {
   dynamic name;
   dynamic customer;
   dynamic end_customer_id;
@@ -39,7 +39,7 @@ class Message {
   dynamic mobileNo;
   dynamic uploadPhoto;
 
-  Message({
+  Message1({
     required this.name,
     required this.customer,
     required this.end_customer_id,
@@ -50,7 +50,7 @@ class Message {
     required this.uploadPhoto,
   });
 
-  factory Message.fromJson(Map<String, dynamic> json) => Message(
+  factory Message1.fromJson(Map<String, dynamic> json) => Message1(
         name: json["customer_name"] ?? "",
         customer: json["customer"] ?? "",
         end_customer_id: json["end_customer_id"],

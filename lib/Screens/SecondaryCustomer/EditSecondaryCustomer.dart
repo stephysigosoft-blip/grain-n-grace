@@ -20,9 +20,9 @@ import '../Notifications/NotificationsListing.dart';
 import '../Widgets/CustomTextField.dart';
 
 class EditSecondaryCustomer extends StatefulWidget {
-  EditSecondaryCustomer({Key? key, required Message this.data})
+  EditSecondaryCustomer({Key? key, required Message1 this.data})
       : super(key: key);
-  Message data;
+  Message1 data;
   @override
   State<EditSecondaryCustomer> createState() => _EditSecondaryCustomerState();
 }

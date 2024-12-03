@@ -1,7 +1,9 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/HelperController.dart';
@@ -14,6 +16,7 @@ import 'package:saf/saf.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../Configs/ApiConfigs.dart';
+import '../Model/CustomerAdressModel.dart';
 import '../Model/DailyConsolidationModel.dart';
 import '../Model/LiveStocksModel.dart';
 import '../Model/SecondarySalesOrderModel.dart';
@@ -26,6 +29,7 @@ class SalesOrderController extends GetxController {
   String selectedDate = DateFormat('yyyy-MM-dd').format(DateTime.now());
   String orderStatus = "";
   String filePath = '';
+  TextEditingController idController= TextEditingController();
   TextEditingController dateController = TextEditingController();
   TextEditingController itemNameController = TextEditingController();
   TextEditingController quantityController = TextEditingController();
@@ -39,6 +43,8 @@ class SalesOrderController extends GetxController {
   TextEditingController qualityIssueController = TextEditingController();
   TextEditingController skuController = TextEditingController();
   TextEditingController salePersonController = TextEditingController();
+  TextEditingController yearController=TextEditingController();
+  TextEditingController monthController=TextEditingController();
   List<Map<String, dynamic>> orderitems = [];
   List<Map<String, dynamic>> taxesitems = [];
   RxBool isLoading = false.obs;
@@ -61,6 +67,8 @@ class SalesOrderController extends GetxController {
   String itemName = '';
   String secondaryCustomer = "";
   String customer = "";
+  var filePath1 = ''.obs;
+  var filePath2="".obs;
   List<SecondarySalesOrder> secondarySalesOrderList = <SecondarySalesOrder>[];
 
   List<StockReturn> stockReturnList = <StockReturn>[];
@@ -169,6 +177,7 @@ class SalesOrderController extends GetxController {
       var token = await getSavedObject("token");
       print(token);
       var url = ApiConfigs.BASE_URL + ApiEndPoints.taxTemplate;
+      log(url);
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
       var body;
@@ -1063,7 +1072,6 @@ class SalesOrderController extends GetxController {
           'https://gfiuat.frappe.cloud//api/method/grain_n_grace.grain_n_grace.api.document.get_sales_orders';
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
-
       var response = await dio.get(url);
       if (response.statusCode == 200) {
         print(jsonEncode(response.data));
@@ -1194,4 +1202,284 @@ class SalesOrderController extends GetxController {
       Get.back();
     }
   }
+
+  var isReady=true.obs;
+
+  Future<void> fetchingProformaInvoice(String orderId) async {
+    isReady.value=false;
+    Dio dio = Dio();
+    filePath1.value = "";
+    var token = await getSavedObject("Basic");
+    String basicAuth = base64Encode(utf8.encode(token));
+    print('Basic Auth: $basicAuth');
+    print(orderId);
+    try {
+      var url = "https://gfiuat.frappe.cloud/api/method/grain_n_grace.grain_n_grace.api.document.generate_so_pdf";
+      print('API URL: $url');
+      dio.options.headers["Authorization"] = "Basic $basicAuth";
+      print('Token: $token');
+      var response = await dio.get(
+        url,
+        queryParameters: {
+          "docname":  orderId
+        },
+        options: Options(
+          responseType: ResponseType.bytes,
+        ),
+      );
+      if (response.statusCode == 200) {
+        final bytes = response.data;
+        final dir = await getApplicationDocumentsDirectory();
+        final file = File('${dir.path}/data.pdf');
+        await file.writeAsBytes(bytes, flush: true);
+        filePath1.value = file.path;
+        print('PDF saved successfully at ${file.path}');
+      } else {
+        showToast('Error: ${response.statusCode}');
+        print('Error: ${response.statusCode}');
+      }
+    } catch (e) {
+      showToast(' Error: $e');
+      print('Error: $e');
+    }
+    isReady.value=true;
+  }
+
+
+
+  Future<void> downloadPDF(String url, String fileName, String username, String password) async {
+  try {
+  Dio dio = Dio();
+  Directory appDocDir = await getApplicationDocumentsDirectory();
+  String savePath = '${appDocDir.path}/$fileName';
+  String basicAuth = base64Encode(utf8.encode('$username:$password'));
+  dio.options.headers["Authorization"] = "Basic $basicAuth";
+  var response = await dio.download(
+  url,
+  savePath,
+  onReceiveProgress: (received, total) {
+  if (total != -1) {
+  print("Downloading: ${(received / total * 100).toStringAsFixed(0)}%");
+  }}
+  );
+  if (response.statusCode == 200) {
+  filePath1.value = savePath; // Update the reactive file path
+  print("PDF downloaded and saved to: $savePath");
+  } else {
+  print("Error downloading PDF: ${response.statusCode}");
+  }
+  } catch (e) {
+  print("Error occurred while downloading PDF: $e");
+  }
+  }
+
+
+
+
+
+  Future<void> pickYear(BuildContext context) async {
+    DateTime? date = await showYearPicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2100),
+      helpText: 'Select Year',
+    );
+    if (date != null) {
+      String selectedYear = DateFormat('yyyy').format(date);
+      yearController.text = selectedYear;
+      selectedDate = DateFormat('yyyy-MM-dd').format(date);
+      dateController.text = DateFormat('dd MMM yyyy').format(date); // Optional full date display
+    }
+  }
+
+
+
+  Future<DateTime?> showYearPicker({
+    required BuildContext context,
+    required DateTime initialDate,
+    required DateTime firstDate,
+    required DateTime lastDate,
+    String? helpText,
+  }) async {
+    DateTime? selectedYear;
+    await showDialog<DateTime>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(helpText ?? 'Select Year'),
+          content: SizedBox(
+            height: 250,
+            width: 300,
+            child: YearPicker(
+              firstDate: firstDate,
+              lastDate: lastDate,
+              initialDate: initialDate,
+              selectedDate: initialDate,
+              onChanged: (DateTime dateTime) {
+                selectedYear = dateTime;
+                Navigator.pop(context);
+              },
+            ),
+          ),
+        );
+      },
+    );
+    return selectedYear;
+  }
+
+
+
+  Future<DateTime?> showMonthPicker({
+    required BuildContext context,
+    required DateTime initialDate,
+    required DateTime firstDate,
+    required DateTime lastDate,
+    String? helpText,
+  }) async {
+    DateTime? selectedMonth;
+    await showDialog<DateTime>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(helpText ?? 'Select Month'),
+          content: SizedBox(
+            height: 250,
+            width: 300,
+            child: GridView.builder(
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 10,
+                mainAxisSpacing: 10,
+                childAspectRatio: 2,
+              ),
+              itemCount: 12,  // 12 months in a year
+              itemBuilder: (context, index) {
+                String monthName = DateFormat.MMMM().format(DateTime(0, index + 1));
+                return ElevatedButton(
+                  onPressed: () {
+                    selectedMonth = DateTime(initialDate.year, index + 1);
+                    Navigator.pop(context);
+                  },
+                  child: Text(monthName),
+                );
+              },
+            ),
+          ),
+        );
+      },
+    );
+    return selectedMonth;
+  }
+
+
+  Future<void> pickMonth(BuildContext context) async {
+    DateTime? date = await showMonthPicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2100),
+      helpText: 'Select Month',
+    );
+    if (date != null) {
+      String selectedMonth = DateFormat('MM-yyyy').format(date);
+      yearController.text = DateFormat('yyyy').format(date);
+      monthController.text = DateFormat('MMMM').format(date);
+    }
+  }
+
+
+  var isReady2=true.obs;
+  Future<void> fetchingSalarySlip() async {
+    print(monthController.text);
+    print(yearController.text);
+    isReady2.value=false;
+    var token = await getSavedObject("Basic");
+    print(token);
+    filePath2.value="";
+    Map<String, dynamic> data = {
+      "employee_id": "HRG-00066",
+      "month": monthController.text,
+      "year": yearController.text
+    };
+    Dio dio = Dio();
+    String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
+    String url = 'https://gfiuat.frappe.cloud//api/method/grain_n_grace.grain_n_grace.api.document.get_salary_slip';
+    try {
+      var response = await dio.post(
+        url,
+        data: data,
+        options: Options(
+        responseType: ResponseType.bytes,
+          headers: {
+            'Authorization': basicAuth,
+            'Content-Type': 'application/json',
+          },
+        ),
+      );
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        final bytes = response.data;
+        final dir = await getApplicationDocumentsDirectory();
+        final file = File('${dir.path}/data.pdf');
+        await file.writeAsBytes(bytes, flush: true);
+        filePath2.value = file.path;
+        print('PDF saved successfully at ${file.path}');
+      } else {
+        showToast("Cant Fetch${response.statusCode}");
+        print('Failed to send data. Status code: ${response.statusCode}');
+      }
+    } catch (e) {
+      showToast(e.toString());
+      print('Error sending data: $e');
+    }
+    isReady2.value=true;
+  }
+
+
+
+  List<String> customerAddresses = [];
+
+  Future<void> fetchCustomerAddress() async {
+    final Dio dio = Dio();
+    String username = '41d023e4401bc4c';
+    String password = 'f4cfa20cfbed140';
+    String basicAuth = 'Basic ' + base64Encode(utf8.encode('$username:$password'));
+    Map<String, dynamic> headers = {
+      'Authorization': basicAuth,
+    };
+    Map<String, dynamic> data = {
+      'customer': 'GNGI0275',
+    };
+    try {
+      var response = await dio.post(
+        'https://gfiuat.frappe.cloud/api/method/grain_n_grace.grain_n_grace.api.address.fetch_customer_address',
+        options: Options(
+          headers: headers,
+        ),
+        data: data,
+      );
+
+      if (response.statusCode == 200) {
+        var jsonData = response.data['message'];
+        CustomerAddressModel customerAddressModel = CustomerAddressModel.fromJson(jsonData);
+        if (customerAddressModel.addresses != null) {
+          customerAddresses.addAll(customerAddressModel.addresses!);
+        }
+        print('Customer addresses: $customerAddresses');
+      } else {
+        print('Error: ${response.statusCode}');
+      }
+    } on DioException catch (e) {
+      print('Request failed: ${e.response?.statusCode}, ${e.response?.data}');
+    }
+  }
+
+
+
+
+
+
+
+
 }
+

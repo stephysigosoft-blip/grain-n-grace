@@ -14,6 +14,7 @@ class CustomTextField extends StatelessWidget {
   final EdgeInsetsGeometry? padding;
   final String? Function(String?)? validator;
   final String? Function(String?)? onChanged;
+  final void Function ()? onEditComplete;
   final bool readOnly;
   final Function()? onTap;
   final int length;
@@ -33,7 +34,7 @@ class CustomTextField extends StatelessWidget {
     this.length = 50,
     this.onTap,
     this.onChanged,
-    this.padding = const EdgeInsets.only(left: 15, right: 15, top: 10),
+    this.padding = const EdgeInsets.only(left: 15, right: 15, top: 10), this.onEditComplete,
   }) : super(key: key);
 
   @override
@@ -96,6 +97,7 @@ class CustomTextField extends StatelessWidget {
         controller: controller,
         validator: validator,
         onChanged: onChanged,
+        onEditingComplete: onEditComplete,
         textInputAction: TextInputAction.next,
       ),
     );

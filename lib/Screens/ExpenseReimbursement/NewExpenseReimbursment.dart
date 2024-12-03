@@ -15,6 +15,7 @@ import '../../Controllers/ExpenseReimbursementController.dart';
 import '../../Controllers/HelperController.dart';
 import '../../Resource/colors.dart';
 import '../Notifications/NotificationsListing.dart';
+import '../Third Customer/widgets.dart';
 import '../Widgets/CustomTextField.dart';
 import '../Widgets/GradientButton.dart';
 
@@ -81,6 +82,7 @@ class NewExpenseReimbursment extends StatelessWidget {
 
                     await Get.put(HelperContrller()).getModes().then(
                         (value) => state.controller?.modesList.addAll(value));
+                    Get.put(ExpenseReimbursementController()).getNameAndDesignation();
                   },
                   builder: (controller) {
                     return controller.isLoading.value
@@ -452,199 +454,146 @@ class NewExpenseReimbursment extends StatelessWidget {
                                   height: 10,
                                 ),
                                 ListView.builder(
-                                  itemCount: controller.claimTypeList.length,
                                   shrinkWrap: true,
                                   physics: NeverScrollableScrollPhysics(),
+                                  itemCount: controller.dropdownItems.length,
                                   itemBuilder: (context, index) {
-                                    return CustomTextField(
-                                      // controller: controller.dAController,
-                                      textInputType: TextInputType.number,
-                                      label: controller
-                                          .claimTypeList[index].expense_type
-                                          .toString(),
-                                      isRequired: false,
-                                      onChanged: (value) {
-                                        // showToast(value.toString());
+                                    var image = (controller.attachmentslist.length > index)
+                                        ? controller.attachmentslist[index]
+                                        : null;
+                                    String? Value;
+                                    return Column(
+                                      children: [
+                                        CustomTextField(
+                                          textInputType: TextInputType.number,
+                                          label: controller.dropdownItems[index],
+                                          isRequired: false,
+                                          onChanged: (value) {
+                                            Value = value!; // Assigning value when text changes
+                                            return null;
+                                          },
+                                          onEditComplete: () {
 
-                                        controller.claimTypeList[index].amount =
-                                            value;
-
-                                        return null;
-                                      },
-                                    );
-                                  },
-                                ),
-                                // CustomTextField(
-                                //   controller: controller.dAController,
-                                //   label: Strings.da,
-                                //   isRequired: false,
-                                // ),
-                                // SizedBox(
-                                //   height: 10,
-                                // ),
-                                // CustomTextField(
-                                //   controller: controller.hotelBillController,
-                                //   label: Strings.hotelbill,
-                                //   isRequired: false,
-                                // ),
-                                // SizedBox(
-                                //   height: 10,
-                                // ),
-                                // CustomTextField(
-                                //   controller: controller.internetController,
-                                //   label: Strings.internet,
-                                //   isRequired: false,
-                                // ),
-                                // SizedBox(
-                                //   height: 10,
-                                // ),
-                                // CustomTextField(
-                                //   controller: controller.courierController,
-                                //   label: Strings.couriersothers,
-                                //   isRequired: false,
-                                // ),
-                                ListView.builder(
-                                  shrinkWrap: true,
-                                  itemCount: controller.attachmentslist.length,
-                                  itemBuilder:  (context, i) {
-                                return InkWell(
-                                    onTap: () {
-                                      showDialouge(context);
-                                    },
-                                    child: Container(
-                                      width: double.infinity,
-                                      margin: EdgeInsets.only(
-                                          top: 2.h, left: 15, right: 15),
-                                      padding: const EdgeInsets.only(
-                                          left: 10,
-                                          right: 10,
-                                          top: 10,
-                                          bottom: 10),
-                                      decoration: BoxDecoration(
-                                          color: Colors.white,
-                                          // ignore: prefer_const_constructors
-                                          borderRadius: BorderRadius.all(
-                                              Radius.circular(10)),
-                                          border: Border.all(
-                                              color: colorPrimaryDark
-                                                  .withOpacity(0.2))),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        children: [
-                                          // controller.attachment == null
-                                          //     ? Image.asset(
-                                          //         "lib/Assets/Images/addPhoto.png",
-                                          //         height: 100,
-                                          //         width: 100,
-                                          //         fit: BoxFit.fill,
-                                          //       )
-                                            //  : 
-                                              Image.file(
-                                                  controller.attachmentslist[i]!,
+                                          },
+                                        ),
+                                        InkWell(
+                                          onTap: () {
+                                            showDialouge(context,index);
+                                          },
+                                          child: Container(
+                                            width: double.infinity,
+                                            margin: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                                            padding: const EdgeInsets.all(10),
+                                            decoration: BoxDecoration(
+                                              color: Colors.white,
+                                              borderRadius: BorderRadius.all(Radius.circular(10)),
+                                              border: Border.all(color: colorPrimaryDark.withOpacity(0.2)),
+                                            ),
+                                            child: Row(
+                                              mainAxisAlignment: MainAxisAlignment.start,
+                                              crossAxisAlignment: CrossAxisAlignment.center,
+                                              children: [
+                                                image != null
+                                                    ? Image.file(
+                                                  controller.attachmentslist[index]!,
                                                   height: 100,
                                                   width: 100,
-                                                  // width: 100,
-                                                ),
-                                          SizedBox(
-                                            width: 10,
-                                          ),
-                                          Expanded(
-                                              child: Column(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              Text(
-                                                Strings.attachbillifany,
-                                                style: TextStyle(
-                                                    color: colorPrimaryDark,
-                                                    fontSize: 15,
-                                                    fontFamily:
-                                                        'Poppins-Regular',
-                                                    fontWeight:
-                                                        FontWeight.normal),
-                                              ),
-                                            ],
-                                          ))
-                                        ],
-                                      ),
-                                ));
-                                }),
-                                SizedBox(
-                                  height: 10,
-                                ),
-                                InkWell(
-                                    onTap: () {
-                                      showDialouge(context);
-                                    },
-                                    child: Container(
-                                      width: double.infinity,
-                                      margin: EdgeInsets.only(
-                                          top: 2.h, left: 15, right: 15),
-                                      padding: const EdgeInsets.only(
-                                          left: 10,
-                                          right: 10,
-                                          top: 10,
-                                          bottom: 10),
-                                      decoration: BoxDecoration(
-                                          color: Colors.white,
-                                          // ignore: prefer_const_constructors
-                                          borderRadius: BorderRadius.all(
-                                              Radius.circular(10)),
-                                          border: Border.all(
-                                              color: colorPrimaryDark
-                                                  .withOpacity(0.2))),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        children: [
-                                          // controller.attachment == null
-                                          //     ? 
-                                              Image.asset(
+                                                  fit: BoxFit.fill,
+                                                )
+                                                    : Image.asset(
                                                   "lib/Assets/Images/addPhoto.png",
                                                   height: 100,
                                                   width: 100,
                                                   fit: BoxFit.fill,
                                                 ),
-                                              // : Image.file(
-                                              //     controller.attachment!,
-                                              //     height: 100,
-                                              //     width: 100,
-                                              //     // width: 100,
-                                              //   ),
-                                          SizedBox(
-                                            width: 10,
+                                                SizedBox(width: 10),
+                                                Expanded(
+                                                  child: Column(
+                                                    mainAxisAlignment: MainAxisAlignment.center,
+                                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                                    mainAxisSize: MainAxisSize.min,
+                                                    children: [
+                                                      Text(
+                                                        Strings.attachbillifany,
+                                                        style: TextStyle(
+                                                          color: colorPrimaryDark,
+                                                          fontSize: 15,
+                                                          fontFamily: 'Poppins-Regular',
+                                                          fontWeight: FontWeight.normal,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
                                           ),
-                                          Expanded(
-                                              child: Column(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              Text(
-                                                Strings.attachbillifany,
-                                                style: TextStyle(
-                                                    color: colorPrimaryDark,
-                                                    fontSize: 15,
-                                                    fontFamily:
-                                                        'Poppins-Regular',
-                                                    fontWeight:
-                                                        FontWeight.normal),
-                                              ),
-                                            ],
-                                          ))
-                                        ],
+                                        ),
+                                      ],
+                                    );
+                                  },
+                                ),
+                                DropDownWidgetWithStringValue(
+                                  hintText: Strings.addBill,
+                                  labelText: Strings.addBill,
+                                  icon:Image.asset(
+                                    'lib/Assets/Images/upanddownarrow.png',
+                                    height: 14,
+                                    width: 14,
+                                    color: Colors.grey.shade900,
+                                  ),
+                                  itemAsString: (value) {
+                                    return value;
+                                  },
+                                  items: controller.expenseType,
+                                  onChanged: (value) {
+                                      controller.dropdownItems.add(value!);
+                                  },
+                                ),
+                                Container(
+                                  width: double.infinity,
+                                  margin: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                                  padding: const EdgeInsets.all(10),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.all(Radius.circular(10)),
+                                    border: Border.all(color: colorPrimaryDark.withOpacity(0.2)),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [
+                                      Image.asset(
+                                        "lib/Assets/Images/addPhoto.png",
+                                        height: 100,
+                                        width: 100,
+                                        fit: BoxFit.fill,
                                       ),
-                                    )),
+                                      SizedBox(width: 10),
+                                      Expanded(
+                                        child: Column(
+                                          mainAxisAlignment: MainAxisAlignment.center,
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Text(
+                                              Strings.attachbillifany,
+                                              style: TextStyle(
+                                                color: colorPrimaryDark,
+                                                fontSize: 15,
+                                                fontFamily: 'Poppins-Regular',
+                                                fontWeight: FontWeight.normal,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
                                 SizedBox(
                                   height: 35,
                                 ),
@@ -703,8 +652,7 @@ class NewExpenseReimbursment extends StatelessWidget {
                                       Expanded(
                                           child: GradientButton(
                                               onPressed: () {
-                                                controller.CreateExpense();
-                                              },
+                                                controller.createExpense(controller.expensesToSend);                                             },
                                               height: 40,
                                               borderRadius:
                                                   BorderRadius.circular(20),
@@ -730,7 +678,7 @@ class NewExpenseReimbursment extends StatelessWidget {
   }
 
   //show popup dialog
-  void showDialouge(BuildContext context) {
+  void showDialouge(BuildContext context,int index) {
     showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -752,7 +700,7 @@ class NewExpenseReimbursment extends StatelessWidget {
                             //if user click this button, user can upload image from gallery
                             onPressed: () {
                               Navigator.pop(context);
-                              controller.getImage(ImageSource.gallery);
+                              controller.getImage(ImageSource.gallery,index);
                             },
                             child: Row(
                               children: [
@@ -769,7 +717,8 @@ class NewExpenseReimbursment extends StatelessWidget {
                             //if user click this button. user can upload image from camera
                             onPressed: () {
                               Navigator.pop(context);
-                              controller.getImage(ImageSource.camera);
+                              controller.getImage(ImageSource.camera,index);
+                              print(index);
                             },
                             child: Row(
                               children: [

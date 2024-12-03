@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -12,7 +13,6 @@ import 'package:intl/intl.dart';
 import '../Configs/ApiConfigs.dart';
 
 import '../Model/ViewExpenseReimbursementModel.dart';
-import '../Utils/GeneralDateFormat.dart';
 import '../Utils/Utils.dart';
 import 'HelperController.dart';
 
@@ -25,6 +25,7 @@ class ExpenseReimbursementController extends GetxController {
   int startCount = 0;
   var loadMore = false.obs;
   RxBool isLoading1 = false.obs;
+  List<String> dropdownItems=[];
 
   String from_date = '';
   String to_date = '';
@@ -49,12 +50,19 @@ class ExpenseReimbursementController extends GetxController {
   TextEditingController designationController = TextEditingController();
   TextEditingController nameController = TextEditingController();
   TextEditingController dateController = TextEditingController();
+  TextEditingController daController = TextEditingController();
+  TextEditingController mobilebillController = TextEditingController();
+  TextEditingController internetXeroxController = TextEditingController();
+  TextEditingController couriersOtherController = TextEditingController();
 
   File? attachment = null;
   List<File?> attachmentslist = [];
+  String? formattedDate;
 
   final ImagePicker picker = ImagePicker();
   List<Map<String, dynamic>> expenses = [];
+  List<Map<String, dynamic>> expensesToSend = [];
+  List<String> expenseType=["Hotel Bill","Transportaion Bill","Food Bill"];
   void onInit() {
     dateController.text = DateFormat('dd MMM yyyy').format(DateTime.now());
     // TODO: implement onInit
@@ -64,36 +72,18 @@ class ExpenseReimbursementController extends GetxController {
   }
 
   //we can upload image from camera or from gallery based on parameter
-  Future getImage(ImageSource media) async {
+  Future getImage(ImageSource media,int index) async {
     var img = await picker.pickImage(source: media);
     attachment = File(img!.path);
-    attachmentslist.add(File(img.path));
-    /*
-    var img = await picker.pickMultiImage();
-    attachment = img.map((e) => File(e.path)).toList();
-    widget 
-    Wrap(
- spacing: 10,
-  runSpacing: 10,
-  children: List.generate(
-    controller.attachment.length,
-    (i) => Container(
-      height: 100,
-      width: 100,
-      decoration: BoxDecoration(
-          borderRadius:
-              BorderRadius
-                  .circular(15),
-          image: DecorationImage(
-              fit: BoxFit.cover,
-              image: FileImage(
-                  controller
-                          .attachment[
-                      i]!))),
-    ),
-  ),
-   ))
-    */
+    print(index);
+    if (attachmentslist.length > index) {
+      attachmentslist[index] = File(img.path);
+    } else {
+      while (attachmentslist.length <= index) {
+        attachmentslist.add(null);
+      }
+      attachmentslist[index] = File(img.path);
+    }
     update();
   }
 
@@ -115,19 +105,6 @@ class ExpenseReimbursementController extends GetxController {
       showToast("Please enter fare");
     } else {
       bool status = true;
-      // bool status = false;
-      // for (int i = 0; i < claimTypeList.length; i++) {
-      //   if (claimTypeList[i].amount == 0.0 ||
-      //       claimTypeList[i].amount == "0" ||
-      //       claimTypeList[i].amount == "") {
-      //     showToast("Please enter " + claimTypeList[i].expense_type.toString());
-      //     status = false;
-      //     break;
-      //   } else {
-      //     status = true;
-      //   }
-      // }
-
       if (status) {
         // claimTypeList.add(ClaimTypes(expense_type: "", amount: 0.0,from: fromPlacenameController.text,kilometer: double.parse(kilometerController.text),expense_mode: mode,to: toPlacenameController.text,fare: double.parse(fareController.text)));
         Map<String, dynamic> expense_data = {
@@ -147,7 +124,6 @@ class ExpenseReimbursementController extends GetxController {
         }
         expenses.add(expense_data);
         print(expenses.toString());
-        createExpense();
       }
     }
   }
@@ -164,64 +140,68 @@ class ExpenseReimbursementController extends GetxController {
     }
   }
 
-  createExpense() async {
+  createExpense(List<Map<String, dynamic>> expensesDataList) async {
     var now = new DateTime.now();
     var formatter = new DateFormat('yyyy-MM-dd');
-    String formattedDate = formatter.format(now);
-    print(formattedDate); // 2016-01-25
-    showDialog(
-        context: Get.context!,
-        builder: (context) {
-          return Center(
-              child: Container(
-                  decoration: BoxDecoration(
-                      color: Colors.white, shape: BoxShape.circle),
-                  alignment: Alignment.center,
-                  padding: EdgeInsets.all(10),
-                  width: 50,
-                  height: 50,
-                  child: CircularProgressIndicator()));
-        });
+    formattedDate = formatter.format(now);
+    print(formattedDate);
+    var token = await getSavedObject("token") ?? "";
+    var url = ApiConfigs.BASE_URL + ApiEndPoints.createExpenseReimbursement;
+    Dio dio = new Dio();
+    // showDialog(
+    //     context: Get.context!,
+    //     builder: (context) {
+    //       return Center(
+    //           child: Container(
+    //               decoration: BoxDecoration(
+    //                   color: Colors.white, shape: BoxShape.circle),
+    //               alignment: Alignment.center,
+    //               padding: EdgeInsets.all(10),
+    //               width: 50,
+    //               height: 50,
+    //               child: CircularProgressIndicator()));
+    //     });
     try {
-      isLoading(false);
-      update();
-      var fileContents = await attachment?.readAsBytes();
-      var body = jsonEncode({
-        "posting_date": formattedDate,
-        "customer": distributor_code.toString(),
-        "route": route.toString(),
-        // "mode": mode,
-        "employee": "$employee_code",
-        "attach": base64Encode(fileContents!),
-        "expenses": expenses
-      });
-      print(body);
-      var token = await getSavedObject("token") ?? "";
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.createExpenseReimbursement;
-      Dio dio = new Dio();
+      // isLoading(false);
+      // update();
+      // var fileContents = await attachment?.readAsBytes();
+        Map<String, dynamic> expenseData = {
+          "sales_person": "$employee_code",
+          "department": "Sales - GNG",
+          "expenses": []
+        };
+        for (int i = 0; i < expensesDataList.length; i++) {
+          var expense = expensesDataList[i];
+          List<int> image = (await attachmentslist[i]?.readAsBytes())?.toList() ?? [];
+          expenseData["expenses"].add({
+            "expense_type": expense["expense_type"],
+            "amount": expense["amount"],
+            "expense_date": expense["expense_date"],
+            "file_type": expense["file_type"],
+            "description": expense["description"],
+            "attach": base64Encode(image)
+          });
+        print(expenseData);
       dio.options.headers["Authorization"] = "$token";
       Response response = await dio.post(
         url,
         options: Options(headers: {
           HttpHeaders.contentTypeHeader: "application/json",
         }),
-        data: body,
+        data: expenseData,
       );
-
-      log("data " + body.toString());
       if (response.statusCode == 200) {
         print(response.data);
         isLoading(false);
         showToast("Expense reimbursement added successfully");
         Get.back();
         Get.back();
-      }
+      }}
     } catch (error) {
-      // claimTypeList.removeAt(claimTypeList.length-1);
       Get.back();
       isLoading(false);
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print(e.response?.data);
         if (e.response?.statusCode == 404) {
           showToast("Error 404");
@@ -265,11 +245,11 @@ class ExpenseReimbursementController extends GetxController {
     } catch (error) {
       if (error is DioException) {
         DioException e = error;
-        print('error on view expense:${e.response!.data}');
-        if (e.response!.statusCode == 404) {
+        print('error on view expense:${e.response?.data}');
+        if (e.response?.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response!.data['exception']);
+          showToast(e.response?.data['exception']);
         }
       }
       throw Exception(error);
@@ -340,6 +320,7 @@ class ExpenseReimbursementController extends GetxController {
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getNameAndDesignation;
+      print(url);
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url);
@@ -361,11 +342,98 @@ class ExpenseReimbursementController extends GetxController {
       rethrow;
     }
   }
+
+
+
+  Future<void> sendExpenseEditToBackend(
+      List<Map<String, dynamic>> expensesDataList) async {
+    var now = new DateTime.now();
+    var formatter = new DateFormat('yyyy-MM-dd');
+     formattedDate = formatter.format(now);
+    print(formattedDate);
+    var token = await getSavedObject("token");
+    final Dio dio = Dio();
+    try {
+      String url =
+          ApiConfigs.BASE_URL + ApiEndPoints.postEditExpenseReimbursement;
+      Map<String, dynamic> expenseData = {
+        "expense_claim": "HR-EXP-2024-00001-1",
+        "posting_date": formattedDate,
+        "expenses": []
+      };
+      for (int i = 0; i < expensesDataList.length; i++) {
+        var expense = expensesDataList[i];
+        List<int> image = (await attachmentslist[i]?.readAsBytes())?.toList() ?? [];
+        expenseData["expenses"].add({
+          "expense_type": expense["expense_type"],
+          "default_account": expense["default_account"],
+          "amount": expense["amount"],
+          "attach": base64Encode(image)
+        });
+      }
+      print(expenseData);
+      dio.options.headers["Authorization"] = "$token";
+      Response response = await dio.post(
+        url,
+        data: expenseData,
+      );
+      if (response.statusCode == 200) {
+        daController.clear();
+        mobilebillController.clear();
+        internetXeroxController.clear();
+        couriersOtherController.clear();
+        print('Expense edit successfully sent to the backend.');
+      } else {
+        print('Failed to send expense edit: ${response.statusCode}');
+      }
+    } catch (e) {
+      print('Error while sending expense edit: $e');
+    }
+  }
+
+  void addExpense({
+    required String expenseType,
+    required String defaultAccount,
+    required double amount,
+  }) {
+    expenses.add({
+      "expense_type": expenseType??"",
+      "default_account": defaultAccount??"",
+      "amount": amount??0,
+    });
+  }
+
+
+  void addExpenseToSend({
+    required String expenseType,
+    required String defaultAccount,
+    required double amount,
+    required String expenseDate,
+    required String fileType,
+    required String description,
+  }) {
+    expensesToSend.add({
+      "expense_type": expenseType,
+      "default_account": defaultAccount,
+      "amount": amount,
+      "expense_date": expenseDate,
+      "file_type": fileType,
+      "description": description,
+    });
+  }
+
+
+
 }
+
+
+
+
 
 class ClaimTypes {
   dynamic expense_type;
   dynamic amount = 0.0;
+
   // dynamic from;
   // double kilometer=0.0;
   // dynamic expense_mode;
