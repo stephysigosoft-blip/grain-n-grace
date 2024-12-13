@@ -487,7 +487,7 @@ class PrimaryCustomerController extends GetxController {
       print(body);
       var token = await getSavedObject("token") ?? "";
       var url = ApiConfigs.BASE_URL + ApiEndPoints.createPrimaryCustomer;
-
+      print(url);
       Dio dio = new Dio();
       dio.options.headers["Authorization"] = "$token";
       Response response = await dio.post(

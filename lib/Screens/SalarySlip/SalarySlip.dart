@@ -88,7 +88,6 @@ req_perm()async{
         },
         builder: (controller) {
           return Scaffold(
-            backgroundColor: bgGray,
             appBar: AppBar(
               backgroundColor: colorPrimary,
               titleSpacing: 0,
@@ -155,13 +154,7 @@ req_perm()async{
                                   side: BorderSide(
                                       color: colorPrimary, width: 1.3)),
                               onPressed: () {
-                                // print(controller.filePath !=
-                                //     "/storage/emulated/0/Download/${Year_Month_controller.text}");
-                                // if (formKey.currentState!.validate()) {
-                                //   controller.downloadPdf(
-                                //       '${ApiConfigs.BASE_URL}${ApiEndPoints.Salaryslip}?employee_id=$employeeId&month=$month&year=$year',
-                                //       "${selectedOrderId}$month/$year.pdf",Pdfmethods.download);
-                                // }
+                               controller.downloadSalarySlip();
                               },
                               child: Text(
                                 "DOWNLOAD",
@@ -197,31 +190,28 @@ req_perm()async{
                     ),
                     Obx(() {
                       return Expanded(
-                        child: Container(
-                          padding: const EdgeInsets.all(8.0),
-                          child: controller.isReady2.value
-                              ? PDFView(
-                            filePath: controller.filePath2.value,
-                            autoSpacing: false,
-                            enableSwipe: true,
-                            pageSnap: true,
-                            swipeHorizontal: true,
-                            onRender: (pages) {
-                              // Optionally, you can handle total pages if needed
-                              totalPages = pages ?? 0;
-                            },
-                            onError: (error) {
-                              print("PDF Render Error: $error");
-                            },
-                            onPageError: (page, error) {
-                              print("Page $page Error: $error");
-                            },
-                            onPageChanged: (page, total) {
-                              print('Page $page of $total');
-                            },
-                          )
-                              : Center(child: CircularProgressIndicator()), // Loading state
-                        ),
+                        child: controller.isReady2.value
+                            ? PDFView(
+                          filePath: controller.filePath2.value,
+                          autoSpacing: false,
+                          enableSwipe: true,
+                          pageSnap: true,
+                          swipeHorizontal: true,
+                          onRender: (pages) {
+                            // Optionally, you can handle total pages if needed
+                            totalPages = pages ?? 0;
+                          },
+                          onError: (error) {
+                            print("PDF Render Error: $error");
+                          },
+                          onPageError: (page, error) {
+                            print("Page $page Error: $error");
+                          },
+                          onPageChanged: (page, total) {
+                            print('Page $page of $total');
+                          },
+                        )
+                            : Center(child: CircularProgressIndicator()),
                       );
                     }),
                   ],

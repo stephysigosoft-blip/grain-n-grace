@@ -57,6 +57,7 @@ class SalesOrderController extends GetxController {
 
   List<LiveStockData> liveStockData = [];
   List<String> itemCodeList = [];
+  List<String> employeeList = [];
   List<String> itemNameList = [];
   List<String> customerNameList = [];
   List<String> secondaryCustomerNameList = [];
@@ -1247,24 +1248,34 @@ class SalesOrderController extends GetxController {
 
 
 
-  Future<void> downloadPDF(String url, String fileName, String username, String password) async {
+  Future<void> downloadPDF() async {
   try {
   Dio dio = Dio();
+  String url="https://gfiuat.frappe.cloud//api/method/grain_n_grace.grain_n_grace.api.document.generate_so_pdf";
+  String fileName="/data/user/0/com.salesspark/app_flutter/data.pdf";
+  String username="41d023e4401bc4c";
+  String password="f4cfa20cfbed140";
   Directory appDocDir = await getApplicationDocumentsDirectory();
   String savePath = '${appDocDir.path}/$fileName';
   String basicAuth = base64Encode(utf8.encode('$username:$password'));
   dio.options.headers["Authorization"] = "Basic $basicAuth";
+  Map<String, dynamic> queryParams = {
+    "docname": "SOS23240019"
+  };
   var response = await dio.download(
   url,
   savePath,
+      queryParameters: queryParams,
   onReceiveProgress: (received, total) {
   if (total != -1) {
   print("Downloading: ${(received / total * 100).toStringAsFixed(0)}%");
   }}
   );
+  print(response);
   if (response.statusCode == 200) {
-  filePath1.value = savePath; // Update the reactive file path
+  filePath1.value = savePath;
   print("PDF downloaded and saved to: $savePath");
+  showToast("PDF downloaded and saved to: $savePath");
   } else {
   print("Error downloading PDF: ${response.statusCode}");
   }
@@ -1474,6 +1485,45 @@ class SalesOrderController extends GetxController {
     }
   }
 
+
+
+  Future<void> downloadSalarySlip() async {
+    try {
+      Dio dio = Dio();
+      String url= 'https://gfiuat.frappe.cloud//api/method/grain_n_grace.grain_n_grace.api.document.get_salary_slip';
+      String fileName="/data/user/0/com.salesspark/app_flutter/data.pdf";
+      String username="41d023e4401bc4c";
+      String password="f4cfa20cfbed140";
+      Directory appDocDir = await getApplicationDocumentsDirectory();
+      String savePath = '${appDocDir.path}/$fileName';
+      String basicAuth = base64Encode(utf8.encode('$username:$password'));
+      dio.options.headers["Authorization"] = "Basic $basicAuth";
+      Map<String, dynamic> queryParams = {
+        "employee_id": "HRG-00066",
+        "month": monthController.text,
+        "year": yearController.text
+      };
+      var response = await dio.download(
+          url,
+          savePath,
+          queryParameters: queryParams,
+          onReceiveProgress: (received, total) {
+            if (total != -1) {
+              print("Downloading: ${(received / total * 100).toStringAsFixed(0)}%");
+            }}
+      );
+      print(response);
+      if (response.statusCode == 200) {
+        filePath1.value = savePath;
+        print("PDF downloaded and saved to: $savePath");
+        showToast("PDF downloaded and saved to: $savePath");
+      } else {
+        print("Error downloading PDF: ${response.statusCode}");
+      }
+    } catch (e) {
+      print("Error occurred while downloading PDF: $e");
+    }
+  }
 
 
 

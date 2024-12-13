@@ -21,7 +21,10 @@ class OfficeExpenseController extends GetxController {
   TextEditingController dateController =TextEditingController();
   TextEditingController nameController = TextEditingController(text: "hi");
   TextEditingController designationController = TextEditingController();
-
+  TextEditingController fromPlaceController = TextEditingController();
+  TextEditingController toPlaceController = TextEditingController();
+  TextEditingController kilometerController = TextEditingController();
+  TextEditingController fareController = TextEditingController();
   String? formattedDate;
   String employee_code = '';
 
@@ -65,6 +68,25 @@ class OfficeExpenseController extends GetxController {
     }
   }
 
+  void createOfficeExpense(){
+    if (dateController.text.isEmpty) {
+      showToast("Date Must Not Be Empty");
+    }if (fromPlaceController.text.isEmpty) {
+      showToast("FromPlace Name Must Not be Empty");
+    }if (toPlaceController.text.isEmpty) {
+      showToast("Destination Must Not Be Empty");
+    }if (fareController.text.isEmpty) {
+      showToast("Fare Must Not Be Empty");
+    }if (kilometerController .text.isEmpty) {
+      showToast("KiloMeter Must Not Be Empty");
+    }if (expensesToSend.isEmpty) {
+      showToast("Add An Expense");
+    }else{
+      sendOfficeExpenseEditToBackend(expensesToSend);
+    }
+
+  }
+
 
 
 
@@ -80,31 +102,31 @@ class OfficeExpenseController extends GetxController {
       String url =
           ApiConfigs.BASE_URL + ApiEndPoints.postEditExpenseReimbursement;
       Map<String, dynamic> expenseData = {
-        "sales_person": "",
-        "department": "",
+        "sales_person": nameController.text,
+        "department": "Sales - GNG",
         "is_office_visit": 1,
         "expenses": []
       };
       for (int i = 0; i < expensesDataList.length; i++) {
         var expense = expensesDataList[i];
-        if (i < attachmentslist.length && attachmentslist[i] != null) {
-          List<int> image = (await attachmentslist[i]?.readAsBytes())?.toList() ?? [];
-          expenseData["expenses"].add({
-            "expense_date": expense["expense_date"] ?? '',
-            "amount": expense["amount"] ?? 0,
-            "file_type": expense["file_type"] ?? 'jpg',
-            "description": expense["description"] ?? 'Expense',
-            "attach": base64Encode(image)
-          });
+        List<int> image = [];
+        if (attachmentslist != null && i >= 0 && i < attachmentslist.length) {
+          if (attachmentslist[i] != null) {
+            image = (await attachmentslist[i]?.readAsBytes())?.toList() ?? [];
+          } else {
+            print("Attachment at index $i is null.");
+          }
         } else {
-          expenseData["expenses"].add({
-            "expense_date": expense["expense_date"] ?? '',
-            "amount": expense["amount"] ?? 0,
-            "file_type": expense["file_type"] ?? 'jpg',
-            "description": expense["description"] ?? 'Expense',
-            "attach": ''
-          });
+          showToast("No image has been added");
+          print("Index $i out of range or attachmentslist is null.");
         }
+        expenseData["expenses"].add({
+          "expense_date": expense["expense_date"] ?? '',
+          "amount": expense["amount"] ?? 0,
+          "file_type": expense["file_type"] ?? 'jpg',
+          "description": expense["description"] ?? 'Expense',
+          "attach": image.isNotEmpty ? base64Encode(image) : ''
+        });
       }
       print(expenseData);
       dio.options.headers["Authorization"] = "$token";
@@ -142,19 +164,7 @@ class OfficeExpenseController extends GetxController {
   }
 
 
-  void assigningValuesInitially(){
-    if(nameController.text.trim().isEmpty){
-     showToast("User Name is Empty");
-    }if(designationController.text.trim().isEmpty){
-      showToast("Designation is Empty");
-    }if(dateController.text.trim().isEmpty){
-      showToast("Date is Empty");
-    }if(expensesToSend.isEmpty){
-      showToast("Add a Expense Type");
-    }else{
-      sendOfficeExpenseEditToBackend(expensesToSend);
-    }
-  }
+
 
 
 

@@ -116,6 +116,8 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
             didChangeDependencies: (state) async {
               await Get.put(HelperContrller()).getCustomerName().then(
                   (value) => state.controller?.customerNameList.addAll(value));
+              await Get.put(HelperContrller()).fetchEmployee().then(
+                      (value) => state.controller?.employeeList.addAll(value));
             },
             builder: (controller) {
               return Container(
@@ -143,7 +145,7 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                           showSelectedItems: true,
                           showSearchBox: true,
                         ),
-                        items: controller.customerNameList,
+                        items: controller.employeeList,
                         dropdownDecoratorProps: DropDownDecoratorProps(
                           dropdownSearchDecoration: InputDecoration(
                             border: InputBorder.none,

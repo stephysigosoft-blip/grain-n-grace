@@ -38,8 +38,16 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
             body: GetBuilder<ViewThirdSalesOrderController>(
               init: ViewThirdSalesOrderController(),
               initState: (state) {
+                Get.put(HelperContrller()).getSecondaryCustomer().then(
+                        (value) => state.controller?.customerNameList.addAll(value));
+                Get.put(HelperContrller()).getItemName().then(
+                        (value) => state.controller?.itemList.addAll(value));
+                Get.put(HelperContrller()).fetchThirdCustomers().then(
+                        (value) => state.controller?.thirdCustomerNameList.addAll(value));
                 Get.put(ViewThirdSalesOrderController()).getDistributors();
                 Get.put(ViewThirdSalesOrderController()).fetchThirdSalesData() ;
+                 Get.put(HelperContrller()).fetchEmployee().then(
+                        (value) => state.controller?.employeeList.addAll(value));
               },
               builder: (controller) =>Container(
                 color: bgGray,
@@ -48,7 +56,7 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      DropDownWidget(
+                      DropDownWidgetWithStringValue(
                           hintText: Strings.employee,
                           labelText: Strings.employee,
                           icon:Image.asset(
@@ -57,9 +65,10 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                             width: 14,
                             color: Colors.grey.shade900,
                           ),
-                          itemAsString: (Customer customer) =>
-                          customer.customerName,
-                          items: controller.customerIdAndName
+                          itemAsString: (value) {
+                           return value;
+                          },
+                          items: controller.employeeList
                       ),
                       DropDownWidget(
                           hintText: Strings.primary_customer_name,
@@ -74,7 +83,7 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                           customer.customerName,
                           items: controller.customerIdAndName
                       ),
-                      DropDownWidget(
+                      DropDownWidgetWithStringValue(
                           hintText: Strings.secondaryCustomerName,
                           labelText: Strings.secondaryCustomerName,
                           icon:Image.asset(
@@ -83,11 +92,11 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                             width: 14,
                             color: Colors.grey.shade900,
                           ),
-                          itemAsString: (Customer customer) =>
-                          customer.customerName,
-                          items: controller.customerIdAndName
+                        itemAsString:(value) =>
+                        value,
+                        items: controller.customerNameList,
                       ),
-                      DropDownWidget(
+                      DropDownWidgetWithStringValue(
                           hintText: Strings.thirdCustomername,
                           labelText: Strings.thirdCustomername,
                           icon:Image.asset(
@@ -96,11 +105,12 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                             width: 14,
                             color: Colors.grey.shade900,
                           ),
-                          itemAsString: (Customer customer) =>
-                          customer.customerName,
-                          items: controller.customerIdAndName
+                          itemAsString:(value) {
+                            return value;
+                          },
+                          items: controller.thirdCustomerNameList
                       ),
-                      DropDownWidget(
+                      DropDownWidgetWithStringValue(
                           hintText: Strings.item_name,
                           labelText: Strings.item_name,
                           icon:Image.asset(
@@ -109,9 +119,9 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                             width: 14,
                             color: Colors.grey.shade900,
                           ),
-                          itemAsString: (Customer customer) =>
-                          customer.customerName,
-                          items: controller.customerIdAndName
+                        itemAsString:(value) =>
+                        value,
+                        items: controller.itemList ,
                       ),
                     Obx(() {
                      if(controller.isLoading.value==true){

@@ -129,8 +129,8 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                   init: SecondaryCustomerListingController(),
                   initState: (_) {},
                   didChangeDependencies: (state) async {
-                    // await Get.put(HelperContrller()).customerIdAndName().then(
-                    //         (value) => state.controller?.customerIdAndName.addAll(value));
+                    await Get.put(HelperContrller()).fetchEmployee().then(
+                            (value) => state.controller?.employeeList.addAll(value));
                   },
                   builder: (controller) {
                     return Column(
@@ -144,14 +144,12 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                         Container(
                           padding: EdgeInsets.symmetric(horizontal: 15),
                           height: 65,
-                          child: DropdownSearch<Customer>(
+                          child: DropdownSearch<String>(
                             popupProps: PopupProps.menu(
                               showSelectedItems: false,
                               showSearchBox: true,
                             ),
-                            itemAsString: (Customer customer) =>
-                                customer.customerName,
-                            items: controller.customerIdAndName,
+                            items: controller.employeeList,
                             dropdownDecoratorProps: DropDownDecoratorProps(
                               dropdownSearchDecoration: InputDecoration(
                                 fillColor: Colors.white,
@@ -199,16 +197,9 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                 color: Colors.grey.shade900,
                               ),
                             ),
-                            onChanged: (Customer? value) {
-                              controller.customer = value!.customerId;
-                              customer = value;
-                              controller.customers = value;
-                              controller.distibutor_name = value.customerName;
-                              controller.customerList.clear();
-                              controller.viewSecondaryCustomers();
-                              print(controller.customer);
+                            onChanged: (value) {
+
                             },
-                            selectedItem: controller.customers,
                           ),
                         ),
                         SizedBox(

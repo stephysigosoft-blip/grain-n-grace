@@ -64,6 +64,7 @@ class LoginController extends GetxController {
 
       if (network) {
         var result = await dio.post(url, data: formData);
+        print(result);
         if (result.statusCode == 200) {
           print(result.data);
           if (result.data['redirect_to'] == null) {

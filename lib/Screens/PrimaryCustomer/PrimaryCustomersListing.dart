@@ -15,6 +15,7 @@ import 'package:sizer/sizer.dart';
 
 import '../../../Resource/Strings.dart';
 import '../../Configs/ApiConfigs.dart';
+import '../../Controllers/HelperController.dart';
 import '../../Controllers/PrimaryCustomerController.dart';
 import '../../Controllers/PrimaryCustomerListingController.dart';
 import '../../Model/ViewPrimaryCustomerModel.dart';
@@ -137,8 +138,8 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                 init: PrimaryCustomerListingController(),
                 initState: (_) {},
                 didChangeDependencies: (state) async {
-                  // await Get.put(HelperContrller()).getCustomerName().then(
-                  //         (value) => state.controller?.customerNameList.addAll(value));
+                  await Get.put(HelperContrller()).fetchEmployee().then(
+                          (value) => state.controller?.employeeList.addAll(value));
                 },
                 builder: (controller) {
                   return Column(
@@ -170,7 +171,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                             //     fontFamily: 'Poppins-Regular',
                             //     fontWeight: FontWeight.bold),
                           ),
-                          items: controller.distributorsData,
+                          items: controller.employeeList,
                           dropdownDecoratorProps: DropDownDecoratorProps(
                             dropdownSearchDecoration: InputDecoration(
                               border: InputBorder.none,

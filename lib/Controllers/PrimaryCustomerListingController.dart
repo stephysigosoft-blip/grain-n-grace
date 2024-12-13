@@ -13,6 +13,7 @@ class PrimaryCustomerListingController extends GetxController {
   RxBool isLoading = false.obs;
   List<String> territoryData = <String>[].obs;
   List<String> distributorsData = <String>[].obs;
+  List<String> employeeList =[];
   List<Message> customerList = <Message>[].obs;
 
   String territory = '';

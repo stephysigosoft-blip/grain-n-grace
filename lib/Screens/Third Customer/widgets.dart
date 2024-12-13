@@ -608,15 +608,13 @@ class DropDownWidgetWithStringValue extends StatelessWidget {
               borderSide: BorderSide(color: Colors.grey.shade300),
             ),
             hintText: hintText,
-            label: Text(
-              labelText,
-              style: TextStyle(
-                color: colorPrimary.withOpacity(0.5),
-                fontSize: 12,
-                fontFamily: 'Poppins-Regular',
-                fontWeight: FontWeight.bold,
-              ),
-            ),
+            label: RichText(
+                text: TextSpan(text:labelText, style: TextStyle(color: Colors.black), children: [
+                  TextSpan(
+                    text: ' *',
+                    style: TextStyle(color: Colors.red),
+                  )
+                ])),
           ),
         ),
       ),

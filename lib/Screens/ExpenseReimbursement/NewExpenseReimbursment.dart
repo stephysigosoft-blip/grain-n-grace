@@ -19,11 +19,18 @@ import '../Third Customer/widgets.dart';
 import '../Widgets/CustomTextField.dart';
 import '../Widgets/GradientButton.dart';
 
-class NewExpenseReimbursment extends StatelessWidget {
+class NewExpenseReimbursment extends StatefulWidget {
   NewExpenseReimbursment({Key? key}) : super(key: key);
+
+  @override
+  State<NewExpenseReimbursment> createState() => _NewExpenseReimbursmentState();
+}
+
+class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
   Customer? customer;
 
   DateTime? selectedDate;
+
   @override
   Widget build(BuildContext context) {
     return Sizer(
@@ -71,18 +78,20 @@ class NewExpenseReimbursment extends StatelessWidget {
               height: MediaQuery.of(context).size.height,
               child: GetBuilder<ExpenseReimbursementController>(
                   init: ExpenseReimbursementController(),
-                  initState: (_) {},
+                  initState: (state) {
+                     Get.put(ExpenseReimbursementController()).getClaimTypes().then(
+                            (value) => state.controller?.claimTypeList.addAll(value));
+                  },
                   didChangeDependencies: (state) async {
                     await Get.put(HelperContrller()).getRoutes().then(
                         (value) => state.controller?.routeList.addAll(value));
-
                     await Get.put(HelperContrller()).customerIdAndName().then(
                         (value) =>
                             state.controller?.distributorList.addAll(value));
 
                     await Get.put(HelperContrller()).getModes().then(
                         (value) => state.controller?.modesList.addAll(value));
-                    Get.put(ExpenseReimbursementController()).getNameAndDesignation();
+
                   },
                   builder: (controller) {
                     return controller.isLoading.value
@@ -177,7 +186,7 @@ class NewExpenseReimbursment extends StatelessWidget {
                                             lastDate: DateTime(2100));
                                         if (selectedDate != null) {
                                           controller.dateController.text =
-                                              DateFormat('dd MMM yyyy')
+                                              DateFormat('yyyy-MM-dd')
                                                   .format(selectedDate!);
                                         }
                                       },
@@ -461,7 +470,7 @@ class NewExpenseReimbursment extends StatelessWidget {
                                     var image = (controller.attachmentslist.length > index)
                                         ? controller.attachmentslist[index]
                                         : null;
-                                    String? Value;
+                                    double? Value;
                                     return Column(
                                       children: [
                                         CustomTextField(
@@ -469,12 +478,26 @@ class NewExpenseReimbursment extends StatelessWidget {
                                           label: controller.dropdownItems[index],
                                           isRequired: false,
                                           onChanged: (value) {
-                                            Value = value!; // Assigning value when text changes
+                                            Value = double.parse(value!); // Assigning value when text changes
                                             return null;
                                           },
-                                          onEditComplete: () {
+                                           onFieldSubmitted: (p0) {
+                                             controller.addExpenseToSend(
+                                                 expenseType: controller.dropdownItems[index].toString(),
+                                                 amount: Value??0.00,
+                                                 expenseDate:controller.dateController.text,
+                                                 fileType: "jpg",
+                                                 description: "Expense",
+                                                 from: controller.fromPlacenameController.text,
+                                                 kilometer: controller.kilometerController.text,
+                                                 isVehicle: "1",
+                                                 to: controller.toPlacenameController.text,
+                                                 expenseMode: "Cash",
+                                                 customFare: "25.00",
+                                                 farePerKilometer:controller.fareController.text);
+                                             print(controller.expensesToSend);
 
-                                          },
+                                           },
                                         ),
                                         InkWell(
                                           onTap: () {
@@ -547,7 +570,9 @@ class NewExpenseReimbursment extends StatelessWidget {
                                   },
                                   items: controller.expenseType,
                                   onChanged: (value) {
+                                    setState(() {
                                       controller.dropdownItems.add(value!);
+                                    });
                                   },
                                 ),
                                 Container(
@@ -652,7 +677,7 @@ class NewExpenseReimbursment extends StatelessWidget {
                                       Expanded(
                                           child: GradientButton(
                                               onPressed: () {
-                                                controller.createExpense(controller.expensesToSend);                                             },
+                                                controller.CreateExpense();                                            },
                                               height: 40,
                                               borderRadius:
                                                   BorderRadius.circular(20),

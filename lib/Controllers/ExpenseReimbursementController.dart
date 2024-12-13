@@ -42,6 +42,7 @@ class ExpenseReimbursementController extends GetxController {
   Customer? customers;
   Modes? modes;
   DateTime? month;
+  String?formatteddateToSend;
 
   TextEditingController fromPlacenameController = TextEditingController();
   TextEditingController toPlacenameController = TextEditingController();
@@ -58,16 +59,17 @@ class ExpenseReimbursementController extends GetxController {
   File? attachment = null;
   List<File?> attachmentslist = [];
   String? formattedDate;
-
+  List<String> expenseType = [];
   final ImagePicker picker = ImagePicker();
   List<Map<String, dynamic>> expenses = [];
   List<Map<String, dynamic>> expensesToSend = [];
-  List<String> expenseType=["Hotel Bill","Transportaion Bill","Food Bill"];
+  // List<String> expenseType=["Hotel Bill","Transportaion Bill","Food Bill"];
   void onInit() {
-    dateController.text = DateFormat('dd MMM yyyy').format(DateTime.now());
+    dateController.text = DateFormat('yyyy-MM-dd').format(DateTime.now());
     // TODO: implement onInit
-    getClaimTypes();
     getNameAndDesignation();
+    expensesToSend.clear();
+    expenseType.clear();
     super.onInit();
   }
 
@@ -89,42 +91,22 @@ class ExpenseReimbursementController extends GetxController {
 
   CreateExpense() async {
     expenses.clear();
-    if (route == '') {
-      showToast("Please enter your route");
-    } else if (distributor_name == '') {
-      showToast("Please enter your distributor name");
-    } else if (mode == '') {
-      showToast("Please enter your mode");
-    } else if (fromPlacenameController.text.toString() == '') {
-      showToast("Please enter from place");
-    } else if (toPlacenameController.text.toString() == '') {
+    if (dateController.text.isEmpty) {
+      showToast("Date Must Not Be Empty");
+    } if (fromPlacenameController.text.isEmpty) {
+      showToast("From Place Must Not Be Empty");
+    } if (kilometerController.text.isEmpty) {
+      showToast("Please Enter The Kilometer");
+    }if (toPlacenameController.text.toString() == '') {
       showToast("Please enter to place");
-    } else if (kilometerController.text.toString() == '') {
-      showToast("Please enter kilometer");
-    } else if (fareController.text.toString() == '') {
+    } if (fareController.text.toString() == '') {
       showToast("Please enter fare");
-    } else {
-      bool status = true;
-      if (status) {
-        // claimTypeList.add(ClaimTypes(expense_type: "", amount: 0.0,from: fromPlacenameController.text,kilometer: double.parse(kilometerController.text),expense_mode: mode,to: toPlacenameController.text,fare: double.parse(fareController.text)));
-        Map<String, dynamic> expense_data = {
-          'expense_type': "Travel",
-          // "expense_mode": mode,
-          'from': fromPlacenameController.text,
-          'kilometer': double.parse(kilometerController.text),
-          'to': toPlacenameController.text,
-          'amount': double.parse(fareController.text),
-        };
-        for (int i = 0; i < claimTypeList.length; i++) {
-          Map<String, dynamic> data = {
-            'expense_type': claimTypeList[i].expense_type,
-            'amount': claimTypeList[i].amount,
-          };
-          expenses.add(data);
-        }
-        expenses.add(expense_data);
-        print(expenses.toString());
+      if(expensesToSend.isEmpty){
+        showToast("Add An Expense ");
       }
+    } else {
+      print("Creating Expense");
+      createExpense(expensesToSend);
     }
   }
 
@@ -140,46 +122,56 @@ class ExpenseReimbursementController extends GetxController {
     }
   }
 
+
+  void addingExpenseTypes() {
+    for (var i = 0; i < claimTypeList.length; i++) {
+      expenseType.add(claimTypeList[i].expense_type);
+    }
+  }
+  // void addingExpenseTypes() {
+  //   for (var i = 0; i < claimTypeList.length; i++) {
+  //     expenseType.add(claimTypeList[i].expense_type);
+  //   }
+  // }
+
+
   createExpense(List<Map<String, dynamic>> expensesDataList) async {
-    var now = new DateTime.now();
-    var formatter = new DateFormat('yyyy-MM-dd');
-    formattedDate = formatter.format(now);
-    print(formattedDate);
     var token = await getSavedObject("token") ?? "";
     var url = ApiConfigs.BASE_URL + ApiEndPoints.createExpenseReimbursement;
     Dio dio = new Dio();
-    // showDialog(
-    //     context: Get.context!,
-    //     builder: (context) {
-    //       return Center(
-    //           child: Container(
-    //               decoration: BoxDecoration(
-    //                   color: Colors.white, shape: BoxShape.circle),
-    //               alignment: Alignment.center,
-    //               padding: EdgeInsets.all(10),
-    //               width: 50,
-    //               height: 50,
-    //               child: CircularProgressIndicator()));
-    //     });
     try {
-      // isLoading(false);
-      // update();
-      // var fileContents = await attachment?.readAsBytes();
         Map<String, dynamic> expenseData = {
           "sales_person": "$employee_code",
-          "department": "Sales - GNG",
+          "designation": "Sales Executive",
+          "route": route.toString(),
+          "mode": "Bike",
           "expenses": []
         };
         for (int i = 0; i < expensesDataList.length; i++) {
           var expense = expensesDataList[i];
-          List<int> image = (await attachmentslist[i]?.readAsBytes())?.toList() ?? [];
+          List<int> image=[];
+          if (attachmentslist != null && i >= 0 && i < attachmentslist.length) {
+            if (attachmentslist[i] != null) {
+              image = (await attachmentslist[i]?.readAsBytes())?.toList() ?? [];
+            }
+          } else {
+            showToast("No image Has been added");
+            print("Index out of range or attachmentslist is null.");
+          }
           expenseData["expenses"].add({
             "expense_type": expense["expense_type"],
             "amount": expense["amount"],
             "expense_date": expense["expense_date"],
             "file_type": expense["file_type"],
             "description": expense["description"],
-            "attach": base64Encode(image)
+            "from": expense["from"],
+            "kilometer": expense["kilometer"],
+            "is_vehicle": expense["is_vehicle"],
+            "to": expense["to"],
+            "expense_mode": expense["expense_mode"],
+            "custom_fare": expense["custom_fare"],
+            "fare_per_kilometer": expense["fare_per_kilometer"],
+            "attach": base64Encode(image),
           });
         print(expenseData);
       dio.options.headers["Authorization"] = "$token";
@@ -198,7 +190,6 @@ class ExpenseReimbursementController extends GetxController {
         Get.back();
       }}
     } catch (error) {
-      Get.back();
       isLoading(false);
       if (error is DioException) {
         DioException e = error;
@@ -308,6 +299,8 @@ class ExpenseReimbursementController extends GetxController {
             .toList();
       }
       claimTypeList = typeList;
+      addingExpenseTypes();
+      print(expenseType.toString());
       update();
       return typeList;
     } catch (error) {
@@ -406,21 +399,34 @@ class ExpenseReimbursementController extends GetxController {
 
   void addExpenseToSend({
     required String expenseType,
-    required String defaultAccount,
     required double amount,
     required String expenseDate,
     required String fileType,
     required String description,
+    required String from,
+    required String kilometer,
+    required String isVehicle,
+    required String to,
+    required String expenseMode,
+    required String customFare,
+    required String farePerKilometer,
   }) {
     expensesToSend.add({
       "expense_type": expenseType,
-      "default_account": defaultAccount,
       "amount": amount,
       "expense_date": expenseDate,
       "file_type": fileType,
       "description": description,
+      "from": from,
+      "kilometer": kilometer,
+      "is_vehicle": isVehicle,
+      "to": to,
+      "expense_mode": expenseMode,
+      "custom_fare": customFare,
+      "fare_per_kilometer": farePerKilometer,
     });
   }
+
 
 
 

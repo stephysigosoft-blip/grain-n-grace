@@ -250,6 +250,7 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                           height: 10,
                         ),
                         CustomTextField(
+                          controller: controller.fromPlaceController,
                           label: Strings.fromPlaceName,
                           isRequired: false,
                         ),
@@ -257,6 +258,7 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                           height: 10,
                         ),
                         CustomTextField(
+                          controller: controller.toPlaceController,
                           label: Strings.toPlaceName,
                           isRequired: false,
                         ),
@@ -264,6 +266,7 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                           height: 10,
                         ),
                         CustomTextField(
+                          controller: controller.kilometerController,
                           label: Strings.kilometer,
                           isRequired: false,
                           textInputType: TextInputType.number,
@@ -272,6 +275,7 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                           height: 10,
                         ),
                         CustomTextField(
+                          controller: controller.kilometerController,
                           label: Strings.fare,
                           isRequired: false,
                           fillColor: Colors.grey.shade400,
@@ -298,14 +302,14 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                                     Value = value!; // Assigning value when text changes
                                     return null;
                                   },
-                                  onEditComplete: () {
-                                  controller.addExpenseToSend(
-                                      expenseDate:controller.dateController.text ,
-                                      amount:Value.toString() ,
-                                      expenseType:controller.dropdownItems[index],
-                                      fileType: "jpg",
-                                      description: "Expense");
-                                  print(controller.expensesToSend);
+                                  onFieldSubmitted: (p0) {
+                                    controller.addExpenseToSend(
+                                        expenseDate:controller.dateController.text ,
+                                        amount:Value.toString() ,
+                                        expenseType:controller.dropdownItems[index],
+                                        fileType: "jpg",
+                                        description: "Expense");
+                                    print(controller.expensesToSend);
                                   },
                                 ),
                                 InkWell(
@@ -475,7 +479,7 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                               Expanded(
                                   child: GradientButton(
                                       onPressed: () {
-                                       controller.assigningValuesInitially();
+                                       controller.createOfficeExpense();
                                       },
                                       height: 40,
                                       borderRadius: BorderRadius.circular(20),

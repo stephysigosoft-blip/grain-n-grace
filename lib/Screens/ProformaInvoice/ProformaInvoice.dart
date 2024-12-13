@@ -39,7 +39,6 @@ class _ProformainvoiceState extends State<Proformainvoice> {
       },
       builder: (controller) {
         return Scaffold(
-          backgroundColor: bgGray,
           appBar: AppBar(
             backgroundColor: colorPrimary,
             titleSpacing: 0,
@@ -80,64 +79,58 @@ class _ProformainvoiceState extends State<Proformainvoice> {
             ],
           ),
           body:SafeArea(
-            child: Column(
-              children: [
-                CustomTextField(
-                  controller: controller.idController,
-                  label: Strings.orderId,
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(15),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      OutlinedButton(
-                        style: OutlinedButton.styleFrom(
-                          side: BorderSide(color: colorPrimary, width: 1.3),
-                        ),
-                        onPressed: () {
-                        controller.downloadPDF(
-                            "https://gfiuat.frappe.cloud//api/method/grain_n_grace.grain_n_grace.api.document.generate_so_pdf",
-                             "SOS23240019",
-                            "41d023e4401bc4c",
-                            "f4cfa20cfbed140"
-                        );
-                        },
-                        child: Text(
-                          "DOWNLOAD",
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyLarge!
-                              .copyWith(color: colorPrimary, fontWeight: FontWeight.bold),
-                        ),
-                      ),
-                      SizedBox(width: 10),
-                      ElevatedButton(
-                        style: ElevatedButton.styleFrom(backgroundColor: colorPrimary),
-                        onPressed: () {
-                          if (controller.idController.text.isNotEmpty) {
-                            controller.fetchingProformaInvoice(
-                                controller.idController.text,
-                            );
-                          } else {
-                            showToast("ID Must Not Be Empty");
-                          }
-                        },
-                        child: Text(
-                          "VIEW".toUpperCase(),
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyLarge!
-                              .copyWith(color: Colors.white, fontWeight: FontWeight.bold),
-                        ),
-                      ),
-                    ],
+            child: Container(
+              child: Column(
+                children: [
+                  CustomTextField(
+                    controller: controller.idController,
+                    label: Strings.orderId,
                   ),
-                ),
-                Obx(() {
-                  return Expanded(
-                    child: Container(
-                      padding: const EdgeInsets.all(8.0),
+                  Padding(
+                    padding: const EdgeInsets.all(15),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        OutlinedButton(
+                          style: OutlinedButton.styleFrom(
+                            side: BorderSide(color: colorPrimary, width: 1.3),
+                          ),
+                          onPressed: () {
+                          controller.downloadPDF();
+                          },
+                          child: Text(
+                            "DOWNLOAD",
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyLarge!
+                                .copyWith(color: colorPrimary, fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                        SizedBox(width: 10),
+                        ElevatedButton(
+                          style: ElevatedButton.styleFrom(backgroundColor: colorPrimary),
+                          onPressed: () {
+                            if (controller.idController.text.isNotEmpty) {
+                              controller.fetchingProformaInvoice(
+                                  controller.idController.text,
+                              );
+                            } else {
+                              showToast("ID Must Not Be Empty");
+                            }
+                          },
+                          child: Text(
+                            "VIEW".toUpperCase(),
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyLarge!
+                                .copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Obx(() {
+                    return Expanded(
                       child: controller.isReady.value
                           ? PDFView(
                         filePath: controller.filePath1.value,
@@ -159,18 +152,18 @@ class _ProformainvoiceState extends State<Proformainvoice> {
                           print('Page $page of $total');
                         },
                       )
-                          : Center(child: CircularProgressIndicator()), // Loading state
-                    ),
-                  );
-                }),
-              ],
+                          : Center(child: CircularProgressIndicator()),
+                    );
+                  }),
+                ],
+              ),
             ),
           ),
           floatingActionButton: selectedOrderId.isEmpty
               ? Container()
               : FloatingActionButton.extended(
                   onPressed: () {
-                    
+
                   },
                   label: Icon(Icons.share),
                 ),

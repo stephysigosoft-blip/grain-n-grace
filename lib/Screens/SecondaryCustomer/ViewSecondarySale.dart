@@ -129,6 +129,8 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                   .then((value) => state.controller?.secondaryCustomerIdAndName
                       .addAll(value));
               state.controller?.update();
+              await Get.put(HelperContrller()).fetchEmployee().then(
+                      (value) => state.controller?.employeeList.addAll(value));
             },
             builder: (controller) {
               return controller.secondaryCustomerIdAndName.isEmpty ||

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -523,7 +524,8 @@ class HelperContrller extends GetxController {
     List<String> thirdCustomerNames = [];
     Dio dio = Dio();
     var token = await getSavedObject("token") ?? "";
-    String apiUrl = ApiConfigs.BASE_URL + ApiEndPoints.viewThirdCustomer+'?fields=["*"]';
+    String apiUrl = ApiConfigs.BASE_URL + ApiEndPoints.viewThirdCustomer +
+        '?fields=["*"]';
     var body = {
       'filters':
       {"is_third_customer": 1}
@@ -532,7 +534,7 @@ class HelperContrller extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       print("Fetching data from: $apiUrl");
       print("Using token: $token");
-      var response = await dio.get(apiUrl,queryParameters: body);
+      var response = await dio.get(apiUrl, queryParameters: body);
       if (response.statusCode == 200) {
         if (response.data != null && response.data['data'] != null) {
           List<dynamic> data = response.data['data'];
@@ -567,7 +569,41 @@ class HelperContrller extends GetxController {
     }
     return thirdCustomerNames;
   }
+
+
+  Future<List<String>> fetchEmployee() async {
+    Dio dio = Dio();
+    var token = await getSavedObject(
+        "Basic");
+    String url = 'https://gfiuat.frappe.cloud/api/method/grain_n_grace.grain_n_grace.api.generic.get_subordinate_sales_persons';
+    String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
+    try {
+      var response = await dio.get(
+        url,
+        options: Options(
+          headers: {
+            'Authorization': basicAuth,
+          },
+        ),
+      );
+      if (response.statusCode == 200) {
+        print('Success: ${response.data}');
+        SalesResponse salesResponse = SalesResponse.fromJson(response.data);
+        print(salesResponse.toString());
+        return salesResponse.messages;
+      } else {
+        print('Error: ${response.statusCode}');
+        return [];
+      }
+    } catch (e) {
+      print('Failed to fetch data: $e');
+      return [];
+    }
+  }
 }
+
+
+
 
   class Customer {
   String customerId;
@@ -599,3 +635,23 @@ class BatchData {
     required this.manufacturingDate,
   });
 }
+
+
+class SalesResponse {
+  final List<String> messages;
+  SalesResponse({required this.messages});
+  factory SalesResponse.fromJson(Map<String, dynamic> json) {
+    return SalesResponse(
+      messages: (json['message']?['message'] != null)
+          ? List<String>.from(json['message']['message'])
+          : [],
+    );
+  }
+  @override
+  String toString() {
+    return 'SalesResponse{messages: $messages}';
+  }
+}
+
+
+

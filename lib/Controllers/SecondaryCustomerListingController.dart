@@ -13,6 +13,7 @@ import 'HelperController.dart';
 class SecondaryCustomerListingController extends GetxController {
   RxBool isLoading = false.obs;
   List<String> distributorsData = <String>[].obs;
+  List<String> employeeList = [];
   List<Message1> customerList = <Message1>[].obs;
   List<Customer> customerIdAndName = [];
   String customer = "";

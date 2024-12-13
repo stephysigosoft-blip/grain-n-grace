@@ -26,7 +26,7 @@ abstract class BaseUrlConfig {
 class GrainAndGrace implements BaseUrlConfig {
   //https://gfiuat.frappe.cloud (live url)
   //https://fimuat.grainngrace.co(TEST URL)
-  static const String url = "https://gfiuat.frappe.cloud";
+  static const String url ="https://gfiuat.frappe.cloud";
 
   @override
   String get baseUrl => "$url/api/";
