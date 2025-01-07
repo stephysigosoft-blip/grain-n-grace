@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:grain_n_grace/Screens/CollectionOfPayment/CollectionOfPayment.dart';
 
 import '../../../Resource/Strings.dart';
 import '../../Entry/Entry.dart';
@@ -34,7 +35,7 @@ class PaymentItems extends StatelessWidget {
         SizedBox(
           height: 20,
         ),
-        /*InkWell(
+        InkWell(
           onTap: (() {
             Get.to(CollectionOfPayment());
           }),
@@ -54,7 +55,7 @@ class PaymentItems extends StatelessWidget {
         ),
         SizedBox(
           height: 20,
-        ),*/
+        ),
         InkWell(
           onTap: (() {
             Get.to(PaymentOutStanding());

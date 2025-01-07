@@ -33,6 +33,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
   ItemData? itemName;
   Customer? secondarycustomers;
   String? selectedCountryCode;
+
   TaxTemplateData? tax;
 
   final itemCodedropDownKey = GlobalKey<DropdownSearchState>();
@@ -86,7 +87,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
             initState: (_) {},
             didChangeDependencies: (state) {
               Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
-                  (value) => state.controller?.secondaryCustomerIdAndName
+                      (value) => state.controller?.secondaryCustomerIdAndName2
                       .addAll(value));
               Get.put(HelperContrller()).customerIdAndName().then(
                   (value) => state.controller?.customerIdAndName.addAll(value));
@@ -163,7 +164,15 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                       borderSide: BorderSide(color: Colors.grey.shade300)),
                                   enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                   hintText: Strings.primaryCustomerName,
-                                  label: RichText(text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.primaryCustomerName, children: [])),
+                                  label: RichText(
+                                      text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.primary_customer_name, children: [
+                                        TextSpan(
+                                            text: '*',
+                                            style:
+                                            const TextStyle(
+                                                color: Colors
+                                                    .red)),
+                                      ])),
                                   contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                             ),
                             autoValidateMode:
@@ -194,14 +203,15 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                         SizedBox(height: 15),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 15),
-                          child: DropdownSearch<Customer>(
+                          child: DropdownSearch<String>(
                             popupProps: const PopupProps.menu(
                               showSelectedItems: false,
                               showSearchBox: true,
                             ),
-                            itemAsString: (Customer customer) =>
-                                customer.customerName,
-                            items: controller.secondaryCustomerIdAndName,
+                            itemAsString:(item) {
+                              return item;
+                            },
+                            items: controller.secondaryCustomerIdAndName2,
                             dropdownDecoratorProps: DropDownDecoratorProps(
                               dropdownSearchDecoration: InputDecoration(
                                   fillColor: Colors.white,
@@ -232,14 +242,15 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                       borderSide:
                                           BorderSide(color: Colors.grey.shade300)),
                                   hintText: Strings.secondarycustomers,
-                                  label: Text(
-                                    Strings.secondarycustomers,
-                                    style: TextStyle(
-                                        color: Colors.black,
-                                        fontSize: 14.0,
-                                        fontFamily: "Poppins-Regular"),
-                                  ),
-                                  hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
+                                  label:RichText(
+                                      text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.secondaryCustomerName, children: [
+                                        TextSpan(
+                                            text: '*',
+                                            style:
+                                            const TextStyle(
+                                                color: Colors
+                                                    .red)),
+                                      ])),
                                   contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                             ),
                             validator: (value) {
@@ -256,12 +267,12 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                 color: Colors.grey.shade900,
                               ),
                             ),
-                            onChanged: (Customer? value) {
-                              controller.secondaryCustomer = value!.customerId;
-                              secondarycustomers = value;
-                              print(controller.secondaryCustomer);
-                            },
-                            selectedItem: secondarycustomers,
+                            // onChanged: (Customer? value) {
+                            //   controller.secondaryCustomer = value!.customerId;
+                            //   secondarycustomers = value;
+                            //   print(controller.secondaryCustomer);
+                            // },
+                            // selectedItem: secondarycustomers,
                           ),
                         ),
 
@@ -308,13 +319,15 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                             borderSide: BorderSide(color: Colors.grey.shade300)),
                                         enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                         hintText: Strings.itemCode,
-                                        label: Text(
-                                          Strings.itemCode,
-                                          style: TextStyle(
-                                              color: Colors.black,
-                                              fontSize: 14.0,
-                                              fontFamily: "Poppins-Regular"),
-                                        ),
+                                        label:  RichText(
+                                            text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.item_code, children: [
+                                              TextSpan(
+                                                  text: '*',
+                                                  style:
+                                                  const TextStyle(
+                                                      color: Colors
+                                                          .red)),
+                                            ])),
                                         hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                                         contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                                   ),
@@ -413,13 +426,15 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                             borderSide: BorderSide(color: Colors.grey.shade300)),
                                         enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                         hintText: Strings.itemName,
-                                        label: Text(
-                                          Strings.itemName,
-                                          style: TextStyle(
-                                              color: Colors.black,
-                                              fontSize: 14.0,
-                                              fontFamily: "Poppins-Regular"),
-                                        ),
+                                        label:  RichText(
+                                            text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.itemName, children: [
+                                              TextSpan(
+                                                  text: '*',
+                                                  style:
+                                                  const TextStyle(
+                                                      color: Colors
+                                                          .red)),
+                                            ])),
                                         hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                                         contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                                   ),
@@ -479,6 +494,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                               ),
                               SizedBox(height: 15),
                               CustomTextField(
+                                isRequired: true,
                                 padding: EdgeInsets.symmetric(horizontal: 15),
                                 controller: controller.quantityController,
                                 textInputType: TextInputType.number,

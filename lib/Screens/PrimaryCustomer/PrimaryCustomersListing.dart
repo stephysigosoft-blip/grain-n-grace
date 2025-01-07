@@ -48,7 +48,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
 
   @override
   void initState() {
-    scrollController.addListener(scrollControllerAction);
+    // scrollController.addListener(scrollControllerAction);
     super.initState();
   }
 
@@ -60,7 +60,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
           Get.find<PrimaryCustomerListingController>().itemCount + 10;
       Get.find<PrimaryCustomerListingController>().startCount =
           Get.find<PrimaryCustomerListingController>().startCount + 10;
-      loadMoreItems();
+      // loadMoreItems();
       print('end');
     }
   }
@@ -109,7 +109,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
               ),
             ),
             title: Text(
-              Strings.primarycustomers,
+              Strings.viewPrimaryCustomers,
               style: TextStyle(
                   color: Colors.white,
                   fontSize: 18,
@@ -119,7 +119,8 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
             actions: [
               InkWell(
                 onTap: () {
-                  Get.to(NotificationsListing());
+                  Get.put(HelperContrller()).fetchEmployee();
+                  // Get.to(NotificationsListing());
                 },
                 child: Container(
                   margin: EdgeInsets.only(right: 15),
@@ -139,7 +140,13 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                 initState: (_) {},
                 didChangeDependencies: (state) async {
                   await Get.put(HelperContrller()).fetchEmployee().then(
-                          (value) => state.controller?.employeeList.addAll(value));
+                        (value) {
+                      List<String> employeeNames = value
+                          .map((employee) => employee['employeeName'] as String)
+                          .toList();
+                      state.controller?.employeeList.addAll(employeeNames);
+                    },
+                  );
                 },
                 builder: (controller) {
                   return Column(
@@ -194,7 +201,19 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                               color: Colors.grey.shade900,
                             ),
                           ),
-                          onChanged: (value) {},
+                          onChanged: (value)async {
+                            String selectedEmployeeName = value!;
+                             var employeeDetails=  await Get.put(HelperContrller()).fetchEmployee();
+                            var selectedEmployee = employeeDetails.firstWhere(
+                                  (employee) => employee['employeeName'] == selectedEmployeeName,
+                            );
+                            var selectedUserId = selectedEmployee['userId'];
+                            print('Selected Employee: $selectedEmployeeName, User ID: $selectedUserId');
+                             controller.customerId=selectedUserId.toString();
+                            controller.customerList.clear();
+                            controller.itemCount = 10;
+                            controller.startCount = 0;
+                            controller.viewPrimaryCustomers();                       },
                         ),
                       ),
                       Container(
@@ -252,9 +271,9 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                             controller.startCount = 0;
                             controller.viewPrimaryCustomers();
                           },
-                          selectedItem: controller.distributorsData.isNotEmpty
-                              ? controller.distributorsData.first
-                              : "",
+                          // selectedItem: controller.distributorsData.isNotEmpty
+                          //     ? controller.distributorsData.first
+                          //     : "",
                         ),
                       ),
                       Container(
@@ -311,9 +330,9 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                             controller.startCount = 0;
                             controller.viewPrimaryCustomers();
                           },
-                          selectedItem: controller.territoryData.isNotEmpty
-                              ? controller.territoryData.first
-                              : "",
+                          // selectedItem: controller.territoryData.isNotEmpty
+                          //     ? controller.territoryData.first
+                          //     : "",
                         ),
                       ),
                       Obx(() => controller.isLoading1.value

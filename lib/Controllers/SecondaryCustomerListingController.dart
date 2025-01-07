@@ -18,6 +18,7 @@ class SecondaryCustomerListingController extends GetxController {
   List<Customer> customerIdAndName = [];
   String customer = "";
   Customer? customers;
+  String?customerId;
 
   String territory = '';
   String distibutor_name = '';
@@ -55,11 +56,11 @@ class SecondaryCustomerListingController extends GetxController {
             customerId: e['name'], customerName: e['customer_name'])))
             .toList();
         customerIdAndName = customerList;
-        distibutor_name = customerIdAndName.first.customerName;
+        // distibutor_name = customerIdAndName.first.customerName;
         distibutor_code = customerIdAndName.first.customerId;
         customers = customerIdAndName.first;
         update();
-        viewSecondaryCustomers();
+        // viewSecondaryCustomers();
       }
       return customerList;
     } catch (error) {
@@ -119,7 +120,7 @@ class SecondaryCustomerListingController extends GetxController {
       Dio dio = Dio();
       var body = {
         'filters':
-        '{"customer": "$distibutor_name","limit":"$itemCount","start":"$startCount"}'
+        '{"customer_name":"$distibutor_name","owner":"$customerId","limit":"$itemCount","start":"$startCount"}'
       };
       // var body = {
       //   'filters': '{"customer_name": "","territory": ""}'

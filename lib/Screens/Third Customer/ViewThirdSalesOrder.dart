@@ -3,6 +3,8 @@ import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/ViewThirdSalesOrderController.dart';
 import 'package:grain_n_grace/Resource/Strings.dart';
 import 'package:grain_n_grace/Resource/colors.dart';
+import 'package:grain_n_grace/Screens/PrimaryCustomer/EditPrimaryCustomer.dart';
+import 'package:grain_n_grace/Screens/Third%20Customer/NewThirdSalesOrder.dart';
 import 'package:grain_n_grace/Screens/Third%20Customer/widgets.dart';
 import 'package:grain_n_grace/Screens/Widgets/NoDataWidget.dart';
 import 'package:sizer/sizer.dart';
@@ -46,8 +48,8 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                         (value) => state.controller?.thirdCustomerNameList.addAll(value));
                 Get.put(ViewThirdSalesOrderController()).getDistributors();
                 Get.put(ViewThirdSalesOrderController()).fetchThirdSalesData() ;
-                 Get.put(HelperContrller()).fetchEmployee().then(
-                        (value) => state.controller?.employeeList.addAll(value));
+                 // Get.put(HelperContrller()).fetchEmployee().then(
+                 //        (value) => state.controller?.employeeList.addAll(value));
               },
               builder: (controller) =>Container(
                 color: bgGray,
@@ -213,6 +215,7 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                                            height: 1,
                                          ),
                                          EditButton(onPressed: () {
+                                           Get.off(NewThirdSalesOrder(),arguments: "Edit ThirdSalesOrder");
                                            print("Button Tapped");
                                          },),
                                        ]),

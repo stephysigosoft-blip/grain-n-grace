@@ -15,6 +15,7 @@ class PrimaryCustomerListingController extends GetxController {
   List<String> distributorsData = <String>[].obs;
   List<String> employeeList =[];
   List<Message> customerList = <Message>[].obs;
+  String?customerId;
 
   String territory = '';
   String distibutor_name = '';
@@ -102,14 +103,14 @@ class PrimaryCustomerListingController extends GetxController {
       Dio dio = Dio();
       var body = {
         'filters':
-            '{"customer_name": "$distibutor_name", "territory":"$territory","limit":"$itemCount","start":"$startCount"}'
+            '{"customer_name":"$distibutor_name", "territory":"$territory","owner":"$customerId","limit":"$itemCount","start":"$startCount"}'
       };
+      print("response "+body.toString());
       // var body = {
       //   'filters': '{"customer_name": "","territory": ""}'
       // };
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
-      print("response "+body.toString());
       if (response.statusCode == 200) {
         ViewPrimaryCustomerModel result =
             ViewPrimaryCustomerModel.fromJson(response.data);

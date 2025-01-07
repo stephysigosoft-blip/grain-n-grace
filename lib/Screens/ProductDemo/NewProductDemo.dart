@@ -87,9 +87,6 @@ class _NewProductDemoState extends State<NewProductDemo> {
                       var controller = Get.put(HelperContrller());
                       controller.customerIdAndName().then((value) =>
                           state.controller?.customerList.addAll(value));
-                      controller.secondaryCustomerIdAndName().then((value) =>
-                          state.controller?.secondaryCustomerList
-                              .addAll(value));
                       controller.itemNameAndCode().then(
                           (value) => state.controller?.itemList.addAll(value));
                       state.controller?.date.text =

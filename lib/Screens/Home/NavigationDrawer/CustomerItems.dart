@@ -171,50 +171,7 @@ class CustomerItems extends StatelessWidget {
             ],
           ),
         ),
-         const SizedBox(
-          height: 15,
-        ),
-        InkWell(
-          onTap: (() {
-            Get.back();
-            Get.to(const Proformainvoice());
-          }),
-          child: Row(
-            children: [
-              Container(
-                  margin: const EdgeInsets.only(left: 55),
-                  child: const Text(
-                    Strings.perfomainvoice,
-                    style: TextStyle(
-                        fontFamily: "Poppins-Regular",
-                        color: Color(0xff554625),
-                        fontSize: 12),
-                  )),
-            ],
-          ),
-        ),
- const SizedBox(
-          height: 15,
-        ),
-         InkWell(
-          onTap: (() {
-            Get.back();
-            Get.to(Salaryslip());
-          }),
-          child: Row(
-            children: [
-              Container(
-                  margin: const EdgeInsets.only(left: 55),
-                  child: const Text(
-                    "Salary slip",
-                    style: TextStyle(
-                        fontFamily: "Poppins-Regular",
-                        color: Color(0xff554625),
-                        fontSize: 12),
-                  )),
-            ],
-          ),
-        ),
+
       ],
     );
   }

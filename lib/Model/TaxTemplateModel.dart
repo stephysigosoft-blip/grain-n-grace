@@ -45,7 +45,7 @@ class TaxTemplateData {
       TaxTemplateData(
         accountHead: json['account_head'] ?? "",
         chargeType: json['charge_type'] ?? "",
-        taxTemplate: json["tax_template"],
+        taxTemplate: json["tax_template"]??"",
         taxes: List<Tax>.from(json["taxes"].map((x) => Tax.fromJson(x))),
       );
 
@@ -67,7 +67,7 @@ class Tax {
   });
 
   factory Tax.fromJson(Map<String, dynamic> json) => Tax(
-        taxType: json["tax_type"],
+        taxType: json["tax_type"]??"",
         taxRate: json["tax_rate"] == null ? 0.0 : json["tax_rate"]?.toDouble(),
       );
 

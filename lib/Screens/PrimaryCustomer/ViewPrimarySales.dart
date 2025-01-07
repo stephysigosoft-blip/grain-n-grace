@@ -117,7 +117,13 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
               await Get.put(HelperContrller()).getCustomerName().then(
                   (value) => state.controller?.customerNameList.addAll(value));
               await Get.put(HelperContrller()).fetchEmployee().then(
-                      (value) => state.controller?.employeeList.addAll(value));
+                    (value) {
+                  List<String> employeeNames = value
+                      .map((employee) => employee['employeeName'] as String)
+                      .toList();
+                  state.controller?.employeeList.addAll(employeeNames);
+                },
+              );
             },
             builder: (controller) {
               return Container(

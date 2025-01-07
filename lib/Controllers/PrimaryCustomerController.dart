@@ -25,6 +25,7 @@ class PrimaryCustomerController extends GetxController {
   // TextEditingController gstCategoryController = TextEditingController();
   TextEditingController mobileController = TextEditingController();
   TextEditingController emailIdController = TextEditingController();
+  TextEditingController deliveryController = TextEditingController();
   TextEditingController addressController1 = TextEditingController();
   TextEditingController addressController2 = TextEditingController();
   TextEditingController city = TextEditingController();

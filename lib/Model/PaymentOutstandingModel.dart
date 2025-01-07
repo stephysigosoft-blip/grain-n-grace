@@ -28,24 +28,28 @@ class PaymentOutstandingModel {
 class Message {
   String ageingRange;
   String customer;
-  double outstandingAmount;
+  dynamic outstandingAmount;
+  dynamic totalOutstanding;
 
   Message({
     required this.ageingRange,
     required this.customer,
     required this.outstandingAmount,
+    required this.totalOutstanding,
   });
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
-    ageingRange: json["Ageing Range"],
-    customer: json["customer"],
-    outstandingAmount: json["outstanding_amount"],
+    ageingRange: json["Ageing Range"]??"",
+    customer: json["customer"]??"",
+    outstandingAmount: json["outstanding_amount"]??0.00,
+    totalOutstanding: json["total_outstanding"]??0.00,
   );
 
   Map<String, dynamic> toJson() => {
     "Ageing Range": ageingRange,
     "customer": customer,
     "outstanding_amount": outstandingAmount,
+    "total_outstanding":totalOutstanding
   };
 
     @override

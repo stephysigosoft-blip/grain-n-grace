@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:grain_n_grace/Screens/ProformaInvoice/ProformaInvoice.dart';
 import 'package:grain_n_grace/Screens/SecondaryCustomer/ViewSecondarySale.dart';
 import 'package:grain_n_grace/Screens/Stock/NewStockReturn.dart';
 import 'package:grain_n_grace/Screens/Stock/ViewStockReturn.dart';
@@ -221,6 +222,28 @@ class SalesOderItems extends StatelessWidget {
                   margin: const EdgeInsets.only(left: 55),
                   child: const Text(
                     Strings.liveStock,
+                    style: TextStyle(
+                        fontFamily: "Poppins-Regular",
+                        color: Color(0xff554625),
+                        fontSize: 12),
+                  )),
+            ],
+          ),
+        ),
+        const SizedBox(
+          height: 15,
+        ),
+        InkWell(
+          onTap: (() {
+            Get.back();
+            Get.to(const Proformainvoice());
+          }),
+          child: Row(
+            children: [
+              Container(
+                  margin: const EdgeInsets.only(left: 55),
+                  child: const Text(
+                    Strings.perfomainvoice,
                     style: TextStyle(
                         fontFamily: "Poppins-Regular",
                         color: Color(0xff554625),

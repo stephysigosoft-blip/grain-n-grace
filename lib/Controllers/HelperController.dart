@@ -2,16 +2,20 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:cookie_jar/cookie_jar.dart';
 import 'package:dio/dio.dart';
 import 'package:dio_cookie_manager/dio_cookie_manager.dart';
+import 'package:grain_n_grace/Model/brand_name_model.dart';
+import 'package:grain_n_grace/Model/tax_category_model.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 
 import '../Configs/ApiConfigs.dart';
 import '../Model/PriceListModel.dart';
 import '../Model/ViewThirdCustomerModel.dart';
+import '../Model/secondary_customer_model.dart';
 import '../Utils/Utils.dart';
 
 class HelperContrller extends GetxController {
@@ -256,30 +260,27 @@ class HelperContrller extends GetxController {
     }
   }
 
-  Future<List<Customer>> secondaryCustomerIdAndName() async {
+  Future<List<String>> secondaryCustomerIdAndName() async {
     List<Customer> customerList = [];
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getSecondaryCustomer;
-      print(url);
-
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
-        "fields": '["name","end_customer"]',
-        "limit_page_length": "10000"
+        "fields": '["*"]',
+        "filters": {"is_secondary_customer": 1}
       });
-      print(url);
       print('Query Parameters: ${response.requestOptions.queryParameters}');
       print(response.data);
-      if (response.statusCode == 200) {
-        List<dynamic> jsonData = response.data['data'];
-        customerList.clear();
-        jsonData.map((e) {
-          customerList.add(
-              Customer(customerId: e['name'], customerName: e['end_customer']));
-        }).toList();
-      }
-      return customerList;
+      // Parse response data into list of SecondaryCustomerModel
+      List<dynamic> data = response.data['data'];
+      List<SecondaryCustomerModel> customers = data
+          .map((customer) => SecondaryCustomerModel.fromJson(customer))
+          .toList();
+      List<String> customerNames =
+          customers.map((customer) => customer.customerName ?? '').toList();
+      print(customerNames.toString());
+      return customerNames;
     } on DioException catch (error) {
       showToast(error.response!.data['exception'].runtimeType == String
           ? error.response!.data['exception']
@@ -307,8 +308,7 @@ class HelperContrller extends GetxController {
       if (response.statusCode == 200) {
         items.clear();
         jsonData
-            .map((e) =>
-            items.add(ItemData(
+            .map((e) => items.add(ItemData(
                 itemCode: e['item_code'],
                 itemName: e['item_name'],
                 stockUom: e['stock_uom'])))
@@ -401,9 +401,10 @@ class HelperContrller extends GetxController {
     }
   }
 
-  Future<PriceItem> priceList({required String customerId,
-    required String itemCode,
-    String customerName = ''}) async {
+  Future<PriceItem> priceList(
+      {required String customerId,
+      required String itemCode,
+      String customerName = ''}) async {
     PriceItem price = PriceItem(itemCode: itemCode, name: "", rate: "0.00");
     try {
       var token = await getSavedObject("token");
@@ -415,7 +416,7 @@ class HelperContrller extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       var body = {
         "filters":
-        '{"customer": "${customerId}","default_price_list": "$priceList"}'
+            '{"customer": "${customerId}","default_price_list": "$priceList"}'
       };
       print('pricelist api body:$body');
       var response = await dio.get(url, queryParameters: body);
@@ -429,9 +430,10 @@ class HelperContrller extends GetxController {
         //   }
         // });
         price = result.message
-            .firstWhereOrNull((element) => element.itemCode == itemCode) ??
+                .firstWhereOrNull((element) => element.itemCode == itemCode) ??
             PriceItem(itemCode: itemCode, name: "", rate: "");
       }
+      print("the rate is ${price.rate}");
       return price;
     } on DioException catch (error) {
       print("erroPricelist: ${error.response!.data}");
@@ -505,8 +507,7 @@ class HelperContrller extends GetxController {
         List<dynamic> jsonData = response.data['message'];
         batchNoList.clear();
         jsonData
-            .map((e) =>
-            batchNoList.add(BatchData(
+            .map((e) => batchNoList.add(BatchData(
                 batchNo: e['batch_no'],
                 manufacturingDate: DateTime.parse(e['manufacturing_date']))))
             .toList();
@@ -524,11 +525,10 @@ class HelperContrller extends GetxController {
     List<String> thirdCustomerNames = [];
     Dio dio = Dio();
     var token = await getSavedObject("token") ?? "";
-    String apiUrl = ApiConfigs.BASE_URL + ApiEndPoints.viewThirdCustomer +
-        '?fields=["*"]';
+    String apiUrl =
+        ApiConfigs.BASE_URL + ApiEndPoints.viewThirdCustomer + '?fields=["*"]';
     var body = {
-      'filters':
-      {"is_third_customer": 1}
+      'filters': {"is_third_customer": 1}
     };
     try {
       dio.options.headers["Authorization"] = "$token";
@@ -543,9 +543,7 @@ class HelperContrller extends GetxController {
           if (data.isNotEmpty) {
             thirdCustomerNames = data
                 .map((json) =>
-            ViewThirdCustomerModel
-                .fromJson(json)
-                .customerName)
+                    ViewThirdCustomerModel.fromJson(json).customerName)
                 .where((name) => name != null) // Filter out null names
                 .cast<String>() // Cast to non-nullable List<String>
                 .toList();
@@ -570,12 +568,10 @@ class HelperContrller extends GetxController {
     return thirdCustomerNames;
   }
 
-
-  Future<List<String>> fetchEmployee() async {
+  Future<List<Map<String, dynamic>>> fetchEmployee() async {
     Dio dio = Dio();
-    var token = await getSavedObject(
-        "Basic");
-    String url = 'https://gfiuat.frappe.cloud/api/method/grain_n_grace.grain_n_grace.api.generic.get_subordinate_sales_persons';
+    var token = await getSavedObject("Basic");
+    String url = ApiConfigs.BASE_URL + ApiEndPoints.fetchEmployee;
     String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
     try {
       var response = await dio.get(
@@ -588,9 +584,19 @@ class HelperContrller extends GetxController {
       );
       if (response.statusCode == 200) {
         print('Success: ${response.data}');
-        SalesResponse salesResponse = SalesResponse.fromJson(response.data);
-        print(salesResponse.toString());
-        return salesResponse.messages;
+        Map<String, dynamic> jsonData = response.data['message'];
+        SalesResponse salesResponse = SalesResponse.fromJson(jsonData);
+
+        List<Map<String, dynamic>> employeeDetails = salesResponse.messages
+            .map((message) => {
+                  'employeeName': message.salesPerson,
+                  'userId':
+                      message.userId, // Assuming message has a userId field
+                })
+            .toList();
+
+        print("The List $employeeDetails");
+        return employeeDetails;
       } else {
         print('Error: ${response.statusCode}');
         return [];
@@ -600,12 +606,77 @@ class HelperContrller extends GetxController {
       return [];
     }
   }
+
+  Future<List<String>> fetchTaxCategory() async {
+    Dio dio = Dio();
+    var token = await getSavedObject("Basic");
+    String url = ApiConfigs.BASE_URL + ApiEndPoints.fetchTaxCategory;
+    String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
+    try {
+      final response = await dio.get(
+        url,
+        options: Options(
+          headers: {
+            'Authorization': basicAuth,
+          },
+        ),
+      );
+      if (response.statusCode == 200) {
+        debugPrint("fetching tax category");
+        final data = response.data['data'] as List<dynamic>?;
+        final taxCategories = TaxCategoryModel.fromJsonList(data);
+        final List<String> taxCategoryNames = taxCategories
+                ?.map((category) => category.name)
+                .whereType<String>()
+                .toList() ??
+            [];
+        print(taxCategoryNames);
+        return taxCategoryNames;
+      }
+    } on DioException catch (error) {
+      // Error handling with a default message if exception exists
+      final errorMessage = error.response?.data['exception'] ??
+          "Oops! Something went wrong. Please try again.";
+      showToast(errorMessage);
+      return [];
+    }
+    return [];
+  }
+
+  Future<List<String>> fetchBrandName() async {
+    String token = await getSavedObject("Basic");
+    String url = ApiConfigs.BASE_URL + ApiEndPoints.fetchBrands;
+    String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
+    try {
+      final response = await dio.get(
+        url,
+        options: Options(
+          headers: {
+            'Authorization': basicAuth,
+          },
+        ),
+      );
+
+      if (response.statusCode == 200) {
+        final data = response.data['data'] as List<dynamic>?;
+        final products = BrandNameModel.fromJsonList(data);
+        final List<String> productNames = products
+                ?.map((product) => product.name)
+                .whereType<String>()
+                .toList() ??
+            [];
+        print(productNames);
+        return productNames;
+      }
+    } on DioException catch (error) {
+      debugPrint("Error: ${error.response?.data}");
+      return [];
+    }
+    return [];
+  }
 }
 
-
-
-
-  class Customer {
+class Customer {
   String customerId;
   String customerName;
 
@@ -616,6 +687,7 @@ class ItemData {
   String itemName;
   String itemCode;
   final String stockUom;
+
   ItemData(
       {required this.itemName, required this.itemCode, this.stockUom = ""});
 }
@@ -630,28 +702,77 @@ class Modes {
 class BatchData {
   final String batchNo;
   final DateTime manufacturingDate;
+
   BatchData({
     required this.batchNo,
     required this.manufacturingDate,
   });
 }
 
-
 class SalesResponse {
-  final List<String> messages;
-  SalesResponse({required this.messages});
+  final bool success;
+  final List<SalesMessage> messages;
+
+  SalesResponse({required this.success, required this.messages});
+
+  // Factory method to create a SalesResponse object from JSON
   factory SalesResponse.fromJson(Map<String, dynamic> json) {
     return SalesResponse(
-      messages: (json['message']?['message'] != null)
-          ? List<String>.from(json['message']['message'])
-          : [],
+      success: json['success'] ?? false,
+      messages: (json['message'] as List)
+          .map((item) => SalesMessage.fromJson(item))
+          .toList(),
     );
   }
+
+  // Method to convert SalesResponse object to JSON
+  Map<String, dynamic> toJson() {
+    return {
+      'success': success,
+      'message': messages.map((message) => message.toJson()).toList(),
+    };
+  }
+
+  // Method to get the list of maps with both sales_person and user_id
+  List<Map<String, String>> getSalesPersonDetails() {
+    return messages
+        .map((message) => {
+              'sales_person': message.salesPerson,
+              'user_id': message.userId,
+            })
+        .toList();
+  }
+
   @override
   String toString() {
-    return 'SalesResponse{messages: $messages}';
+    return 'SalesResponse{success: $success, messages: $messages}';
   }
 }
 
+class SalesMessage {
+  final String salesPerson;
+  final String userId;
 
+  SalesMessage({required this.salesPerson, required this.userId});
 
+  // Factory method to create a SalesMessage object from JSON
+  factory SalesMessage.fromJson(Map<String, dynamic> json) {
+    return SalesMessage(
+      salesPerson: json['sales_person'] ?? '',
+      userId: json['user_id'] ?? '',
+    );
+  }
+
+  // Method to convert SalesMessage object to JSON
+  Map<String, dynamic> toJson() {
+    return {
+      'sales_person': salesPerson,
+      'user_id': userId,
+    };
+  }
+
+  @override
+  String toString() {
+    return 'SalesMessage{salesPerson: $salesPerson, userId: $userId}';
+  }
+}

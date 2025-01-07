@@ -144,3 +144,27 @@ RichText getRequiredLabel(String fieldName) {
     showToast( "Failed to share PDF file: $e");
     }
   }
+
+
+void handleStatusCode(int statusCode) {
+  switch (statusCode) {
+    case 500:
+      showToast("Internal Server Error (500): Something went wrong on the server.");
+      break;
+    case 404:
+      showToast("Not Found (404): The requested resource was not found.");
+      break;
+    case 422:
+      showToast("Unprocessable Entity (422): The request was well-formed but was unable to be followed due to semantic errors.");
+      break;
+    case 400:
+      showToast("Bad Request (400): The server could not understand the request due to invalid syntax.");
+      break;
+    default:
+      showToast("Unknown Status Code ($statusCode): No specific message for this code.");
+  }
+}
+
+
+
+

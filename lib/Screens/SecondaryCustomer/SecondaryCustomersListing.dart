@@ -36,14 +36,14 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
   Customer? customer;
   @override
   void dispose() {
-    scrollController.removeListener(scrollControllerAction);
+    // scrollController.removeListener(scrollControllerAction);
     scrollController.dispose();
     super.dispose();
   }
 
   @override
   void initState() {
-    scrollController.addListener(scrollControllerAction);
+    // scrollController.addListener(scrollControllerAction);
     super.initState();
   }
 
@@ -130,7 +130,15 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                   initState: (_) {},
                   didChangeDependencies: (state) async {
                     await Get.put(HelperContrller()).fetchEmployee().then(
-                            (value) => state.controller?.employeeList.addAll(value));
+                          (value) {
+                        List<String> employeeNames = value
+                            .map((employee) => employee['employeeName'] as String)
+                            .toList();
+                        state.controller?.employeeList.addAll(employeeNames);
+                      },
+                    );
+                    // await Get.put(HelperContrller()).fetchEmployee().then(
+                    //         (value) => state.controller?.employeeList.addAll(value));
                   },
                   builder: (controller) {
                     return Column(
@@ -197,8 +205,19 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                 color: Colors.grey.shade900,
                               ),
                             ),
-                            onChanged: (value) {
-
+                            onChanged: (value)async {
+                              String selectedEmployeeName = value!;
+                              var employeeDetails=  await Get.put(HelperContrller()).fetchEmployee();
+                              var selectedEmployee = employeeDetails.firstWhere(
+                                    (employee) => employee['employeeName'] == selectedEmployeeName,
+                              );
+                              var selectedUserId = selectedEmployee['userId'];
+                              print('Selected Employee: $selectedEmployeeName, User ID: $selectedUserId');
+                              controller.customerId=selectedUserId.toString();
+                              controller.customerList.clear();
+                              controller.itemCount = 10;
+                              controller.startCount = 0;
+                              controller.viewSecondaryCustomers();
                             },
                           ),
                         ),
@@ -272,7 +291,7 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                               controller.viewSecondaryCustomers();
                               print(controller.customer);
                             },
-                            selectedItem: controller.customers,
+                            // selectedItem: controller.customers,
                           ),
                         ),
                         SizedBox(

@@ -50,10 +50,10 @@ class PaymentOutstandingController extends GetxController{
       print("Status Code :" + response.statusCode.toString());
       if(response.statusCode == 200) {
         isLoading = false;
+        print(response);
         PaymentOutstandingModel model = PaymentOutstandingModel.fromJson(response.data);
         message.clear();
         message = model.message;
-
        update();
 
       }

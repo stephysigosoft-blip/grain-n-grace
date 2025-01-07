@@ -58,6 +58,7 @@ class _LeaveApplicationState extends State<LeaveApplication> {
             actions: [
               InkWell(
                 onTap: () {
+
                   Get.to(NotificationsListing());
                 },
                 child: Container(

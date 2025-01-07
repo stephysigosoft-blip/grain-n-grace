@@ -206,7 +206,7 @@ class PaymentOutStanding extends StatelessWidget {
                                         ),
                                       ),
                                       TextSpan(
-                                        text: " ₹1000",
+                                        text:controller.message.isNotEmpty?controller.message.first.totalOutstanding.toString():"",
                                         style: TextStyle(
                                           fontFamily: "Poppins-Bold",
                                           color: Colors.black,
@@ -239,7 +239,7 @@ class PaymentOutStanding extends StatelessWidget {
                                           physics:
                                               NeverScrollableScrollPhysics(),
                                           shrinkWrap: true,
-                                          itemCount: controller.message.length,
+                                          itemCount: controller.message.length-1,
                                           itemBuilder: (context, index) {
                                             return Column(
                                               children: [

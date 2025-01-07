@@ -75,6 +75,7 @@ class DropDownWidget extends StatelessWidget {
   final String labelText;
   final Image icon;
   final String Function(Customer) itemAsString;
+  final Customer? selectedItem;
   final List<Customer> items;
   final void Function(Customer?)? onChanged;
   final String Function(Customer?)? validator;
@@ -86,7 +87,9 @@ class DropDownWidget extends StatelessWidget {
     required this.labelText,
     required this.icon,
     required this.itemAsString,
-    required this.items, this.onChanged, this.validator,
+    required this.items,
+    this.onChanged,
+    this.validator,  this.selectedItem,
   });
 
   @override
@@ -101,6 +104,7 @@ class DropDownWidget extends StatelessWidget {
         items: items,
         onChanged: onChanged,
         validator: validator,
+        selectedItem: selectedItem ,
         dropdownDecoratorProps: DropDownDecoratorProps(
           dropdownSearchDecoration: InputDecoration(
             fillColor: Colors.white,
@@ -328,15 +332,13 @@ class DropDownWidgetWithTypeItem extends StatelessWidget {
               borderSide: BorderSide(color: Colors.grey.shade300),
             ),
             hintText: hintText,
-            label: Text(
-              labelText,
-              style: TextStyle(
-                color: colorPrimary.withOpacity(0.5),
-                fontSize: 12,
-                fontFamily: 'Poppins-Regular',
-                fontWeight: FontWeight.bold,
-              ),
-            ),
+            label: RichText(
+                text: TextSpan(text:labelText, style: TextStyle(color: Colors.black), children: [
+                  TextSpan(
+                    text: ' *',
+                    style: TextStyle(color: Colors.red),
+                  )
+                ])),
           ),
         ),
       ),
@@ -411,7 +413,7 @@ class DropDownWidgetWithTaxTemplate extends StatelessWidget {
             label: Text(
               labelText,
               style: TextStyle(
-                color: colorPrimary.withOpacity(0.5),
+                color: Colors.black,
                 fontSize: 12,
                 fontFamily: 'Poppins-Regular',
                 fontWeight: FontWeight.bold,
@@ -562,7 +564,8 @@ class DropDownWidgetWithStringValue extends StatelessWidget {
     required this.itemAsString,
     required this.items,
     this.onChanged,
-    this.selectedItem, this.validation
+    this.selectedItem,
+    this.validation
   });
 
   @override

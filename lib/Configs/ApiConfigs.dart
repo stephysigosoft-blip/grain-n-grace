@@ -26,7 +26,7 @@ abstract class BaseUrlConfig {
 class GrainAndGrace implements BaseUrlConfig {
   //https://gfiuat.frappe.cloud (live url)
   //https://fimuat.grainngrace.co(TEST URL)
-  static const String url ="https://gfiuat.frappe.cloud";
+  static const String url ="https://gfiuat.frappe.cloud/";
 
   @override
   String get baseUrl => "$url/api/";
@@ -115,10 +115,10 @@ class ApiEndPoints {
   static String getItem = "resource/Item";
   static String piechart = "method/new_outlet_chart_secondary_sales_order";
   static String linechart = "method/new_sales_chart";
-  static String getSecondaryCustomer = "resource/End Customer";
+  static String getSecondaryCustomer = "resource/Customer";
   static String createSecondaryCustomer = "resource/Customer";
   static String editSecondaryCustomers = "resource/End Customer";
-  static String viewSeondaryCustomer = "method/end_customer";
+  static String viewSeondaryCustomer = "resource/Customer";
   static String viewThirdCustomer = "resource/Customer";
   static String attendance = "method/create_attendance_request";
   static String getattendance = "method/monthly_attendance";
@@ -175,4 +175,8 @@ class ApiEndPoints {
   static String postEditExpenseReimbursement = "method/grain_n_grace.grain_n_grace.api.generic.edit_expense_claim";
   static String createThirdSalesOrder= "api/resource/Sales Order";
   static String fetchproformaInvoice="method/grain_n_grace.grain_n_grace.api.document.generate_so_pd";
+  static String fetchEmployee="method/grain_n_grace.grain_n_grace.api.generic.get_subordinate_sales_persons";
+  static String fetchTaxCategory="resource/Tax Category";
+  static String fetchBrands="resource/Brand";
+  static String expenseClaim="resource/Expense Claim";
 }
