@@ -295,7 +295,7 @@ class Strings {
   static const String addExpense = "Add Expense";
   static const String thirdCustomer = "Third Customer";
   static const String view_Third_sales = "View Third Sales Orders";
-  static const String thirdCustomername = "Third customer name";
+  static const String thirdCustomername = "Third Customer Name";
   static const String mobileBill = "Mobile Bill";
   static const String internetorXerox = "Internet/Xerox";
   static const String couriersorOthers = "Couriers/Others";

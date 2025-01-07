@@ -81,6 +81,8 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
             didChangeDependencies: (state) async {
               await Get.put(HelperContrller()).customerIdAndName().then(
                   (value) => state.controller?.customerIdAndName.addAll(value));
+              await Get.put(HelperContrller()).customerIdAndName().then(
+                      (value) => state.controller?.customerIdAndName.addAll(value));
               await Get.put(HelperContrller()).itemNameAndCode().then((value) {
                 state.controller?.itemCodeType.addAll(value);
               });
@@ -89,6 +91,8 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                   DateFormat('dd MMM yyyy').format(DateTime.now());
               state.controller?.update();
               Get.put(SalesOrderController()).fetchCustomerAddress();
+              await Get.put(HelperContrller()).fetchBrandName().then(
+                      (value) => state.controller?.brandNames.addAll(value));
             },
             builder: (controller) {
               return controller.itemCodeType.isEmpty ||
@@ -176,7 +180,6 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                               ),
                             ),
                             SizedBox(height: 10),
-
                             Padding(
                               padding:
                                   const EdgeInsets.symmetric(horizontal: 15),
@@ -501,7 +504,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                         customerName: customer
                                                                 ?.customerName ??
                                                             "");
-                                                print('rate ${data.rate}');
+                                                print('rate ${data.toString()}');
                                                 controller.rateController.text =
                                                     double.parse(data.rate)
                                                         .toStringAsFixed(2);
@@ -542,7 +545,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                   Duration(microseconds: 500),
                                               showSearchBox: true,
                                             ),
-                                            items: controller.itemCodeType,
+                                            items: controller.brandNames,
                                             dropdownDecoratorProps:
                                                 DropDownDecoratorProps(
                                               dropdownSearchDecoration:
@@ -594,7 +597,9 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                 color: Colors.grey.shade900,
                                               ),
                                             ),
-                                            onChanged: (value) async {},
+                                            onChanged: (value) async {
+                                              controller.brandName=value.toString();
+                                            },
                                             selectedItem: itemName),
                                         SizedBox(
                                           height: 10,

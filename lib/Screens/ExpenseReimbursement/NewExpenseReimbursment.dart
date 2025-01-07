@@ -7,6 +7,7 @@ import 'package:get/get_instance/get_instance.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:grain_n_grace/Resource/Strings.dart';
+import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
@@ -81,6 +82,7 @@ class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
                   initState: (state) {
                      Get.put(ExpenseReimbursementController()).getClaimTypes().then(
                             (value) => state.controller?.claimTypeList.addAll(value));
+                     Get.put(ExpenseReimbursementController()).getNameAndDesignation();
                   },
                   didChangeDependencies: (state) async {
                     await Get.put(HelperContrller()).getRoutes().then(
@@ -496,7 +498,7 @@ class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
                                                  customFare: "25.00",
                                                  farePerKilometer:controller.fareController.text);
                                              print(controller.expensesToSend);
-
+                                            controller.checkValue=false;
                                            },
                                         ),
                                         InkWell(
@@ -571,9 +573,17 @@ class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
                                   items: controller.expenseType,
                                   onChanged: (value) {
                                     setState(() {
-                                      controller.dropdownItems.add(value!);
+                                      if(controller.checkValue==false){
+                                        controller.dropdownItems.add(value!);
+                                        controller.expenseType.remove(value);
+                                        controller.checkValue=true;
+                                      }else{
+                                        showToast("Enter  Expense Amount");
+                                      }
+
                                     });
                                   },
+                                  selectedItem: Strings.addBill,
                                 ),
                                 Container(
                                   width: double.infinity,
@@ -677,7 +687,12 @@ class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
                                       Expanded(
                                           child: GradientButton(
                                               onPressed: () {
-                                                controller.CreateExpense();                                            },
+                                                if(controller.checkValue==false) {
+                                                  controller.CreateExpense();
+                                                }else{
+                                                  showToast("Enter Expense Amount");
+                                                }
+                                                },
                                               height: 40,
                                               borderRadius:
                                                   BorderRadius.circular(20),

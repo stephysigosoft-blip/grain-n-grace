@@ -541,7 +541,7 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                                       label: Strings.emailID,
                                     ),
                                     CustomTextField(
-                                      controller: controller.emailIdController,
+                                      controller: controller.deliveryController,
                                       label: Strings.deliveryAddress,
                                     ),
                                     Padding(

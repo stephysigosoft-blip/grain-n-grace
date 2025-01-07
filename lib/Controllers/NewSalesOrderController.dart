@@ -7,20 +7,27 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
+import 'package:grain_n_grace/Model/ThirdSalesOrderModel.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import '../Configs/ApiConfigs.dart';
 import '../Model/TaxTemplateModel.dart';
+import '../Model/TerritoryModel.dart';
+import '../Model/ViewSecondaryCustomerModel.dart';
 import '../Utils/Utils.dart';
 import 'HelperController.dart';
 
 class NewThirdSalesOrderController extends GetxController {
 
+
+
+
   List<Customer> customerIdAndName = [];
   List<String> thirdCustomer = [];
   List<Customer> secondaryCustomerIdAndName = [];
+  List<String> secondaryCustomerIdAndName2 = [];
   List<ItemData> itemCodeType = [];
-  TextEditingController dateController = TextEditingController(text: DateFormat('dd-MMM-yyyy').format(DateTime.now()));
+  TextEditingController dateController = TextEditingController(text: DateFormat('dd MMM yyyy').format(DateTime.now()));
   TextEditingController rateController = TextEditingController();
   String selectedDate = DateFormat('yyyy-MM-dd').format(DateTime.now());
   TextEditingController quantityController = TextEditingController();
@@ -29,12 +36,16 @@ class NewThirdSalesOrderController extends GetxController {
   String tax = "";
   TaxTemplateData? taxTemplate;
   bool intialCallForTax = false;
+  RxBool isLoading = false.obs;
   List<TaxTemplateData> totalTaxTemplateList = [];
   String distributorName = "";
   TextEditingController finalAmountController = TextEditingController();
   String itemCode = '';
   String itemName = '';
+  Message1? data;
+  String route = '';
   List<Map<String, dynamic>> orderitems = [];
+  List<String> routeData = <String>[].obs;
   List<Map<String, dynamic>> taxesitems = [];
   TextEditingController mobileNoController=TextEditingController();
   TextEditingController itemNameController = TextEditingController();
@@ -42,6 +53,16 @@ class NewThirdSalesOrderController extends GetxController {
   TextEditingController schemeController = TextEditingController();
   TextEditingController customerNameControler=TextEditingController();
   TextEditingController shopAddressController=TextEditingController();
+
+
+
+
+  void onInit() {
+    // TODO: implement onInit
+    super.onInit();
+    getRoute();
+  }
+
   Future<void> selectDatePicker(BuildContext context) async {
     DateTime? date = await showDatePicker(
       context: context,
@@ -129,8 +150,8 @@ class NewThirdSalesOrderController extends GetxController {
           Map<String, dynamic> taxdata = {
             "dont_recompute_tax": 0,
             "charge_type": "On Net Total",
-            "account_head": e.taxType,
-            "description": e.taxType.split(' ').first,
+            "account_head": "Output Tax SGST - GNG",
+            "description": "CGST",
             "tax_template": data["item_tax_template"].split(' ').first,
             // "rate": e.taxRate,
             // "tax_amount": 0,
@@ -158,7 +179,8 @@ class NewThirdSalesOrderController extends GetxController {
 
 
   String getFinalAmount() {
-    double totalAmount = 0;
+    dynamic totalAmount = 0;
+    print(orderitems.toString());
     orderitems.forEach((element) {
       totalAmount = totalAmount + getTotalTax(element);
     });
@@ -186,7 +208,9 @@ class NewThirdSalesOrderController extends GetxController {
 
 
   double getTotalTax(Map<String, dynamic> item, {bool isTaxOnly = false}) {
+    print(item.toString());
     double taxRate =  getTaxFromTaxString(item['item_tax_template']) ?? 1;
+    print(item['base_amount']);
     if (isTaxOnly) {
       return (double.parse(item['base_amount']) / 100) * taxRate;
     } else {
@@ -240,7 +264,6 @@ class NewThirdSalesOrderController extends GetxController {
       "taxes": taxesitems
     };
     print(salesOrderData);
-
     try {
       var response = await dio.post(
         url,
@@ -252,6 +275,7 @@ class NewThirdSalesOrderController extends GetxController {
         print('Failed to post sales order. Status code: ${response.statusCode}');
       }
     } on DioException catch (e) {
+      showToast(e.toString());
       print('Error occurred: ${e.response?.data ?? e.message}');
     }
   }
@@ -302,10 +326,12 @@ class NewThirdSalesOrderController extends GetxController {
       );
       if (response.statusCode == 200 || response.statusCode == 201) {
         print("Customer Created SuccessFully");
-        showToast("Customer Created SuccessFully");
         customerNameControler.clear();
         mobileNoController.clear();
         shopAddressController.clear();
+        Get.back();
+        Get.back();
+        showToast("Third Customer Created Successfully");
         attachment= null;
       } else {
         print('Error: ${response.statusCode} - ${response.data}');
@@ -366,6 +392,87 @@ class NewThirdSalesOrderController extends GetxController {
       return null;
     }
   }
+
+
+  Future<void> getRoute() async {
+    try {
+      isLoading(true);
+
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.getRoute;
+      Dio dio = new Dio();
+      dio.options.headers["Authorization"] = "$token";
+      print(url);
+      var response = await dio.get(url,
+          queryParameters: {"fields": '["name"]', "limit_page_length": "500"});
+      DropDownModel requests = DropDownModel.fromJson(response.data);
+
+      if (response.statusCode == 200) {
+        for (int i = 0; i < requests.data.length; i++) {
+          routeData.add(requests.data
+              .elementAt(i)
+              .name);
+        }
+
+        if (data != null) {
+          //from edit page
+          for (int i = 0; i < routeData.length; i++) {
+            if (data?.route != null && data?.route == routeData[i]) {
+              route = routeData[i];
+              update();
+            }
+          }
+        }
+        if (data?.route == null) {
+          route = '';
+        }
+        isLoading(false);
+        update();
+      } else {
+        isLoading(false);
+      }
+      // return requests;
+    } catch (error) {
+      isLoading(false);
+      showErrorMessage(error);
+    }
+  }
+
+
+  List<dynamic> thirdsalescontrollerlist = <ThirdSalesOrderModel>[];
+  var isLoading1 = false.obs;
+  Future<void> fetchThirdSalesData() async {
+    var token = await getSavedObject("token");
+    Dio dio = Dio();
+    try {
+      isLoading.value = true;
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.viewThirdSalesOrder+'?fields=["*"]';
+      print(url);
+      dio.options.headers["Authorization"] = "$token";
+      var body={"filters" :[["is_third_so","=",1]]};
+      var response = await dio.get(url);
+      print("The Response Obtained From Backend Is  $response");
+      if (response.statusCode == 200) {
+        Map<String, dynamic> responseData = response.data;
+        List<dynamic> dataList = responseData['data'];
+        if (dataList.isNotEmpty) {
+          thirdsalescontrollerlist.clear();
+          thirdsalescontrollerlist.addAll(
+            dataList.map((json) => ThirdSalesOrderModel.fromJson(json)).toList(),
+          );
+
+          print(thirdsalescontrollerlist.first.name);
+        }
+      } else {
+        print('Error: ${response.statusCode}');
+      }
+    } catch (e) {
+      print('Error: $e');
+    } finally {
+      isLoading1.value = false;
+    }
+  }
+
 
 
 

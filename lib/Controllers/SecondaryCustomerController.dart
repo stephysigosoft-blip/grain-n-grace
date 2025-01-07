@@ -39,7 +39,7 @@ class SecondaryCustomerController extends GetxController {
   List<Customer> customerIdAndName = [];
   List<String> customerGroupData = <String>[].obs;
   List<String> territoryData = <String>[].obs;
-  List<String> gstCategoryData = <String>[].obs;
+  List<String> gstCategoryData = [];
   String customer_group = '';
   String? customerGroup;
   String? gstCategory;
@@ -157,7 +157,6 @@ class SecondaryCustomerController extends GetxController {
     }
     getCustomerGroup();
     getDistributors();
-    getGstCategory();
     getTerritoryData();
     getComapnyName();
     getRoute();
@@ -388,7 +387,7 @@ class SecondaryCustomerController extends GetxController {
         "customer_type": "Individual",
         "salutation": "Mr",
         "gender": "Male",
-        "secondary_customer": 1,
+        "is_secondary_customer": 1,
         "customer_group": customerGroup,
         "territory": territoryTosend,
         "primary_address": primaryAddressController.text,

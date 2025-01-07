@@ -2,6 +2,7 @@ import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/HelperController.dart';
+import 'package:grain_n_grace/Model/TaxTemplateModel.dart';
 import 'package:grain_n_grace/Resource/Strings.dart';
 import 'package:grain_n_grace/Screens/LeaveApplication/LeaveApplication.dart';
 import 'package:grain_n_grace/Screens/Third%20Customer/widgets.dart';
@@ -24,6 +25,7 @@ class _NewThirdSalesOrderState extends State<NewThirdSalesOrder> {
   ItemData? itemCode;
   ItemData? itemName;
   Customer? customer;
+  TaxTemplateData? tax;
   final itemCodedropDownKey = GlobalKey<DropdownSearchState>();
   final itemNamedropDownKey = GlobalKey<DropdownSearchState>();
   final itemFormKey = GlobalKey<FormState>();
@@ -37,8 +39,11 @@ class _NewThirdSalesOrderState extends State<NewThirdSalesOrder> {
         body:GetBuilder<NewThirdSalesOrderController>(
           init: NewThirdSalesOrderController(),
           initState: (state) {
+            if(Get.arguments=="Edit ThirdSalesOrder"){
+              Get.put(NewThirdSalesOrderController()).fetchThirdSalesData();
+            }
             Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
-                    (value) => state.controller?.secondaryCustomerIdAndName
+                    (value) => state.controller?.secondaryCustomerIdAndName2
                     .addAll(value));
             Get.put(HelperContrller()).customerIdAndName().then(
                     (value) => state.controller?.customerIdAndName.addAll(value));
@@ -93,14 +98,15 @@ class _NewThirdSalesOrderState extends State<NewThirdSalesOrder> {
                         }
                         return "";
                       },
+
                       onChanged: (value) {
               controller.distributorName = value!.customerId;
               customer = value;
               print(controller.distributorName);
-              }
+              },
                   ),
                   SizedBox(height: 15),
-                  DropDownWidget(
+                  DropDownWidgetWithStringValue(
                       hintText: Strings.secondaryCustomerName,
                       labelText: Strings.secondaryCustomerName,
                       icon: Image.asset(
@@ -109,15 +115,10 @@ class _NewThirdSalesOrderState extends State<NewThirdSalesOrder> {
                         width: 14,
                         color: Colors.grey.shade900,
                       ),
-                      itemAsString:(Customer customer) =>
-                      customer.customerName,
-                      items: controller.secondaryCustomerIdAndName,
-                    validator: (value) {
-                      if (value == null) {
-                        return "select a secondary customer";
-                      }
-                      return "";
-                    },),
+                      itemAsString:(value) =>
+                      value,
+                      items: controller.secondaryCustomerIdAndName2,
+                  ),
                   SizedBox(height: 15),
                   DropDownWidgetWithStringValue(
                       hintText: Strings.thirdCustomername,
@@ -175,7 +176,8 @@ class _NewThirdSalesOrderState extends State<NewThirdSalesOrder> {
                           customerName:
                           customer?.customerName ??
                               "");
-                      print('rate ${data.rate}');
+                      print('rate  to be printed ${data.rate}');
+                      print("the item code is ${controller.itemCode}");
                       controller.getTaxAndItems(
                           taxItemCode: controller.itemCode);
                       controller.rateController.text =
@@ -261,6 +263,17 @@ class _NewThirdSalesOrderState extends State<NewThirdSalesOrder> {
                     }
                     return null;
                   },
+                  onChanged: (value) {
+                    controller.basicAmountController
+                        .text = (double.parse(controller
+                        .rateController.text) *
+                        double.parse(value == null
+                            ? "1"
+                            : value))
+                        .toString();
+                    setState(() {});
+                    return null;
+                  },
                 ),
                 SizedBox(height: 15),
                 CustomTextField(
@@ -305,25 +318,32 @@ class _NewThirdSalesOrderState extends State<NewThirdSalesOrder> {
                   itemAsString:  (item) => item.taxTemplate,
                   items: controller.taxTemplateList,
                   selectedItem: controller.taxTemplate,
+                  onChanged:
+                      (TaxTemplateData? value) async {
+                    if (value != null) {
+                      controller.taxTemplate = value;
+                      controller.tax = controller
+                          .taxTemplate!.taxTemplate;
+                      print("the tax to be fetched ${controller.tax}");
+                      tax = value;
+                      setState(() {});
+                    }
+                  },
                 ),
                   SizedBox(height: 15),
                   AddNewItemButton(
                     buttonText: Strings.addNewItem,
                     onPressed: () {
-
-                        controller.addItems();
                         setState(() {
+                          controller.addItems();
                           itemCode = null;
                           itemName = null;
-                          // itemCodedropDownKey.currentState!
-                          //     .clear();
-                          // itemNamedropDownKey.currentState!
-                          //     .clear();
+                          tax = null;
+                          controller.finalAmountController
+                              .text =
+                              controller.getFinalAmount();
                         }
                         );
-                        controller
-                            .finalAmountController.text =
-                            controller.getFinalAmount();
                   },),
                   SizedBox(height: 15),
                   CustomTextField(

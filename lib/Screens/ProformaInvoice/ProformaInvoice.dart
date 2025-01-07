@@ -9,6 +9,7 @@ import 'package:grain_n_grace/Controllers/HelperController.dart';
 import 'package:grain_n_grace/Controllers/SalesOrderController.dart';
 import 'package:grain_n_grace/Resource/Strings.dart';
 import 'package:grain_n_grace/Screens/SalarySlip/SalarySlip.dart';
+import 'package:grain_n_grace/Screens/Third%20Customer/widgets.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:sizer/sizer.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
@@ -82,9 +83,26 @@ class _ProformainvoiceState extends State<Proformainvoice> {
             child: Container(
               child: Column(
                 children: [
-                  CustomTextField(
-                    controller: controller.idController,
-                    label: Strings.orderId,
+                  // CustomTextField(
+                  //   controller: controller.idController,
+                  //   label: Strings.orderId,
+                  // ),
+                  DropDownWidgetWithStringValue(
+                      hintText:Strings.orderId,
+                      labelText: Strings.orderId,
+                      icon:Image.asset(
+                        'lib/Assets/Images/upanddownarrow.png',
+                        height: 14,
+                        width: 14,
+                        color: Colors.grey.shade900,
+                      ),
+                      itemAsString:(value) => value ,
+                      items: controller.dropdownItems,
+                    onChanged: (value) {
+                        if(value!=null){
+                          controller.idController.text=value;
+                        }
+                    },
                   ),
                   Padding(
                     padding: const EdgeInsets.all(15),

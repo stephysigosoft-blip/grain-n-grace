@@ -65,7 +65,8 @@ class _ThirdCustomerState extends State<NewThirdCustomer> {
             actions: [
               InkWell(
                 onTap: () {
-                  Get.to(NotificationsListing());
+                  Get.put(HelperContrller()).secondaryCustomerIdAndName();
+                  // Get.to(NotificationsListing());
                 },
                 child: Container(
                   margin: const EdgeInsets.only(right: 15),
@@ -82,7 +83,7 @@ class _ThirdCustomerState extends State<NewThirdCustomer> {
             init: NewThirdSalesOrderController(),
             initState: (state) {
               Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
-                      (value) => state.controller?.secondaryCustomerIdAndName
+                      (value) => state.controller?.secondaryCustomerIdAndName2
                       .addAll(value));
               Get.put(HelperContrller()).customerIdAndName().then(
                       (value) => state.controller?.customerIdAndName.addAll(value));
@@ -123,7 +124,7 @@ class _ThirdCustomerState extends State<NewThirdCustomer> {
 
                                 }
                             ),
-                            DropDownWidget(
+                            DropDownWidgetWithStringValue(
                                 hintText: Strings.secondaryCustomerName,
                                 labelText: Strings.secondaryCustomerName,
                                 icon: Image.asset(
@@ -132,15 +133,10 @@ class _ThirdCustomerState extends State<NewThirdCustomer> {
                                   width: 14,
                                   color: Colors.grey.shade900,
                                 ),
-                                itemAsString:(Customer customer) =>
-                                customer.customerName,
-                                items: controller.customerIdAndName,
-                                validator: (value) {
-                                  if (value == null) {
-                                    return "select a Primary customer";
-                                  }
-                                  return "";
+                                itemAsString:(value) {
+                                  return value;
                                 },
+                                items: controller.secondaryCustomerIdAndName2,
                                 onChanged: (value) {
 
                                 }
@@ -251,6 +247,7 @@ class _ThirdCustomerState extends State<NewThirdCustomer> {
                                   showSelectedItems: true,
                                   showSearchBox: true,
                                 ),
+                                items: controller.routeData,
                                 dropdownDecoratorProps: DropDownDecoratorProps(
                                   dropdownSearchDecoration: InputDecoration(
                                       fillColor: Colors.white,

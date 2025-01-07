@@ -29,6 +29,7 @@ class SalesOrderController extends GetxController {
   String selectedDate = DateFormat('yyyy-MM-dd').format(DateTime.now());
   String orderStatus = "";
   String filePath = '';
+  String? selectedItem;
   TextEditingController idController= TextEditingController();
   TextEditingController dateController = TextEditingController();
   TextEditingController itemNameController = TextEditingController();
@@ -48,11 +49,12 @@ class SalesOrderController extends GetxController {
   List<Map<String, dynamic>> orderitems = [];
   List<Map<String, dynamic>> taxesitems = [];
   RxBool isLoading = false.obs;
+  List<String> dropdownItems=["SOS23240019"];
 
   String distributorName = "";
   String deliveryStatus = "";
   String batchNo = "";
-
+  String brandName = "";
   List<SalesData> salesData = <SalesData>[].obs;
 
   List<LiveStockData> liveStockData = [];
@@ -63,6 +65,8 @@ class SalesOrderController extends GetxController {
   List<String> secondaryCustomerNameList = [];
   List<Customer> customerIdAndName = [];
   List<Customer> secondaryCustomerIdAndName = [];
+  List<String> secondaryCustomerIdAndName2 = [];
+  List<String> brandNames = [];
   List<String> salesOrderList = [];
   String itemCode = '';
   String itemName = '';
@@ -131,10 +135,13 @@ class SalesOrderController extends GetxController {
     Map<String, dynamic> data = {
       "item_code": "$itemCode",
       "item_name": "$itemName",
+      "brand": "$brandName",
+      "package_size": "250gm",
       "qty": "${quantityController.text.trim()}",
       "base_rate": "${rateController.text.trim()}",
       "base_amount": "${basicAmountController.text.trim()}",
-      "item_tax_template": tax
+      "item_tax_template": tax,
+      "warehouse": "Stores - GNG"
     };
     TaxTemplateData? taxTemplateData = getTaxTemplateFromItemName(tax);
     print(taxTemplateData?.taxTemplate ?? "NO");
@@ -326,15 +333,14 @@ class SalesOrderController extends GetxController {
       taxesitems.forEach((element) {
         element.remove('tax_template');
       });
+      print(orderitems.toString());
       var body = jsonEncode({
         "delivery_date": "${selectedDate}",
         "customer": "${distributorName}",
-        "secondary_sales_order":
-            "0", //primary order creation value will be 0 and on secodary order creation value will be 1
+        "is_sample_so": 1,
+        "cost_center": "test - GNG",
         "items": orderitems,
-        "taxes": taxesitems,
-        // "total_taxes_and_charges": "${totalTaxRate.toStringAsFixed(2)}",
-        // "base_grand_total": "${finalAmountController.text.trim()}"
+        "taxes": taxesitems
       });
       dio.options.headers["Authorization"] = "$token";
       print(body);
@@ -344,7 +350,6 @@ class SalesOrderController extends GetxController {
         dateController.clear();
         finalAmountController.clear();
         schemeController.clear();
-        // NewSalesOrder requests = NewSalesOrder.fromJson(response.data);
         print(jsonEncode(response.data));
         showToast("Primary sales order created");
         Get.back();
@@ -718,10 +723,7 @@ class SalesOrderController extends GetxController {
         'filters':
             '{"customer": "$customer","secondary_customer":"$secondaryCustomer","item_name":"$itemName","limit":$itemCount,"start":$startCount}'
       };
-      // var body = {
-      //   'filters':
-      //       '{"customer": "GNGS0017","secondary_customer":"ECUST0010","item_name":"Dark Chocolate Flavoured Cake Mix","limit":3,"start":0}'
-      // };
+      print(body);
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
