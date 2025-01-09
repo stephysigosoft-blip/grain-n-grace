@@ -45,7 +45,7 @@ class ExpansionTileCustom extends StatefulWidget {
     this.children = const <Widget>[],
     this.trailing,
     this.initiallyExpanded = false,
-    this.editClick,
+      this.editClick,
     this.hideEditButton = false,
   })  : assert(initiallyExpanded != null),
         super(key: key);
@@ -221,9 +221,7 @@ class _ExpansionTileCustomState extends State<ExpansionTileCustom>
                             color: lineColor,
                             height: 1,
                           ),
-                          widget.hideEditButton
-                              ? SizedBox()
-                              : Container(
+                          if (widget.hideEditButton) SizedBox() else Container(
                                   height: 30,
                                   width: 70,
                                   margin: EdgeInsets.only(top: 10, bottom: 10),

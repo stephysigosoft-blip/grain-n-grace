@@ -12,12 +12,11 @@ import 'package:grain_n_grace/Screens/Third%20Customer/widgets.dart';
 import 'package:grain_n_grace/Screens/Widgets/CustomTextField.dart';
 import 'package:grain_n_grace/Screens/Widgets/GradientButton.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../Controllers/HelperController.dart';
-
-
 
 class OfficeVisitExpense extends StatefulWidget {
   OfficeVisitExpense({Key? key}) : super(key: key);
@@ -29,7 +28,6 @@ class OfficeVisitExpense extends StatefulWidget {
 class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
   DateTime? selectedDate;
   final modeDropDownKey = GlobalKey<DropdownSearchState>();
-
 
   @override
   Widget build(BuildContext context) {
@@ -75,11 +73,13 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
             ),
             body: GetBuilder<OfficeExpenseController>(
               init: OfficeExpenseController(),
-              initState: (state) async{
-                await Get.put(HelperContrller()).getModes().then(
-                        (value) =>
-                        state.controller?.modesList.addAll(value));
+              initState: (state) {
                 Get.put(OfficeExpenseController()).getNameAndDesignation();
+                Get.put(HelperContrller())
+                    .getModes()
+                    .then((value) => state.controller?.modesList.addAll(value));
+                Get.put(OfficeExpenseController()).getClaimTypes().then(
+                        (value) => state.controller?.claimTypeList.addAll(value));
               },
               builder: (controller) => Container(
                   width: MediaQuery.of(context).size.width,
@@ -131,7 +131,7 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                           child: Padding(
                             padding: const EdgeInsets.only(left: 20),
                             child: TextField(
-                            controller:  controller.designationController,
+                              controller: controller.designationController,
                               readOnly: true,
                               decoration: InputDecoration(
                                   enabledBorder: InputBorder.none,
@@ -167,8 +167,9 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                                     firstDate: DateTime(1900),
                                     lastDate: DateTime(2100));
                                 if (selectedDate != null) {
-                                 controller.dateController.text = DateFormat('dd MMM yyyy')
-                                      .format(selectedDate!);
+                                  controller.dateController.text =
+                                      DateFormat('dd MMM yyyy')
+                                          .format(selectedDate!);
                                 }
                               },
                               controller: controller.dateController,
@@ -196,7 +197,7 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                               showSearchBox: true,
                             ),
                             itemAsString: (Modes modes) => modes.name,
-                             items: controller.modesList,
+                            items: controller.modesList,
                             dropdownDecoratorProps: DropDownDecoratorProps(
                               dropdownSearchDecoration: InputDecoration(
                                 fillColor: Colors.white,
@@ -204,28 +205,28 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                                 border: OutlineInputBorder(
                                     borderRadius: const BorderRadius.all(
                                         Radius.circular(80)),
-                                    borderSide:
-                                        BorderSide(color: Colors.grey.shade300)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
                                 focusedBorder: OutlineInputBorder(
                                     borderRadius: const BorderRadius.all(
                                         Radius.circular(80)),
-                                    borderSide:
-                                        BorderSide(color: Colors.grey.shade300)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
                                 errorBorder: OutlineInputBorder(
                                     borderRadius: const BorderRadius.all(
                                         Radius.circular(80)),
-                                    borderSide:
-                                        BorderSide(color: Colors.grey.shade300)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
                                 focusedErrorBorder: OutlineInputBorder(
                                     borderRadius: const BorderRadius.all(
                                         Radius.circular(80)),
-                                    borderSide:
-                                        BorderSide(color: Colors.grey.shade300)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
                                 enabledBorder: OutlineInputBorder(
                                     borderRadius: const BorderRadius.all(
                                         Radius.circular(80)),
-                                    borderSide:
-                                        BorderSide(color: Colors.grey.shade300)),
+                                    borderSide: BorderSide(
+                                        color: Colors.grey.shade300)),
                                 label: Text(
                                   Strings.mode,
                                   style: TextStyle(
@@ -288,10 +289,11 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                           physics: NeverScrollableScrollPhysics(),
                           itemCount: controller.dropdownItems.length,
                           itemBuilder: (context, index) {
-                            var image = (controller.attachmentslist.length > index)
-                                ? controller.attachmentslist[index]
-                                : null;
-                            String? Value;
+                            var image =
+                                (controller.attachmentslist.length > index)
+                                    ? controller.attachmentslist[index]
+                                    : null;
+                            double? Value;
                             return Column(
                               children: [
                                 CustomTextField(
@@ -299,58 +301,73 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                                   label: controller.dropdownItems[index],
                                   isRequired: false,
                                   onChanged: (value) {
-                                    Value = value!; // Assigning value when text changes
+                                    Value = double.parse(
+                                        value!);
                                     return null;
                                   },
                                   onFieldSubmitted: (p0) {
                                     controller.addExpenseToSend(
-                                        expenseDate:controller.dateController.text ,
-                                        amount:Value.toString() ,
-                                        expenseType:controller.dropdownItems[index],
+                                        expenseDate:
+                                            controller.dateController.text,
+                                        amount: Value.toString(),
+                                        expenseType:
+                                            controller.dropdownItems[index],
                                         fileType: "jpg",
                                         description: "Expense");
                                     print(controller.expensesToSend);
+                                    controller.checkValue=false;
                                   },
                                 ),
                                 InkWell(
                                   onTap: () {
-                                    showDialouge(context);
+                                    showDialouge(context,index);
                                   },
                                   child: Container(
                                     width: double.infinity,
-                                    margin: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                                    margin: EdgeInsets.symmetric(
+                                        horizontal: 15, vertical: 10),
                                     padding: const EdgeInsets.all(10),
                                     decoration: BoxDecoration(
                                       color: Colors.white,
-                                      borderRadius: BorderRadius.all(Radius.circular(10)),
-                                      border: Border.all(color: colorPrimaryDark.withOpacity(0.2)),
+                                      borderRadius:
+                                          BorderRadius.all(Radius.circular(10)),
+                                      border: Border.all(
+                                          color: colorPrimaryDark
+                                              .withOpacity(0.2)),
                                     ),
                                     child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.start,
-                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
                                       children: [
                                         image != null
                                             ? Image.file(
-                                          controller.attachmentslist[index]!,
-                                          height: 100,
-                                          width: 100,
-                                          fit: BoxFit.fill,
-                                        )
+                                                controller
+                                                    .attachmentslist[index]!,
+                                                height: 100,
+                                                width: 100,
+                                                fit: BoxFit.fill,
+                                              )
                                             : Image.asset(
-                                          "lib/Assets/Images/addPhoto.png",
-                                          height: 100,
-                                          width: 100,
-                                          fit: BoxFit.fill,
-                                        ),
+                                                "lib/Assets/Images/addPhoto.png",
+                                                height: 100,
+                                                width: 100,
+                                                fit: BoxFit.fill,
+                                              ),
                                         SizedBox(width: 10),
                                         Expanded(
                                           child: Column(
-                                            mainAxisAlignment: MainAxisAlignment.center,
-                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
                                             mainAxisSize: MainAxisSize.min,
                                             children: [
                                               Text(
-                                                Strings.attachbillifany,
+                                          (controller.attachmentslist.length > index)
+                                              ? controller.attachmentslist[index].toString()
+                                              : Strings.attachbillifany,
                                                 style: TextStyle(
                                                   color: colorPrimaryDark,
                                                   fontSize: 15,
@@ -384,24 +401,34 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                           items: controller.expenseType,
                           onChanged: (value) {
                             setState(() {
-                              controller.dropdownItems.add(value!);
+                              if(controller.checkValue==false){
+                                controller.dropdownItems.add(value!);
+                                controller.expenseType.remove(value);
+                                controller.checkValue=true;
+                              }else{
+                                showToast("Enter  Expense Amount");
+                              }
+
                             });
                           },
+                          selectedItem: Strings.addBill,
                         ),
                         Container(
                           width: double.infinity,
-                          margin: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                          margin: EdgeInsets.symmetric(
+                              horizontal: 15, vertical: 10),
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.all(Radius.circular(10)),
-                            border: Border.all(color: colorPrimaryDark.withOpacity(0.2)),
+                            border: Border.all(
+                                color: colorPrimaryDark.withOpacity(0.2)),
                           ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.start,
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                            Image.asset(
+                              Image.asset(
                                 "lib/Assets/Images/addPhoto.png",
                                 height: 100,
                                 width: 100,
@@ -470,7 +497,8 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                                                 BorderRadius.circular(50.0),
                                             // side: BorderSide(color: colorPrimary),
                                           ))),
-                                      onPressed: () => {Navigator.pop(context)}),
+                                      onPressed: () =>
+                                          {Navigator.pop(context)}),
                                 ),
                               ),
                               const SizedBox(
@@ -479,7 +507,7 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                               Expanded(
                                   child: GradientButton(
                                       onPressed: () {
-                                       controller.createOfficeExpense();
+                                        controller.createOfficeExpense();
                                       },
                                       height: 40,
                                       borderRadius: BorderRadius.circular(20),
@@ -497,67 +525,68 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                         )
                       ],
                     ),
-                  )
-              ),
-            )
-        )
-    );
+                  )),
+            )));
   }
 
-  void showDialouge(BuildContext context) {
+  //show popup dialog
+  void showDialouge(BuildContext context,int index) {
     showDialog(
         context: context,
         builder: (BuildContext context) {
-          return AlertDialog(
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-            title: Text('Please choose media to select',
-                style: TextStyle(
-                    color: Colors.black,
-                    fontSize: 14,
-                    fontFamily: 'Poppins-Regular',
-                    fontWeight: FontWeight.bold)),
-            content: Container(
-              height: MediaQuery.of(context).size.height / 6,
-              child: Column(
-                children: [
-                  ElevatedButton(
-                    //if user click this button, user can upload image from gallery
-                    onPressed: () {
-
-                      Navigator.pop(context);
-                    },
-                    child: Row(
-                      children: [
-                        Icon(Icons.image),
-                        Text('  From Gallery',
-                            style: TextStyle(
-                                fontSize: 12,
-                                fontFamily: 'Poppins-Regular',
-                                fontWeight: FontWeight.bold)),
-                      ],
-                    ),
+          return GetBuilder<OfficeExpenseController>(
+              builder: (controller) => AlertDialog(
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8)),
+                title: Text('Please choose media to select',
+                    style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 14,
+                        fontFamily: 'Poppins-Regular',
+                        fontWeight: FontWeight.bold)),
+                content: Container(
+                  height: MediaQuery.of(context).size.height / 6,
+                  child: Column(
+                    children: [
+                      ElevatedButton(
+                        //if user click this button, user can upload image from gallery
+                        onPressed: () {
+                          Navigator.pop(context);
+                          controller.getImage(ImageSource.gallery,index);
+                        },
+                        child: Row(
+                          children: [
+                            Icon(Icons.image),
+                            Text('  From Gallery',
+                                style: TextStyle(
+                                    fontSize: 12,
+                                    fontFamily: 'Poppins-Regular',
+                                    fontWeight: FontWeight.bold)),
+                          ],
+                        ),
+                      ),
+                      ElevatedButton(
+                        //if user click this button. user can upload image from camera
+                        onPressed: () {
+                          Navigator.pop(context);
+                          controller.getImage(ImageSource.camera,index);
+                          print(index);
+                        },
+                        child: Row(
+                          children: [
+                            Icon(Icons.camera),
+                            Text('  From Camera',
+                                style: TextStyle(
+                                    fontSize: 12,
+                                    fontFamily: 'Poppins-Regular',
+                                    fontWeight: FontWeight.bold)),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
-                  ElevatedButton(
-                    //if user click this button. user can upload image from camera
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
-                    child: Row(
-                      children: [
-                        Icon(Icons.camera),
-                        Text('  From Camera',
-                            style: TextStyle(
-                                fontSize: 12,
-                                fontFamily: 'Poppins-Regular',
-                                fontWeight: FontWeight.bold)),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          );
+                ),
+              ));
         });
   }
 }

@@ -405,7 +405,7 @@ class HelperContrller extends GetxController {
       {required String customerId,
       required String itemCode,
       String customerName = ''}) async {
-    PriceItem price = PriceItem(itemCode: itemCode, name: "", rate: "0.00");
+    PriceItem price = PriceItem(itemCode: itemCode, name: "", rate: "0.00",error: "");
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.priceList;
@@ -431,7 +431,7 @@ class HelperContrller extends GetxController {
         // });
         price = result.message
                 .firstWhereOrNull((element) => element.itemCode == itemCode) ??
-            PriceItem(itemCode: itemCode, name: "", rate: "");
+            PriceItem(itemCode: itemCode, name: "", rate: "",error: "");
       }
       print("the rate is ${price.rate}");
       return price;
@@ -674,6 +674,30 @@ class HelperContrller extends GetxController {
     }
     return [];
   }
+
+  Future<List<String>?> fetchSalesOrderId() async {
+    String token = await getSavedObject("Basic");
+    String url = ApiConfigs.BASE_URL + ApiEndPoints.salesOrderId;
+    String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
+    Dio dio = Dio();
+    try {
+      dio.options.headers['Authorization'] =
+          basicAuth;
+      final response = await dio.get(url);
+      if (response.statusCode == 200) {
+        SalesOrderResponse salesOrderResponse =
+            SalesOrderResponse.fromJson(response.data);
+        if (salesOrderResponse.success) {
+          print(salesOrderResponse.salesOrders);
+          return salesOrderResponse.salesOrders;
+        }
+      }
+      return null;
+    } catch (e) {
+      print('Error: $e');
+      return null;
+    }
+  }
 }
 
 class Customer {
@@ -776,3 +800,18 @@ class SalesMessage {
     return 'SalesMessage{salesPerson: $salesPerson, userId: $userId}';
   }
 }
+
+class SalesOrderResponse {
+  final bool success;
+  final List<String>? salesOrders;
+
+  SalesOrderResponse({required this.success, this.salesOrders});
+
+  factory SalesOrderResponse.fromJson(Map<String, dynamic> json) {
+    return SalesOrderResponse(
+      success: json['message']['success'],
+      salesOrders: List<String>.from(json['message']['sales_orders'] ?? []),
+    );
+  }
+}
+

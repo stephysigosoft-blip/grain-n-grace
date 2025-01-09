@@ -50,6 +50,9 @@ class ViewThirdCustomerModel {
   String? opportunityName;
   String? gstin;
   int? isThirdCustomer;
+  dynamic primaryCustomer;
+  dynamic secondaryCustomer;
+  dynamic route;
 
   ViewThirdCustomerModel({
     this.name,
@@ -103,6 +106,9 @@ class ViewThirdCustomerModel {
     this.opportunityName,
     this.gstin,
     this.isThirdCustomer,
+    this.primaryCustomer,
+    this.secondaryCustomer,
+    this.route
   });
 
   factory ViewThirdCustomerModel.fromJson(Map<String, dynamic> json) {
@@ -160,6 +166,9 @@ class ViewThirdCustomerModel {
       opportunityName: json['opportunity_name'],
       gstin: json['gstin'],
       isThirdCustomer: json['is_third_customer'],
+      primaryCustomer: json['primary_customer'],
+      secondaryCustomer: json['secondary_customer'],
+        route: json['route']
     );
   }
 
@@ -216,6 +225,9 @@ class ViewThirdCustomerModel {
       'opportunity_name': opportunityName,
       'gstin': gstin,
       'is_third_customer': isThirdCustomer,
+      'primary_customer':primaryCustomer,
+      'secondary_customer':secondaryCustomer,
+      'route':route
     };
   }
 }

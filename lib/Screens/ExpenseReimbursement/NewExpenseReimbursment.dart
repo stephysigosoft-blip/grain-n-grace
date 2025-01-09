@@ -93,7 +93,6 @@ class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
 
                     await Get.put(HelperContrller()).getModes().then(
                         (value) => state.controller?.modesList.addAll(value));
-
                   },
                   builder: (controller) {
                     return controller.isLoading.value
@@ -539,7 +538,9 @@ class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
                                                     mainAxisSize: MainAxisSize.min,
                                                     children: [
                                                       Text(
-                                                        Strings.attachbillifany,
+                                                        (controller.attachmentslist.length > index)
+                                                            ? controller.attachmentslist[index].toString()
+                                                            : Strings.attachbillifany,
                                                         style: TextStyle(
                                                           color: colorPrimaryDark,
                                                           fontSize: 15,

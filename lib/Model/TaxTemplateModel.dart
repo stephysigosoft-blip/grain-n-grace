@@ -19,8 +19,11 @@ class TaxTemplateModel {
 
   factory TaxTemplateModel.fromJson(Map<String, dynamic> json) =>
       TaxTemplateModel(
-        message: List<TaxTemplateData>.from(
-            json["message"].map((x) => TaxTemplateData.fromJson(x))),
+          message: json["message"] != null
+              ? List<TaxTemplateData>.from(
+            json["message"].map((x) => x != null ? TaxTemplateData.fromJson(x) : null),
+          )
+              : [],
       );
 
   Map<String, dynamic> toJson() => {
@@ -32,6 +35,9 @@ class TaxTemplateData {
   String accountHead;
   String chargeType;
   String taxTemplate;
+  String error;
+  String success;
+
   List<Tax> taxes;
 
   TaxTemplateData({
@@ -39,6 +45,8 @@ class TaxTemplateData {
     this.chargeType = '',
     required this.taxTemplate,
     required this.taxes,
+    required this.error,
+    required this.success
   });
 
   factory TaxTemplateData.fromJson(Map<String, dynamic> json) =>
@@ -46,15 +54,27 @@ class TaxTemplateData {
         accountHead: json['account_head'] ?? "",
         chargeType: json['charge_type'] ?? "",
         taxTemplate: json["tax_template"]??"",
-        taxes: List<Tax>.from(json["taxes"].map((x) => Tax.fromJson(x))),
+          error:json['error']??"",
+          success:json['success']??"",
+        taxes: json["taxes"] != null
+            ? List<Tax>.from(
+          json["taxes"].map((x) => x != null ? Tax.fromJson(x) : null),
+        )
+            : [],
+
       );
 
   Map<String, dynamic> toJson() => {
         'account_head': accountHead,
         'charge_type': chargeType,
         "tax_template": taxTemplate,
-        "taxes": List<dynamic>.from(taxes.map((x) => x.toJson())),
-      };
+         'error':error,
+        'success':success,
+         "taxes": taxes != null
+        ? List<dynamic>.from(taxes.map((x) => x != null ? x.toJson() : null))
+        : [],
+
+  };
 }
 
 class Tax {

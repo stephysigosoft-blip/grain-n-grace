@@ -120,20 +120,20 @@ class SecondaryCustomerListingController extends GetxController {
       Dio dio = Dio();
       var body = {
         'filters':
-        '{"customer_name":"$distibutor_name","owner":"$customerId","limit":"$itemCount","start":"$startCount"}'
+        '{"customer":"$distibutor_name","owner":"$customerId","limit":"$itemCount","start":"$startCount"}'
       };
       // var body = {
       //   'filters': '{"customer_name": "","territory": ""}'
       // };
-      print("ds name"+body.toString());
+      print("ds name"+ body.toString());
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
       print(response.data);
-      if (response.statusCode == 200) {
         ViewSecondaryCustomerModel result =
         ViewSecondaryCustomerModel.fromJson(response.data);
         // customerList = result.message;
         return result.message;
+        if (response.statusCode == 200) {
         // for(int i =40;i<41;i++){
         //   customerList.add(requests.message[i]);
         // }

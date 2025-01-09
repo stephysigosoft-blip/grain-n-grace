@@ -203,7 +203,6 @@ class ExpansionTileRowWidget extends StatelessWidget {
 }
 
 class EditButton extends StatelessWidget {
-  // Make onPressed a required parameter
   final VoidCallback onPressed;
 
   const EditButton({
@@ -247,7 +246,7 @@ class EditButton extends StatelessWidget {
             ),
           ),
         ),
-        onPressed: onPressed, // Use the passed onPressed function
+        onPressed:onPressed,  // Use the passed onPressed function
       ),
     );
   }

@@ -286,7 +286,7 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                               controller.customer = value!.customerId;
                               customer = value;
                               controller.customers = value;
-                              controller.distibutor_name = value.customerName;
+                              controller.distibutor_name = value.customerId;
                               controller.customerList.clear();
                               controller.viewSecondaryCustomers();
                               print(controller.customer);

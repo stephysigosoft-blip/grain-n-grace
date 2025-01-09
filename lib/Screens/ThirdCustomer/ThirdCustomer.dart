@@ -82,6 +82,12 @@ class _ThirdCustomerState extends State<NewThirdCustomer> {
           body: GetBuilder(
             init: NewThirdSalesOrderController(),
             initState: (state) {
+              final Map<String, dynamic>? args = Get.arguments as Map<String, dynamic>?;
+              int index = args != null && args['index'] != null ? args['index'] as int : 0;
+              String type = args != null && args['type'] != null ? args['type'] as String : 'default_type';
+              if(type=='Edit'){
+                Get.put(NewThirdSalesOrderController()).fetchThirdCustomers(index);
+              }
               Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
                       (value) => state.controller?.secondaryCustomerIdAndName2
                       .addAll(value));

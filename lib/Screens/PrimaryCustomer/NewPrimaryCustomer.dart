@@ -665,6 +665,8 @@ class _NewPrimaryCustomerState extends State<NewPrimaryCustomer> {
                                                 mainAxisSize: MainAxisSize.min,
                                                 children: [
                                                   Text(
+                                                    controller.profilepic!=null?
+                                                    controller.profilepic.toString():
                                                     Strings.uploadPhoto,
                                                     style: TextStyle(
                                                         color: colorPrimaryDark,

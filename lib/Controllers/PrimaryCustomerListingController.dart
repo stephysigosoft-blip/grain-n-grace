@@ -157,8 +157,8 @@ class PrimaryCustomerListingController extends GetxController {
       update();
       print('array lengths:${customerList.length}');
     } catch (error) {
-      if (error is DioError) {
-        DioError e = error;
+      if (error is DioException) {
+        DioException e = error;
         print('error on view customer:${e.response!.data}');
         if (e.response!.statusCode == 404) {
           showToast("Error 404");

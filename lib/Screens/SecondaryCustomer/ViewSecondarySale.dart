@@ -70,7 +70,7 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
     }
   }
 
-  Customer? secondarycustomers;
+  String? secondarycustomers;
   Customer? customer;
 
   @override
@@ -213,20 +213,15 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                                   }
                                   return null;
                                 },
-                                // onChanged: (value) {
-                                //   controller.customer = value!.customerId;
-                                //   customer = value;
-                                //   if (controller.itemName.isNotEmpty &&
-                                //       controller.secondaryCustomer.isNotEmpty) {
-                                //     controller.secondarySalesOrderList.clear();
-                                //     controller.itemCount = 10;
-                                //     controller.startCount = 0;
-                                //     controller.viewSecondarySalesOrder();
-                                //   }
-                                //
-                                //   print(controller.customer);
-                                // },
-                                // selectedItem: customer,
+                                onChanged: (value) {
+                                  if(value!=null){
+                                    controller.employeeName = value;
+                                    controller.secondarySalesOrderList.clear();
+                                    controller.itemCount = 10;
+                                    controller.startCount = 0;
+                                    controller.viewSecondarySalesOrder();
+                                  }
+                                },
                               ),
                             ),
                             SizedBox(height: 15),
@@ -339,13 +334,7 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                                               color: Colors.grey.shade300)),
                                       enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                       hintText: Strings.secondarycustomers,
-                                      label: Text(
-                                        Strings.secondarycustomers,
-                                        style: TextStyle(
-                                            color: Colors.black,
-                                            fontSize: 13.0,
-                                            fontFamily: "Poppins-Regular"),
-                                      ),
+                                      label:  RichText(text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.secondaryCustomerName, children: [])),
                                       hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                                       contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                                 ),
@@ -363,19 +352,19 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                                     color: Colors.grey.shade900,
                                   ),
                                 ),
-                                // onChanged: (Customer? value) {
-                                //   controller.secondaryCustomer =
-                                //       value!.customerId;
-                                //   secondarycustomers = value;
-                                //   if (controller.customer.isNotEmpty &&
-                                //       controller.itemName.isNotEmpty) {
-                                //     controller.secondarySalesOrderList.clear();
-                                //     controller.itemCount = 10;
-                                //     controller.startCount = 0;
-                                //     controller.viewSecondarySalesOrder();
-                                //   }
-                                // },
-                                // selectedItem: secondarycustomers,
+                                onChanged: (value) {
+                                  controller.secondaryCustomer =
+                                      value??"";
+                                  secondarycustomers = value??"";
+                                  if (controller.customer.isNotEmpty &&
+                                      controller.itemName.isNotEmpty) {
+                                    controller.secondarySalesOrderList.clear();
+                                    controller.itemCount = 10;
+                                    controller.startCount = 0;
+                                    controller.viewSecondarySalesOrder();
+                                  }
+                                },
+                                selectedItem: secondarycustomers,
                               ),
                             ),
                             SizedBox(height: 15),
@@ -414,14 +403,7 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                                               color: Colors.grey.shade300)),
                                       enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                       hintText: Strings.itemName,
-                                      label: Text(
-                                        Strings.itemName,
-                                        style: TextStyle(
-                                            color: Colors.black,
-                                            fontSize: 14.0,
-                                            fontFamily: 'Poppins-Regular'),
-                                      ),
-                                      floatingLabelBehavior: FloatingLabelBehavior.never,
+                                      label: RichText(text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.itemName, children: [])),
                                       hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                                       contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                                 ),

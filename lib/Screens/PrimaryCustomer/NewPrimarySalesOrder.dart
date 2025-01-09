@@ -306,8 +306,10 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                           color: Colors.grey.shade900,
                                         ),
                                       ),
-                                      onChanged: (value) async {},
-                                      selectedItem: itemName),
+                                      onChanged: (value) async {
+
+                                      },
+                                      ),
                                   SizedBox(
                                     height: 10,
                                   ),
@@ -394,9 +396,11 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                               ?.customerName ??
                                                           "");
                                               print('rate ${data.rate}');
-                                              controller.rateController.text =
-                                                  double.parse(data.rate)
-                                                      .toStringAsFixed(2);
+                                              if(data.rate.isNotEmpty){
+                                                controller.rateController.text =
+                                                    double.parse(data.rate)
+                                                        .toStringAsFixed(2);
+                                              }
                                               controller.quantityController
                                                   .text = controller
                                                       .quantityController
@@ -497,17 +501,18 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                 PriceItem data = await Get.find<
                                                         HelperContrller>()
                                                     .priceList(
-                                                        customerId: controller
-                                                            .distributorName,
+                                                        customerId: "GNGI0303",
                                                         itemCode:
                                                             controller.itemCode,
                                                         customerName: customer
                                                                 ?.customerName ??
                                                             "");
                                                 print('rate ${data.toString()}');
-                                                controller.rateController.text =
-                                                    double.parse(data.rate)
-                                                        .toStringAsFixed(2);
+                                                if(data.rate.isNotEmpty){
+                                                  controller.rateController.text =
+                                                      double.parse(data.rate)
+                                                          .toStringAsFixed(2);
+                                                }
                                                 controller.quantityController
                                                     .text = controller
                                                         .quantityController
@@ -517,10 +522,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                                     : controller
                                                         .quantityController
                                                         .text;
-                                                if (controller
-                                                    .quantityController
-                                                    .text
-                                                    .isNotEmpty) {
+                                                if (data.rate.isNotEmpty) {
                                                   controller
                                                       .basicAmountController
                                                       .text = (double.parse(
@@ -672,13 +674,15 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                             return null;
                                           },
                                           onChanged: (value) {
-                                            controller.basicAmountController
-                                                .text = (double.parse(controller
-                                                        .rateController.text) *
-                                                    double.parse(value == null
-                                                        ? "1"
-                                                        : value))
-                                                .toString();
+                                            if(controller.rateController.text.isNotEmpty){
+                                              controller.basicAmountController
+                                                  .text = (double.parse(controller
+                                                  .rateController.text) *
+                                                  double.parse(value == null
+                                                      ? "1"
+                                                      : value))
+                                                  .toString();
+                                            }
                                             setState(() {});
                                             return null;
                                           },

@@ -29,6 +29,7 @@ class SalesOrderController extends GetxController {
   String selectedDate = DateFormat('yyyy-MM-dd').format(DateTime.now());
   String orderStatus = "";
   String filePath = '';
+  String employeeName = '';
   String? selectedItem;
   TextEditingController idController= TextEditingController();
   TextEditingController dateController = TextEditingController();
@@ -141,7 +142,6 @@ class SalesOrderController extends GetxController {
       "base_rate": "${rateController.text.trim()}",
       "base_amount": "${basicAmountController.text.trim()}",
       "item_tax_template": tax,
-      "warehouse": "Stores - GNG"
     };
     TaxTemplateData? taxTemplateData = getTaxTemplateFromItemName(tax);
     print(taxTemplateData?.taxTemplate ?? "NO");
@@ -208,7 +208,7 @@ class SalesOrderController extends GetxController {
         taxTemplate = null;
         tax = '';
         TaxTemplateModel result = TaxTemplateModel.fromJson(response.data);
-        if (!intialCallForTax) {
+        if (!intialCallForTax&&result.message.isNotEmpty) {
           result.message.map((e) => totalTaxTemplateList.add(e)).toList();
           result.message.map((e) => taxTemplateList.add(e)).toList();
           intialCallForTax = true;
@@ -466,10 +466,11 @@ class SalesOrderController extends GetxController {
       Dio dio = Dio();
       var body = {
         'filters':
-            '{"customer_name": "$distributorName", "status": "$deliveryStatus","limit":$itemCount,"start":$startCount}'
+            '{"customer_name": "$distributorName", "status": "$deliveryStatus","owner": "$employeeName","limit":$itemCount,"start":$startCount}'
       };
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
+      debugPrint("Filters $body");
       if (response.statusCode == 200) {
         print(jsonEncode(response.data));
         ViewSalesOrderModel result =
@@ -721,7 +722,7 @@ class SalesOrderController extends GetxController {
       Dio dio = Dio();
       var body = {
         'filters':
-            '{"customer": "$customer","secondary_customer":"$secondaryCustomer","item_name":"$itemName","limit":$itemCount,"start":$startCount}'
+            '{"customer_name": "$customer","secondary_customer":"$secondaryCustomer","owner": "$employeeName","item_name":"$itemName","limit":$itemCount,"start":$startCount}'
       };
       print(body);
       dio.options.headers["Authorization"] = "$token";

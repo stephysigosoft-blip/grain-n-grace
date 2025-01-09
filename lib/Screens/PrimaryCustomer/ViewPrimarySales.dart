@@ -176,14 +176,13 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                           ),
                         ),
                         onChanged: (value) {
-                          controller.distributorName = value!;
-                          if (controller.deliveryStatus.isNotEmpty &&
-                              controller.distributorName.isNotEmpty) {
-                            controller.salesData.clear();
-                            controller.itemCount = 10;
-                            controller.startCount = 0;
-                            controller.viewSalesOrder();
+                          if(value!=null){
+                           controller.employeeName=value;
+                           controller.salesData.clear();
+                           controller.itemCount = 10;
+                           controller.startCount = 0;
                           }
+                            controller.viewSalesOrder();
                         },
                         selectedItem: controller.distributorName.isEmpty
                             ? null
@@ -267,7 +266,8 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                         items: const [
                           "To Deliver",
                           "Completed",
-                          'To Deliver and Bill'
+                          'To Deliver and Bill',
+                          'Draft'
                         ],
                         dropdownDecoratorProps: DropDownDecoratorProps(
                           dropdownSearchDecoration: InputDecoration(

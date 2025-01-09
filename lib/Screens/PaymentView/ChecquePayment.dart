@@ -88,6 +88,9 @@ class ChequePayment extends StatelessWidget {
                     // final String bookingDateFormated =
                     // formatter.format(previousPrescriptionsList[index].createdAt);
                     return ExpansionTileCustom(
+                      editClick: () {
+
+                      },
                         headerBackgroundColor: Colors.white,
                         iconColor: Colors.black,
                         // ignore: sort_child_properties_last

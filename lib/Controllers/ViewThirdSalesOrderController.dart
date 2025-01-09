@@ -14,6 +14,10 @@ class ViewThirdSalesOrderController extends GetxController {
   String distibutor_name = '';
   String distibutor_code = '';
   Customer? customers;
+  String employee = '';
+  String? primaryCustomerName;
+  String secondaryCustomerName = '';
+  String itemName = '';
   List<String> customerNameList = [];
   List<String> thirdCustomerNameList = [];
   List<String> itemList = [];
@@ -21,6 +25,7 @@ class ViewThirdSalesOrderController extends GetxController {
   int startCount = 0;
   List<Message1> customerList = <Message1>[].obs;
   List<Customer> secondaryCustomerIdAndName = [];
+  List<String> secondaryCustomerIdAndName2 = [];
 
 
   Future<List<Customer>> getDistributors() async {
@@ -68,8 +73,20 @@ class ViewThirdSalesOrderController extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.viewThirdSalesOrder+'?fields=["*"]';
       print(url);
       dio.options.headers["Authorization"] = "$token";
-      var body={"filters" :[["is_third_so","=",1]]};
-      var response = await dio.get(url);
+      var body = {
+        "fields": ["*"],
+        "filters": [
+          ["is_third_so", "=", 1],
+          ["customer_name", "=", "$primaryCustomerName"],
+          ["secondary_customer", "=", "$secondaryCustomerName"],
+          ["owner", "=", "$employee"],
+          ["item_name", "=", "$itemName"]
+        ],
+        "limit": 10,
+        "start": 0
+      };
+      var response = await dio.get(url,queryParameters: body);
+      print("Filters $body");
       print("The Response Obtained From Backend Is  $response");
       if (response.statusCode == 200) {
         Map<String, dynamic> responseData = response.data;

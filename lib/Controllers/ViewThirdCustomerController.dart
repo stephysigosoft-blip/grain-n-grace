@@ -2,6 +2,7 @@
 
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
+import 'package:grain_n_grace/Model/DistributorModel.dart';
 
 import '../Configs/ApiConfigs.dart';
 import '../Model/ViewSecondaryCustomerModel.dart';
@@ -13,8 +14,9 @@ class ViewThirdCustomerController extends GetxController {
   List<Customer> customerIdAndName = [];
   List<String> itemNameList = [];
   List<String> employeeList = [];
-  String distibutor_name = '';
-  String distibutor_code = '';
+  String distibutor_name ="";
+  String distibutor_code ="";
+  List<String> distributorsData = [];
   Customer? customers;
   int itemCount = 10;
   int startCount = 0;
@@ -24,42 +26,39 @@ class ViewThirdCustomerController extends GetxController {
   List<String> customerNameList = [];
   List<String> distributorNameList = [];
   String customerId="";
+  String primaryCustomer_name="";
+  String secondaryCustomer_name="";
 
 
-  Future<List<Customer>> getDistributors() async {
-    List<Customer> customerList = [];
+
+  Future<void> getDistributors() async {
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getDistributors;
-      print(url);
-      Dio dio = Dio();
+      Dio dio = new Dio();
       dio.options.headers["Authorization"] = "$token";
-      var response = await dio.get(url, queryParameters: {
-        "fields": '["name","customer_name"]',
-        "limit_page_length": "10000"
-      });
       print(url);
-      List<dynamic> jsonData = response.data['data'];
+      var response = await dio.get(url, queryParameters: {
+        "fields": '["customer_name"]',
+        "limit_page_length": "100000"
+      });
+      DistributorModel requests = DistributorModel.fromJson(response.data);
+
       if (response.statusCode == 200) {
-        customerList.clear();
-        jsonData
-            .map((e) =>
-            customerList.add(Customer(
-                customerId: e['name'], customerName: e['customer_name'])))
-            .toList();
-        customerIdAndName = customerList;
-        distibutor_name = customerIdAndName.first.customerName;
-        distibutor_code = customerIdAndName.first.customerId;
-        customers = customerIdAndName.first;
-        update();
-        viewSecondaryCustomers();
+        for (int i = 0; i < requests.data.length; i++) {
+          distributorsData.add(requests.data.elementAt(i).customerName);
+        }
+        distibutor_name = distributorsData.first.trim();
+        print(distributorsData);
+      } else {
+        isLoading(false);
       }
-      return customerList;
+      // return requests;
     } catch (error) {
       showErrorMessage(error);
-      rethrow;
     }
   }
+
 
   viewSecondaryCustomers() async {
     customerList.clear();
@@ -98,7 +97,6 @@ class ViewThirdCustomerController extends GetxController {
     try {
       // customerList.clear();
       var token = await getSavedObject("token") ?? "";
-
       var url = ApiConfigs.BASE_URL + ApiEndPoints.viewSeondaryCustomer;
       print("ds name" + url);
       Dio dio = Dio();
@@ -106,7 +104,6 @@ class ViewThirdCustomerController extends GetxController {
         'filters':
         '{"customer": "$distibutor_name","limit":"$itemCount","start":"$startCount"}'
       };
-
       print("ds name" + body.toString());
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
@@ -132,7 +129,6 @@ class ViewThirdCustomerController extends GetxController {
   }
 
   List<ViewThirdCustomerModel> viewThirdCustomerList = [];
-
   Future<void> fetchThirdCustomers() async {
     Dio dio = Dio();
     var token = await getSavedObject("Basic");
@@ -143,9 +139,9 @@ class ViewThirdCustomerController extends GetxController {
       'Authorization': basicAuth,
       'Content-Type': 'application/json',
     };
-    String filtersJson = jsonEncode({
-      'is_third_customer': 1,"customer":"$distibutor_name","owner":"$customerId"
-    });
+    var filtersJson = {
+      'is_third_customer': 1,
+    };
     var queryParameters = {
       'fields': '["*"]',
       'filters': filtersJson,
@@ -179,7 +175,11 @@ class ViewThirdCustomerController extends GetxController {
     } catch (e) {
       print("Failed to fetch data: $e");
     }
-    isLoading.value= false;
+    finally{
+      isLoading.value= false;
+      update();
+    }
+
   }
 
 
@@ -190,9 +190,7 @@ class ViewThirdCustomerController extends GetxController {
     var token = await getSavedObject("Basic");
     const url = 'https://gfiuat.frappe.cloud/api/method/grain_n_grace.grain_n_grace.api.generic.get_subordinate_sales_persons';
     final Dio _dio = Dio();
-    // Basic Auth credentials encoded in Base64
     String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
-
     try {
       var response = await _dio.get(
         url,
@@ -202,12 +200,9 @@ class ViewThirdCustomerController extends GetxController {
           },
         ),
       );
-
       if (response.statusCode == 200) {
-        // Process the data here
         var data = response.data;
         print('Data fetched successfully: $data');
-        // You can now return the data or further process it.
       } else {
         print('Failed to fetch data. Status code: ${response.statusCode}');
       }

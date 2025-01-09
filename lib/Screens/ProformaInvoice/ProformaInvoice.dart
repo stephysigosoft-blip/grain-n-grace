@@ -65,7 +65,7 @@ class _ProformainvoiceState extends State<Proformainvoice> {
             actions: [
               InkWell(
                 onTap: () {
-                  controller.getSalesOrderList();
+                Get.put(HelperContrller()).fetchSalesOrderId();
                   // Get.to(NotificationsListing());
                 },
                 child: Container(

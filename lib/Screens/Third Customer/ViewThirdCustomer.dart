@@ -2,8 +2,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/ViewThirdCustomerController.dart';
+import 'package:grain_n_grace/Screens/NoDataFound/NoDataFound.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/ExpansionTileCustom.dart';
 import 'package:grain_n_grace/Screens/Third%20Customer/widgets.dart';
+import 'package:grain_n_grace/Screens/ThirdCustomer/ThirdCustomer.dart';
 import 'package:grain_n_grace/Screens/Widgets/NoDataWidget.dart';
 import 'package:sizer/sizer.dart';
 import '../../Controllers/HelperController.dart';
@@ -26,15 +28,14 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
     return  Sizer(builder: (context, orientation, deviceType) {
       return Scaffold(
         appBar:  AppBarWidget(onTap1: () {
-          Get.put(ViewThirdCustomerController()).fetchThirdCustomers();
+          Get.put(ViewThirdCustomerController()).getDistributors();
         },
           title: Strings.viewThirdCustomer,
         ),
         body: GetBuilder<ViewThirdCustomerController>(
           init: ViewThirdCustomerController(),
           initState: (state) {
-            Get.put(HelperContrller()).getDistributors().then(
-                    (value) => state.controller?.distributorNameList.addAll(value));
+            Get.put(ViewThirdCustomerController()).getDistributors();
             Get.put(HelperContrller()).getSecondaryCustomer().then(
                     (value) => state.controller?.customerNameList.addAll(value));
             Get.put(HelperContrller()).customerIdAndName().then(
@@ -46,7 +47,7 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
                     .toList();
                 state.controller?.employeeList.addAll(employeeNames);
               },
-            );;
+            );
             Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
                     (value) => state.controller?.secondaryCustomerIdAndName
                     .addAll(value));
@@ -75,7 +76,9 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
                     onChanged: (value) {
                       print(value);
                       controller.customerId=value.toString();
-                      controller.fetchThirdCustomers();
+                      setState(() {
+                        controller.fetchThirdCustomers();
+                      });
                     },
                 ),
                 DropDownWidgetWithStringValue(
@@ -89,7 +92,13 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
                     ),
                     itemAsString:(value) =>
                     value,
-                  items: controller.distributorNameList,
+                  items: controller.distributorsData,
+                  onChanged: (value) {
+                    controller.distibutor_name=value.toString();
+                    setState(() {
+                      controller.fetchThirdCustomers();
+                    });
+                  },
                 ),
                 DropDownWidget(
                     hintText: Strings.primary_customer_name,
@@ -102,7 +111,13 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
                     ),
                     itemAsString:(Customer customer) =>
                     customer.customerName,
-                    items: controller.customerIdAndName
+                    items: controller.customerIdAndName,
+                    onChanged: (value) {
+                      controller.primaryCustomer_name=value.toString();
+                      setState(() {
+                        controller.fetchThirdCustomers();
+                      });
+                    },
                 ),
                 DropDownWidgetWithStringValue(
                   hintText: Strings.secondaryCustomerName,
@@ -116,17 +131,31 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
                   itemAsString:(value) =>
                   value,
                   items: controller.secondaryCustomerIdAndName,
+                  onChanged: (value) {
+                    controller.secondaryCustomer_name=value.toString();
+                    setState(() {
+                      controller.fetchThirdCustomers();
+                    });
+                  },
                 ),
                Obx(() {
              if (controller.isLoading.value) {
          return CircularProgressIndicator();
            } else {
-               return  Expanded(child: ListView.builder(
+               return  Expanded(
+                   child:controller.viewThirdCustomerList.isEmpty?NoResultFoundWidget():
+                   ListView.builder(
                  itemCount:controller.viewThirdCustomerList.length ,
                  itemBuilder: (context, index) {
                    var currency = controller.viewThirdCustomerList[index];
                    if(currency.name!=null){
                      return ExpansionTileCustom(
+                       editClick: () {
+                         Get.to(NewThirdCustomer(), arguments: {
+                           'index': index,
+                           'type': 'Edit',
+                         });
+                       },
                        title:
                        Column(
                          children: [
@@ -261,10 +290,14 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
                                        lineColor,
                                        height: 1,
                                      ),
-                                     EditButton(onPressed: () {
-                                       print("Button Tapped");
-                                     },),
+                                     EditButton(onPressed:() {
+                                       Get.to(NewThirdCustomer(), arguments: {
+                                         'index': index,
+                                         'type': 'Edit',
+                                       });
+                                     }, )
                                    ]),
+
                              ],
                            ),
                          )
@@ -282,5 +315,79 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
         ),
       );
     },);
+  }
+}
+
+class NoResultFoundWidget extends StatelessWidget {
+  const NoResultFoundWidget({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      alignment: Alignment.center,
+      margin: const EdgeInsets.only(left: 15, right: 15, top: 100),
+      child: SafeArea(
+        child: Stack(
+          children: <Widget>[
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  alignment: Alignment.center,
+                  margin: const EdgeInsets.only(
+                      bottom: 50, left: 40, right: 40),
+                  child: Image.asset(
+                    "lib/Assets/Images/nodata.png",
+                  ),
+                ),
+                Container(
+                  alignment: Alignment.center,
+                  child: Column(
+                    children: [
+                      Text(
+                        "No Result Found",
+                        style: TextStyle(
+                          color: Colors.black,
+                          fontSize: 22,
+                          fontWeight: FontWeight.bold,
+                          fontFamily: 'Poppins-Regular',
+                        ),
+                      ),
+                      const SizedBox(
+                        height: 20,
+                      ),
+                      Text(
+                        "There is no result to show",
+                        style: TextStyle(
+                          fontFamily: 'Poppins-Regular',
+                          fontSize: 16,
+                          color: Colors.black,
+                          fontWeight: FontWeight.normal,
+                        ),
+                      ),
+                      const SizedBox(
+                        height: 3,
+                      ),
+                      Text(
+                        "you right now.",
+                        style: TextStyle(
+                          fontFamily: 'Poppins-Regular',
+                          fontSize: 16,
+                          color: Colors.black,
+                          fontWeight: FontWeight.normal,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
