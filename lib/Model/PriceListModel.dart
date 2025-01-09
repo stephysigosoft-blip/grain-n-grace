@@ -30,22 +30,26 @@ class PriceItem {
   String itemCode;
   String name;
   String rate;
+  String error;
 
   PriceItem({
     required this.itemCode,
     required this.name,
     required this.rate,
+    required this.error,
   });
 
   factory PriceItem.fromJson(Map<String, dynamic> json) => PriceItem(
         itemCode: json["item_code"],
         name: json["name"],
         rate: json["price_list_rate"].toString(),
+        error: json["error"]??""
       );
 
   Map<String, dynamic> toJson() => {
         "item_code": itemCode,
         "name": name,
         "price_list_rate": rate,
+        "error":error
       };
 }
