@@ -173,7 +173,7 @@ class ApiEndPoints {
   static String getCompetitorList = "method/get_competitor_profile_list";
   static String getSalesPersonName = "method/sales_person_list";
   static String postEditExpenseReimbursement = "method/grain_n_grace.grain_n_grace.api.generic.edit_expense_claim";
-  static String createThirdSalesOrder= "api/resource/Sales Order";
+  static String createThirdSalesOrder= "resource/Sales Order";
   static String fetchproformaInvoice="method/grain_n_grace.grain_n_grace.api.document.generate_so_pd";
   static String fetchEmployee="method/grain_n_grace.grain_n_grace.api.generic.get_subordinate_sales_persons";
   static String fetchTaxCategory="resource/Tax Category";

@@ -139,7 +139,8 @@ class NewThirdSalesOrderController extends GetxController {
       "qty": "${quantityController.text.trim()}",
       "base_rate": "${rateController.text.trim()}",
       "base_amount": "${basicAmountController.text.trim()}",
-      "item_tax_template": tax
+      "item_tax_template": tax,
+      "warehouse": "Stores - GNG"
     };
     TaxTemplateData? taxTemplateData = getTaxTemplateFromItemName(tax);
     print(taxTemplateData?.taxTemplate ?? "NO");
@@ -253,12 +254,12 @@ class NewThirdSalesOrderController extends GetxController {
   Future<void> postSalesOrder() async {
     var token = await getSavedObject("token");
     print(token);
-    String url = ApiConfigs.BASE_URL + ApiEndPoints.taxTemplate;
+    String url = ApiConfigs.BASE_URL + ApiEndPoints.createThirdSalesOrder;
     Dio dio = Dio();
     dio.options.headers["Authorization"] = "$token";
     final Map<String, dynamic> salesOrderData = {
       "delivery_date": "${selectedDate}",
-      "customer": "GNGI0303",
+      "customer": "${distributorName}",
       "is_third_so": 1,
       "cost_center": "test - GNG",
       "items": orderitems,
@@ -271,12 +272,15 @@ class NewThirdSalesOrderController extends GetxController {
         data: salesOrderData,
       );
       if (response.statusCode == 200 || response.statusCode == 201) {
+        showToast('Sales order posted successfully');
+        Get.back();
+        Get.back();
         print('Sales order posted successfully');
       } else {
         print('Failed to post sales order. Status code: ${response.statusCode}');
       }
     } on DioException catch (e) {
-      showToast(e.toString());
+      handleStatusCode(e.response?.statusCode??100);
       print('Error occurred: ${e.response?.data ?? e.message}');
     }
   }
