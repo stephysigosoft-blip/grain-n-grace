@@ -82,14 +82,8 @@ class _ThirdCustomerState extends State<NewThirdCustomer> {
           body: GetBuilder(
             init: NewThirdSalesOrderController(),
             initState: (state) {
-              final Map<String, dynamic>? args = Get.arguments as Map<String, dynamic>?;
-              int index = args != null && args['index'] != null ? args['index'] as int : 0;
-              String type = args != null && args['type'] != null ? args['type'] as String : 'default_type';
-              if(type=='Edit'){
-                Get.put(NewThirdSalesOrderController()).fetchThirdCustomers(index);
-              }
               Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
-                      (value) => state.controller?.secondaryCustomerIdAndName2
+                      (value) => state.controller?.secondaryCustomerIdAndName
                       .addAll(value));
               Get.put(HelperContrller()).customerIdAndName().then(
                       (value) => state.controller?.customerIdAndName.addAll(value));
@@ -127,10 +121,12 @@ class _ThirdCustomerState extends State<NewThirdCustomer> {
                                   return "";
                                 },
                                 onChanged: (value) {
-
+                                 if(value!=null){
+                                   controller.primaryCustomer=value.customerName;
+                                 }
                                 }
                             ),
-                            DropDownWidgetWithStringValue(
+                            DropDownWidget(
                                 hintText: Strings.secondaryCustomerName,
                                 labelText: Strings.secondaryCustomerName,
                                 icon: Image.asset(
@@ -139,12 +135,14 @@ class _ThirdCustomerState extends State<NewThirdCustomer> {
                                   width: 14,
                                   color: Colors.grey.shade900,
                                 ),
-                                itemAsString:(value) {
-                                  return value;
+                                itemAsString:(Customer customer) {
+                                 return customer.customerName;
                                 },
-                                items: controller.secondaryCustomerIdAndName2,
+                                items: controller.secondaryCustomerIdAndName,
                                 onChanged: (value) {
-
+                                  if(value!=null){
+                                    controller.secondaryCustomer=value.customerId;
+                                  }
                                 }
                             ),
                             CustomTextField(
@@ -296,7 +294,11 @@ class _ThirdCustomerState extends State<NewThirdCustomer> {
                                     color: Colors.grey.shade900,
                                   ),
                                 ),
-                                onChanged: (value) {},
+                                onChanged: (value) {
+                                  if(value!=null){
+                                    controller.route=value;
+                                  }
+                                },
                               ),
                             ),
                             InkWell(

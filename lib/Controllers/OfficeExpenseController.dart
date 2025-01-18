@@ -3,8 +3,13 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
+import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:grain_n_grace/Controllers/ExpenseReimbursementController.dart';
+import 'package:grain_n_grace/Resource/colors.dart';
+import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
@@ -38,6 +43,9 @@ class OfficeExpenseController extends GetxController {
   List<Map<String, dynamic>> expensesToSend = [];
   List<String> expenseType=[];
   List<String> dropdownItems=[];
+  String mode = '';
+  Modes? modes;
+  String distributor_name = '';
   String fetchDateInitially() {
     var now = DateTime.now();
     var formatter = DateFormat('dd MMM yyyy');
@@ -52,23 +60,97 @@ class OfficeExpenseController extends GetxController {
     }
   }
 
-
-  //we can upload image from camera or from gallery based on parameter
-  Future getImage(ImageSource media, int index) async {
-    var img = await picker.pickImage(source: media);
-    attachment = File(img!.path);
-    print(index);
-    if (attachmentslist.length > index) {
-      attachmentslist[index] = File(img.path);
-    } else {
-      while (attachmentslist.length <= index) {
-        attachmentslist.add(null);
+  Future<void> getImage(ImageSource media, int index) async {
+    final XFile? img = await picker.pickImage(source: media);
+    if (img != null) {
+      print('image size: ${await File(img.path).length()}');
+      final XFile? croppedFile = await cropImage(img);
+      final XFile? compressedFile =
+      croppedFile != null ? await compressFile(croppedFile) : croppedFile;
+      if (compressedFile != null) {
+        if (attachmentslist.length <= index) {
+          attachmentslist.length =
+              index + 1;
+        }
+        final File finalImage = File(compressedFile.path);
+        if (attachmentslist[index]?.path != finalImage.path) {
+          attachmentslist[index] = finalImage;
+        }
       }
-      attachmentslist[index] = File(img.path);
+    } else {
+      if (attachmentslist.length > index) {
+        attachmentslist[index] = null;
+      }
     }
     update();
   }
 
+
+  Future<XFile> compressFile(XFile file) async {
+    print('Compressing file...');
+    final String targetPath = file.path.replaceFirst(
+        file.path.split("/").last,
+        "compressed_${file.path.split("/").last}"
+    );
+    print('--------------------------------------------------------------');
+    print('Target path: $targetPath');
+    print('--------------------------------------------------------------');
+    var result = await FlutterImageCompress.compressAndGetFile(
+      file.path,
+      targetPath,
+      quality: 30,
+      minWidth: 640,
+      minHeight: 480,
+      format: CompressFormat.jpeg,
+    );
+    if (result != null) {
+      print('Compressed file name: ${result.path.split("/").last}');
+      print('Compressed file size: ${await result.length()} bytes');
+      return XFile(result.path);
+    } else {
+      throw Exception("Image compression failed");
+    }
+  }
+
+  Future<XFile?> cropImage(XFile file) async {
+    CroppedFile? croppedFile = await ImageCropper().cropImage(
+      sourcePath: file.path,
+      aspectRatioPresets: [
+        CropAspectRatioPreset.square,
+        CropAspectRatioPreset.ratio3x2,
+        CropAspectRatioPreset.original,
+        CropAspectRatioPreset.ratio4x3,
+        CropAspectRatioPreset.ratio16x9
+      ],
+      uiSettings: [
+        AndroidUiSettings(
+            toolbarTitle: 'Crop your image',
+            toolbarColor: colorPrimary,
+            cropFrameColor: colorPrimary,
+            activeControlsWidgetColor: colorPrimary,
+            toolbarWidgetColor: Colors.white,
+            initAspectRatio: CropAspectRatioPreset.original,
+            lockAspectRatio: false),
+        IOSUiSettings(
+          title: 'Crop your image',
+        ),
+        WebUiSettings(
+          context: Get.context!,
+        ),
+      ],
+    );
+    if (croppedFile != null) {
+      print('croped image sise:${await File(croppedFile.path).length()}');
+      return XFile(croppedFile.path);
+    }
+    return null;
+  }
+
+  String convertDateFormat(String inputDate) {
+    return DateFormat('yyyy-MM-dd').format(
+        DateFormat('dd MMM yyyy').parse(inputDate)
+    );
+  }
 
   Future getNameAndDesignation() async {
     try {
@@ -128,42 +210,33 @@ class OfficeExpenseController extends GetxController {
     final Dio dio = Dio();
     try {
       String url =
-          ApiConfigs.BASE_URL + ApiEndPoints.postEditExpenseReimbursement;
+          ApiConfigs.BASE_URL + ApiEndPoints.createOfficeExpense;
       Map<String, dynamic> expenseData = {
-        "sales_person": nameController.text,
-        "department": "Sales - GNG",
+        "sales_person": "${nameController.text}",
         "is_office_visit": 1,
         "expenses": []
       };
       for (int i = 0; i < expensesDataList.length; i++) {
         var expense = expensesDataList[i];
-        List<int> image = [];
-        if (attachmentslist != null && i >= 0 && i < attachmentslist.length) {
-          if (attachmentslist[i] != null) {
-            image = (await attachmentslist[i]?.readAsBytes())?.toList() ?? [];
-          } else {
-            print("Attachment at index $i is null.");
-          }
-        } else {
-          showToast("No image has been added");
-          print("Index $i out of range or attachmentslist is null.");
-        }
         expenseData["expenses"].add({
           "expense_date": expense["expense_date"] ?? '',
-          "amount": expense["amount"] ?? 0,
+          "amount": expense["amount"] ?? 0.00,
+          "expense_type":expense["expense_type"],
           "file_type": expense["file_type"] ?? 'jpg',
           "description": expense["description"] ?? 'Expense',
-          "attach": image.isNotEmpty ? base64Encode(image) : ''
+          "image": expense["image"]??""
         });
       }
-      print(expenseData);
+      print(jsonEncode(expenseData));
       dio.options.headers["Authorization"] = "$token";
-      Response response = await dio.post(
+      var response = await dio.post(
         url,
-        data: expenseData,
+        data: jsonEncode(expenseData),
       );
       if (response.statusCode == 200) {
-        print('Expense edit successfully sent to the backend.');
+        showToast('${response.data["message"]["message"]}');
+        Get.back();
+        Get.back();
       } else {
         print('Failed to send expense edit: ${response.statusCode}');
       }
@@ -177,17 +250,19 @@ class OfficeExpenseController extends GetxController {
 
   void addExpenseToSend({
     required String expenseDate,
-    required String amount,
+    required double amount,
     required String expenseType,
     required String fileType,
     required String description,
+    required String image
   }) {
     expensesToSend.add({
       "expense_date": expenseDate,
       "amount": amount,
       "expense_type": expenseType,
-      "ile_type": fileType,
+      "file_type": fileType,
       "description": description,
+      "image":image
     });
   }
 

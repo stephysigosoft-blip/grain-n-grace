@@ -1,13 +1,19 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'dart:ffi';
 import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/state_manager.dart';
+import 'package:grain_n_grace/Model/EditExpenseModel.dart';
 import 'package:grain_n_grace/Model/GetExpenseReimbursementModel.dart';
+import 'package:grain_n_grace/Resource/colors.dart';
+import 'package:grain_n_grace/Utils/GeneralDateFormat.dart';
+import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
@@ -25,6 +31,7 @@ class ExpenseReimbursementController extends GetxController {
   int itemCount = 10;
   int startCount = 0;
   var loadMore = false.obs;
+  double? Value;
   RxBool isLoading1 = false.obs;
   List<String> dropdownItems = [];
   List<GetExpenseClaim> editExpenseItems = [];
@@ -32,7 +39,7 @@ class ExpenseReimbursementController extends GetxController {
   String from_date = '';
   String to_date = '';
   String customer = "";
-  bool checkValue=false;
+  bool checkValue = false;
 
   String route = '';
   String mode = '';
@@ -64,33 +71,100 @@ class ExpenseReimbursementController extends GetxController {
   File? attachment = null;
   List<File?> attachmentslist = [];
   String? formattedDate;
-  List<String> expenseType = [];
+  List<String> expenseTypeList = [];
   final ImagePicker picker = ImagePicker();
   List<Map<String, dynamic>> expenses = [];
   List<Map<String, dynamic>> expensesToSend = [];
 
   void onInit() {
     dateController.text = DateFormat('yyyy-MM-dd').format(DateTime.now());
+    dropdownItems.clear();
     expensesToSend.clear();
-    expenseType.clear();
+    expenseTypeList.clear();
     attachmentslist.clear();
     super.onInit();
   }
 
-  //we can upload image from camera or from gallery based on parameter
-  Future getImage(ImageSource media, int index) async {
-    var img = await picker.pickImage(source: media);
-    attachment = File(img!.path);
-    print(index);
-    if (attachmentslist.length > index) {
-      attachmentslist[index] = File(img.path);
-    } else {
-      while (attachmentslist.length <= index) {
-        attachmentslist.add(null);
+  Future<void> getImage(ImageSource media, int index) async {
+    final XFile? img = await picker.pickImage(source: media);
+    if (img != null) {
+      print('image size: ${await File(img.path).length()}');
+      final XFile? croppedFile = await cropImage(img);
+      final XFile? compressedFile =
+          croppedFile != null ? await compressFile(croppedFile) : croppedFile;
+      if (compressedFile != null) {
+        if (attachmentslist.length <= index) {
+          attachmentslist.length = index + 1;
+        }
+        final File finalImage = File(compressedFile.path);
+        if (attachmentslist[index]?.path != finalImage.path) {
+          attachmentslist[index] = finalImage;
+        }
       }
-      attachmentslist[index] = File(img.path);
+    } else {
+      if (attachmentslist.length > index) {
+        attachmentslist[index] = null;
+      }
     }
     update();
+  }
+
+  Future<XFile> compressFile(XFile file) async {
+    print('Compressing file...');
+    final String targetPath = file.path.replaceFirst(
+        file.path.split("/").last, "compressed_${file.path.split("/").last}");
+    print('--------------------------------------------------------------');
+    print('Target path: $targetPath');
+    print('--------------------------------------------------------------');
+    var result = await FlutterImageCompress.compressAndGetFile(
+      file.path,
+      targetPath,
+      quality: 30,
+      minWidth: 640,
+      minHeight: 480,
+      format: CompressFormat.jpeg,
+    );
+    if (result != null) {
+      print('Compressed file name: ${result.path.split("/").last}');
+      print('Compressed file size: ${await result.length()} bytes');
+      return XFile(result.path);
+    } else {
+      throw Exception("Image compression failed");
+    }
+  }
+
+  Future<XFile?> cropImage(XFile file) async {
+    CroppedFile? croppedFile = await ImageCropper().cropImage(
+      sourcePath: file.path,
+      aspectRatioPresets: [
+        CropAspectRatioPreset.square,
+        CropAspectRatioPreset.ratio3x2,
+        CropAspectRatioPreset.original,
+        CropAspectRatioPreset.ratio4x3,
+        CropAspectRatioPreset.ratio16x9
+      ],
+      uiSettings: [
+        AndroidUiSettings(
+            toolbarTitle: 'Crop your image',
+            toolbarColor: colorPrimary,
+            cropFrameColor: colorPrimary,
+            activeControlsWidgetColor: colorPrimary,
+            toolbarWidgetColor: Colors.white,
+            initAspectRatio: CropAspectRatioPreset.original,
+            lockAspectRatio: false),
+        IOSUiSettings(
+          title: 'Crop your image',
+        ),
+        WebUiSettings(
+          context: Get.context!,
+        ),
+      ],
+    );
+    if (croppedFile != null) {
+      print('croped image sise:${await File(croppedFile.path).length()}');
+      return XFile(croppedFile.path);
+    }
+    return null;
   }
 
   CreateExpense() async {
@@ -131,15 +205,9 @@ class ExpenseReimbursementController extends GetxController {
 
   void addingExpenseTypes() {
     for (var i = 0; i < claimTypeList.length; i++) {
-      expenseType.add(claimTypeList[i].expense_type);
+      expenseTypeList.add(claimTypeList[i].expense_type);
     }
   }
-
-  // void addingExpenseTypes() {
-  //   for (var i = 0; i < claimTypeList.length; i++) {
-  //     expenseType.add(claimTypeList[i].expense_type);
-  //   }
-  // }
 
   createExpense(List<Map<String, dynamic>> expensesDataList) async {
     var token = await getSavedObject("token") ?? "";
@@ -156,15 +224,6 @@ class ExpenseReimbursementController extends GetxController {
       };
       for (int i = 0; i < expensesDataList.length; i++) {
         var expense = expensesDataList[i];
-        List<int> image = [];
-        if (attachmentslist != null && i >= 0 && i < attachmentslist.length) {
-          if (attachmentslist[i] != null) {
-            image = (await attachmentslist[i]?.readAsBytes())?.toList() ?? [];
-          }
-        } else {
-          showToast("No image Has been added");
-          print("Index out of range or attachmentslist is null.");
-        }
         expenseData["expenses"].add({
           "expense_type": expense["expense_type"],
           "amount": expense["amount"],
@@ -178,9 +237,11 @@ class ExpenseReimbursementController extends GetxController {
           "expense_mode": expense["expense_mode"],
           "custom_fare": expense["custom_fare"],
           "fare_per_kilometer": expense["fare_per_kilometer"],
-          "attach": base64Encode(image),
+          "attach": expense["image"],
         });
         print(expenseData);
+        print(attachmentslist.length);
+        print(expense["image"].length);
         dio.options.headers["Authorization"] = "$token";
         Response response = await dio.post(
           url,
@@ -308,7 +369,7 @@ class ExpenseReimbursementController extends GetxController {
       }
       claimTypeList = typeList;
       addingExpenseTypes();
-      print(expenseType.toString());
+      print(expenseTypeList.toString());
       update();
       return typeList;
     } catch (error) {
@@ -403,20 +464,20 @@ class ExpenseReimbursementController extends GetxController {
     });
   }
 
-  void addExpenseToSend({
-    required String expenseType,
-    required double amount,
-    required String expenseDate,
-    required String fileType,
-    required String description,
-    required String from,
-    required String kilometer,
-    required String isVehicle,
-    required String to,
-    required String expenseMode,
-    required String customFare,
-    required String farePerKilometer,
-  }) {
+  void addExpenseToSend(
+      {required String expenseType,
+      required double amount,
+      required String expenseDate,
+      required String fileType,
+      required String description,
+      required String from,
+      required String kilometer,
+      required String isVehicle,
+      required String to,
+      required String expenseMode,
+      required String customFare,
+      required String farePerKilometer,
+      required String image}) {
     expensesToSend.add({
       "expense_type": expenseType,
       "amount": amount,
@@ -430,63 +491,71 @@ class ExpenseReimbursementController extends GetxController {
       "expense_mode": expenseMode,
       "custom_fare": customFare,
       "fare_per_kilometer": farePerKilometer,
+      "image": image
     });
   }
 
-  List<GetExpenseClaim> expenseClaimList = [];
-  bool isLoading2 = true;
+  bool isLoading2 = false;
+  EditExpense? editExpense;
+  final Dio dio = Dio();
 
-  Future fetchExpenseClaims() async {
-    var token = await getSavedObject("Basic");
-    String url = ApiConfigs.BASE_URL + ApiEndPoints.expenseClaim;
-    String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
-    final Dio dio = Dio();
-    Map<String, dynamic> queryParams = {
-      'filters': jsonEncode({"name": "HR-EXP-2024-00022"}),
-      'fields': jsonEncode(["*"])
-    };
+  Future<void> fetchExpenseEditData() async {
     try {
-      isLoading2 = true;
-      dio.options.headers['authorization'] = basicAuth;
-      final response = await dio.get(url, queryParameters: queryParams);
+      var token = await getSavedObject("token");
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.expenseClaimEDit;
+      print(url);
+      Dio dio = Dio();
+      dio.options.headers["Authorization"] = "$token";
+      Map<String, dynamic> queryParams = {"claim_id": "HR-EXP-2024-00004"};
+      Response response = await dio.get(url, queryParameters: queryParams);
       if (response.statusCode == 200) {
-        print(response);
-        List<dynamic> data = response.data['data'];
-        expenseClaimList = data.map((json) {
-          return GetExpenseClaim.fromJson(json);
-        }).toList();
-        nameController.text = expenseClaimList.first.name.toString();
-        designationController.text = expenseClaimList.first.designation != null
-            ? expenseClaimList.first.designation.toString()
-            : "";
-        String formattedDate = DateFormat('dd MMM yyyy')
-            .format(DateTime.parse(expenseClaimList.first.postingDate ?? ""));
-        dateController.text = formattedDate;
-        route = expenseClaimList.first.route != null
-            ? expenseClaimList.first.route.toString()
-            : "";
-        for (int i = 0; i < distributorList.length; i++) {
-          if (distributorList[i].customerName ==
-              expenseClaimList.first.customer) {
-            customers = distributorList[i];
+        var jsonResponse = response.data;
+        if (jsonResponse != null && jsonResponse['message'] != null) {
+          if (jsonResponse != null && jsonResponse['message'] != null) {
+            var expenseData = jsonResponse['message']['message'][0];
+            editExpense = EditExpense.fromJson(expenseData);
+            print('Expense Name: ${editExpense?.name}');
+            print('Employee Name: ${editExpense?.employeeName}');
+            print('Total Amount Claimed: ${editExpense?.totalClaimedAmount}');
+            if (editExpense?.expenses != null) {
+              for (var expense in editExpense!.expenses!) {
+                if (expense.expenseType != null &&
+                    expense.expenseType!.isNotEmpty &&
+                    !dropdownItems.contains(expense.expenseType!)) {
+                  dropdownItems.add(expense.expenseType!);
+                 Value=expense.amount;
+                }
+              }
+            }
           }
-        }
-        for (int i = 0; i < modesList.length; i++) {
-          if (modesList[i].name ==
-              expenseClaimList.first.mode) {
-            modes = modesList[i];
+          nameController.text = editExpense?.name ?? "";
+          designationController.text = editExpense?.employeeName ?? "";
+          dateController.text =
+              getFormattedDate(editExpense?.postingDate ?? "");
+          for (int i = 0; i < routeList.length; i++) {
+            if (routeList[i] == editExpense?.route) {
+              route = routeList[i];
+            }
           }
+          for (int i = 0; i < modesList.length; i++) {
+            if (modesList[i].name == editExpense?.mode) {
+              modes = modesList[i].name;
+            }
+          }
+          fromPlacenameController.text=editExpense?.expenses?.first.from??"";
+          toPlacenameController.text=editExpense?.expenses?.first.to??"";
+          kilometerController.text=editExpense?.expenses?.first.kilometer.toString()??"";
+          fareController.text=editExpense?.expenses?.first.fare.toString()??"";
+          update();
+        } else {
+          print('Error: Invalid JSON structure.');
         }
       } else {
-        throw Exception('Failed to load expense claims');
+        print(
+            'Error: Failed to fetch data, status code: ${response.statusCode}');
       }
-    } on DioException catch (e) {
-      handleStatusCode(e.response?.statusCode ?? 100);
-      print('Error: $e');
-      throw Exception('Failed to fetch expense claims');
-    } finally {
-      isLoading2 = false;
-      update();
+    } catch (e) {
+      print('Error fetching expense data: $e');
     }
   }
 }

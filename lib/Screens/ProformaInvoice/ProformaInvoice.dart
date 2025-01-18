@@ -6,6 +6,7 @@ import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Configs/ApiConfigs.dart';
 import 'package:grain_n_grace/Controllers/HelperController.dart';
+import 'package:grain_n_grace/Controllers/NewSalesOrderController.dart';
 import 'package:grain_n_grace/Controllers/SalesOrderController.dart';
 import 'package:grain_n_grace/Resource/Strings.dart';
 import 'package:grain_n_grace/Screens/SalarySlip/SalarySlip.dart';
@@ -35,7 +36,10 @@ class _ProformainvoiceState extends State<Proformainvoice> {
   Widget build(BuildContext context) {
     return GetBuilder<SalesOrderController>(
       init: SalesOrderController(),
-      initState: (_) {},
+      initState: (state) {
+        Get.put(SalesOrderController()).getSalesOrderId().then(
+                (value) => state.controller?.dropdownItems.addAll(value));
+      },
       didChangeDependencies: (state) async {
       },
       builder: (controller) {
@@ -65,8 +69,7 @@ class _ProformainvoiceState extends State<Proformainvoice> {
             actions: [
               InkWell(
                 onTap: () {
-                Get.put(HelperContrller()).fetchSalesOrderId();
-                  // Get.to(NotificationsListing());
+                  Get.to(NotificationsListing());
                 },
                 child: Container(
                   margin: const EdgeInsets.only(right: 15),

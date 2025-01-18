@@ -36,7 +36,7 @@ class TaxTemplateData {
   String chargeType;
   String taxTemplate;
   String error;
-  String success;
+  bool success;
 
   List<Tax> taxes;
 
@@ -55,7 +55,7 @@ class TaxTemplateData {
         chargeType: json['charge_type'] ?? "",
         taxTemplate: json["tax_template"]??"",
           error:json['error']??"",
-          success:json['success']??"",
+          success:json['success']??false,
         taxes: json["taxes"] != null
             ? List<Tax>.from(
           json["taxes"].map((x) => x != null ? Tax.fromJson(x) : null),

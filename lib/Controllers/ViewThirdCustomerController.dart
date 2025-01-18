@@ -21,7 +21,7 @@ class ViewThirdCustomerController extends GetxController {
   int itemCount = 10;
   int startCount = 0;
   List<Message1> customerList = <Message1>[].obs;
-  List<String> secondaryCustomerIdAndName = [];
+  List<Customer> secondaryCustomerIdAndName = [];
   var isLoading= false.obs;
   List<String> customerNameList = [];
   List<String> distributorNameList = [];

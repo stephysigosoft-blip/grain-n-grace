@@ -301,4 +301,6 @@ class Strings {
   static const String couriersorOthers = "Couriers/Others";
   static const String orderId= "Order Id";
   static const String year="Year";
+  static const String editThirdCustomer="Edit Third Customer";
+  static const String editThirdSalesOrder="Edit Third Sales Order";
 }

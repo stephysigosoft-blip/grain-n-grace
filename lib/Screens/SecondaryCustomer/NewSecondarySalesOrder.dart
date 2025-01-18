@@ -87,7 +87,7 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
             initState: (_) {},
             didChangeDependencies: (state) {
               Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
-                      (value) => state.controller?.secondaryCustomerIdAndName2
+                      (value) => state.controller?.secondaryCustomerIdAndName
                       .addAll(value));
               Get.put(HelperContrller()).customerIdAndName().then(
                   (value) => state.controller?.customerIdAndName.addAll(value));

@@ -33,6 +33,7 @@ class SecondaryCustomerController extends GetxController {
   TextEditingController primaryAddressController = TextEditingController();
   TextEditingController emailIdController = TextEditingController();
   TextEditingController taxIdController = TextEditingController();
+  TextEditingController cityController = TextEditingController();
   RxBool isLoading = false.obs;
   List<String> routeData = <String>[].obs;
   List<String> distributorsData = <String>[].obs;
@@ -382,29 +383,24 @@ class SecondaryCustomerController extends GetxController {
     try {
       isLoading(false);
       update();
-      var body = {
-        "customer_name": nameController.text,
-        "customer_type": "Individual",
-        "salutation": "Mr",
-        "gender": "Male",
-        "is_secondary_customer": 1,
-        "customer_group": customerGroup,
-        "territory": territoryTosend,
-        "primary_address": primaryAddressController.text,
-        "email_id": emailIdController.text,
-        "mobile_no": mobileController.text,
-        "upload_photo": null,
-        "tax_category": gstCategory,
-        "tax_id": taxIdController.text,
-        "default_price_list": "Standard Selling USD",
-        "default_bank_account": "GFI 175705500177 - ICICI Bank",
-        "default_currency": "INR",
-        "accounts": [
-          {
-            "company": "${companyNameController.text} Group",
-            "account": "Debtors (INR) - GNG"
-          }
-        ]
+      var body =
+      {
+        "end_customer":nameController.text.trim(),
+        "customer": "GNGE0004", //Primary Customer
+        "shop_address": primaryAddressController.text.trim(),
+        "route": "K K Nagar",
+        "company": "Grain n Grace Group",
+        "customer_group": "Individual",
+        "territory":territoryTosend,
+        "tax_id": taxIdController.text.trim(),
+        "gst_category": gstCategory,
+        "address_line_1": primaryAddressController.text.trim(),
+        "address_line_2": shopAddressController.text.trim(),
+        "city": cityController.text.trim(),
+        "state": state.toString(),
+        "email": emailIdController.text.trim(),
+        "upload_photo": "", //base_64
+        "mobile_no": mobileController.text
       };
       print(body);
       var token = await getSavedObject("token") ?? "";

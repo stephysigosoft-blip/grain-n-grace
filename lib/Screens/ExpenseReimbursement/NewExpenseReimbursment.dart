@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
@@ -471,7 +474,7 @@ class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
                                     var image = (controller.attachmentslist.length > index)
                                         ? controller.attachmentslist[index]
                                         : null;
-                                    double? Value;
+                                    double Value=0.00;
                                     return Column(
                                       children: [
                                         CustomTextField(
@@ -479,10 +482,17 @@ class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
                                           label: controller.dropdownItems[index],
                                           isRequired: false,
                                           onChanged: (value) {
-                                            Value = double.parse(value!); // Assigning value when text changes
+                                            Value = double.parse(value!);
                                             return null;
                                           },
                                            onFieldSubmitted: (p0) {
+                                             String base64Image = '';
+                                             if (index >= 0 && index < controller.attachmentslist.length) {
+                                             String? imagePath = controller.attachmentslist[index]?.path;
+                                               File imageFile = File(imagePath??"");
+                                               List<int> imageBytes = imageFile.readAsBytesSync();
+                                               base64Image = base64Encode(imageBytes);
+                                             }
                                              controller.addExpenseToSend(
                                                  expenseType: controller.dropdownItems[index].toString(),
                                                  amount: Value??0.00,
@@ -495,7 +505,9 @@ class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
                                                  to: controller.toPlacenameController.text,
                                                  expenseMode: "Cash",
                                                  customFare: "25.00",
-                                                 farePerKilometer:controller.fareController.text);
+                                                 farePerKilometer:controller.fareController.text,
+                                                image: base64Image.toString()??""
+                                             );
                                              print(controller.expensesToSend);
                                             controller.checkValue=false;
                                            },
@@ -571,20 +583,18 @@ class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
                                   itemAsString: (value) {
                                     return value;
                                   },
-                                  items: controller.expenseType,
+                                  items: controller.expenseTypeList,
                                   onChanged: (value) {
                                     setState(() {
                                       if(controller.checkValue==false){
                                         controller.dropdownItems.add(value!);
-                                        controller.expenseType.remove(value);
+                                        controller.expenseTypeList.remove(value);
                                         controller.checkValue=true;
                                       }else{
                                         showToast("Enter  Expense Amount");
                                       }
-
                                     });
                                   },
-                                  selectedItem: Strings.addBill,
                                 ),
                                 Container(
                                   width: double.infinity,

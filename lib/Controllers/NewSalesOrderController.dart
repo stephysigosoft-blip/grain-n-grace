@@ -52,6 +52,9 @@ class NewThirdSalesOrderController extends GetxController {
   TextEditingController schemeController = TextEditingController();
   TextEditingController customerNameControler = TextEditingController();
   TextEditingController shopAddressController = TextEditingController();
+  String? secondaryCustomer;
+  String? primaryCustomer;
+
 
   void onInit() {
     // TODO: implement onInit
@@ -145,8 +148,8 @@ class NewThirdSalesOrderController extends GetxController {
           Map<String, dynamic> taxdata = {
             "dont_recompute_tax": 0,
             "charge_type": "On Net Total",
-            "account_head": "Output Tax SGST - FIPL",
-            "description": "CGST",
+            "account_head": "${e.taxType}",
+            "description": "${e.taxType.split(' ').first}",
             "tax_template": data["item_tax_template"].split(' ').first,
             // "rate": e.taxRate,
             // "tax_amount": 0,
@@ -248,7 +251,7 @@ class NewThirdSalesOrderController extends GetxController {
       "is_third_so": 1,
       "cost_center": "test - GNG",
       "items": orderitems,
-      // "taxes": taxesitems
+      "taxes": taxesitems
     };
     print(salesOrderData);
     try {
@@ -281,31 +284,18 @@ class NewThirdSalesOrderController extends GetxController {
     };
     String filePath = attachment?.path ?? "";
     Map<String, dynamic> customerData = {
-      "customer_name": customerNameControler.text,
-      "customer_type": "Individual",
-      // mandadtory
-      "is_third_customer": 1,
-      "primary_address": shopAddressController.text,
+      "customer": customerNameControler.text,
+      "secondary_customer": "ECUST0001",
+      "primary_customer": primaryCustomer?.trim(),
       "mobile_no": mobileNoController.text,
-      "upload_photo": base64EncodeFile(filePath),
-      "primary_customer": "",
-      // Customer code
-      "secondary_customer": "",
-      // Customer code
-      "default_bank_account": "GFI 175705500177 - ICICI Bank",
-      "tax_category": "In-State",
-      "default_bank_account": "GFI 175705500177 - ICICI Bank",
-      "default_currency": "INR",
-      "accounts": [
-        {
-          "company": "Grain n Grace Group", // mandadtory
-          "account": "Debtors (INR) - GNG" // mandadtory
-        }
-      ]
+      "shop_address": shopAddressController.text,
+      "route":route,
+      "image": base64EncodeFile(filePath),
+      "file_type": "jpg"
     };
     try {
       var response = await dio.post(
-        ApiConfigs.BASE_URL + "resource/Customer",
+        ApiConfigs.BASE_URL + ApiEndPoints.createThirdCustomer,
         options: Options(
           headers: headers,
         ),
@@ -501,14 +491,28 @@ class NewThirdSalesOrderController extends GetxController {
                 .map((json) => ViewThirdCustomerModel.fromJson(json))
                 .toList();
             print(
-                "Data fetched successfully. First entry: ${viewThirdCustomerList.first.creation}");
+                "Data fetched successfully. First entry: ${viewThirdCustomerList.first.primaryAddress}");
             customerNameControler.text =
                 viewThirdCustomerList[index].customerName ?? "";
             shopAddressController.text =
                 viewThirdCustomerList[index].primaryAddress ?? "";
             mobileNoController.text =
                 viewThirdCustomerList[index].mobileNo ?? "";
+            shopAddressController.text =
+                viewThirdCustomerList[index].primaryAddress ?? "";
             print(viewThirdCustomerList[index].primaryCustomer.toString());
+            for (int i = 0; i < customerIdAndName.length; i++) {
+              if (customerIdAndName[i].customerName ==
+                  viewThirdCustomerList.first.primaryCustomer) {
+                customers = customerIdAndName[i];
+              }
+            }
+            for (int i = 0; i < secondaryCustomerIdAndName2.length; i++) {
+              if (secondaryCustomerIdAndName2[i] ==
+                  viewThirdCustomerList.first.secondaryCustomer) {
+                secondaryCustomer = secondaryCustomerIdAndName2[i];
+              }
+            }
           } else {
             print("No data available in the response.");
           }

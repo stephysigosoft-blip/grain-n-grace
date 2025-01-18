@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/ViewThirdCustomerController.dart';
 import 'package:grain_n_grace/Screens/NoDataFound/NoDataFound.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/ExpansionTileCustom.dart';
+import 'package:grain_n_grace/Screens/Third%20Customer/EditThirdCustomer.dart';
 import 'package:grain_n_grace/Screens/Third%20Customer/widgets.dart';
 import 'package:grain_n_grace/Screens/ThirdCustomer/ThirdCustomer.dart';
 import 'package:grain_n_grace/Screens/Widgets/NoDataWidget.dart';
@@ -119,7 +120,7 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
                       });
                     },
                 ),
-                DropDownWidgetWithStringValue(
+                DropDownWidget(
                   hintText: Strings.secondaryCustomerName,
                   labelText: Strings.secondaryCustomerName,
                   icon: Image.asset(
@@ -128,8 +129,8 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
                     width: 14,
                     color: Colors.grey.shade900,
                   ),
-                  itemAsString:(value) =>
-                  value,
+                  itemAsString:(Customer customer) =>
+                  customer.customerName,
                   items: controller.secondaryCustomerIdAndName,
                   onChanged: (value) {
                     controller.secondaryCustomer_name=value.toString();
@@ -151,9 +152,8 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
                    if(currency.name!=null){
                      return ExpansionTileCustom(
                        editClick: () {
-                         Get.to(NewThirdCustomer(), arguments: {
+                         Get.to(EditThirdCustomer(), arguments: {
                            'index': index,
-                           'type': 'Edit',
                          });
                        },
                        title:

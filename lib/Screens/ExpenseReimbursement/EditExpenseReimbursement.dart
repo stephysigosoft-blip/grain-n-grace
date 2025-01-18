@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/get_instance.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
+import 'package:grain_n_grace/Controllers/ExpenseController.dart';
 import 'package:grain_n_grace/Resource/Strings.dart';
 import 'package:grain_n_grace/Screens/ExpenseReimbursement/widgets.dart';
 import 'package:grain_n_grace/Screens/Third%20Customer/widgets.dart';
@@ -41,8 +42,7 @@ class _EditExpenseReimbursmentState extends State<EditExpenseReimbursment> {
                 appBar: AppBarWidget(
                   title: "Edit Expense Reimbursement",
                   onTap1: () {
-                    Get.put(ExpenseReimbursementController())
-                        .fetchExpenseClaims();
+
                   },
                 ),
                 body: Container(
@@ -58,6 +58,7 @@ class _EditExpenseReimbursmentState extends State<EditExpenseReimbursment> {
                       init: ExpenseReimbursementController(),
                       initState: (_) {},
                       didChangeDependencies: (state) async {
+                        await  Get.put(ExpenseReimbursementController()).fetchExpenseEditData();
                         Get.put(ExpenseReimbursementController()).getClaimTypes().then(
                                 (value) => state.controller?.claimTypeList.addAll(value));
                         await Get.put(HelperContrller()).getRoutes().then(
@@ -72,7 +73,6 @@ class _EditExpenseReimbursmentState extends State<EditExpenseReimbursment> {
                         await Get.put(HelperContrller()).getModes().then(
                                 (value) =>
                                 state.controller?.modesList.addAll(value));
-                        Get.put(ExpenseReimbursementController()).fetchExpenseClaims();
                       },
                       builder: (controller) {
                         return controller.isLoading2==true
@@ -483,7 +483,6 @@ class _EditExpenseReimbursmentState extends State<EditExpenseReimbursment> {
                                   var image = (controller.attachmentslist.length > index)
                                       ? controller.attachmentslist[index]
                                       : null;
-                                  double? Value;
                                   return Column(
                                     children: [
                                       CustomTextField(
@@ -491,24 +490,24 @@ class _EditExpenseReimbursmentState extends State<EditExpenseReimbursment> {
                                         label: controller.dropdownItems[index],
                                         isRequired: false,
                                         onChanged: (value) {
-                                          Value = double.parse(value!); // Assigning value when text changes
+                                        controller.Value = double.parse(value!); // Assigning value when text changes
                                           return null;
                                         },
                                         onFieldSubmitted: (p0) {
-                                          controller.addExpenseToSend(
-                                              expenseType: controller.dropdownItems[index].toString(),
-                                              amount: Value??0.00,
-                                              expenseDate:controller.dateController.text,
-                                              fileType: "jpg",
-                                              description: "Expense",
-                                              from: controller.fromPlacenameController.text,
-                                              kilometer: controller.kilometerController.text,
-                                              isVehicle: "1",
-                                              to: controller.toPlacenameController.text,
-                                              expenseMode: "Cash",
-                                              customFare: "25.00",
-                                              farePerKilometer:controller.fareController.text);
-                                          print(controller.expensesToSend);
+                                          // controller.addExpenseToSend(
+                                          //     expenseType: controller.dropdownItems[index].toString(),
+                                          //     amount: Value??0.00,
+                                          //     expenseDate:controller.dateController.text,
+                                          //     fileType: "jpg",
+                                          //     description: "Expense",
+                                          //     from: controller.fromPlacenameController.text,
+                                          //     kilometer: controller.kilometerController.text,
+                                          //     isVehicle: "1",
+                                          //     to: controller.toPlacenameController.text,
+                                          //     expenseMode: "Cash",
+                                          //     customFare: "25.00",
+                                          //     farePerKilometer:controller.fareController.text);
+                                          // print(controller.expensesToSend);
 
                                         },
                                       ),
@@ -581,11 +580,11 @@ class _EditExpenseReimbursmentState extends State<EditExpenseReimbursment> {
                                 itemAsString: (value) {
                                   return value;
                                 },
-                                items: controller.expenseType,
+                                items: controller.expenseTypeList,
                                 onChanged: (value) {
                                   setState(() {
                                     controller.dropdownItems.add(value!);
-                                    controller.expenseType.remove(value);
+                                    controller.expenseTypeList.remove(value);
                                   });
                                 },
                                 selectedItem:null,

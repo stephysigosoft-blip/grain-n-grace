@@ -39,11 +39,9 @@ class _NewThirdSalesOrderState extends State<NewThirdSalesOrder> {
             body: GetBuilder<NewThirdSalesOrderController>(
               init: NewThirdSalesOrderController(),
               initState: (state) {
-                if (Get.arguments == "Edit ThirdSalesOrder") {
                   Get.put(NewThirdSalesOrderController()).fetchThirdSalesData();
-                }
                 Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
-                    (value) => state.controller?.secondaryCustomerIdAndName2
+                    (value) => state.controller?.secondaryCustomerIdAndName
                         .addAll(value));
                 Get.put(HelperContrller()).customerIdAndName().then((value) =>
                     state.controller?.customerIdAndName.addAll(value));

@@ -546,6 +546,7 @@ class PrimaryCustomerController extends GetxController {
     var comapnyname = await getSavedObject("companyname");
     print(comapnyname);
     companyNameController.text = comapnyname.toString();
+    print("Printing the data from backend ${data?.address_line1}");
     update();
   }
 

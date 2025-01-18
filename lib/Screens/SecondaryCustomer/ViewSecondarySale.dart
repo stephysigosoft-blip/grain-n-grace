@@ -126,7 +126,7 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                   (value) => state.controller?.itemNameList.addAll(value));
               await Get.put(HelperContrller())
                   .secondaryCustomerIdAndName()
-                  .then((value) => state.controller?.secondaryCustomerIdAndName2
+                  .then((value) => state.controller?.secondaryCustomerIdAndName
                       .addAll(value));
               state.controller?.update();
               await Get.put(HelperContrller()).fetchEmployee().then(
@@ -138,7 +138,7 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                         state.controller?.employeeList.addAll(employeeNames);
                       });
               Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
-                      (value) => state.controller?.secondaryCustomerIdAndName2
+                      (value) => state.controller?.secondaryCustomerIdAndName
                       .addAll(value));
             },
             builder: (controller) {

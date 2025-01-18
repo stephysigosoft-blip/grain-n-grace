@@ -116,7 +116,7 @@ class ApiEndPoints {
   static String piechart = "method/new_outlet_chart_secondary_sales_order";
   static String linechart = "method/new_sales_chart";
   static String getSecondaryCustomer = "resource/Customer";
-  static String createSecondaryCustomer = "resource/Customer";
+  static String createSecondaryCustomer = "resource/End Customer";
   static String editSecondaryCustomers = "resource/End Customer";
   static String viewSeondaryCustomer = "method/end_customer";
   static String viewThirdCustomer = "resource/Customer";
@@ -178,6 +178,9 @@ class ApiEndPoints {
   static String fetchEmployee="method/grain_n_grace.grain_n_grace.api.generic.get_subordinate_sales_persons";
   static String fetchTaxCategory="resource/Tax Category";
   static String fetchBrands="resource/Brand";
-  static String expenseClaim="resource/Expense Claim";
+  static String expenseClaimEDit="method/grain_n_grace.grain_n_grace.api.expense.list_expense_claim";
   static String salesOrderId="method/grain_n_grace.grain_n_grace.api.document.get_sales_orders";
+  static String itemAccordingToBrand="method/grain_n_grace.grain_n_grace.api.generic.get_item";
+  static String createOfficeExpense= "method/grain_n_grace.grain_n_grace.api.expense.create_expense_claim";
+  static String createThirdCustomer= "method/grain_n_grace.grain_n_grace.api.generic.create_third_customer";
 }

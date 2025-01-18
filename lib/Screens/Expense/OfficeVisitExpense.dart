@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -79,7 +82,7 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                     .getModes()
                     .then((value) => state.controller?.modesList.addAll(value));
                 Get.put(OfficeExpenseController()).getClaimTypes().then(
-                        (value) => state.controller?.claimTypeList.addAll(value));
+                    (value) => state.controller?.claimTypeList.addAll(value));
               },
               builder: (controller) => Container(
                   width: MediaQuery.of(context).size.width,
@@ -245,6 +248,14 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                                 color: Colors.grey.shade900,
                               ),
                             ),
+                            onChanged: (Modes? value) {
+                              controller.mode = value!.name;
+                              controller.modes = value;
+                              controller.fareController.text =
+                                  value.fare.toString();
+                              print(controller.distributor_name);
+                            },
+                            selectedItem: controller.modes,
                           ),
                         ),
                         SizedBox(
@@ -276,7 +287,7 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                           height: 10,
                         ),
                         CustomTextField(
-                          controller: controller.kilometerController,
+                          controller: controller.fareController,
                           label: Strings.fare,
                           isRequired: false,
                           fillColor: Colors.grey.shade400,
@@ -293,7 +304,7 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                                 (controller.attachmentslist.length > index)
                                     ? controller.attachmentslist[index]
                                     : null;
-                            double? Value;
+                            double Value = 0.00;
                             return Column(
                               children: [
                                 CustomTextField(
@@ -301,26 +312,37 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                                   label: controller.dropdownItems[index],
                                   isRequired: false,
                                   onChanged: (value) {
-                                    Value = double.parse(
-                                        value!);
+                                    Value = double.parse(value!);
                                     return null;
                                   },
                                   onFieldSubmitted: (p0) {
+                                    String? imagePath =
+                                        controller.attachmentslist[index]?.path;
+                                    String base64Image = '';
+                                    if (imagePath != null &&
+                                        imagePath.isNotEmpty) {
+                                      File imageFile = File(imagePath);
+                                      List<int> imageBytes =
+                                          imageFile.readAsBytesSync();
+                                      base64Image = base64Encode(imageBytes);
+                                    }
                                     controller.addExpenseToSend(
-                                        expenseDate:
-                                            controller.dateController.text,
-                                        amount: Value.toString(),
+                                        expenseDate:controller.convertDateFormat(controller.dateController.text),
+                                        amount: Value??0.00,
                                         expenseType:
                                             controller.dropdownItems[index],
                                         fileType: "jpg",
-                                        description: "Expense");
+                                        description: "Expense",
+                                    image: base64Image.toString());
                                     print(controller.expensesToSend);
-                                    controller.checkValue=false;
+                                    controller.checkValue = false;
+                                    print(controller.expensesToSend);
+                                    controller.checkValue = false;
                                   },
                                 ),
                                 InkWell(
                                   onTap: () {
-                                    showDialouge(context,index);
+                                    showDialouge(context, index);
                                   },
                                   child: Container(
                                     width: double.infinity,
@@ -365,9 +387,13 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                                             mainAxisSize: MainAxisSize.min,
                                             children: [
                                               Text(
-                                          (controller.attachmentslist.length > index)
-                                              ? controller.attachmentslist[index].toString()
-                                              : Strings.attachbillifany,
+                                                (controller.attachmentslist
+                                                            .length >
+                                                        index)
+                                                    ? controller
+                                                        .attachmentslist[index]
+                                                        .toString()
+                                                    : Strings.attachbillifany,
                                                 style: TextStyle(
                                                   color: colorPrimaryDark,
                                                   fontSize: 15,
@@ -389,7 +415,7 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                         DropDownWidgetWithStringValue(
                           hintText: Strings.addBill,
                           labelText: Strings.addBill,
-                          icon:Image.asset(
+                          icon: Image.asset(
                             'lib/Assets/Images/upanddownarrow.png',
                             height: 14,
                             width: 14,
@@ -401,14 +427,13 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                           items: controller.expenseType,
                           onChanged: (value) {
                             setState(() {
-                              if(controller.checkValue==false){
+                              if (controller.checkValue == false) {
                                 controller.dropdownItems.add(value!);
                                 controller.expenseType.remove(value);
-                                controller.checkValue=true;
-                              }else{
+                                controller.checkValue = true;
+                              } else {
                                 showToast("Enter  Expense Amount");
                               }
-
                             });
                           },
                           selectedItem: Strings.addBill,
@@ -530,63 +555,63 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
   }
 
   //show popup dialog
-  void showDialouge(BuildContext context,int index) {
+  void showDialouge(BuildContext context, int index) {
     showDialog(
         context: context,
         builder: (BuildContext context) {
           return GetBuilder<OfficeExpenseController>(
               builder: (controller) => AlertDialog(
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8)),
-                title: Text('Please choose media to select',
-                    style: TextStyle(
-                        color: Colors.black,
-                        fontSize: 14,
-                        fontFamily: 'Poppins-Regular',
-                        fontWeight: FontWeight.bold)),
-                content: Container(
-                  height: MediaQuery.of(context).size.height / 6,
-                  child: Column(
-                    children: [
-                      ElevatedButton(
-                        //if user click this button, user can upload image from gallery
-                        onPressed: () {
-                          Navigator.pop(context);
-                          controller.getImage(ImageSource.gallery,index);
-                        },
-                        child: Row(
-                          children: [
-                            Icon(Icons.image),
-                            Text('  From Gallery',
-                                style: TextStyle(
-                                    fontSize: 12,
-                                    fontFamily: 'Poppins-Regular',
-                                    fontWeight: FontWeight.bold)),
-                          ],
-                        ),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8)),
+                    title: Text('Please choose media to select',
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 14,
+                            fontFamily: 'Poppins-Regular',
+                            fontWeight: FontWeight.bold)),
+                    content: Container(
+                      height: MediaQuery.of(context).size.height / 6,
+                      child: Column(
+                        children: [
+                          ElevatedButton(
+                            //if user click this button, user can upload image from gallery
+                            onPressed: () {
+                              Navigator.pop(context);
+                              controller.getImage(ImageSource.gallery, index);
+                            },
+                            child: Row(
+                              children: [
+                                Icon(Icons.image),
+                                Text('  From Gallery',
+                                    style: TextStyle(
+                                        fontSize: 12,
+                                        fontFamily: 'Poppins-Regular',
+                                        fontWeight: FontWeight.bold)),
+                              ],
+                            ),
+                          ),
+                          ElevatedButton(
+                            //if user click this button. user can upload image from camera
+                            onPressed: () {
+                              Navigator.pop(context);
+                              controller.getImage(ImageSource.camera, index);
+                              print(index);
+                            },
+                            child: Row(
+                              children: [
+                                Icon(Icons.camera),
+                                Text('  From Camera',
+                                    style: TextStyle(
+                                        fontSize: 12,
+                                        fontFamily: 'Poppins-Regular',
+                                        fontWeight: FontWeight.bold)),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
-                      ElevatedButton(
-                        //if user click this button. user can upload image from camera
-                        onPressed: () {
-                          Navigator.pop(context);
-                          controller.getImage(ImageSource.camera,index);
-                          print(index);
-                        },
-                        child: Row(
-                          children: [
-                            Icon(Icons.camera),
-                            Text('  From Camera',
-                                style: TextStyle(
-                                    fontSize: 12,
-                                    fontFamily: 'Poppins-Regular',
-                                    fontWeight: FontWeight.bold)),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ));
+                    ),
+                  ));
         });
   }
 }

@@ -260,7 +260,7 @@ class HelperContrller extends GetxController {
     }
   }
 
-  Future<List<String>> secondaryCustomerIdAndName() async {
+  Future<List<Customer>> secondaryCustomerIdAndName() async {
     List<Customer> customerList = [];
     try {
       var token = await getSavedObject("token");
@@ -272,19 +272,21 @@ class HelperContrller extends GetxController {
       });
       print('Query Parameters: ${response.requestOptions.queryParameters}');
       print(response.data);
-      // Parse response data into list of SecondaryCustomerModel
       List<dynamic> data = response.data['data'];
       List<SecondaryCustomerModel> customers = data
           .map((customer) => SecondaryCustomerModel.fromJson(customer))
           .toList();
-      List<String> customerNames =
-          customers.map((customer) => customer.customerName ?? '').toList();
-      print(customerNames.toString());
-      return customerNames;
+      customerList = customers
+          .map((customer) => Customer(
+          customerId: customer.name ?? '',
+          customerName: customer.customerName ?? ''))
+          .toList();
+      print(customerList.map((customer) => customer.customerName).toList().toString());
+      return customerList;
     } on DioException catch (error) {
       showToast(error.response!.data['exception'].runtimeType == String
           ? error.response!.data['exception']
-          : "Oops Something went wrong try again !!");
+          : "Oops Something went wrong, try again !!");
       rethrow;
     }
   }
@@ -308,7 +310,8 @@ class HelperContrller extends GetxController {
       if (response.statusCode == 200) {
         items.clear();
         jsonData
-            .map((e) => items.add(ItemData(
+            .map((e) =>
+            items.add(ItemData(
                 itemCode: e['item_code'],
                 itemName: e['item_name'],
                 stockUom: e['stock_uom'])))
@@ -401,11 +404,11 @@ class HelperContrller extends GetxController {
     }
   }
 
-  Future<PriceItem> priceList(
-      {required String customerId,
-      required String itemCode,
-      String customerName = ''}) async {
-    PriceItem price = PriceItem(itemCode: itemCode, name: "", rate: "0.00",error: "");
+  Future<PriceItem> priceList({required String customerId,
+    required String itemCode,
+    String customerName = ''}) async {
+    PriceItem price = PriceItem(
+        itemCode: itemCode, name: "", rate: "0.00", error: "");
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.priceList;
@@ -416,7 +419,7 @@ class HelperContrller extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       var body = {
         "filters":
-            '{"customer": "${customerId}","default_price_list": "$priceList"}'
+        '{"customer": "${customerId}","default_price_list": "$priceList"}'
       };
       print('pricelist api body:$body');
       var response = await dio.get(url, queryParameters: body);
@@ -430,8 +433,8 @@ class HelperContrller extends GetxController {
         //   }
         // });
         price = result.message
-                .firstWhereOrNull((element) => element.itemCode == itemCode) ??
-            PriceItem(itemCode: itemCode, name: "", rate: "",error: "");
+            .firstWhereOrNull((element) => element.itemCode == itemCode) ??
+            PriceItem(itemCode: itemCode, name: "", rate: "", error: "");
       }
       print("the rate is ${price.rate}");
       return price;
@@ -507,7 +510,8 @@ class HelperContrller extends GetxController {
         List<dynamic> jsonData = response.data['message'];
         batchNoList.clear();
         jsonData
-            .map((e) => batchNoList.add(BatchData(
+            .map((e) =>
+            batchNoList.add(BatchData(
                 batchNo: e['batch_no'],
                 manufacturingDate: DateTime.parse(e['manufacturing_date']))))
             .toList();
@@ -543,7 +547,9 @@ class HelperContrller extends GetxController {
           if (data.isNotEmpty) {
             thirdCustomerNames = data
                 .map((json) =>
-                    ViewThirdCustomerModel.fromJson(json).customerName)
+            ViewThirdCustomerModel
+                .fromJson(json)
+                .customerName)
                 .where((name) => name != null) // Filter out null names
                 .cast<String>() // Cast to non-nullable List<String>
                 .toList();
@@ -588,11 +594,12 @@ class HelperContrller extends GetxController {
         SalesResponse salesResponse = SalesResponse.fromJson(jsonData);
 
         List<Map<String, dynamic>> employeeDetails = salesResponse.messages
-            .map((message) => {
-                  'employeeName': message.salesPerson,
-                  'userId':
-                      message.userId, // Assuming message has a userId field
-                })
+            .map((message) =>
+        {
+          'employeeName': message.salesPerson,
+          'userId':
+          message.userId, // Assuming message has a userId field
+        })
             .toList();
 
         print("The List $employeeDetails");
@@ -626,9 +633,9 @@ class HelperContrller extends GetxController {
         final data = response.data['data'] as List<dynamic>?;
         final taxCategories = TaxCategoryModel.fromJsonList(data);
         final List<String> taxCategoryNames = taxCategories
-                ?.map((category) => category.name)
-                .whereType<String>()
-                .toList() ??
+            ?.map((category) => category.name)
+            .whereType<String>()
+            .toList() ??
             [];
         print(taxCategoryNames);
         return taxCategoryNames;
@@ -661,9 +668,9 @@ class HelperContrller extends GetxController {
         final data = response.data['data'] as List<dynamic>?;
         final products = BrandNameModel.fromJsonList(data);
         final List<String> productNames = products
-                ?.map((product) => product.name)
-                .whereType<String>()
-                .toList() ??
+            ?.map((product) => product.name)
+            .whereType<String>()
+            .toList() ??
             [];
         print(productNames);
         return productNames;
@@ -686,7 +693,7 @@ class HelperContrller extends GetxController {
       final response = await dio.get(url);
       if (response.statusCode == 200) {
         SalesOrderResponse salesOrderResponse =
-            SalesOrderResponse.fromJson(response.data);
+        SalesOrderResponse.fromJson(response.data);
         if (salesOrderResponse.success) {
           print(salesOrderResponse.salesOrders);
           return salesOrderResponse.salesOrders;
@@ -698,7 +705,39 @@ class HelperContrller extends GetxController {
       return null;
     }
   }
+
+  Future<BrandToItemModel?> getItemBasedOnBrand(String brand,int packageSize) async {
+    String token = await getSavedObject("Basic");
+    String url = ApiConfigs.BASE_URL + ApiEndPoints.itemAccordingToBrand;
+    String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
+    Dio dio = Dio();
+    Map<String, dynamic> requestBody = {
+      "brand": "$brand",
+      "package_size": packageSize,
+    };
+    try {
+      dio.options.headers['Authorization'] = basicAuth;
+      final response = await dio.get(url,data: requestBody);
+      if (response.statusCode == 200) {
+        print(response.data);
+        BrandToItemModel brandToItemModel = BrandToItemModel.fromJson(
+            response.data);
+        if (brandToItemModel.message?.success == true) {
+          print(brandToItemModel
+              .message?.message);
+          return brandToItemModel;
+        }else if(brandToItemModel.message?.success == false){
+          showToast(brandToItemModel.message?.message.toString()??"");
+        }
+      }
+      return null;
+    } catch (e) {
+      print('Error: $e');
+      return null;
+    }
+  }
 }
+
 
 class Customer {
   String customerId;
@@ -814,4 +853,47 @@ class SalesOrderResponse {
     );
   }
 }
+
+
+class BrandToItemModel {
+  Message2? message;
+  BrandToItemModel({this.message});
+
+  factory BrandToItemModel.fromJson(Map<String, dynamic> json) {
+    return BrandToItemModel(
+      message: json['message'] != null ? Message2.fromJson(json['message']) : null,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = {};
+    if (message != null) {
+      data['message'] = message!.toJson();
+    }
+    return data;
+  }
+}
+
+class Message2 {
+  bool? success;
+  String? message;
+
+  Message2({this.success, this.message});
+
+  factory Message2.fromJson(Map<String, dynamic> json) {
+    return Message2(
+      success: json['success'],
+      message: json['message'],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = {};
+    data['success'] = success;
+    data['message'] = message;
+    return data;
+  }
+}
+
+
 

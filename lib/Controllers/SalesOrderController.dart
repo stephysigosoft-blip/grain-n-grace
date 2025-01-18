@@ -7,6 +7,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/HelperController.dart';
+import 'package:grain_n_grace/Model/SalesOrderIdModel.dart';
 import 'package:grain_n_grace/Model/ViewSalesOrderModel.dart';
 import 'package:grain_n_grace/Screens/SalarySlip/SalarySlip.dart';
 import 'package:intl/intl.dart';
@@ -50,7 +51,7 @@ class SalesOrderController extends GetxController {
   List<Map<String, dynamic>> orderitems = [];
   List<Map<String, dynamic>> taxesitems = [];
   RxBool isLoading = false.obs;
-  List<String> dropdownItems=["SOS23240019"];
+  List<String> dropdownItems=[];
 
   String distributorName = "";
   String deliveryStatus = "";
@@ -200,7 +201,7 @@ class SalesOrderController extends GetxController {
         };
       }
       print(url);
-      print(body);
+      print("Get tax Items Body $body");
       var response = await dio.get(url, queryParameters: body);
       if (response.statusCode == 200) {
         print(jsonEncode(response.data));
@@ -208,6 +209,10 @@ class SalesOrderController extends GetxController {
         taxTemplate = null;
         tax = '';
         TaxTemplateModel result = TaxTemplateModel.fromJson(response.data);
+        print(result.message.first.success);
+        if(result.message.first.success==false&&result.message.first.error.isNotEmpty){
+          showToast(result.message.first.error.toString());
+        }
         if (!intialCallForTax&&result.message.isNotEmpty) {
           result.message.map((e) => totalTaxTemplateList.add(e)).toList();
           result.message.map((e) => taxTemplateList.add(e)).toList();
@@ -1525,6 +1530,40 @@ class SalesOrderController extends GetxController {
       }
     } catch (e) {
       print("Error occurred while downloading PDF: $e");
+    }
+  }
+
+
+
+
+  Future<List<String>> getSalesOrderId() async {
+    Dio dio = Dio();
+    var token = await getSavedObject("Basic");
+    String url = ApiConfigs.BASE_URL + ApiEndPoints.salesOrderId;
+    String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
+    try {
+      var response = await dio.get(
+        url,
+        options: Options(
+          headers: {
+            'Authorization': basicAuth,
+          },
+        ),
+      );
+      if (response.statusCode == 200) {
+        print('Success: ${response.data}');
+        Map<String, dynamic> jsonData = response.data['message'];
+        SalesOrderIds salesResponse = SalesOrderIds.fromJson({'message': jsonData});
+        List<String> salesOrders = salesResponse.message?.salesOrders ?? [];
+        print("Sales Orders: $salesOrders");
+        return salesOrders;
+      } else {
+        print('Error: ${response.statusCode}');
+        return [];
+      }
+    } catch (e) {
+      print('Failed to fetch data: $e');
+      return [];
     }
   }
 

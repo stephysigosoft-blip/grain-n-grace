@@ -508,6 +508,7 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                               isRequired: true,
                             ),
                             CustomTextField(
+                              controller: controller.cityController,
                               label: Strings.city,
                               isRequired: true,
                             ),
@@ -569,6 +570,11 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                                     color: Colors.grey.shade900,
                                   ),
                                 ),
+                                onChanged: (value) {
+                                  if(value!=null){
+                                    controller.state=value;
+                                  }
+                                },
                               ),
                             ),
                             Container(

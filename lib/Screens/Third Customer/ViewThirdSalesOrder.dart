@@ -5,6 +5,7 @@ import 'package:grain_n_grace/Resource/Strings.dart';
 import 'package:grain_n_grace/Resource/colors.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/EditPrimaryCustomer.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/ExpansionTileCustom.dart';
+import 'package:grain_n_grace/Screens/Third%20Customer/EditThirdSalesOrder.dart';
 import 'package:grain_n_grace/Screens/Third%20Customer/NewThirdSalesOrder.dart';
 import 'package:grain_n_grace/Screens/Third%20Customer/widgets.dart';
 import 'package:grain_n_grace/Screens/Widgets/NoDataWidget.dart';
@@ -52,7 +53,7 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                       .toList();
                   state.controller?.employeeList.addAll(employeeNames);
                   Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
-                      (value) => state.controller?.secondaryCustomerIdAndName2
+                      (value) => state.controller?.secondaryCustomerIdAndName
                           .addAll(value));
                 });
               },
@@ -176,7 +177,7 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                                               .thirdsalescontrollerlist[index];
                                           return ExpansionTileCustom(
                                             editClick: () {
-                                              Get.off(NewThirdSalesOrder(),
+                                              Get.off(EditThirdSalesOrder(),
                                                   arguments:
                                                       "Edit ThirdSalesOrder");
                                             },
