@@ -203,15 +203,15 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                         SizedBox(height: 15),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 15),
-                          child: DropdownSearch<String>(
+                          child: DropdownSearch<Customer>(
                             popupProps: const PopupProps.menu(
                               showSelectedItems: false,
                               showSearchBox: true,
                             ),
-                            itemAsString:(item) {
-                              return item;
+                            itemAsString:(Customer customer) {
+                              return customer.customerName;
                             },
-                            items: controller.secondaryCustomerIdAndName2,
+                            items: controller.secondaryCustomerIdAndName,
                             dropdownDecoratorProps: DropDownDecoratorProps(
                               dropdownSearchDecoration: InputDecoration(
                                   fillColor: Colors.white,

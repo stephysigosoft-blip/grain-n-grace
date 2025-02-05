@@ -487,11 +487,12 @@ class _EditExpenseReimbursmentState extends State<EditExpenseReimbursment> {
                                     children: [
                                       CustomTextField(
                                         textInputType: TextInputType.number,
+                                        controller: controller.valueController,
                                         label: controller.dropdownItems[index],
                                         isRequired: false,
                                         onChanged: (value) {
-                                        controller.Value = double.parse(value!); // Assigning value when text changes
-                                          return null;
+                                        controller.Value = double.parse(value!); // Assigning value when textchanges
+                                        return  null;
                                         },
                                         onFieldSubmitted: (p0) {
                                           // controller.addExpenseToSend(

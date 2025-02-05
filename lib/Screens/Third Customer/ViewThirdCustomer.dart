@@ -1,4 +1,6 @@
 
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/ViewThirdCustomerController.dart';
@@ -29,18 +31,13 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
     return  Sizer(builder: (context, orientation, deviceType) {
       return Scaffold(
         appBar:  AppBarWidget(onTap1: () {
-          Get.put(ViewThirdCustomerController()).getDistributors();
+          Get.put(HelperContrller()).fetchThirdCustomers();
         },
           title: Strings.viewThirdCustomer,
         ),
         body: GetBuilder<ViewThirdCustomerController>(
           init: ViewThirdCustomerController(),
           initState: (state) {
-            Get.put(ViewThirdCustomerController()).getDistributors();
-            Get.put(HelperContrller()).getSecondaryCustomer().then(
-                    (value) => state.controller?.customerNameList.addAll(value));
-            Get.put(HelperContrller()).customerIdAndName().then(
-                    (value) => state.controller?.customerIdAndName.addAll(value));
             Get.put(HelperContrller()).fetchEmployee().then(
                   (value) {
                 List<String> employeeNames = value
@@ -49,6 +46,11 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
                 state.controller?.employeeList.addAll(employeeNames);
               },
             );
+            Get.put(ViewThirdCustomerController()).getDistributors();
+            Get.put(HelperContrller()).getSecondaryCustomer().then(
+                    (value) => state.controller?.customerNameList.addAll(value));
+            Get.put(HelperContrller()).customerIdAndName().then(
+                    (value) => state.controller?.customerIdAndName.addAll(value));
             Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
                     (value) => state.controller?.secondaryCustomerIdAndName
                     .addAll(value));
@@ -164,13 +166,13 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
                            ),
                            ExpansionTileRowWidget(
                                text1: Strings.distributor_name,
-                               text2: currency.name??""),
+                               text2: currency.primaryCustomer??""),
                            const SizedBox(
                              height: 10,
                            ),
                            ExpansionTileRowWidget(
                                text1: Strings.thirdCustomername,
-                               text2: currency.customerName.toString()),
+                               text2: currency.name.toString()),
                          ],
                        ),
                        children: [
@@ -192,7 +194,7 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
                              children: [
                                ExpansionTileRowWidget(
                                    text1: Strings.shopAddress,
-                                   text2: currency.primaryAddress.toString()),
+                                   text2: currency.shopAddress.toString()),
                                SizedBox(
                                  height: 15,
                                ),
@@ -204,7 +206,7 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
                                ),
                                ExpansionTileRowWidget(
                                    text1: Strings.route,
-                                   text2: currency.primaryAddress.toString()),
+                                   text2: currency.route.toString()),
                                Container(
                                  padding: EdgeInsets
                                      .only(
@@ -258,22 +260,23 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
                                      ),
                                      Expanded(
                                        flex: 1,
-                                       child:
-                                       Align(
-                                           alignment:
-                                           Alignment
-                                               .topLeft,
-                                           child: currency.image!=null?
-                                           Image.network(
-                                               currency.image??""
-                                           ): Image
-                                               .asset(
-                                             'lib/Assets/Images/photo.png',
-                                             width: 100,
-                                             height: 100,
-                                           )
+                                       child: Align(
+                                         alignment: Alignment.topLeft,
+                                         child: currency.image != null && currency.image!.isNotEmpty&& isValidBase64(currency.image!)
+                                             ? Image.memory(
+                                           base64Decode(currency.image!),
+                                           width: 100,
+                                           height: 100,
+                                           fit: BoxFit.cover,
+                                         )
+                                             : Image.asset(
+                                           'lib/Assets/Images/photo.png',
+                                           width: 100,
+                                           height: 100,
+                                         ),
                                        ),
                                      ),
+
                                    ],
                                  ),
                                ),
@@ -390,4 +393,10 @@ class NoResultFoundWidget extends StatelessWidget {
       ),
     );
   }
+}
+
+bool isValidBase64(String base64String) {
+  // Regex to check if the string is a valid base64 string
+  final base64Pattern = RegExp(r'^[A-Za-z0-9+/]+={0,2}$');
+  return base64Pattern.hasMatch(base64String) && (base64String.length % 4 == 0);
 }

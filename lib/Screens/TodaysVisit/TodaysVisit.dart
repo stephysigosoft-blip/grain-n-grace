@@ -467,7 +467,7 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                           selectedItem: secondaryCustomer,
                                         ),
                                       ),
-                                      DropDownWidgetWithStringValue(
+                                      DropDownWidget(
                                         hintText: Strings.thirdCustomername,
                                         labelText: Strings.thirdCustomername,
                                         icon: Image.asset(
@@ -476,14 +476,9 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                           width: 14,
                                           color: Colors.grey.shade900,
                                         ),
-                                        itemAsString:(String item) =>
-                                        item,
+                                        itemAsString:(Customer customer) =>
+                                        customer.customerName,
                                         items: controller.thirdCustomer,
-                                        validation: (value) {
-                                          if (value == null) {
-                                            return "select a Third customer";
-                                          }
-                                        },
                                         onChanged: (p0) {
 
                                         },),

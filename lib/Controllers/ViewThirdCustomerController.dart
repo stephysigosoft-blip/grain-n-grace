@@ -134,53 +134,57 @@ class ViewThirdCustomerController extends GetxController {
     var token = await getSavedObject("Basic");
     String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
     String apiUrl = ApiConfigs.BASE_URL + ApiEndPoints.viewThirdCustomer;
-    // print()
+
     Map<String, dynamic> headers = {
       'Authorization': basicAuth,
       'Content-Type': 'application/json',
     };
+
     var filtersJson = {
-      'is_third_customer': 1,
+      "primary_customer": "",
+      "secondary_customer": "",
+      "owner": ""
     };
+
     var queryParameters = {
       'fields': '["*"]',
       'filters': filtersJson,
     };
-    print(apiUrl+queryParameters.toString());
+
+    print(apiUrl + queryParameters.toString());
+
     try {
       dio.options.headers = headers;
       print("Fetching data from: $apiUrl");
       print("Using token: $token");
-      var response = await dio.get(apiUrl,queryParameters: queryParameters);
+
+      var response = await dio.get(apiUrl, queryParameters: queryParameters);
+
       if (response.statusCode == 200) {
-        if (response.data != null && response.data['data'] != null) {
-          List<dynamic> data = response.data['data'];
-          print("Raw data fetched: $data");
-          if (data.isNotEmpty) {
-            viewThirdCustomerList =
-                data.map((json) => ViewThirdCustomerModel.fromJson(json))
-                    .toList();
-            print(
-                "Data fetched successfully. First entry: ${viewThirdCustomerList
-                    .first.creation}");
-          } else {
-            print("No data available in the response.");
-          }
+        var jsonData = response.data["message"];
+        if (jsonData != null && jsonData.containsKey('message')) {
+          List<dynamic> customerData = jsonData['message'];
+          viewThirdCustomerList = customerData
+              .map((customer) => ViewThirdCustomerModel.fromJson(customer))
+              .toList();
+
+          print(response.data);
+          print(
+              "Data fetched successfully. First entry: ${viewThirdCustomerList.first.creation}");
         } else {
-          print("Error: No 'data' field found in the response.");
+          print("No data available in the response.");
         }
       } else {
         print("Error: ${response.statusCode}");
       }
     } catch (e) {
       print("Failed to fetch data: $e");
-    }
-    finally{
-      isLoading.value= false;
+    } finally {
+      isLoading.value = false;
       update();
     }
-
   }
+
 
 
 

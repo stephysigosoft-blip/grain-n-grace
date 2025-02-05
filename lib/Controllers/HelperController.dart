@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:cookie_jar/cookie_jar.dart';
 import 'package:dio/dio.dart';
@@ -267,21 +268,25 @@ class HelperContrller extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getSecondaryCustomer;
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
-        "fields": '["*"]',
-        "filters": {"is_secondary_customer": 1}
+        "fields": '["name","end_customer"]'
       });
+      print("Url for secondary Customer is  $url");
       print('Query Parameters: ${response.requestOptions.queryParameters}');
       print(response.data);
       List<dynamic> data = response.data['data'];
+      print(response.data);
       List<SecondaryCustomerModel> customers = data
           .map((customer) => SecondaryCustomerModel.fromJson(customer))
           .toList();
       customerList = customers
-          .map((customer) => Customer(
-          customerId: customer.name ?? '',
-          customerName: customer.customerName ?? ''))
+          .map((customer) =>
+          Customer(
+              customerId: customer.name ?? '',
+              customerName: customer.endCustomer?? ''))
           .toList();
-      print(customerList.map((customer) => customer.customerName).toList().toString());
+      print(customerList.map((customer) => customer.customerName)
+          .toList()
+          .toString());
       return customerList;
     } on DioException catch (error) {
       showToast(error.response!.data['exception'].runtimeType == String
@@ -525,54 +530,59 @@ class HelperContrller extends GetxController {
     }
   }
 
-  Future<List<String>> fetchThirdCustomers() async {
-    List<String> thirdCustomerNames = [];
+  Future<List<Customer>> fetchThirdCustomers() async {
+    List<Customer> customers = [];
     Dio dio = Dio();
-    var token = await getSavedObject("token") ?? "";
-    String apiUrl =
-        ApiConfigs.BASE_URL + ApiEndPoints.viewThirdCustomer + '?fields=["*"]';
-    var body = {
-      'filters': {"is_third_customer": 1}
-    };
+    var token = await getSavedObject("Basic");
+    String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
+    String apiUrl = ApiConfigs.BASE_URL + ApiEndPoints.viewThirdCustomer;
+    print("The Url is $apiUrl");
+
     try {
-      dio.options.headers["Authorization"] = "$token";
-      print("Fetching data from: $apiUrl");
-      print("Using token: $token");
-      var response = await dio.get(apiUrl, queryParameters: body);
+      final response = await dio.get(
+        apiUrl,
+        options: Options(
+          headers: {
+            'Authorization': basicAuth,
+          },
+        ),
+      );
       if (response.statusCode == 200) {
-        if (response.data != null && response.data['data'] != null) {
-          List<dynamic> data = response.data['data'];
-          print("Raw data fetched: $data");
-
-          if (data.isNotEmpty) {
-            thirdCustomerNames = data
-                .map((json) =>
-            ViewThirdCustomerModel
-                .fromJson(json)
-                .customerName)
-                .where((name) => name != null) // Filter out null names
-                .cast<String>() // Cast to non-nullable List<String>
-                .toList();
-
-            if (thirdCustomerNames.isNotEmpty) {
-              print("Third customer names: $thirdCustomerNames");
-            } else {
-              print("No third customer names available.");
-            }
-          } else {
-            print("No data available in the response.");
-          }
+        var jsonData = response.data["message"];
+        List<dynamic> customerData = jsonData['message'];
+        var customerList = customerData
+            .map((customer) => ViewThirdCustomerModel.fromJson(customer))
+            .toList();
+        print(response.data);
+        // Convert the ThirdCustomerModel list into a List<Customer>
+        customers = customerList
+            .map((thirdCustomer) => Customer(
+          customerId: thirdCustomer.name.toString(),
+          customerName: thirdCustomer.customer ?? "",
+        ))
+            .toList();
+        if (customers.isNotEmpty) {
+          print("Third customers: ${customers.map((c) => c.customerName).toList()}");
         } else {
-          print("Error: No 'data' field found in the response.");
+          print("No third customers available.");
         }
       } else {
-        print("Error: ${response.statusCode}");
+        print("No data available in the response.");
       }
     } catch (e) {
       print("Failed to fetch data: $e");
     }
-    return thirdCustomerNames;
+
+    // Avoid accessing the first element without checking if the list is empty
+    if (customers.isNotEmpty) {
+      print(customers.first.customerName);
+    }
+
+    return customers; // Return the list of Customer objects
   }
+
+
+
 
   Future<List<Map<String, dynamic>>> fetchEmployee() async {
     Dio dio = Dio();
@@ -663,7 +673,7 @@ class HelperContrller extends GetxController {
           },
         ),
       );
-
+   print(response.data);
       if (response.statusCode == 200) {
         final data = response.data['data'] as List<dynamic>?;
         final products = BrandNameModel.fromJsonList(data);
@@ -706,7 +716,8 @@ class HelperContrller extends GetxController {
     }
   }
 
-  Future<BrandToItemModel?> getItemBasedOnBrand(String brand,int packageSize) async {
+  Future<BrandToItemModel?> getItemBasedOnBrand(String brand,
+      double packageSize) async {
     String token = await getSavedObject("Basic");
     String url = ApiConfigs.BASE_URL + ApiEndPoints.itemAccordingToBrand;
     String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
@@ -717,7 +728,7 @@ class HelperContrller extends GetxController {
     };
     try {
       dio.options.headers['Authorization'] = basicAuth;
-      final response = await dio.get(url,data: requestBody);
+      final response = await dio.get(url, data: requestBody);
       if (response.statusCode == 200) {
         print(response.data);
         BrandToItemModel brandToItemModel = BrandToItemModel.fromJson(
@@ -726,8 +737,8 @@ class HelperContrller extends GetxController {
           print(brandToItemModel
               .message?.message);
           return brandToItemModel;
-        }else if(brandToItemModel.message?.success == false){
-          showToast(brandToItemModel.message?.message.toString()??"");
+        } else if (brandToItemModel.message?.success == false) {
+          showToast(brandToItemModel.message?.message.toString() ?? "");
         }
       }
       return null;
@@ -736,7 +747,46 @@ class HelperContrller extends GetxController {
       return null;
     }
   }
+
+  Future<List<String>?> getPackageSize() async {
+    final Dio dio = Dio();
+    String token = await getSavedObject("Basic");
+    String url = ApiConfigs.BASE_URL + ApiEndPoints.getPackageSize;
+    String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
+    try {
+      final response = await dio.get(
+        url,
+        options: Options(
+          headers: {
+            'Authorization': basicAuth,
+          },
+        ),
+      );
+      if (response.statusCode == 200) {
+        final data = response.data['message']['message'];
+        if (data is List) {
+          final List<String> stringList = data.map((e) => e.toString()).toList();
+          print(stringList);
+          return stringList;
+        } else {
+          print('Error: inner message field is not a list');
+          return null;
+        }
+      } else {
+        print('Error: ${response.statusCode}');
+        return null;
+      }
+    } catch (e) {
+      print('Error occurred: $e');
+      return null;
+    }
+  }
+
 }
+
+
+
+
 
 
 class Customer {

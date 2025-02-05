@@ -19,7 +19,7 @@ class ViewThirdSalesOrderController extends GetxController {
   String secondaryCustomerName = '';
   String itemName = '';
   List<String> customerNameList = [];
-  List<String> thirdCustomerNameList = [];
+  List<Customer> thirdCustomerNameList = [];
   List<String> itemList = [];
   int itemCount = 10;
   int startCount = 0;
@@ -67,6 +67,7 @@ class ViewThirdSalesOrderController extends GetxController {
   var isLoading = false.obs;
   Future<void> fetchThirdSalesData() async {
     var token = await getSavedObject("token");
+    print(token.toString());
     Dio dio = Dio();
     try {
       isLoading.value = true;
@@ -90,7 +91,7 @@ class ViewThirdSalesOrderController extends GetxController {
       print("The Response Obtained From Backend Is  $response");
       if (response.statusCode == 200) {
         Map<String, dynamic> responseData = response.data;
-        List<dynamic> dataList = responseData['data'];
+        List<dynamic> dataList = responseData['message']['message'];
         if (dataList.isNotEmpty) {
           thirdsalescontrollerlist.clear();
           thirdsalescontrollerlist.addAll(

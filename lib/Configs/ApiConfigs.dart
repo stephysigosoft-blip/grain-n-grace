@@ -115,15 +115,15 @@ class ApiEndPoints {
   static String getItem = "resource/Item";
   static String piechart = "method/new_outlet_chart_secondary_sales_order";
   static String linechart = "method/new_sales_chart";
-  static String getSecondaryCustomer = "resource/Customer";
+  static String getSecondaryCustomer = "resource/End Customer";
   static String createSecondaryCustomer = "resource/End Customer";
   static String editSecondaryCustomers = "resource/End Customer";
   static String viewSeondaryCustomer = "method/end_customer";
-  static String viewThirdCustomer = "resource/Customer";
+  static String viewThirdCustomer = "method/grain_n_grace.grain_n_grace.api.generic.get_third_customer";
   static String attendance = "method/create_attendance_request";
   static String getattendance = "method/monthly_attendance";
   static String viewSecondarySalesOrder = "method/new_secondary_sales_order";
-  static String viewThirdSalesOrder = "resource/Sales Order";
+  static String viewThirdSalesOrder = "method/grain_n_grace.grain_n_grace.api.order.view_third_sales_orders";
   static String viewStockReturn = "method/view_daily_stock_return";
   static String viewExpense = "method/expense_view";
   static String viewExpensereport = "method/expense_list";
@@ -172,8 +172,8 @@ class ApiEndPoints {
   static String batchNoList = "method/batch_no_list";
   static String getCompetitorList = "method/get_competitor_profile_list";
   static String getSalesPersonName = "method/sales_person_list";
-  static String postEditExpenseReimbursement = "method/grain_n_grace.grain_n_grace.api.generic.edit_expense_claim";
-  static String createThirdSalesOrder= "resource/Sales Order";
+  static String postEditExpenseReimbursement = "method/grain_n_grace.grain_n_grace.api.generic.create_third_sales_order";
+  static String createThirdSalesOrder= "method/grain_n_grace.grain_n_grace.api.generic.create_third_sales_order";
   static String fetchproformaInvoice="method/grain_n_grace.grain_n_grace.api.document.generate_so_pd";
   static String fetchEmployee="method/grain_n_grace.grain_n_grace.api.generic.get_subordinate_sales_persons";
   static String fetchTaxCategory="resource/Tax Category";
@@ -183,4 +183,7 @@ class ApiEndPoints {
   static String itemAccordingToBrand="method/grain_n_grace.grain_n_grace.api.generic.get_item";
   static String createOfficeExpense= "method/grain_n_grace.grain_n_grace.api.expense.create_expense_claim";
   static String createThirdCustomer= "method/grain_n_grace.grain_n_grace.api.generic.create_third_customer";
+  static String getPackageSize= "method/grain_n_grace.grain_n_grace.api.generic.get_package_sizes";
+  static String editThirdCustomer= "method/grain_n_grace.grain_n_grace.api.generic.edit_customer";
+  static String editThirdSalesOrder= "/method/grain_n_grace.grain_n_grace.api.order.edit_sales_order";
 }

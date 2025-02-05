@@ -172,33 +172,33 @@ class ItemExpense extends StatelessWidget {
                                             fontFamily: "Poppins-Regular")),
                                   ),
                                 ),
-                                data.approvalStatus.toString().toUpperCase() ==
-                                        "DRAFT"
-                                    ? GestureDetector(
-                                        onTap: () => Get.to(EditExpenseReimbursment()),
-                                        child: Container(
-                                          decoration: BoxDecoration(
-                                              color: Color(0xFFEDE7D1),
-                                              border: Border.all(
-                                                color: Color(0xFF5546254D),
-                                              ),
-                                              borderRadius: BorderRadius.all(
-                                                  Radius.circular(20))),
-                                          child: Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                                horizontal: 10, vertical: 2),
-                                            child: Text("Edit",
-                                                textAlign: TextAlign.center,
-                                                style: TextStyle(
-                                                    color: Colors.black,
-                                                    fontSize: 13,
-                                                    fontWeight: FontWeight.bold,
-                                                    fontFamily:
-                                                        "Poppins-Regular")),
-                                          ),
-                                        ),
-                                      )
-                                    : Container()
+                                // data.approvalStatus.toString().toUpperCase() ==
+                                //         "DRAFT"
+                                //     ? GestureDetector(
+                                //         onTap: () => Get.to(EditExpenseReimbursment(),arguments:"" ),
+                                //         child: Container(
+                                //           decoration: BoxDecoration(
+                                //               color: Color(0xFFEDE7D1),
+                                //               border: Border.all(
+                                //                 color: Color(0xFF5546254D),
+                                //               ),
+                                //               borderRadius: BorderRadius.all(
+                                //                   Radius.circular(20))),
+                                //           child: Padding(
+                                //             padding: const EdgeInsets.symmetric(
+                                //                 horizontal: 10, vertical: 2),
+                                //             child: Text("Edit",
+                                //                 textAlign: TextAlign.center,
+                                //                 style: TextStyle(
+                                //                     color: Colors.black,
+                                //                     fontSize: 13,
+                                //                     fontWeight: FontWeight.bold,
+                                //                     fontFamily:
+                                //                         "Poppins-Regular")),
+                                //           ),
+                                //         ),
+                                //       )
+                                //     : Container()
                               ],
                             )),
                       ],

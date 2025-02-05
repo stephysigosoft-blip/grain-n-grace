@@ -123,6 +123,9 @@ class ThirdSalesOrderModel {
   final int? sms;
   final int? isThirdSo;
   final int? isSampleSo;
+  final String? primaryCustomer;
+  final String? secondaryCustomer;
+  final List<Item>? items;
 
   ThirdSalesOrderModel({
     this.name,
@@ -249,6 +252,9 @@ class ThirdSalesOrderModel {
     this.sms,
     this.isThirdSo,
     this.isSampleSo,
+    this.primaryCustomer,
+    this.secondaryCustomer,
+    this.items,
   });
 
   factory ThirdSalesOrderModel.fromJson(Map<String, dynamic> json) {
@@ -383,6 +389,11 @@ class ThirdSalesOrderModel {
       sms: json['sms'] as int?,
       isThirdSo: json['is_third_so'] as int?,
       isSampleSo: json['is_sample_so'] as int?,
+      primaryCustomer: json["primary_customer"] as String?,
+      secondaryCustomer: json["secondary_customer"] as String?,
+      items: json['items'] != null
+          ? List<Item>.from(json['items'].map((item) => Item.fromJson(item)))
+          : null,
     );
   }
 
@@ -512,7 +523,420 @@ class ThirdSalesOrderModel {
       'sms': sms,
       'is_third_so': isThirdSo,
       'is_sample_so': isSampleSo,
+      "primary_customer":primaryCustomer,
+      "secondary_customer":secondaryCustomer,
+      'items': items?.map((item) => item.toJson()).toList(),
     };
-  }
-}
+  }}
 
+
+  class Item {
+  final dynamic name;
+  final dynamic creation;
+  final dynamic modified;
+  final dynamic modifiedBy;
+  final dynamic owner;
+  final dynamic docstatus;
+  final dynamic parent;
+  final dynamic parentfield;
+  final dynamic parenttype;
+  final dynamic idx;
+  final dynamic itemCode;
+  final dynamic customerItemCode;
+  final dynamic ensureDeliveryBasedOnProducedSerialNo;
+  final dynamic deliveryDate;
+  final dynamic itemName;
+  final dynamic description;
+  final dynamic itemGroup;
+  final dynamic brand;
+  final dynamic image;
+  final dynamic qty;
+  final dynamic stockUom;
+  final dynamic uom;
+  final dynamic conversionFactor;
+  final dynamic stockQty;
+  final dynamic priceListRate;
+  final dynamic basePriceListRate;
+  final dynamic marginType;
+  final dynamic marginRateOrAmount;
+  final dynamic rateWithMargin;
+  final dynamic discountPercentage;
+  final dynamic discountAmount;
+  final dynamic baseRateWithMargin;
+  final dynamic rate;
+  final dynamic amount;
+  final dynamic itemTaxTemplate;
+  final dynamic baseRate;
+  final dynamic baseAmount;
+  final dynamic pricingRules;
+  final dynamic stockUomRate;
+  final dynamic isFreeItem;
+  final dynamic netRate;
+  final dynamic netAmount;
+  final dynamic baseNetRate;
+  final dynamic baseNetAmount;
+  final dynamic billedAmt;
+  final dynamic valuationRate;
+  final dynamic grossProfit;
+  final dynamic deliveredBySupplier;
+  final dynamic supplier;
+  final  dynamic weightPerUnit;
+  final dynamic totalWeight;
+  final dynamic weightUom;
+  final dynamic warehouse;
+  final dynamic targetWarehouse;
+  final dynamic prevdocDocname;
+  final dynamic againstBlanketOrder;
+  final dynamic blanketOrder;
+  final dynamic blanketOrderRate;
+  final dynamic bomNo;
+  final dynamic projectedQty;
+  final dynamic actualQty;
+  final dynamic orderedQty;
+  final dynamic plannedQty;
+  final dynamic workOrderQty;
+  final dynamic deliveredQty;
+  final dynamic producedQty;
+  final dynamic returnedQty;
+  final dynamic additionalNotes;
+  final dynamic pageBreak;
+  final dynamic itemTaxRate;
+  final dynamic transactionDate;
+  final dynamic gstHsnCode;
+  final dynamic isNilExempt;
+  final dynamic isNonGst;
+  final dynamic grantCommission;
+  final dynamic pickedQty;
+  final dynamic quotationItem;
+  final dynamic productionPlanQty;
+  final dynamic materialRequest;
+  final dynamic purchaseOrder;
+  final dynamic materialRequestItem;
+  final dynamic purchaseOrderItem;
+  final dynamic gstTreatment;
+  final dynamic taxableValue;
+  final dynamic igstRate;
+  final dynamic cgstRate;
+  final dynamic sgstRate;
+  final dynamic cessRate;
+  final dynamic cessNonAdvolRate;
+  final dynamic igstAmount;
+  final dynamic cgstAmount;
+  final dynamic sgstAmount;
+  final dynamic cessAmount;
+  final dynamic cessNonAdvolAmount;
+  final dynamic packageSize;
+  final dynamic isStockItem;
+  final dynamic reserveStock;
+  final dynamic stockReservedQty;
+  final dynamic companyTotalStock;
+
+  Item({
+  this.name,
+  this.creation,
+  this.modified,
+  this.modifiedBy,
+  this.owner,
+  this.docstatus,
+  this.parent,
+  this.parentfield,
+  this.parenttype,
+  this.idx,
+  this.itemCode,
+  this.customerItemCode,
+  this.ensureDeliveryBasedOnProducedSerialNo,
+  this.deliveryDate,
+  this.itemName,
+  this.description,
+  this.itemGroup,
+  this.brand,
+  this.image,
+  this.qty,
+  this.stockUom,
+  this.uom,
+  this.conversionFactor,
+  this.stockQty,
+  this.priceListRate,
+  this.basePriceListRate,
+  this.marginType,
+  this.marginRateOrAmount,
+  this.rateWithMargin,
+  this.discountPercentage,
+  this.discountAmount,
+  this.baseRateWithMargin,
+  this.rate,
+  this.amount,
+  this.itemTaxTemplate,
+  this.baseRate,
+  this.baseAmount,
+  this.pricingRules,
+  this.stockUomRate,
+  this.isFreeItem,
+  this.netRate,
+  this.netAmount,
+  this.baseNetRate,
+  this.baseNetAmount,
+  this.billedAmt,
+  this.valuationRate,
+  this.grossProfit,
+  this.deliveredBySupplier,
+  this.supplier,
+  this.weightPerUnit,
+  this.totalWeight,
+  this.weightUom,
+  this.warehouse,
+  this.targetWarehouse,
+  this.prevdocDocname,
+  this.againstBlanketOrder,
+  this.blanketOrder,
+  this.blanketOrderRate,
+  this.bomNo,
+  this.projectedQty,
+  this.actualQty,
+  this.orderedQty,
+  this.plannedQty,
+  this.workOrderQty,
+  this.deliveredQty,
+  this.producedQty,
+  this.returnedQty,
+  this.additionalNotes,
+  this.pageBreak,
+  this.itemTaxRate,
+  this.transactionDate,
+  this.gstHsnCode,
+  this.isNilExempt,
+  this.isNonGst,
+  this.grantCommission,
+  this.pickedQty,
+  this.quotationItem,
+  this.productionPlanQty,
+  this.materialRequest,
+  this.purchaseOrder,
+  this.materialRequestItem,
+  this.purchaseOrderItem,
+  this.gstTreatment,
+  this.taxableValue,
+  this.igstRate,
+  this.cgstRate,
+  this.sgstRate,
+  this.cessRate,
+  this.cessNonAdvolRate,
+  this.igstAmount,
+  this.cgstAmount,
+  this.sgstAmount,
+  this.cessAmount,
+  this.cessNonAdvolAmount,
+  this.packageSize,
+  this.isStockItem,
+  this.reserveStock,
+  this.stockReservedQty,
+  this.companyTotalStock,
+  });
+
+  factory Item.fromJson(Map<String, dynamic> json) {
+  return Item(
+  name: json['name'],
+  creation: json['creation'],
+  modified: json['modified'],
+  modifiedBy: json['modified_by'],
+  owner: json['owner'],
+  docstatus: json['docstatus'],
+  parent: json['parent'],
+  parentfield: json['parentfield'],
+  parenttype: json['parenttype'],
+  idx: json['idx'],
+  itemCode: json['item_code'],
+  customerItemCode: json['customer_item_code'],
+  ensureDeliveryBasedOnProducedSerialNo: json['ensure_delivery_based_on_produced_serial_no'],
+  deliveryDate: json['delivery_date'],
+  itemName: json['item_name'],
+  description: json['description'],
+  itemGroup: json['item_group'],
+  brand: json['brand'],
+  image: json['image'],
+  qty: (json['qty'] as num?)?.toDouble(),
+  stockUom: json['stock_uom'],
+  uom: json['uom'],
+  conversionFactor: (json['conversion_factor'] as num?)?.toDouble(),
+  stockQty: (json['stock_qty'] as num?)?.toDouble(),
+  priceListRate: (json['price_list_rate'] as num?)?.toDouble(),
+  basePriceListRate: (json['base_price_list_rate'] as num?)?.toDouble(),
+  marginType: json['margin_type'],
+  marginRateOrAmount: (json['margin_rate_or_amount'] as num?)?.toDouble(),
+  rateWithMargin: (json['rate_with_margin'] as num?)?.toDouble(),
+  discountPercentage: (json['discount_percentage'] as num?)?.toDouble(),
+  discountAmount: (json['discount_amount'] as num?)?.toDouble(),
+  baseRateWithMargin: (json['base_rate_with_margin'] as num?)?.toDouble(),
+  rate: (json['rate'] as num?)?.toDouble(),
+  amount: (json['amount'] as num?)?.toDouble(),
+  itemTaxTemplate: json['item_tax_template'],
+  baseRate: (json['base_rate'] as num?)?.toDouble(),
+  baseAmount: (json['base_amount'] as num?)?.toDouble(),
+  pricingRules: json['pricing_rules'],
+  stockUomRate: (json['stock_uom_rate'] as num?)?.toDouble(),
+  isFreeItem: json['is_free_item'],
+  netRate: (json['net_rate'] as num?)?.toDouble(),
+  netAmount: (json['net_amount'] as num?)?.toDouble(),
+  baseNetRate: (json['base_net_rate'] as num?)?.toDouble(),
+  baseNetAmount: (json['base_net_amount'] as num?)?.toDouble(),
+  billedAmt: (json['billed_amt'] as num?)?.toDouble(),
+  valuationRate: (json['valuation_rate'] as num?)?.toDouble(),
+  grossProfit: (json['gross_profit'] as num?)?.toDouble(),
+  deliveredBySupplier: json['delivered_by_supplier'],
+  supplier: json['supplier'],
+  weightPerUnit: (json['weight_per_unit'] as num?)?.toDouble(),
+  totalWeight: (json['total_weight'] as num?)?.toDouble(),
+  weightUom: json['weight_uom'],
+  warehouse: json['warehouse'],
+  targetWarehouse: json['target_warehouse'],
+  prevdocDocname: json['prevdoc_docname'],
+  againstBlanketOrder: json['against_blanket_order'],
+  blanketOrder: json['blanket_order'],
+  blanketOrderRate: (json['blanket_order_rate'] as num?)?.toDouble(),
+  bomNo: json['bom_no'],
+  projectedQty: (json['projected_qty'] as num?)?.toDouble(),
+  actualQty: (json['actual_qty'] as num?)?.toDouble(),
+  orderedQty: (json['ordered_qty'] as num?)?.toDouble(),
+  plannedQty: (json['planned_qty'] as num?)?.toDouble(),
+  workOrderQty: (json['work_order_qty'] as num?)?.toDouble(),
+  deliveredQty: (json['delivered_qty'] as num?)?.toDouble(),
+  producedQty: (json['produced_qty'] as num?)?.toDouble(),
+  returnedQty: (json['returned_qty'] as num?)?.toDouble(),
+  additionalNotes: json['additional_notes'],
+  pageBreak: json['page_break'],
+  itemTaxRate: json['item_tax_rate'],
+  transactionDate: json['transaction_date'],
+  gstHsnCode: json['gst_hsn_code'],
+  isNilExempt: json['is_nil_exempt'],
+  isNonGst: json['is_non_gst'],
+  grantCommission: json['grant_commission'],
+  pickedQty: (json['picked_qty'] as num?)?.toDouble(),
+  quotationItem: json['quotation_item'],
+  productionPlanQty: (json['production_plan_qty'] as num?)?.toDouble(),
+  materialRequest: json['material_request'],
+  purchaseOrder: json['purchase_order'],
+  materialRequestItem: json['material_request_item'],
+  purchaseOrderItem: json['purchase_order_item'],
+  gstTreatment: json['gst_treatment'],
+  taxableValue: (json['taxable_value'] as num?)?.toDouble(),
+  igstRate: (json['igst_rate'] as num?)?.toDouble(),
+  cgstRate: (json['cgst_rate'] as num?)?.toDouble(),
+  sgstRate: (json['sgst_rate'] as num?)?.toDouble(),
+  cessRate: (json['cess_rate'] as num?)?.toDouble(),
+  cessNonAdvolRate: (json['cess_non_advol_rate'] as num?)?.toDouble(),
+  igstAmount: (json['igst_amount'] as num?)?.toDouble(),
+  cgstAmount: (json['cgst_amount'] as num?)?.toDouble(),
+  sgstAmount: (json['sgst_amount'] as num?)?.toDouble(),
+  cessAmount: (json['cess_amount'] as num?)?.toDouble(),
+  cessNonAdvolAmount: (json['cess_non_advol_amount'] as num?)?.toDouble(),
+  packageSize: json['package_size'],
+  isStockItem: json['is_stock_item'],
+  reserveStock: json['reserve_stock'],
+  stockReservedQty: (json['stock_reserved_qty'] as num?)?.toDouble(),
+  companyTotalStock: (json['company_total_stock'] as num?)?.toDouble(),
+  );
+  }
+
+  Map<String, dynamic> toJson() {
+  return {
+  'name': name,
+  'creation': creation,
+  'modified': modified,
+  'modified_by': modifiedBy,
+  'owner': owner,
+  'docstatus': docstatus,
+  'parent': parent,
+  'parentfield': parentfield,
+  'parenttype': parenttype,
+  'idx': idx,
+  'item_code': itemCode,
+  'customer_item_code': customerItemCode,
+  'ensure_delivery_based_on_produced_serial_no': ensureDeliveryBasedOnProducedSerialNo,
+  'delivery_date': deliveryDate,
+  'item_name': itemName,
+  'description': description,
+  'item_group': itemGroup,
+  'brand': brand,
+  'image': image,
+  'qty': qty,
+  'stock_uom': stockUom,
+  'uom': uom,
+  'conversion_factor': conversionFactor,
+  'stock_qty': stockQty,
+  'price_list_rate': priceListRate,
+  'base_price_list_rate': basePriceListRate,
+  'margin_type': marginType,
+  'margin_rate_or_amount': marginRateOrAmount,
+  'rate_with_margin': rateWithMargin,
+  'discount_percentage': discountPercentage,
+  'discount_amount': discountAmount,
+  'base_rate_with_margin': baseRateWithMargin,
+  'rate': rate,
+  'amount': amount,
+  'item_tax_template': itemTaxTemplate,
+  'base_rate': baseRate,
+  'base_amount': baseAmount,
+  'pricing_rules': pricingRules,
+  'stock_uom_rate': stockUomRate,
+  'is_free_item': isFreeItem,
+  'net_rate': netRate,
+  'net_amount': netAmount,
+  'base_net_rate': baseNetRate,
+  'base_net_amount': baseNetAmount,
+  'billed_amt': billedAmt,
+  'valuation_rate': valuationRate,
+  'gross_profit': grossProfit,
+  'delivered_by_supplier': deliveredBySupplier,
+  'supplier': supplier,
+  'weight_per_unit': weightPerUnit,
+  'total_weight': totalWeight,
+  'weight_uom': weightUom,
+  'warehouse': warehouse,
+  'target_warehouse': targetWarehouse,
+  'prevdoc_docname': prevdocDocname,
+  'against_blanket_order': againstBlanketOrder,
+  'blanket_order': blanketOrder,
+  'blanket_order_rate': blanketOrderRate,
+  'bom_no': bomNo,
+  'projected_qty': projectedQty,
+  'actual_qty': actualQty,
+  'ordered_qty': orderedQty,
+  'planned_qty': plannedQty,
+  'work_order_qty': workOrderQty,
+  'delivered_qty': deliveredQty,
+  'produced_qty': producedQty,
+  'returned_qty': returnedQty,
+  'additional_notes': additionalNotes,
+  'page_break': pageBreak,
+  'item_tax_rate': itemTaxRate,
+  'transaction_date': transactionDate,
+  'gst_hsn_code': gstHsnCode,
+  'is_nil_exempt': isNilExempt,
+  'is_non_gst': isNonGst,
+  'grant_commission': grantCommission,
+  'picked_qty': pickedQty,
+  'quotation_item': quotationItem,
+  'production_plan_qty': productionPlanQty,
+  'material_request': materialRequest,
+  'purchase_order': purchaseOrder,
+  'material_request_item': materialRequestItem,
+  'purchase_order_item': purchaseOrderItem,
+  'gst_treatment': gstTreatment,
+  'taxable_value': taxableValue,
+  'igst_rate': igstRate,
+  'cgst_rate': cgstRate,
+  'sgst_rate': sgstRate,
+  'cess_rate': cessRate,
+  'cess_non_advol_rate': cessNonAdvolRate,
+  'igst_amount': igstAmount,
+  'cgst_amount': cgstAmount,
+  'sgst_amount': sgstAmount,
+  'cess_amount': cessAmount,
+  'cess_non_advol_amount': cessNonAdvolAmount,
+  'package_size': packageSize,
+  'is_stock_item': isStockItem,
+  'reserve_stock': reserveStock,
+  'stock_reserved_qty': stockReservedQty,
+  'company_total_stock': companyTotalStock,
+  };
+}}

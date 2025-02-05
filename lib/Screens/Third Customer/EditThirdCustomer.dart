@@ -92,6 +92,9 @@ class _ThirdCustomerState extends State<EditThirdCustomer> {
                       (value) => state.controller?.customerIdAndName.addAll(value));
             },
             builder: (controller) {
+              if(controller.viewThirdCustomerList.isEmpty&&controller.isLoading.value==true){
+                return Center(child: CircularProgressIndicator());
+              }else{
               return SingleChildScrollView(
                   child: Container(
                       color: bgGray,
@@ -123,11 +126,14 @@ class _ThirdCustomerState extends State<EditThirdCustomer> {
                                     }
                                     return "";
                                   },
+                                  selectedItem: controller.customers,
                                   onChanged: (value) {
-
+                                    if(value!=null){
+                                      controller.primaryCustomer=value.customerId;
+                                    }
                                   }
                               ),
-                              DropDownWidgetWithStringValue(
+                              DropDownWidget(
                                   hintText: Strings.secondaryCustomerName,
                                   labelText: Strings.secondaryCustomerName,
                                   icon: Image.asset(
@@ -136,16 +142,17 @@ class _ThirdCustomerState extends State<EditThirdCustomer> {
                                     width: 14,
                                     color: Colors.grey.shade900,
                                   ),
-                                  itemAsString:(value) {
-                                    return value;
+                                  itemAsString:(Customer customer) {
+                                    return customer.customerName;
                                   },
-                                  items: controller.secondaryCustomerIdAndName2,
-                                  selectedItem: controller.secondaryCustomer,
+                                  items: controller.secondaryCustomerIdAndName,
+                                  selectedItem: controller.customers2,
                                   onChanged: (value) {
                                     if(value!=null){
-                                      controller.secondaryCustomer=value;
+                                      controller.secondaryCustomer=value.customerId;
                                     }
                                   }
+
                               ),
                               CustomTextField(
                                 controller: controller.customerNameControler,
@@ -297,6 +304,7 @@ class _ThirdCustomerState extends State<EditThirdCustomer> {
                                     ),
                                   ),
                                   onChanged: (value) {},
+                                  selectedItem: controller.route,
                                 ),
                               ),
                               InkWell(
@@ -412,7 +420,7 @@ class _ThirdCustomerState extends State<EditThirdCustomer> {
                                     Expanded(
                                         child: GradientButton(
                                             onPressed: () {
-                                              controller.checkingValues();
+                                              controller.checkingValuesForEditing();
                                             },
                                             height: 40,
                                             borderRadius: BorderRadius.circular(20),
@@ -430,6 +438,7 @@ class _ThirdCustomerState extends State<EditThirdCustomer> {
                           ),
                         ),
                       )));
+              }
             },));
     });
   }

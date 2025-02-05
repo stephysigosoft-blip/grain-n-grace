@@ -70,7 +70,9 @@ class SalesOrderController extends GetxController {
   List<String> secondaryCustomerIdAndName2 = [];
   List<String> brandNames = [];
   List<String> salesOrderList = [];
+  List<String> packageSizeList=[];
   String itemCode = '';
+  double packageSize=0.00;
   String itemName = '';
   String secondaryCustomer = "";
   String customer = "";

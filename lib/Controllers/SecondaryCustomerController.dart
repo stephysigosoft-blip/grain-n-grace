@@ -1,6 +1,8 @@
 
+import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
@@ -46,6 +48,8 @@ class SecondaryCustomerController extends GetxController {
   String? gstCategory;
   String customer = "";
   String state = '';
+  String primaryCustomer="";
+  List<int> imageBytes=[];
 
 
   // CroppedFile? croppedFile;
@@ -70,7 +74,6 @@ class SecondaryCustomerController extends GetxController {
   //we can upload image from camera or from gallery based on parameter
   Future getImage(ImageSource media) async {
     var img = await picker.pickImage(source: media);
-    // image = img;
     print('image sise:${await File(img!.path).length()}');
     XFile? file = await cropImage(img).then((XFile? value) async {
       if (value != null) {
@@ -85,33 +88,28 @@ class SecondaryCustomerController extends GetxController {
     update();
   }
 
-// 1. compress file and get Uint8List
   Future<XFile> compressFile(XFile file) async {
-    print('name');
+    print('Compressing file...');
+    final String targetPath = file.path.replaceFirst(
+        file.path.split("/").last, "compressed_${file.path.split("/").last}");
     print('--------------------------------------------------------------');
-    print(file.path.replaceFirst(file.path
-        .split("/")
-        .last, "") +
-        "compessed_${file.path
-            .split("/")
-            .last}");
+    print('Target path: $targetPath');
     print('--------------------------------------------------------------');
     var result = await FlutterImageCompress.compressAndGetFile(
       file.path,
-      file.path.replaceFirst(file.path
-          .split("/")
-          .last, "") +
-          "compessed_${file.path
-              .split("/")
-              .last}",
-      quality: 60,
+      targetPath,
+      quality: 30,
+      minWidth: 640,
+      minHeight: 480,
+      format: CompressFormat.jpeg,
     );
-    print(result!
-        .path
-        .split("/")
-        .last);
-    print('compress file size:${await result.length()}');
-    return result;
+    if (result != null) {
+      print('Compressed file name: ${result.path.split("/").last}');
+      print('Compressed file size: ${await result.length()} bytes');
+      return XFile(result.path);
+    } else {
+      throw Exception("Image compression failed");
+    }
   }
 
   Future<XFile?> cropImage(XFile file) async {
@@ -367,6 +365,9 @@ class SecondaryCustomerController extends GetxController {
   }
 
   createSecondaryCustomerAPI() async {
+    if(profilepic!=null){
+      imageBytes = await profilepic!.readAsBytes();
+    }
     showDialog(
         context: Get.context!,
         builder: (context) {
@@ -386,11 +387,9 @@ class SecondaryCustomerController extends GetxController {
       var body =
       {
         "end_customer":nameController.text.trim(),
-        "customer": "GNGE0004", //Primary Customer
+        "customer": primaryCustomer.trim(),
         "shop_address": primaryAddressController.text.trim(),
-        "route": "K K Nagar",
-        "company": "Grain n Grace Group",
-        "customer_group": "Individual",
+        "route": route.trim(),
         "territory":territoryTosend,
         "tax_id": taxIdController.text.trim(),
         "gst_category": gstCategory,
@@ -399,7 +398,7 @@ class SecondaryCustomerController extends GetxController {
         "city": cityController.text.trim(),
         "state": state.toString(),
         "email": emailIdController.text.trim(),
-        "upload_photo": "", //base_64
+        "upload_photo": base64Encode(imageBytes), //base_64
         "mobile_no": mobileController.text
       };
       print(body);

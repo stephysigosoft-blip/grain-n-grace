@@ -35,11 +35,12 @@ class _EditThirdSalesOrderState extends State<EditThirdSalesOrder> {
       builder: (context, orientation, deviceType) {
         return Scaffold(
             appBar:
-            AppBarWidget(onTap1: () {}, title: Strings.editThirdSalesOrder),
+            AppBarWidget(onTap1: () {
+              Get.put(HelperContrller()).fetchThirdCustomers();
+            }, title: Strings.editThirdSalesOrder),
             body: GetBuilder<NewThirdSalesOrderController>(
               init: NewThirdSalesOrderController(),
               initState: (state) {
-                  Get.put(NewThirdSalesOrderController()).fetchThirdSalesData();
                 Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
                         (value) => state.controller?.secondaryCustomerIdAndName
                         .addAll(value));
@@ -48,11 +49,18 @@ class _EditThirdSalesOrderState extends State<EditThirdSalesOrder> {
                 Get.put(HelperContrller()).itemNameAndCode().then(
                         (value) => state.controller?.itemCodeType.addAll(value));
                 Get.put(HelperContrller()).fetchThirdCustomers().then(
-                        (value) => state.controller?.thirdCustomer.addAll(value));
+                        (value) => state.controller?.thirdCustomerList.addAll(value));
                 state.controller?.getTaxAndItems();
                 state.controller?.update();
               },
+              didChangeDependencies: (state)async {
+                int? index = Get.arguments != null ? Get.arguments as int : null;
+               await  Get.put(NewThirdSalesOrderController()).fetchThirdSalesData(index??0);
+              },
               builder: (controller) {
+                if(controller.thirdsalescontrollerlist.isEmpty&&controller.isLoading1==true){
+                  return Center(child: CircularProgressIndicator());
+                }else{
                 return SingleChildScrollView(
                   child: Form(
                     key: itemFormKey,
@@ -104,7 +112,7 @@ class _EditThirdSalesOrderState extends State<EditThirdSalesOrder> {
                             selectedItem: controller.customers,
                           ),
                           SizedBox(height: 15),
-                          DropDownWidgetWithStringValue(
+                          DropDownWidget(
                             hintText: Strings.secondaryCustomerName,
                             labelText: Strings.secondaryCustomerName,
                             icon: Image.asset(
@@ -113,11 +121,17 @@ class _EditThirdSalesOrderState extends State<EditThirdSalesOrder> {
                               width: 14,
                               color: Colors.grey.shade900,
                             ),
-                            itemAsString: (value) => value,
-                            items: controller.secondaryCustomerIdAndName2,
+                            itemAsString: (Customer customer) =>customer.customerName ,
+                            items: controller.secondaryCustomerIdAndName,
+                            onChanged: (value) {
+                              if(value!=null){
+                                controller.secondaryCustomer=value.customerId;
+                                print(controller.secondaryCustomer);
+                              }
+                            },
                           ),
                           SizedBox(height: 15),
-                          DropDownWidgetWithStringValue(
+                          DropDownWidget(
                             hintText: Strings.thirdCustomername,
                             labelText: Strings.thirdCustomername,
                             icon: Image.asset(
@@ -126,15 +140,15 @@ class _EditThirdSalesOrderState extends State<EditThirdSalesOrder> {
                               width: 14,
                               color: Colors.grey.shade900,
                             ),
-                            itemAsString: (String item) => item,
-                            items: controller.thirdCustomer,
-                            validation: (value) {
-                              if (value == null) {
-                                return "select a Third customer";
+                            itemAsString: (Customer customer) => customer.customerName,
+                            items: controller.thirdCustomerList,
+                            selectedItem: controller.customer3,
+                            onChanged: (value) {
+                              if(value!=null){
+                                controller.thirdCustomer=value.customerId;
+                                print(controller.thirdCustomer);
                               }
-                              return "";
                             },
-                            onChanged: (p0) {},
                           ),
                           SizedBox(height: 15),
                           DropDownWidgetWithTypeItem(
@@ -154,6 +168,7 @@ class _EditThirdSalesOrderState extends State<EditThirdSalesOrder> {
                               }
                               return "";
                             },
+                            selectedItem: itemCode,
                             onChanged: (value) async {
                               if (value != null) {
                                 controller.itemCode = value.itemCode;
@@ -192,7 +207,6 @@ class _EditThirdSalesOrderState extends State<EditThirdSalesOrder> {
                                 setState(() {});
                               }
                             },
-                            selectedItem: itemCode,
                           ),
                           SizedBox(height: 15),
                           DropDownWidgetWithTypeItem(
@@ -206,6 +220,7 @@ class _EditThirdSalesOrderState extends State<EditThirdSalesOrder> {
                             ),
                             itemAsString: (item) => item.itemName,
                             items: controller.itemCodeType,
+                            selectedItem:itemCode,
                             onChanged: (value) async {
                               if (value != null) {
                                 controller.itemName = value.itemName;
@@ -240,7 +255,6 @@ class _EditThirdSalesOrderState extends State<EditThirdSalesOrder> {
                                 setState(() {});
                               }
                             },
-                            selectedItem: itemName,
                           ),
                           SizedBox(height: 15),
                           CustomTextField(
@@ -348,15 +362,15 @@ class _EditThirdSalesOrderState extends State<EditThirdSalesOrder> {
                               Get.put(HelperContrller()).fetchThirdCustomers();
                             },
                             onSavePressed: () {
-                              if (controller.orderitems.isNotEmpty) {
-                                controller.postSalesOrder();
+                              if (controller.finalAmountController.text.isNotEmpty) {
+                                controller.postEditThirdSalesOrder();
                               }
                             },
                           ),
                         ]),
                   ),
                 );
-              },
+              }},
             ));
       },
     );

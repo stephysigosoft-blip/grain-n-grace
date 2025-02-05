@@ -5,6 +5,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get_navigation/get_navigation.dart';
@@ -67,6 +68,7 @@ class ExpenseReimbursementController extends GetxController {
   TextEditingController mobilebillController = TextEditingController();
   TextEditingController internetXeroxController = TextEditingController();
   TextEditingController couriersOtherController = TextEditingController();
+  TextEditingController valueController=TextEditingController();
 
   File? attachment = null;
   List<File?> attachmentslist = [];
@@ -523,13 +525,12 @@ class ExpenseReimbursementController extends GetxController {
                     expense.expenseType!.isNotEmpty &&
                     !dropdownItems.contains(expense.expenseType!)) {
                   dropdownItems.add(expense.expenseType!);
-                 Value=expense.amount;
                 }
               }
             }
           }
-          nameController.text = editExpense?.name ?? "";
-          designationController.text = editExpense?.employeeName ?? "";
+          nameController.text = editExpense?.employeeName ?? "";
+          designationController.text = editExpense?.department ?? "";
           dateController.text =
               getFormattedDate(editExpense?.postingDate ?? "");
           for (int i = 0; i < routeList.length; i++) {
@@ -546,7 +547,6 @@ class ExpenseReimbursementController extends GetxController {
           toPlacenameController.text=editExpense?.expenses?.first.to??"";
           kilometerController.text=editExpense?.expenses?.first.kilometer.toString()??"";
           fareController.text=editExpense?.expenses?.first.fare.toString()??"";
-          update();
         } else {
           print('Error: Invalid JSON structure.');
         }

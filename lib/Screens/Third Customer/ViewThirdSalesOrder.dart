@@ -107,7 +107,7 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                           }
                         },
                       ),
-                      DropDownWidgetWithStringValue(
+                      DropDownWidget(
                         hintText: Strings.secondaryCustomerName,
                         labelText: Strings.secondaryCustomerName,
                         icon: Image.asset(
@@ -116,18 +116,18 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                           width: 14,
                           color: Colors.grey.shade900,
                         ),
-                        itemAsString: (value) => value,
-                        items: controller.secondaryCustomerIdAndName2,
+                        itemAsString: (Customer customer) => customer.customerName,
+                        items: controller.secondaryCustomerIdAndName,
                         onChanged: (value) {
                           if (value != null) {
-                            controller.secondaryCustomerName = value;
+                            controller.secondaryCustomerName = value.customerId;
                             controller.thirdsalescontrollerlist.clear();
                             controller.fetchThirdSalesData();
                             setState(() {});
                           }
                         },
                       ),
-                      DropDownWidgetWithStringValue(
+                      DropDownWidget(
                           hintText: Strings.thirdCustomername,
                           labelText: Strings.thirdCustomername,
                           icon: Image.asset(
@@ -136,8 +136,8 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                             width: 14,
                             color: Colors.grey.shade900,
                           ),
-                          itemAsString: (value) {
-                            return value;
+                          itemAsString: (Customer customer) {
+                            return customer.customerName;
                           },
                           items: controller.thirdCustomerNameList),
                       DropDownWidgetWithStringValue(
@@ -177,9 +177,8 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                                               .thirdsalescontrollerlist[index];
                                           return ExpansionTileCustom(
                                             editClick: () {
-                                              Get.off(EditThirdSalesOrder(),
-                                                  arguments:
-                                                      "Edit ThirdSalesOrder");
+                                              Get.to(EditThirdSalesOrder(),
+                                                  arguments: index);
                                             },
                                             title: Column(
                                               children: [
@@ -271,12 +270,10 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                                                           ),
                                                           EditButton(
                                                             onPressed: () {
-                                                              Get.off(
-                                                                  NewThirdSalesOrder(),
+                                                              Get.to(
+                                                                  EditThirdSalesOrder(),
                                                                   arguments:
-                                                                      "Edit ThirdSalesOrder");
-                                                              print(
-                                                                  "Button Tapped");
+                                                                      index);
                                                             },
                                                           ),
                                                         ]),

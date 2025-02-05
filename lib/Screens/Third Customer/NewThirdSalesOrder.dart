@@ -39,7 +39,6 @@ class _NewThirdSalesOrderState extends State<NewThirdSalesOrder> {
             body: GetBuilder<NewThirdSalesOrderController>(
               init: NewThirdSalesOrderController(),
               initState: (state) {
-                  Get.put(NewThirdSalesOrderController()).fetchThirdSalesData();
                 Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
                     (value) => state.controller?.secondaryCustomerIdAndName
                         .addAll(value));
@@ -48,7 +47,7 @@ class _NewThirdSalesOrderState extends State<NewThirdSalesOrder> {
                 Get.put(HelperContrller()).itemNameAndCode().then(
                     (value) => state.controller?.itemCodeType.addAll(value));
                 Get.put(HelperContrller()).fetchThirdCustomers().then(
-                    (value) => state.controller?.thirdCustomer.addAll(value));
+                    (value) => state.controller?.thirdCustomerList.addAll(value));
                 state.controller?.getTaxAndItems();
                 state.controller?.update();
               },
@@ -104,7 +103,7 @@ class _NewThirdSalesOrderState extends State<NewThirdSalesOrder> {
                             selectedItem: controller.customers,
                           ),
                           SizedBox(height: 15),
-                          DropDownWidgetWithStringValue(
+                          DropDownWidget(
                             hintText: Strings.secondaryCustomerName,
                             labelText: Strings.secondaryCustomerName,
                             icon: Image.asset(
@@ -113,11 +112,11 @@ class _NewThirdSalesOrderState extends State<NewThirdSalesOrder> {
                               width: 14,
                               color: Colors.grey.shade900,
                             ),
-                            itemAsString: (value) => value,
-                            items: controller.secondaryCustomerIdAndName2,
+                            itemAsString: (Customer customer) => customer.customerName,
+                            items: controller.secondaryCustomerIdAndName,
                           ),
                           SizedBox(height: 15),
-                          DropDownWidgetWithStringValue(
+                          DropDownWidget(
                             hintText: Strings.thirdCustomername,
                             labelText: Strings.thirdCustomername,
                             icon: Image.asset(
@@ -126,14 +125,8 @@ class _NewThirdSalesOrderState extends State<NewThirdSalesOrder> {
                               width: 14,
                               color: Colors.grey.shade900,
                             ),
-                            itemAsString: (String item) => item,
-                            items: controller.thirdCustomer,
-                            validation: (value) {
-                              if (value == null) {
-                                return "select a Third customer";
-                              }
-                              return "";
-                            },
+                            itemAsString: (Customer customer) => customer.customerName,
+                            items: controller.thirdCustomerList,
                             onChanged: (p0) {},
                           ),
                           SizedBox(height: 15),
@@ -349,7 +342,7 @@ class _NewThirdSalesOrderState extends State<NewThirdSalesOrder> {
                             },
                             onSavePressed: () {
                               if (controller.orderitems.isNotEmpty) {
-                                controller.postSalesOrder();
+                                controller.postThirdSalesOrder();
                               }
                             },
                           ),

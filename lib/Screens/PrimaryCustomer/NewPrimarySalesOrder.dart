@@ -62,9 +62,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
             actions: [
               InkWell(
                 onTap: () async {
-                  // BrandToItemModel? item= await Get.put(HelperContrller()).getItemBasedOnBrand();
-                  // print(item?.message?.message.toString());
-                  Get.to(const NotificationsListing());
+                 Get.put(HelperContrller()).getPackageSize();
                 },
                 child: Container(
                   margin: const EdgeInsets.only(right: 15),
@@ -84,6 +82,9 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
               await Get.put(HelperContrller()).customerIdAndName().then(
                       (value) =>
                       state.controller?.customerIdAndName.addAll(value));
+              await Get.put(HelperContrller()).getPackageSize().then(
+                      (value) =>
+                      state.controller?.packageSizeList.addAll(value!));
               await Get.put(HelperContrller()).customerIdAndName().then(
                       (value) =>
                       state.controller?.customerIdAndName.addAll(value));
@@ -638,7 +639,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                         Duration(microseconds: 500),
                                         showSearchBox: true,
                                       ),
-                                      items: controller.itemCodeType,
+                                      items: controller.packageSizeList,
                                       dropdownDecoratorProps:
                                       DropDownDecoratorProps(
                                         dropdownSearchDecoration: InputDecoration(
@@ -704,10 +705,13 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                         ),
                                       ),
                                       onChanged: (value) async {
+                                        if(value!=null){
+                                          controller.packageSize=double.parse(value);
+                                        }
                                         BrandToItemModel? item = await Get
                                             .put(HelperContrller())
                                             .getItemBasedOnBrand(
-                                          controller.brandName,1
+                                          controller.brandName,controller.packageSize
                                         );
                                         print(item?.message?.message
                                             .toString());

@@ -29,6 +29,7 @@ class SecondaryCustomerModel {
   int? isFrozen;
   String? gstCategory;
   int? isSecondaryCustomer;
+  String? endCustomer;
 
   SecondaryCustomerModel({
     this.name,
@@ -61,6 +62,7 @@ class SecondaryCustomerModel {
     this.isFrozen,
     this.gstCategory,
     this.isSecondaryCustomer,
+    this.endCustomer
   });
 
   // Factory method to create a model from JSON
@@ -96,6 +98,7 @@ class SecondaryCustomerModel {
       isFrozen: json['is_frozen'],
       gstCategory: json['gst_category'],
       isSecondaryCustomer: json['is_secondary_customer'],
+      endCustomer: json['end_customer']
     );
   }
 }

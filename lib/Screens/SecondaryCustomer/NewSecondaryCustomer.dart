@@ -261,7 +261,9 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                                     ),
                                   ),
                                   onChanged: (value) {
-
+                                    if(value!=null){
+                                      controller.primaryCustomer=value.customerId;
+                                    }
                                   },
 
                                 ),
