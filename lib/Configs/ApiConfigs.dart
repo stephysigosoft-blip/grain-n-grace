@@ -185,5 +185,9 @@ class ApiEndPoints {
   static String createThirdCustomer= "method/grain_n_grace.grain_n_grace.api.generic.create_third_customer";
   static String getPackageSize= "method/grain_n_grace.grain_n_grace.api.generic.get_package_sizes";
   static String editThirdCustomer= "method/grain_n_grace.grain_n_grace.api.generic.edit_customer";
-  static String editThirdSalesOrder= "/method/grain_n_grace.grain_n_grace.api.order.edit_sales_order";
+  static String editThirdSalesOrder= "method/grain_n_grace.grain_n_grace.api.order.edit_sales_order";
+  static String getSalarySlip="method/grain_n_grace.grain_n_grace.api.document.get_salary_slip";
+  static String getSalesOrders="/method/grain_n_grace.grain_n_grace.api.document.get_sales_orders";
+  static String performaInvoice="method/grain_n_grace.grain_n_grace.api.document.generate_so_pdf";
+  static String getThirdSalesOrderForEditing="method/grain_n_grace.grain_n_grace.api.order.get_order_details";
 }

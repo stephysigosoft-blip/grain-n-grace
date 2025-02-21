@@ -8,6 +8,7 @@ import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
+import 'package:grain_n_grace/Model/FetchThirdSalesOrderModel.dart';
 import 'package:grain_n_grace/Model/ThirdSalesOrderModel.dart';
 import 'package:grain_n_grace/Model/ViewThirdCustomerModel.dart';
 import 'package:grain_n_grace/Resource/colors.dart';
@@ -552,97 +553,58 @@ class NewThirdSalesOrderController extends GetxController {
     }
   }
 
-  List<ThirdSalesOrderModel> thirdsalescontrollerlist = <ThirdSalesOrderModel>[];
+  List<FetchThirdSalesOrderForEditingModel> thirdsalescontrollerlist = <FetchThirdSalesOrderForEditingModel>[];
   var isLoading1 = false.obs;
-
-
-  Future<void> fetchThirdSalesData(int index) async {
+  Future<void> fetchThirdSalesDataForEdit(int index) async {
     var token = await getSavedObject("token");
     Dio dio = Dio();
     try {
       isLoading.value = true;
-      var url = ApiConfigs.BASE_URL +
-          ApiEndPoints.viewThirdSalesOrder +
-          '?fields=["*"]';
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.getThirdSalesOrderForEditing;
       print(url);
       dio.options.headers["Authorization"] = "$token";
-      Map<String,dynamic> body = {
-          "owner": "fathih.m@wahni.com",
-          "primary_customer": "",
-          "secondary_customer": "",
-          "third_customer": ""
-             };
-      var response = await dio.get(url,queryParameters: body);
+      Map<String, dynamic> body = {
+        "sales_order": "SO23240066"
+      };
+      print('querry parameters$body');
+      var response = await dio.get(url, queryParameters: body);
+      debugPrint("the statusCode after fetching data from sales order edit${response.statusCode}");
       if (response.statusCode == 200) {
-        Map<String, dynamic> responseData = response.data;
-        print("The response is $responseData");
-        List<dynamic> dataList = responseData['message']['message'];
-        print("function");
-        if (dataList.isNotEmpty) {
-          thirdsalescontrollerlist.clear();
-          thirdsalescontrollerlist.addAll(
-            dataList
-                .map((json) => ThirdSalesOrderModel.fromJson(json))
-                .toList(),
-
-          );
-         salesOrderId=thirdsalescontrollerlist[index].name.toString();
+        debugPrint("The data retrieved from the third sales order edit${response.data["message"]["message"]}");
+        // Parsing the "message" map into the model
+        FetchThirdSalesOrderForEditingModel thirdsalescontroller =
+        FetchThirdSalesOrderForEditingModel.fromJson(response.data["message"]["message"]);
+        print(thirdsalescontroller.customer);
         for (int i = 0; i < customerIdAndName.length; i++) {
-            if (customerIdAndName[i].customerId ==
-                thirdsalescontrollerlist[index].primaryCustomer) {
-              customers = customerIdAndName[i];
-            }
+          if (customerIdAndName[i].customerId == thirdsalescontrollerlist[0].customer) {
+            customers = customerIdAndName[i];
+            print(customerIdAndName[i].customerName);
           }
-          for (int i = 0; i < thirdCustomerList.length; i++) {
-            if (thirdCustomerList[i].customerId ==
-                thirdsalescontrollerlist[index].customer) {
-              customer3 = thirdCustomerList[i];
-            }
-          }
-          for (int i = 0; i < secondaryCustomerIdAndName.length; i++) {
-            if (secondaryCustomerIdAndName[i].customerId ==
-                thirdsalescontrollerlist[index].secondaryCustomer) {
-              customers2 = secondaryCustomerIdAndName[i];
-            }
-          }
-          for (int i = 0; i < itemCodeType.length; i++) {
-            if (itemCodeType[i].itemCode ==
-                thirdsalescontrollerlist[index].items?.first.itemCode) {
-              itemCode1= itemCodeType[i];
-              print(itemCode1?.itemCode);
-              update();
-            }
-          }
-          if (thirdsalescontrollerlist[index].items != null) {
-            List<Item> items = thirdsalescontrollerlist[index].items ?? [];
-            for (int i = 0; i < items.length; i++) {
-              Map<String, dynamic> filteredItem = {
-                "item_code": items[i].itemCode,
-                "qty": items[i].qty,
-                "base_rate": items[i].baseNetRate
-              };
-              filteredOrderItems.add(filteredItem);
-              print(filteredOrderItems);
-            }
-          }
-          finalAmountController.text= thirdsalescontrollerlist[index].total.toString();
-          quantityController.text=thirdsalescontrollerlist[index].totalQty.toString()??"";
-          rateController.text=thirdsalescontrollerlist[index].roundingAdjustment.toString()??"";
-          basicAmountController.text=thirdsalescontrollerlist[index].items?.first.basePriceListRate.toString()??"";
-          print(thirdsalescontrollerlist[index].items?.first.name);
-          print("The Length Of Item LIst${thirdsalescontrollerlist[index].items?.first.rate}");
-          update();
         }
+        for (int i = 0; i < secondaryCustomerIdAndName.length; i++) {
+          if (secondaryCustomerIdAndName[i].customerId == thirdsalescontrollerlist[0].secondaryCustomer) {
+            customers2 =secondaryCustomerIdAndName[i];
+            print(customerIdAndName[i].customerName);
+          }
+        }
+        for (int i = 0; i < secondaryCustomerIdAndName.length; i++) {
+          if (secondaryCustomerIdAndName[i].customerId == thirdsalescontrollerlist[0].secondaryCustomer) {
+            customers2 =secondaryCustomerIdAndName[i];
+            print(customerIdAndName[i].customerName);
+          }
+        }
+        update();
       } else {
         print('Error: ${response.statusCode}');
       }
     } catch (e) {
       print('Error: $e');
     } finally {
-      isLoading1.value = false;
+      isLoading.value = false;  // Stop loading
       update();
     }
   }
+
 
   List<ViewThirdCustomerModel> viewThirdCustomerList = [];
 

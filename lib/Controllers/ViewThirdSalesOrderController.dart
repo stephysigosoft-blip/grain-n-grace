@@ -63,7 +63,7 @@ class ViewThirdSalesOrderController extends GetxController {
 
 
 
-  List<dynamic> thirdsalescontrollerlist = <ThirdSalesOrderModel>[];
+  List<ThirdSalesOrderModel> thirdsalescontrollerlist = <ThirdSalesOrderModel>[];
   var isLoading = false.obs;
   Future<void> fetchThirdSalesData() async {
     var token = await getSavedObject("token");

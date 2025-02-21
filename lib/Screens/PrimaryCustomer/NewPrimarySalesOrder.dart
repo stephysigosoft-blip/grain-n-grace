@@ -536,6 +536,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                             print('${value.itemName}');
                                             controller.itemCode =
                                                 itemCode?.itemCode ?? "";
+                                            print(itemName);
                                           }
                                           setState(() {
 

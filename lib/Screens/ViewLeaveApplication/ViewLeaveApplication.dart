@@ -310,7 +310,6 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
                                 SizedBox(
                                   height: 10,
                                 ),
-                              
                                 Container(
                                   margin: EdgeInsets.symmetric(horizontal: 15),
                                   child: Row(

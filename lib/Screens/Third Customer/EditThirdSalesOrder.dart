@@ -55,7 +55,7 @@ class _EditThirdSalesOrderState extends State<EditThirdSalesOrder> {
               },
               didChangeDependencies: (state)async {
                 int? index = Get.arguments != null ? Get.arguments as int : null;
-               await  Get.put(NewThirdSalesOrderController()).fetchThirdSalesData(index??0);
+               await  Get.put(NewThirdSalesOrderController()).fetchThirdSalesDataForEdit(0);
               },
               builder: (controller) {
                 if(controller.thirdsalescontrollerlist.isEmpty&&controller.isLoading1==true){
