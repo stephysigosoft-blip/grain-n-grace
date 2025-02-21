@@ -39,19 +39,22 @@ class _NewThirdSalesOrderState extends State<NewThirdSalesOrder> {
             body: GetBuilder<NewThirdSalesOrderController>(
               init: NewThirdSalesOrderController(),
               initState: (state) {
+                Get.put(HelperContrller()).customerIdAndName().then((value) =>
+                    state.controller?.customerIdAndName.addAll(value));
                 Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
                     (value) => state.controller?.secondaryCustomerIdAndName
                         .addAll(value));
-                Get.put(HelperContrller()).customerIdAndName().then((value) =>
-                    state.controller?.customerIdAndName.addAll(value));
+                Get.put(HelperContrller()).fetchThirdCustomers().then(
+                        (value) => state.controller?.thirdCustomerList.addAll(value));
                 Get.put(HelperContrller()).itemNameAndCode().then(
                     (value) => state.controller?.itemCodeType.addAll(value));
-                Get.put(HelperContrller()).fetchThirdCustomers().then(
-                    (value) => state.controller?.thirdCustomerList.addAll(value));
                 state.controller?.getTaxAndItems();
                 state.controller?.update();
               },
               builder: (controller) {
+                if(controller.itemCodeType.isEmpty){
+                  return Center(child: CircularProgressIndicator());
+                }else{
                 return SingleChildScrollView(
                   child: Form(
                     key: itemFormKey,
@@ -349,7 +352,7 @@ class _NewThirdSalesOrderState extends State<NewThirdSalesOrder> {
                         ]),
                   ),
                 );
-              },
+              }},
             ));
       },
     );

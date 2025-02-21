@@ -50,15 +50,19 @@ class _EditThirdSalesOrderState extends State<EditThirdSalesOrder> {
                         (value) => state.controller?.itemCodeType.addAll(value));
                 Get.put(HelperContrller()).fetchThirdCustomers().then(
                         (value) => state.controller?.thirdCustomerList.addAll(value));
-                state.controller?.getTaxAndItems();
                 state.controller?.update();
+                state.controller?.finalAmountController.clear();
               },
               didChangeDependencies: (state)async {
-                int? index = Get.arguments != null ? Get.arguments as int : null;
-               await  Get.put(NewThirdSalesOrderController()).fetchThirdSalesData(index??0);
+                super.didChangeDependencies();
+                String? index = Get.arguments != null ? Get.arguments as String : null;
+                state.controller?.salesOrderId=index.toString();
+                print("the salesOrder Id assigned ${index.toString()}");
+               await  Get.put(NewThirdSalesOrderController()).fetchThirdSalesDataForEdit(index.toString());
+               await state.controller?.getTaxAndItems();
               },
               builder: (controller) {
-                if(controller.thirdsalescontrollerlist.isEmpty&&controller.isLoading1==true){
+                if(controller.isEditLoading==true){
                   return Center(child: CircularProgressIndicator());
                 }else{
                 return SingleChildScrollView(

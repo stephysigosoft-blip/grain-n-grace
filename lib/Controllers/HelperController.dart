@@ -3,11 +3,13 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:cookie_jar/cookie_jar.dart';
 import 'package:dio/dio.dart';
 import 'package:dio_cookie_manager/dio_cookie_manager.dart';
+import 'package:grain_n_grace/Controllers/NewSalesOrderController.dart';
 import 'package:grain_n_grace/Model/brand_name_model.dart';
 import 'package:grain_n_grace/Model/tax_category_model.dart';
 import 'package:path_provider/path_provider.dart';
@@ -662,6 +664,7 @@ class HelperContrller extends GetxController {
 
   Future<List<String>> fetchBrandName() async {
     String token = await getSavedObject("Basic");
+    debugPrint(token);
     String url = ApiConfigs.BASE_URL + ApiEndPoints.fetchBrands;
     String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
     try {
@@ -675,14 +678,14 @@ class HelperContrller extends GetxController {
       );
    print(response.data);
       if (response.statusCode == 200) {
-        final data = response.data['data'] as List<dynamic>?;
-        final products = BrandNameModel.fromJsonList(data);
-        final List<String> productNames = products
-            ?.map((product) => product.name)
-            .whereType<String>()
-            .toList() ??
-            [];
-        print(productNames);
+        final products = BrandModel.fromJson(response.data);
+        final List<String> productNames = [];
+        if (products.message != null && products.message!.message != null) {
+          for (var messageItem in products.message!.message!) {
+            productNames.add(messageItem.toString());
+          }
+        }
+        debugPrint("The data fetched From brAnd Api ${productNames}");
         return productNames;
       }
     } on DioException catch (error) {
@@ -763,10 +766,11 @@ class HelperContrller extends GetxController {
         ),
       );
       if (response.statusCode == 200) {
+        print(response.toString());
         final data = response.data['message']['message'];
         if (data is List) {
           final List<String> stringList = data.map((e) => e.toString()).toList();
-          print(stringList);
+          print("The packing Size fetched Are ${stringList}");
           return stringList;
         } else {
           print('Error: inner message field is not a list');
@@ -776,8 +780,8 @@ class HelperContrller extends GetxController {
         print('Error: ${response.statusCode}');
         return null;
       }
-    } catch (e) {
-      print('Error occurred: $e');
+    }on DioException catch (e) {
+      showErrorToast(e.response?.data.toString());
       return null;
     }
   }

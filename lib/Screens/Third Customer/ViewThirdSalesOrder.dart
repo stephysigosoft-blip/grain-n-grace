@@ -178,7 +178,7 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                                           return ExpansionTileCustom(
                                             editClick: () {
                                               Get.to(EditThirdSalesOrder(),
-                                                  arguments: index);
+                                                  arguments: currency.name.toString());
                                             },
                                             title: Column(
                                               children: [
@@ -187,15 +187,15 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                                                 ),
                                                 ExpansionTileRowWidget(
                                                     text1: Strings.item_code,
-                                                    text2: currency.name
-                                                        .toString()),
+                                                    text2: currency.items?[0].itemName
+                                                        .toString()??""),
                                                 const SizedBox(
                                                   height: 10,
                                                 ),
                                                 ExpansionTileRowWidget(
                                                     text1: Strings.item_name,
-                                                    text2: currency.name
-                                                        .toString()),
+                                                    text2: currency.items?[0].itemCode
+                                                        .toString()??""),
                                               ],
                                             ),
                                             children: [
@@ -212,41 +212,38 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                                                   children: [
                                                     ExpansionTileRowWidget(
                                                         text1: Strings.quantity,
-                                                        text2: currency.totalQty
-                                                            .toString()),
+                                                        text2: currency.items?[0].qty
+                                                            .toString()??""),
                                                     SizedBox(
                                                       height: 15,
                                                     ),
                                                     ExpansionTileRowWidget(
                                                         text1: Strings.rate,
-                                                        text2: currency
-                                                            .plcConversionRate
-                                                            .toString()),
+                                                        text2: currency.items?[0].baseRate
+                                                            .toString()??""),
                                                     SizedBox(
                                                       height: 15,
                                                     ),
                                                     ExpansionTileRowWidget(
                                                         text1: Strings
                                                             .basic_amount,
-                                                        text2: currency.total
-                                                            .toString()),
+                                                        text2: currency.items?[0].baseAmount
+                                                            .toString()??""),
                                                     SizedBox(
                                                       height: 15,
                                                     ),
                                                     ExpansionTileRowWidget(
                                                         text1: Strings.tax,
-                                                        text2: currency
-                                                            .totalTaxesAndCharges
-                                                            .toString()),
+                                                        text2:currency.items?[0].tax
+                                                            .toString()??""),
                                                     SizedBox(
                                                       height: 15,
                                                     ),
                                                     ExpansionTileRowWidget(
                                                         text1: Strings
                                                             .final_amount,
-                                                        text2: currency
-                                                            .roundedTotal
-                                                            .toString()),
+                                                        text2: currency.grandTotal
+                                                            .toString()??""),
                                                     SizedBox(
                                                       height: 15,
                                                     ),

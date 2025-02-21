@@ -8,6 +8,7 @@ import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
+import 'package:grain_n_grace/Model/FetchThirdSalesOrderModel.dart';
 import 'package:grain_n_grace/Model/ThirdSalesOrderModel.dart';
 import 'package:grain_n_grace/Model/ViewThirdCustomerModel.dart';
 import 'package:grain_n_grace/Resource/colors.dart';
@@ -127,7 +128,7 @@ class NewThirdSalesOrderController extends GetxController {
           taxTemplate = taxTemplateList.first;
           tax = taxTemplate!.taxTemplate;
         }
-        print(tax);
+        debugPrint("The tax list fetched is ${taxTemplateList[0].taxTemplate}");
         update();
       }
     } catch (error, stackTrace) {
@@ -552,86 +553,51 @@ class NewThirdSalesOrderController extends GetxController {
     }
   }
 
-  List<ThirdSalesOrderModel> thirdsalescontrollerlist = <ThirdSalesOrderModel>[];
-  var isLoading1 = false.obs;
-
-
-  Future<void> fetchThirdSalesData(int index) async {
+  List<FetchThirdSalesOrderForEditingModel> thirdsalescontrollerlist = <FetchThirdSalesOrderForEditingModel>[];
+  var isEditLoading = true;
+  List<Map<String,dynamic>>itemsMap=[];
+  Future<void> fetchThirdSalesDataForEdit(String salesOrderId) async {
     var token = await getSavedObject("token");
     Dio dio = Dio();
     try {
-      isLoading.value = true;
-      var url = ApiConfigs.BASE_URL +
-          ApiEndPoints.viewThirdSalesOrder +
-          '?fields=["*"]';
+      isEditLoading = true;
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.getThirdSalesOrderForEditing;
       print(url);
       dio.options.headers["Authorization"] = "$token";
-      Map<String,dynamic> body = {
-          "owner": "fathih.m@wahni.com",
-          "primary_customer": "",
-          "secondary_customer": "",
-          "third_customer": ""
-             };
-      var response = await dio.get(url,queryParameters: body);
+      Map<String, dynamic> body = {
+        "sales_order": salesOrderId
+      };
+      print('querry parameters$body');
+      var response = await dio.get(url, queryParameters: body);
+      debugPrint("the statusCode after fetching data from sales order edit${response.statusCode}");
       if (response.statusCode == 200) {
-        Map<String, dynamic> responseData = response.data;
-        print("The response is $responseData");
-        List<dynamic> dataList = responseData['message']['message'];
-        print("function");
-        if (dataList.isNotEmpty) {
-          thirdsalescontrollerlist.clear();
-          thirdsalescontrollerlist.addAll(
-            dataList
-                .map((json) => ThirdSalesOrderModel.fromJson(json))
-                .toList(),
-
-          );
-         salesOrderId=thirdsalescontrollerlist[index].name.toString();
-        for (int i = 0; i < customerIdAndName.length; i++) {
-            if (customerIdAndName[i].customerId ==
-                thirdsalescontrollerlist[index].primaryCustomer) {
-              customers = customerIdAndName[i];
-            }
-          }
-          for (int i = 0; i < thirdCustomerList.length; i++) {
-            if (thirdCustomerList[i].customerId ==
-                thirdsalescontrollerlist[index].customer) {
-              customer3 = thirdCustomerList[i];
-            }
-          }
-          for (int i = 0; i < secondaryCustomerIdAndName.length; i++) {
-            if (secondaryCustomerIdAndName[i].customerId ==
-                thirdsalescontrollerlist[index].secondaryCustomer) {
-              customers2 = secondaryCustomerIdAndName[i];
-            }
-          }
-          for (int i = 0; i < itemCodeType.length; i++) {
-            if (itemCodeType[i].itemCode ==
-                thirdsalescontrollerlist[index].items?.first.itemCode) {
-              itemCode1= itemCodeType[i];
-              print(itemCode1?.itemCode);
-              update();
-            }
-          }
-          if (thirdsalescontrollerlist[index].items != null) {
-            List<Item> items = thirdsalescontrollerlist[index].items ?? [];
-            for (int i = 0; i < items.length; i++) {
-              Map<String, dynamic> filteredItem = {
-                "item_code": items[i].itemCode,
-                "qty": items[i].qty,
-                "base_rate": items[i].baseNetRate
-              };
-              filteredOrderItems.add(filteredItem);
-              print(filteredOrderItems);
-            }
-          }
-          finalAmountController.text= thirdsalescontrollerlist[index].total.toString();
-          quantityController.text=thirdsalescontrollerlist[index].totalQty.toString()??"";
-          rateController.text=thirdsalescontrollerlist[index].roundingAdjustment.toString()??"";
-          basicAmountController.text=thirdsalescontrollerlist[index].items?.first.basePriceListRate.toString()??"";
-          print(thirdsalescontrollerlist[index].items?.first.name);
-          print("The Length Of Item LIst${thirdsalescontrollerlist[index].items?.first.rate}");
-          update();
+        FetchThirdSalesOrderForEditingModel thirdsalescontroller =
+        FetchThirdSalesOrderForEditingModel.fromJson(response.data["message"]["message"]);
+        print(thirdsalescontroller.customer);
+        customers = customerIdAndName.firstWhereOrNull((customer) => customer.customerId == thirdsalescontroller.customer);
+        customers2 = secondaryCustomerIdAndName.firstWhereOrNull((customer) => customer.customerId == thirdsalescontroller.secondaryCustomer);
+        customer3 = thirdCustomerList.firstWhereOrNull((customer) => customer.customerId == thirdsalescontroller.name);
+        var matchedItem = itemCodeType.firstWhereOrNull((item) => item.itemCode == thirdsalescontroller.items?[0].itemCode);
+        if (matchedItem != null) {
+          itemCode = matchedItem.itemCode;
+          itemName = matchedItem.itemName;
+        }
+        taxTemplate = taxTemplateList.firstWhereOrNull((tax) => tax.taxTemplate == thirdsalescontroller.taxCategory);
+        debugPrint("The Tax Category name fetched is ${thirdsalescontroller.taxCategory}");
+        quantityController.text=thirdsalescontroller.items?[0].qty.toString()??"";
+        rateController.text=thirdsalescontroller.items?[0].rate.toString()??"";
+        basicAmountController.text=thirdsalescontroller.items?[0].amount.toString()??"";
+        finalAmountController.text=thirdsalescontroller.grandTotal.toString()??"";
+        update();
+        if (thirdsalescontroller.items != null) {
+          // for (var item in thirdsalescontroller.items[0].itemCode) {
+          //   itemsMap.add({
+          //     "item_code": itemCodeType.firstWhereOrNull((i) => i.itemCode == item.itemCode),
+          //     "qty": item.qty?.toString() ?? "",
+          //     "rate": item.rate?.toString() ?? "",
+          //   });
+          //   rateController.text = item.rate?.toString() ?? "";
+          // }
         }
       } else {
         print('Error: ${response.statusCode}');
@@ -639,10 +605,11 @@ class NewThirdSalesOrderController extends GetxController {
     } catch (e) {
       print('Error: $e');
     } finally {
-      isLoading1.value = false;
+      isEditLoading = false;
       update();
     }
   }
+
 
   List<ViewThirdCustomerModel> viewThirdCustomerList = [];
 
@@ -798,7 +765,7 @@ class NewThirdSalesOrderController extends GetxController {
         "primary_customer": primaryCustomer,
         "secondary_customer": secondaryCustomer,
         "third_customer": thirdCustomer,
-        "items":filteredOrderItems
+        "items":filteredOrderItems.isEmpty?itemsMap:filteredOrderItems
     };
     print(salesOrderData);
     try {

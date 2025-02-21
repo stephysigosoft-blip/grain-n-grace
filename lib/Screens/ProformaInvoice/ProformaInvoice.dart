@@ -117,7 +117,12 @@ class _ProformainvoiceState extends State<Proformainvoice> {
                             side: BorderSide(color: colorPrimary, width: 1.3),
                           ),
                           onPressed: () {
-                          controller.downloadPDF();
+                            if(controller.idController.text.isNotEmpty){
+                              controller.downloadPDF( controller.idController.text);
+                            }else{
+                              showToast("ID Must Not Be Empty");
+                            }
+
                           },
                           child: Text(
                             "DOWNLOAD",

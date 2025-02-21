@@ -26,7 +26,7 @@ abstract class BaseUrlConfig {
 class GrainAndGrace implements BaseUrlConfig {
   //https://gfiuat.frappe.cloud (live url)
   //https://fimuat.grainngrace.co(TEST URL)
-  static const String url ="https://gfi15uat.frappe.cloud";
+  static const String url ="https://gfi15uat.frappe.cloud/";
 
   @override
   String get baseUrl => "$url/api/";
@@ -177,13 +177,19 @@ class ApiEndPoints {
   static String fetchproformaInvoice="method/grain_n_grace.grain_n_grace.api.document.generate_so_pd";
   static String fetchEmployee="method/grain_n_grace.grain_n_grace.api.generic.get_subordinate_sales_persons";
   static String fetchTaxCategory="resource/Tax Category";
-  static String fetchBrands="resource/Brand";
+  static String fetchBrands="method/grain_n_grace.grain_n_grace.api.generic.get_allowed_brands";
   static String expenseClaimEDit="method/grain_n_grace.grain_n_grace.api.expense.list_expense_claim";
   static String salesOrderId="method/grain_n_grace.grain_n_grace.api.document.get_sales_orders";
   static String itemAccordingToBrand="method/grain_n_grace.grain_n_grace.api.generic.get_item";
   static String createOfficeExpense= "method/grain_n_grace.grain_n_grace.api.expense.create_expense_claim";
   static String createThirdCustomer= "method/grain_n_grace.grain_n_grace.api.generic.create_third_customer";
   static String getPackageSize= "method/grain_n_grace.grain_n_grace.api.generic.get_package_sizes";
+
   static String editThirdCustomer= "method/grain_n_grace.grain_n_grace.api.generic.edit_customer";
-  static String editThirdSalesOrder= "/method/grain_n_grace.grain_n_grace.api.order.edit_sales_order";
+  static String editThirdSalesOrder= "method/grain_n_grace.grain_n_grace.api.order.edit_sales_order";
+  static String getSalarySlip="method/grain_n_grace.grain_n_grace.api.document.get_salary_slip";
+  static String getSalesOrders="/method/grain_n_grace.grain_n_grace.api.document.get_sales_orders";
+  static String performaInvoice="method/grain_n_grace.grain_n_grace.api.document.generate_so_pdf";
+  static String getThirdSalesOrderForEditing="method/grain_n_grace.grain_n_grace.api.order.get_order_details";
+  static String getCustomerAddress="method/grain_n_grace.grain_n_grace.api.address.fetch_customer_address";
 }

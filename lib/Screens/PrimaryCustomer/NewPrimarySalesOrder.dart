@@ -79,6 +79,8 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
             init: SalesOrderController(),
             initState: (_) {},
             didChangeDependencies: (state) async {
+              await Get.put(HelperContrller()).fetchBrandName().then(
+                      (value) => state.controller?.brandNames.addAll(value));
               await Get.put(HelperContrller()).customerIdAndName().then(
                       (value) =>
                       state.controller?.customerIdAndName.addAll(value));
@@ -96,8 +98,6 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                   DateFormat('dd MMM yyyy').format(DateTime.now());
               state.controller?.update();
               Get.put(SalesOrderController()).fetchCustomerAddress();
-              await Get.put(HelperContrller()).fetchBrandName().then(
-                      (value) => state.controller?.brandNames.addAll(value));
             },
             builder: (controller) {
               return controller.itemCodeType.isEmpty ||
@@ -536,6 +536,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                             print('${value.itemName}');
                                             controller.itemCode =
                                                 itemCode?.itemCode ?? "";
+                                            print(itemName);
                                           }
                                           setState(() {
 

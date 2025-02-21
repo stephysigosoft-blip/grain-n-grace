@@ -198,7 +198,6 @@ req_perm()async{
                           pageSnap: true,
                           swipeHorizontal: true,
                           onRender: (pages) {
-                            // Optionally, you can handle total pages if needed
                             totalPages = pages ?? 0;
                           },
                           onError: (error) {
