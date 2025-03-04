@@ -482,35 +482,32 @@ class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
                                           label: controller.dropdownItems[index],
                                           isRequired: false,
                                           onChanged: (value) {
+                                           if(value!=null&& value.isNotEmpty){
                                             Value = double.parse(value!);
-                                            return null;
-                                          },
-                                           onFieldSubmitted: (p0) {
-                                             String base64Image = '';
-                                             if (index >= 0 && index < controller.attachmentslist.length) {
-                                             String? imagePath = controller.attachmentslist[index]?.path;
-                                               File imageFile = File(imagePath??"");
-                                               List<int> imageBytes = imageFile.readAsBytesSync();
-                                               base64Image = base64Encode(imageBytes);
-                                             }
-                                             controller.addExpenseToSend(
-                                                 expenseType: controller.dropdownItems[index].toString(),
-                                                 amount: Value??0.00,
-                                                 expenseDate:controller.dateController.text,
-                                                 fileType: "jpg",
-                                                 description: "Expense",
-                                                 from: controller.fromPlacenameController.text,
-                                                 kilometer: controller.kilometerController.text,
-                                                 isVehicle: "1",
-                                                 to: controller.toPlacenameController.text,
-                                                 expenseMode: "Cash",
-                                                 customFare: "25.00",
-                                                 farePerKilometer:controller.fareController.text,
+                                            String base64Image = '';
+                                            if (index >= 0 && index < controller.attachmentslist.length) {
+                                              String? imagePath = controller.attachmentslist[index]?.path;
+                                              File imageFile = File(imagePath??"");
+                                              List<int> imageBytes = imageFile.readAsBytesSync();
+                                              base64Image = base64Encode(imageBytes);
+                                            }
+                                            controller.addOrUpdateExpense(
+                                                expenseType: controller.dropdownItems[index].toString(),
+                                                amount: Value??0.00,
+                                                expenseDate:controller.dateController.text,
+                                                fileType: "jpg",
+                                                description: "Expense",
+                                                from: controller.fromPlacenameController.text,
+                                                kilometer: controller.kilometerController.text,
+                                                isVehicle: "1",
+                                                to: controller.toPlacenameController.text,
+                                                expenseMode: "Cash",
+                                                customFare: "25.00",
+                                                farePerKilometer:controller.fareController.text,
                                                 image: base64Image.toString()??""
-                                             );
-                                             print(controller.expensesToSend);
-                                            controller.checkValue=false;
-                                           },
+                                            );
+                                            print(controller.expensesToSend);
+                                          }}
                                         ),
                                         InkWell(
                                           onTap: () {
@@ -586,13 +583,8 @@ class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
                                   items: controller.expenseTypeList,
                                   onChanged: (value) {
                                     setState(() {
-                                      if(controller.checkValue==false){
                                         controller.dropdownItems.add(value!);
                                         controller.expenseTypeList.remove(value);
-                                        controller.checkValue=true;
-                                      }else{
-                                        showToast("Enter  Expense Amount");
-                                      }
                                     });
                                   },
                                 ),

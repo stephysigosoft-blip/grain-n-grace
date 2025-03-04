@@ -467,7 +467,8 @@ class ExpenseReimbursementController extends GetxController {
   }
 
   void addExpenseToSend(
-      {required String expenseType,
+      {
+        required String expenseType,
       required double amount,
       required String expenseDate,
       required String fileType,
@@ -479,7 +480,8 @@ class ExpenseReimbursementController extends GetxController {
       required String expenseMode,
       required String customFare,
       required String farePerKilometer,
-      required String image}) {
+      required String image
+      }) {
     expensesToSend.add({
       "expense_type": expenseType,
       "amount": amount,
@@ -495,6 +497,62 @@ class ExpenseReimbursementController extends GetxController {
       "fare_per_kilometer": farePerKilometer,
       "image": image
     });
+  }
+
+
+
+  void addOrUpdateExpense({
+    required String expenseType,
+    required double amount,
+    required String expenseDate,
+    required String fileType,
+    required String description,
+    required String from,
+    required String kilometer,
+    required String isVehicle,
+    required String to,
+    required String expenseMode,
+    required String customFare,
+    required String farePerKilometer,
+    required String image
+  }) {
+    final existingExpenseIndex = expensesToSend.indexWhere(
+          (expense) => expense['expense_type'] == expenseType,
+    );
+
+    if (existingExpenseIndex != -1) {
+      expensesToSend[existingExpenseIndex] = {
+        "expense_type": expenseType,
+        "amount": amount,
+        "expense_date": expenseDate,
+        "file_type": fileType,
+        "description": description,
+        "from": from,
+        "kilometer": kilometer,
+        "is_vehicle": isVehicle,
+        "to": to,
+        "expense_mode": expenseMode,
+        "custom_fare": customFare,
+        "fare_per_kilometer": farePerKilometer,
+        "image": image
+      };
+    } else {
+      expensesToSend.add({
+        "expense_type": expenseType,
+        "amount": amount,
+        "expense_date": expenseDate,
+        "file_type": fileType,
+        "description": description,
+        "from": from,
+        "kilometer": kilometer,
+        "is_vehicle": isVehicle,
+        "to": to,
+        "expense_mode": expenseMode,
+        "custom_fare": customFare,
+        "fare_per_kilometer": farePerKilometer,
+        "image": image
+      });
+    }
   }
 
   bool isLoading2 = false;

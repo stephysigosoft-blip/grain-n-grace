@@ -81,8 +81,10 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                 Get.put(HelperContrller())
                     .getModes()
                     .then((value) => state.controller?.modesList.addAll(value));
-                Get.put(OfficeExpenseController()).getClaimTypes().then(
-                    (value) => state.controller?.claimTypeList.addAll(value));
+              },
+              didChangeDependencies: (state)async {
+               await state.controller?.getClaimTypes().then(
+                        (value) => state.controller?.claimTypeList.addAll(value));
               },
               builder: (controller) => Container(
                   width: MediaQuery.of(context).size.width,
@@ -312,33 +314,27 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                                   label: controller.dropdownItems[index],
                                   isRequired: false,
                                   onChanged: (value) {
-                                    Value = double.parse(value!);
-                                    return null;
-                                  },
-                                  onFieldSubmitted: (p0) {
-                                    String? imagePath =
-                                        controller.attachmentslist[index]?.path;
-                                    String base64Image = '';
-                                    if (imagePath != null &&
-                                        imagePath.isNotEmpty) {
-                                      File imageFile = File(imagePath);
-                                      List<int> imageBytes =
-                                          imageFile.readAsBytesSync();
-                                      base64Image = base64Encode(imageBytes);
+                                    if(value!=null&& value.isNotEmpty){
+                                      Value = double.parse(value);
+                                      String base64Image = '';
+                                      if (index >= 0 && index < controller.attachmentslist.length) {
+                                        String? imagePath = controller.attachmentslist[index]?.path;
+                                        File imageFile = File(imagePath??"");
+                                        List<int> imageBytes = imageFile.readAsBytesSync();
+                                        base64Image = base64Encode(imageBytes);
+                                      }
+                                      controller.addOrUpdateExpense(
+                                          expenseDate:controller.convertDateFormat(controller.dateController.text),
+                                          amount: Value??0.00,
+                                          expenseType:
+                                          controller.dropdownItems[index],
+                                          fileType: "jpg",
+                                          description: "Expense",
+                                          image: base64Image.toString());
+                                      print(controller.expensesToSend);
                                     }
-                                    controller.addExpenseToSend(
-                                        expenseDate:controller.convertDateFormat(controller.dateController.text),
-                                        amount: Value??0.00,
-                                        expenseType:
-                                            controller.dropdownItems[index],
-                                        fileType: "jpg",
-                                        description: "Expense",
-                                    image: base64Image.toString());
-                                    print(controller.expensesToSend);
-                                    controller.checkValue = false;
-                                    print(controller.expensesToSend);
-                                    controller.checkValue = false;
                                   },
+
                                 ),
                                 InkWell(
                                   onTap: () {
@@ -427,13 +423,8 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                           items: controller.expenseType,
                           onChanged: (value) {
                             setState(() {
-                              if (controller.checkValue == false) {
                                 controller.dropdownItems.add(value!);
                                 controller.expenseType.remove(value);
-                                controller.checkValue = true;
-                              } else {
-                                showToast("Enter  Expense Amount");
-                              }
                             });
                           },
                           selectedItem: Strings.addBill,

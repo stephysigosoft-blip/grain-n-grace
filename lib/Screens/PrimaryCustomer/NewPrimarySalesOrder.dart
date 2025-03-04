@@ -729,6 +729,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                           }
                                         }
                                         controller.itemCode=itemCode?.itemCode??"";
+                                        // controller.getTaxAndItems(taxItemCode:controller.itemCode);
                                         PriceItem data = await Get.find<
                                             HelperContrller>()
                                             .priceList(

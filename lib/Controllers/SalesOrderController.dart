@@ -163,7 +163,7 @@ class SalesOrderController extends GetxController {
           Map<String, dynamic> taxdata = {
             "dont_recompute_tax": 0,
             "charge_type": "On Net Total",
-            "account_head": taxTemplateData.accountHead,
+            "account_head": e.taxType,
             "description": e.taxType.split(' ').first,
             "tax_template": data["item_tax_template"].split(' ').first,
             // "rate": e.taxRate,
@@ -191,6 +191,7 @@ class SalesOrderController extends GetxController {
 
   getTaxAndItems({String taxItemCode = '', String limit = "50"}) async {
     print("taaxx");
+    print(taxItemCode);
     try {
       var token = await getSavedObject("token");
       print(token);
@@ -209,6 +210,7 @@ class SalesOrderController extends GetxController {
               '{"limit":"50","start":"0","item":"$taxItemCode","type":"Out","customer":"$distributorName"}'
         };
       }
+      print(body);
       print(url);
       print("Get tax Items Body $body");
       var response = await dio.get(url, queryParameters: body);

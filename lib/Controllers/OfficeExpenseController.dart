@@ -248,7 +248,7 @@ class OfficeExpenseController extends GetxController {
 
 
 
-  void addExpenseToSend({
+  void addOrUpdateExpense({
     required String expenseDate,
     required double amount,
     required String expenseType,
@@ -256,15 +256,34 @@ class OfficeExpenseController extends GetxController {
     required String description,
     required String image
   }) {
-    expensesToSend.add({
-      "expense_date": expenseDate,
-      "amount": amount,
-      "expense_type": expenseType,
-      "file_type": fileType,
-      "description": description,
-      "image":image
-    });
+    // Check if the expenseType already exists
+    final existingExpenseIndex = expensesToSend.indexWhere(
+          (expense) => expense['expense_type'] == expenseType,
+    );
+
+    if (existingExpenseIndex != -1) {
+      // If the expenseType exists, update the existing expense
+      expensesToSend[existingExpenseIndex] = {
+        "expense_date": expenseDate,
+        "amount": amount,
+        "expense_type": expenseType,
+        "file_type": fileType,
+        "description": description,
+        "image": image
+      };
+    } else {
+      // If the expenseType does not exist, add a new expense
+      expensesToSend.add({
+        "expense_date": expenseDate,
+        "amount": amount,
+        "expense_type": expenseType,
+        "file_type": fileType,
+        "description": description,
+        "image": image
+      });
+    }
   }
+
 
   Future<List<ClaimTypes>> getClaimTypes() async {
     List<ClaimTypes> typeList = [];
