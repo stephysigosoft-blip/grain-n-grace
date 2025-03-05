@@ -43,6 +43,8 @@ class SalesData {
   String itemTaxTemplate;
   String tax;
   String finalAmount;
+  String brand;
+  String packagingSize;
 
   SalesData({
     required this.name,
@@ -59,6 +61,8 @@ class SalesData {
     required this.itemTaxTemplate,
     required this.tax,
     required this.finalAmount,
+    required this.brand,
+    required this.packagingSize
   });
 
   factory SalesData.fromJson(Map<String, dynamic> json) => SalesData(
@@ -76,7 +80,9 @@ class SalesData {
         itemTaxTemplate: json["item_tax_template"].toString(),
         tax: json["tax"].toString(),
         finalAmount: json["final_amount"].toString(),
-      );
+        brand: json["brand"] != null ? json["brand"].toString() : "",
+       packagingSize:  json["sample_order_package_size"] != null ? json["sample_order_package_size"].toString() : "",
+  );
 
   Map<String, dynamic> toJson() => {
         "name": name,
@@ -94,5 +100,7 @@ class SalesData {
         "item_tax_template": itemTaxTemplate,
         "tax": tax,
         "final_amount": finalAmount,
+        "brand":brand,
+        "sample_order_package_size":packagingSize
       };
 }

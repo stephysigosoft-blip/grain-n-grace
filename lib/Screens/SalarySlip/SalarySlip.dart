@@ -48,7 +48,6 @@ class _SalaryslipState extends State<Salaryslip> {
     });
   }
 
-  String employeeId = "HRG-00066";
   String month = "";
   String year = "";
 @override
@@ -69,25 +68,17 @@ req_perm()async{
         init: SalesOrderController(),
         initState: (_) {},
         didChangeDependencies: (state) async {
-          state.controller?.getSalesOrderList();
-          token = await getSavedObject("token");
-          print(token);
-          Directory directory = Directory('/storage/emulated/0/Download');
-          state.controller!.filePath =
-              '${directory.path}/${Year_Month_controller.text}';
-          File file = File(state.controller!.filePath);
-          if (file.existsSync()) {
-            showToast("File already exist");
-            state.controller!.filePath = file.path;
-            print(state.controller!.filePath);
-            print(
-                "pp${"/storage/emulated/0/Download${Year_Month_controller.text}"}");
-            state.controller!.update();
-            return;
-          }
         },
         builder: (controller) {
           return Scaffold(
+            floatingActionButton:controller.whatsappFilePath!=null?FloatingActionButton(
+              onPressed: () {
+                print(controller.whatsappFilePath);
+                onSharePDFFile(context,controller.whatsappFilePath??"");
+              },
+              child: Icon(Icons.share),
+              tooltip: 'Share',
+            ):SizedBox(),
             appBar: AppBar(
               backgroundColor: colorPrimary,
               titleSpacing: 0,

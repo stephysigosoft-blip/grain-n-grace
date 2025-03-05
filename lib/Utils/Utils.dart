@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -164,6 +165,21 @@ void handleStatusCode(int statusCode) {
       showToast("Unknown Status Code ($statusCode): No specific message for this code.");
   }
 }
+
+Future<String> getFilePath() async {
+  final directory = await getApplicationDocumentsDirectory();
+  return "${directory.path}/data.pdf";
+}
+
+// Future<void> saveFile() async {
+//   String filePath = await getFilePath();
+//
+//   // You can now use this filePath to save or read your file
+//   File file = File(filePath);
+//
+//   // For example, if you want to write data to the file:
+//   await file.writeAsBytes(""); // Replace with your actual data
+// }
 
 
 

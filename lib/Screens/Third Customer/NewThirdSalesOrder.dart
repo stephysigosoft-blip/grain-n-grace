@@ -39,20 +39,22 @@ class _NewThirdSalesOrderState extends State<NewThirdSalesOrder> {
             body: GetBuilder<NewThirdSalesOrderController>(
               init: NewThirdSalesOrderController(),
               initState: (state) {
-                Get.put(HelperContrller()).customerIdAndName().then((value) =>
+              },
+              didChangeDependencies: (state) async{
+               await Get.put(HelperContrller()).customerIdAndName().then((value) =>
                     state.controller?.customerIdAndName.addAll(value));
-                Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
-                    (value) => state.controller?.secondaryCustomerIdAndName
+               await   Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
+                        (value) => state.controller?.secondaryCustomerIdAndName
                         .addAll(value));
-                Get.put(HelperContrller()).fetchThirdCustomers().then(
+               await  Get.put(HelperContrller()).fetchThirdCustomers().then(
                         (value) => state.controller?.thirdCustomerList.addAll(value));
-                Get.put(HelperContrller()).itemNameAndCode().then(
-                    (value) => state.controller?.itemCodeType.addAll(value));
-                state.controller?.getTaxAndItems();
+               await  Get.put(HelperContrller()).itemNameAndCode().then(
+                        (value) => state.controller?.itemCodeType.addAll(value));
+               await   state.controller?.getTaxAndItems();
                 state.controller?.update();
               },
               builder: (controller) {
-                if(controller.itemCodeType.isEmpty){
+                if(controller.thirdCustomerList.isEmpty){
                   return Center(child: CircularProgressIndicator());
                 }else{
                 return SingleChildScrollView(

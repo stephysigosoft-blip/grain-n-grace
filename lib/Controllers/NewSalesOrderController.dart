@@ -558,6 +558,7 @@ class NewThirdSalesOrderController extends GetxController {
   List<Map<String,dynamic>>itemsMap=[];
   Future<void> fetchThirdSalesDataForEdit(String salesOrderId) async {
     var token = await getSavedObject("token");
+    debugPrint("The toke is $token");
     Dio dio = Dio();
     try {
       isEditLoading = true;
@@ -589,16 +590,21 @@ class NewThirdSalesOrderController extends GetxController {
         basicAmountController.text=thirdsalescontroller.items?[0].amount.toString()??"";
         finalAmountController.text=thirdsalescontroller.grandTotal.toString()??"";
         update();
-        if (thirdsalescontroller.items != null) {
-          // for (var item in thirdsalescontroller.items[0].itemCode) {
-          //   itemsMap.add({
-          //     "item_code": itemCodeType.firstWhereOrNull((i) => i.itemCode == item.itemCode),
-          //     "qty": item.qty?.toString() ?? "",
-          //     "rate": item.rate?.toString() ?? "",
-          //   });
-          //   rateController.text = item.rate?.toString() ?? "";
-          // }
+        if (thirdsalescontroller.items?.isNotEmpty == true &&
+            thirdsalescontroller.items![0].itemCode != null) {
+          for (var item in thirdsalescontroller.items!) {
+            var foundItem = itemCodeType.firstWhereOrNull((i) => i.itemCode == item.itemCode);
+            if (foundItem != null) {
+              itemsMap.add({
+                "item_code": foundItem.itemCode,
+                "qty": item.qty?.toString() ?? "",
+                "rate": item.rate?.toString() ?? "",
+              });
+              rateController.text = item.rate?.toString() ?? "";
+            }
+          }
         }
+        print(itemsMap);
       } else {
         print('Error: ${response.statusCode}');
       }
@@ -765,7 +771,10 @@ class NewThirdSalesOrderController extends GetxController {
         "primary_customer": primaryCustomer,
         "secondary_customer": secondaryCustomer,
         "third_customer": thirdCustomer,
-        "items":filteredOrderItems.isEmpty?itemsMap:filteredOrderItems
+         "items": itemsMap.isNotEmpty
+          ? [...filteredOrderItems, ...itemsMap]
+          : filteredOrderItems,
+
     };
     print(salesOrderData);
     try {
@@ -776,6 +785,7 @@ class NewThirdSalesOrderController extends GetxController {
           ),
           data: salesOrderData
       );
+      print("This far");
       if (response.statusCode == 200 || response.statusCode == 201) {
         showToast('Sales order posted successfully');
         Get.back();
@@ -786,7 +796,7 @@ class NewThirdSalesOrderController extends GetxController {
             'Failed to post sales order. Status code: ${response.statusCode}');
       }
     } on DioException catch (e) {
-      print('Error occurred: ${e.response?.data ?? e.message}');
+      print('Error occurred: ${e.response?.statusCode}');
       showErrorToast('Error occurred: ${e.response?.data ?? e.message}');
     }
   }

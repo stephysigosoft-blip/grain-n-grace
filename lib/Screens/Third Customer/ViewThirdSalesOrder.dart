@@ -47,89 +47,24 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                 Get.put(HelperContrller()).fetchThirdCustomers().then((value) =>
                     state.controller?.thirdCustomerNameList.addAll(value));
                 Get.put(ViewThirdSalesOrderController()).getDistributors();
-                Get.put(HelperContrller()).fetchEmployee().then((value) {
-                  List<String> employeeNames = value
-                      .map((employee) => employee['employeeName'] as String)
-                      .toList();
-                  state.controller?.employeeList.addAll(employeeNames);
-                  Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
-                      (value) => state.controller?.secondaryCustomerIdAndName
-                          .addAll(value));
-                });
+                Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
+                        (value) => state.controller?.secondaryCustomerIdAndName
+                        .addAll(value));
+                Get.put(HelperContrller()).fetchEmployee().then(
+                        (value) => state.controller?.employeeList.addAll(value));
               },
-              builder: (controller) => Container(
-                color: bgGray,
-                child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      DropDownWidgetWithStringValue(
-                        hintText: Strings.employee,
-                        labelText: Strings.employee,
-                        icon: Image.asset(
-                          'lib/Assets/Images/upanddownarrow.png',
-                          height: 14,
-                          width: 14,
-                          color: Colors.grey.shade900,
-                        ),
-                        itemAsString: (value) {
-                          return value;
-                        },
-                        items: controller.employeeList,
-                        onChanged: (value) {
-                          if (value != null) {
-                            controller.employee = value;
-                            controller.thirdsalescontrollerlist.clear();
-                            controller.fetchThirdSalesData();
-                            setState(() {});
-                          }
-                        },
-                      ),
-                      DropDownWidget(
-                        hintText: Strings.primary_customer_name,
-                        labelText: Strings.primary_customer_name,
-                        icon: Image.asset(
-                          'lib/Assets/Images/upanddownarrow.png',
-                          height: 14,
-                          width: 14,
-                          color: Colors.grey.shade900,
-                        ),
-                        itemAsString: (Customer customer) =>
-                            customer.customerName,
-                        items: controller.customerIdAndName,
-                        onChanged: (Customer? value) {
-                          if (value != null) {
-                            controller.primaryCustomerName = value.customerName;
-                            controller.thirdsalescontrollerlist.clear();
-                            controller.fetchThirdSalesData();
-                            setState(() {});
-                          }
-                        },
-                      ),
-                      DropDownWidget(
-                        hintText: Strings.secondaryCustomerName,
-                        labelText: Strings.secondaryCustomerName,
-                        icon: Image.asset(
-                          'lib/Assets/Images/upanddownarrow.png',
-                          height: 14,
-                          width: 14,
-                          color: Colors.grey.shade900,
-                        ),
-                        itemAsString: (Customer customer) => customer.customerName,
-                        items: controller.secondaryCustomerIdAndName,
-                        onChanged: (value) {
-                          if (value != null) {
-                            controller.secondaryCustomerName = value.customerId;
-                            controller.thirdsalescontrollerlist.clear();
-                            controller.fetchThirdSalesData();
-                            setState(() {});
-                          }
-                        },
-                      ),
-                      DropDownWidget(
-                          hintText: Strings.thirdCustomername,
-                          labelText: Strings.thirdCustomername,
+              builder: (controller) => SingleChildScrollView(
+                child: Container(
+                  height:  MediaQuery.of(context).size.height ,
+                  color: bgGray,
+                  child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        DropDownWidget(
+                          hintText: Strings.employee,
+                          labelText: Strings.employee,
                           icon: Image.asset(
                             'lib/Assets/Images/upanddownarrow.png',
                             height: 14,
@@ -139,152 +74,215 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                           itemAsString: (Customer customer) {
                             return customer.customerName;
                           },
-                          items: controller.thirdCustomerNameList),
-                      DropDownWidgetWithStringValue(
-                        hintText: Strings.item_name,
-                        labelText: Strings.item_name,
-                        icon: Image.asset(
-                          'lib/Assets/Images/upanddownarrow.png',
-                          height: 14,
-                          width: 14,
-                          color: Colors.grey.shade900,
+                          items: controller.employeeList,
+                          onChanged: (value) {
+                            if (value != null) {
+                              controller.employee = value.customerName;
+                              controller.thirdsalescontrollerlist.clear();
+                              controller.fetchThirdSalesData();
+                              setState(() {});
+                            }
+                          },
                         ),
-                        itemAsString: (value) => value,
-                        items: controller.itemList,
-                        onChanged: (value) {
-                          if (value != null) {
-                            controller.itemName = value;
-                            controller.thirdsalescontrollerlist.clear();
-                            controller.fetchThirdSalesData();
-                            setState(() {});
-                          }
-                        },
-                      ),
-                      Obx(
-                        () {
-                          if (controller.isLoading.value == true) {
-                            return LoadingWidget();
-                          } else {
-                            return Expanded(
-                                child: controller
-                                        .thirdsalescontrollerlist.isEmpty
-                                    ? NoDataWidget()
-                                    : ListView.builder(
-                                        itemCount: controller
-                                            .thirdsalescontrollerlist.length,
-                                        itemBuilder: (context, index) {
-                                          var currency = controller
-                                              .thirdsalescontrollerlist[index];
-                                          return ExpansionTileCustom(
-                                            editClick: () {
-                                              Get.to(EditThirdSalesOrder(),
-                                                  arguments: currency.name.toString());
-                                            },
-                                            title: Column(
+                        DropDownWidget(
+                          hintText: Strings.primary_customer_name,
+                          labelText: Strings.primary_customer_name,
+                          icon: Image.asset(
+                            'lib/Assets/Images/upanddownarrow.png',
+                            height: 14,
+                            width: 14,
+                            color: Colors.grey.shade900,
+                          ),
+                          itemAsString: (Customer customer) =>
+                              customer.customerName,
+                          items: controller.customerIdAndName,
+                          onChanged: (Customer? value) {
+                            if (value != null) {
+                              controller.primaryCustomerName = value.customerName;
+                              controller.thirdsalescontrollerlist.clear();
+                              controller.fetchThirdSalesData();
+                              setState(() {});
+                            }
+                          },
+                        ),
+                        DropDownWidget(
+                          hintText: Strings.secondaryCustomerName,
+                          labelText: Strings.secondaryCustomerName,
+                          icon: Image.asset(
+                            'lib/Assets/Images/upanddownarrow.png',
+                            height: 14,
+                            width: 14,
+                            color: Colors.grey.shade900,
+                          ),
+                          itemAsString: (Customer customer) => customer.customerName,
+                          items: controller.secondaryCustomerIdAndName,
+                          onChanged: (value) {
+                            if (value != null) {
+                              controller.secondaryCustomerName = value.customerId;
+                              controller.thirdsalescontrollerlist.clear();
+                              controller.fetchThirdSalesData();
+                              setState(() {});
+                            }
+                          },
+                        ),
+                        DropDownWidget(
+                            hintText: Strings.thirdCustomername,
+                            labelText: Strings.thirdCustomername,
+                            icon: Image.asset(
+                              'lib/Assets/Images/upanddownarrow.png',
+                              height: 14,
+                              width: 14,
+                              color: Colors.grey.shade900,
+                            ),
+                            itemAsString: (Customer customer) {
+                              return customer.customerName;
+                            },
+                            items: controller.thirdCustomerNameList),
+                        DropDownWidgetWithStringValue(
+                          hintText: Strings.item_name,
+                          labelText: Strings.item_name,
+                          icon: Image.asset(
+                            'lib/Assets/Images/upanddownarrow.png',
+                            height: 14,
+                            width: 14,
+                            color: Colors.grey.shade900,
+                          ),
+                          itemAsString: (value) => value,
+                          items: controller.itemList,
+                          onChanged: (value) {
+                            if (value != null) {
+                              controller.itemName = value;
+                              controller.thirdsalescontrollerlist.clear();
+                              controller.fetchThirdSalesData();
+                              setState(() {});
+                            }
+                          },
+                        ),
+                        Obx(
+                          () {
+                            if (controller.isLoading.value == true) {
+                              return Center(child: LoadingWidget());
+                            } else {
+                              return Flexible(
+                                  child: controller
+                                          .thirdsalescontrollerlist.isEmpty
+                                      ? NoDataWidget()
+                                      : ListView.builder(
+                                    physics: BouncingScrollPhysics(),
+                                          itemCount: controller
+                                              .thirdsalescontrollerlist.length,
+                                          itemBuilder: (context, index) {
+                                            var currency = controller
+                                                .thirdsalescontrollerlist[index];
+                                            return ExpansionTileCustom(
+                                              editClick: () {
+                                                Get.to(EditThirdSalesOrder(),
+                                                    arguments: currency.name.toString());
+                                              },
+                                              title: Column(
+                                                children: [
+                                                  const SizedBox(
+                                                    height: 15,
+                                                  ),
+                                                  ExpansionTileRowWidget(
+                                                      text1: Strings.item_code,
+                                                      text2: currency.items?[0].itemName
+                                                          .toString()??""),
+                                                  const SizedBox(
+                                                    height: 10,
+                                                  ),
+                                                  ExpansionTileRowWidget(
+                                                      text1: Strings.item_name,
+                                                      text2: currency.items?[0].itemCode
+                                                          .toString()??""),
+                                                ],
+                                              ),
                                               children: [
-                                                const SizedBox(
-                                                  height: 15,
-                                                ),
-                                                ExpansionTileRowWidget(
-                                                    text1: Strings.item_code,
-                                                    text2: currency.items?[0].itemName
-                                                        .toString()??""),
-                                                const SizedBox(
-                                                  height: 10,
-                                                ),
-                                                ExpansionTileRowWidget(
-                                                    text1: Strings.item_name,
-                                                    text2: currency.items?[0].itemCode
-                                                        .toString()??""),
+                                                Container(
+                                                  alignment: Alignment.topLeft,
+                                                  color: Colors.white,
+                                                  padding: EdgeInsets.only(
+                                                      bottom: 10, top: 10),
+                                                  child: Column(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment.start,
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment.start,
+                                                    children: [
+                                                      ExpansionTileRowWidget(
+                                                          text1: Strings.quantity,
+                                                          text2: currency.items?[0].qty
+                                                              .toString()??""),
+                                                      SizedBox(
+                                                        height: 15,
+                                                      ),
+                                                      ExpansionTileRowWidget(
+                                                          text1: Strings.rate,
+                                                          text2: currency.items?[0].baseRate
+                                                              .toString()??""),
+                                                      SizedBox(
+                                                        height: 15,
+                                                      ),
+                                                      ExpansionTileRowWidget(
+                                                          text1: Strings
+                                                              .basic_amount,
+                                                          text2: currency.items?[0].baseAmount
+                                                              .toString()??""),
+                                                      SizedBox(
+                                                        height: 15,
+                                                      ),
+                                                      ExpansionTileRowWidget(
+                                                          text1: Strings.tax,
+                                                          text2:currency.items?[0].tax
+                                                              .toString()??""),
+                                                      SizedBox(
+                                                        height: 15,
+                                                      ),
+                                                      ExpansionTileRowWidget(
+                                                          text1: Strings
+                                                              .final_amount,
+                                                          text2: currency.grandTotal
+                                                              .toString()??""),
+                                                      SizedBox(
+                                                        height: 15,
+                                                      ),
+                                                      ExpansionTileRowWidget(
+                                                          text1: Strings
+                                                              .scheme_discount,
+                                                          text2: currency
+                                                              .discountAmount
+                                                              .toString()),
+                                                      Column(
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .end,
+                                                          children: [
+                                                            SizedBox(
+                                                              height: 10,
+                                                            ),
+                                                            MySeparator(
+                                                              color: lineColor,
+                                                              height: 1,
+                                                            ),
+                                                            EditButton(
+                                                              onPressed: () {
+                                                                Get.to(EditThirdSalesOrder(),
+                                                                    arguments: currency.name.toString());
+                                                              },
+                                                            ),
+                                                          ]),
+                                                    ],
+                                                  ),
+                                                )
                                               ],
-                                            ),
-                                            children: [
-                                              Container(
-                                                alignment: Alignment.topLeft,
-                                                color: Colors.white,
-                                                padding: EdgeInsets.only(
-                                                    bottom: 10, top: 10),
-                                                child: Column(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.start,
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    ExpansionTileRowWidget(
-                                                        text1: Strings.quantity,
-                                                        text2: currency.items?[0].qty
-                                                            .toString()??""),
-                                                    SizedBox(
-                                                      height: 15,
-                                                    ),
-                                                    ExpansionTileRowWidget(
-                                                        text1: Strings.rate,
-                                                        text2: currency.items?[0].baseRate
-                                                            .toString()??""),
-                                                    SizedBox(
-                                                      height: 15,
-                                                    ),
-                                                    ExpansionTileRowWidget(
-                                                        text1: Strings
-                                                            .basic_amount,
-                                                        text2: currency.items?[0].baseAmount
-                                                            .toString()??""),
-                                                    SizedBox(
-                                                      height: 15,
-                                                    ),
-                                                    ExpansionTileRowWidget(
-                                                        text1: Strings.tax,
-                                                        text2:currency.items?[0].tax
-                                                            .toString()??""),
-                                                    SizedBox(
-                                                      height: 15,
-                                                    ),
-                                                    ExpansionTileRowWidget(
-                                                        text1: Strings
-                                                            .final_amount,
-                                                        text2: currency.grandTotal
-                                                            .toString()??""),
-                                                    SizedBox(
-                                                      height: 15,
-                                                    ),
-                                                    ExpansionTileRowWidget(
-                                                        text1: Strings
-                                                            .scheme_discount,
-                                                        text2: currency
-                                                            .discountAmount
-                                                            .toString()),
-                                                    Column(
-                                                        crossAxisAlignment:
-                                                            CrossAxisAlignment
-                                                                .end,
-                                                        children: [
-                                                          SizedBox(
-                                                            height: 10,
-                                                          ),
-                                                          MySeparator(
-                                                            color: lineColor,
-                                                            height: 1,
-                                                          ),
-                                                          EditButton(
-                                                            onPressed: () {
-                                                              Get.to(
-                                                                  EditThirdSalesOrder(),
-                                                                  arguments:
-                                                                      index);
-                                                            },
-                                                          ),
-                                                        ]),
-                                                  ],
-                                                ),
-                                              )
-                                            ],
-                                          );
-                                        },
-                                      ));
-                          }
-                        },
-                      )
-                    ]),
+                                            );
+                                          },
+                                        ));
+                            }
+                          },
+                        ),SizedBox(height: 80,)
+                      ]),
+                ),
               ),
             ));
       },

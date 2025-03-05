@@ -70,7 +70,7 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
     }
   }
 
-  String? secondarycustomers;
+  Customer? secondarycustomers;
   Customer? customer;
 
   @override
@@ -130,19 +130,13 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                       .addAll(value));
               state.controller?.update();
               await Get.put(HelperContrller()).fetchEmployee().then(
-                      (value) {
-                        List<String> employeeNames = value
-                            .map((
-                            employee) => employee['employeeName'] as String)
-                            .toList();
-                        state.controller?.employeeList.addAll(employeeNames);
-                      });
+                      (value) => state.controller?.employeeList.addAll(value));
               Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
                       (value) => state.controller?.secondaryCustomerIdAndName
                       .addAll(value));
             },
             builder: (controller) {
-              return controller.secondaryCustomerIdAndName2.isEmpty ||
+              return controller.secondaryCustomerIdAndName.isEmpty ||
                       controller.customerIdAndName.isEmpty ||
                       controller.itemNameList.isEmpty
                   ? Center(
@@ -160,14 +154,14 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                               Padding(
                               padding:
                                   const EdgeInsets.symmetric(horizontal: 15),
-                              child: DropdownSearch<String>(
+                              child: DropdownSearch<Customer>(
                                 popupProps: PopupProps.menu(
                                   showSelectedItems: false,
                                   showSearchBox: true,
                                   searchDelay: Duration(microseconds: 500),
                                 ),
-                                itemAsString: (value) {
-                                  return value;
+                                itemAsString: (Customer customer) {
+                                   return customer.customerName;
                                 },
                                 items: controller.employeeList,
                                 dropdownDecoratorProps: DropDownDecoratorProps(
@@ -215,7 +209,7 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                                 },
                                 onChanged: (value) {
                                   if(value!=null){
-                                    controller.employeeName = value;
+                                    controller.employeeName = value.customerName;
                                     controller.secondarySalesOrderList.clear();
                                     controller.itemCount = 10;
                                     controller.startCount = 0;
@@ -284,7 +278,7 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                                   controller.customer = value!.customerId;
                                   customer = value;
                                   if (
-                                      controller.secondaryCustomerIdAndName2.isNotEmpty) {
+                                      controller.secondaryCustomerIdAndName.isNotEmpty) {
                                     controller.secondarySalesOrderList.clear();
                                     controller.itemCount = 10;
                                     controller.startCount = 0;
@@ -299,15 +293,14 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                             Padding(
                               padding:
                                   const EdgeInsets.symmetric(horizontal: 15),
-                              child: DropdownSearch<String>(
+                              child: DropdownSearch<Customer>(
                                 popupProps: const PopupProps.menu(
                                   showSelectedItems: false,
                                   showSearchBox: true,
                                 ),
-                                itemAsString: (value){
-                                  return value;
-                                },
-                                items: controller.secondaryCustomerIdAndName2,
+                                itemAsString: (Customer customer) =>
+                                customer.customerName,
+                                items: controller.secondaryCustomerIdAndName,
                                 dropdownDecoratorProps: DropDownDecoratorProps(
                                   dropdownSearchDecoration: InputDecoration(
                                       fillColor: Colors.white,
@@ -354,8 +347,8 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                                 ),
                                 onChanged: (value) {
                                   controller.secondaryCustomer =
-                                      value??"";
-                                  secondarycustomers = value??"";
+                                      value!.customerName;
+                                  secondarycustomers = value;
                                   if (controller.customer.isNotEmpty &&
                                       controller.itemName.isNotEmpty) {
                                     controller.secondarySalesOrderList.clear();

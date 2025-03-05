@@ -419,7 +419,7 @@ class HelperContrller extends GetxController {
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.priceList;
-
+       debugPrint(token);
       print('customer name :$customerName');
       String priceList = await priceListName(customerName: customerName);
       print('pricelist name :$priceList');
@@ -430,7 +430,13 @@ class HelperContrller extends GetxController {
       };
       print('pricelist api body:$body');
       var response = await dio.get(url, queryParameters: body);
-      print("url${response.data}");
+      void printLongData(String data) {
+        const int chunkSize = 1000; // You can adjust the chunk size based on your need.
+        for (var i = 0; i < data.length; i += chunkSize) {
+          print(data.substring(i, i + chunkSize > data.length ? data.length : i + chunkSize));
+        }
+      }
+      printLongData("url${response.data}");
       print("lll${url}");
       if (response.statusCode == 200) {
         PriceListModel result = PriceListModel.fromJson(response.data);
@@ -439,6 +445,11 @@ class HelperContrller extends GetxController {
         //     priceList = element;
         //   }
         // });
+        String? rate = result.message
+            .firstWhere((element) => element.itemCode == itemCode, orElse: () =>  PriceItem(itemCode: itemCode, name: "", rate: "", error: ""))
+            .name
+            .toString() ?? "";
+        debugPrint(rate==null ?"No matching rate found": "The fetched rate is $rate");
         price = result.message
             .firstWhereOrNull((element) => element.itemCode == itemCode) ??
             PriceItem(itemCode: itemCode, name: "", rate: "", error: "");
@@ -586,11 +597,12 @@ class HelperContrller extends GetxController {
 
 
 
-  Future<List<Map<String, dynamic>>> fetchEmployee() async {
+  Future<List<Customer>> fetchEmployee() async {
     Dio dio = Dio();
     var token = await getSavedObject("Basic");
     String url = ApiConfigs.BASE_URL + ApiEndPoints.fetchEmployee;
     String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
+
     try {
       var response = await dio.get(
         url,
@@ -604,15 +616,12 @@ class HelperContrller extends GetxController {
         print('Success: ${response.data}');
         Map<String, dynamic> jsonData = response.data['message'];
         SalesResponse salesResponse = SalesResponse.fromJson(jsonData);
-
-        List<Map<String, dynamic>> employeeDetails = salesResponse.messages
-            .map((message) =>
-        {
-          'employeeName': message.salesPerson,
-          'userId':
-          message.userId, // Assuming message has a userId field
-        })
-            .toList();
+        List<Customer> employeeDetails = salesResponse.messages.map((message) {
+          return Customer(
+            customerName: message.salesPerson,
+            customerId: message.userId,  // Assuming message has a userId field
+          );
+        }).toList();
 
         print("The List $employeeDetails");
         return employeeDetails;
@@ -625,6 +634,7 @@ class HelperContrller extends GetxController {
       return [];
     }
   }
+
 
   Future<List<String>> fetchTaxCategory() async {
     Dio dio = Dio();
@@ -732,6 +742,7 @@ class HelperContrller extends GetxController {
     try {
       dio.options.headers['Authorization'] = basicAuth;
       final response = await dio.get(url, data: requestBody);
+      debugPrint("the Response from itemAccording to barnd ${response.data.toString()}");
       if (response.statusCode == 200) {
         print(response.data);
         BrandToItemModel brandToItemModel = BrandToItemModel.fromJson(

@@ -20,7 +20,9 @@ import '../Widgets/CustomTextField.dart';
 import '../Widgets/GradientButton.dart';
 
 class EditExpenseReimbursment extends StatefulWidget {
-  EditExpenseReimbursment({Key? key}) : super(key: key);
+  var expenseId;
+
+  EditExpenseReimbursment({Key? key,this.expenseId}) : super(key: key,);
 
   @override
   State<EditExpenseReimbursment> createState() =>
@@ -58,9 +60,8 @@ class _EditExpenseReimbursmentState extends State<EditExpenseReimbursment> {
                       init: ExpenseReimbursementController(),
                       initState: (_) {},
                       didChangeDependencies: (state) async {
-                        await  Get.put(ExpenseReimbursementController()).fetchExpenseEditData();
-                        Get.put(ExpenseReimbursementController()).getClaimTypes().then(
-                                (value) => state.controller?.claimTypeList.addAll(value));
+                        await  Get.put(ExpenseReimbursementController()).fetchExpenseEditData(widget.expenseId.toString());
+                       await  Get.put(ExpenseReimbursementController()).getClaimTypes();
                         await Get.put(HelperContrller()).getRoutes().then(
                                 (value) =>
                                 state.controller?.routeList.addAll(value));

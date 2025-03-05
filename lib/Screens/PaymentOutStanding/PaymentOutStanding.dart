@@ -170,6 +170,7 @@ class PaymentOutStanding extends StatelessWidget {
                                       onTap: () {
                                         controller
                                             .getPaymentOutstandingReport();
+                                        showToast( controller.message.last.totalOutstanding.toString());
                                         controller.update();
                                       },
                                       child: Container(
@@ -206,7 +207,7 @@ class PaymentOutStanding extends StatelessWidget {
                                         ),
                                       ),
                                       TextSpan(
-                                        text:controller.message.isNotEmpty?controller.message.first.totalOutstanding.toString():"",
+                                        text:controller.message.isNotEmpty?controller.message.last.totalOutstanding.toString():"",
                                         style: TextStyle(
                                           fontFamily: "Poppins-Bold",
                                           color: Colors.black,

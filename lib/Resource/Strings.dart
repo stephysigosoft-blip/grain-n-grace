@@ -179,6 +179,7 @@ class Strings {
   static const String uploadPhoto = "Upload Photo";
   static const String brochures = "Brochures";
   static const String newSecondaryCustomer = "New Secondary Customer";
+  static const String editSecondaryCustomer = "Edit Secondary Customer";
   static const String newexpensereimbursement = "New Expense Reimbursement";
   static const String customerName = "Customer Name";
   static const String customerNamep = "Customer Name (Primary Customer)";
@@ -303,4 +304,5 @@ class Strings {
   static const String year="Year";
   static const String editThirdCustomer="Edit Third Customer";
   static const String editThirdSalesOrder="Edit Third Sales Order";
+  static const String sampleOrderPackagingFees="Sample Order Packaging Fees";
 }

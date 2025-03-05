@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:get/state_manager.dart';
+import 'package:grain_n_grace/Controllers/HelperController.dart';
 
 import '../Configs/ApiConfigs.dart';
 import '../Model/DistributorModel.dart';
@@ -13,7 +14,7 @@ class PrimaryCustomerListingController extends GetxController {
   RxBool isLoading = false.obs;
   List<String> territoryData = <String>[].obs;
   List<String> distributorsData = <String>[].obs;
-  List<String> employeeList =[];
+  List<Customer> employeeList =[];
   List<Message> customerList = <Message>[].obs;
   String?customerId;
 

@@ -117,13 +117,7 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
               await Get.put(HelperContrller()).getCustomerName().then(
                   (value) => state.controller?.customerNameList.addAll(value));
               await Get.put(HelperContrller()).fetchEmployee().then(
-                    (value) {
-                  List<String> employeeNames = value
-                      .map((employee) => employee['employeeName'] as String)
-                      .toList();
-                  state.controller?.employeeList.addAll(employeeNames);
-                },
-              );
+                      (value) => state.controller?.employeeList.addAll(value));
             },
             builder: (controller) {
               return Container(
@@ -146,12 +140,14 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                           borderRadius:
                               const BorderRadius.all(Radius.circular(80)),
                           border: Border.all(color: Colors.grey.shade300)),
-                      child: DropdownSearch<String>(
+                      child: DropdownSearch<Customer>(
                         popupProps: const PopupProps.menu(
-                          showSelectedItems: true,
                           showSearchBox: true,
                         ),
                         items: controller.employeeList,
+                        itemAsString: (Customer customer) {
+                          return customer.customerName;
+                        },
                         dropdownDecoratorProps: DropDownDecoratorProps(
                           dropdownSearchDecoration: InputDecoration(
                             border: InputBorder.none,
@@ -177,16 +173,13 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                         ),
                         onChanged: (value) {
                           if(value!=null){
-                           controller.employeeName=value;
+                           controller.employeeName=value.customerName;
                            controller.salesData.clear();
                            controller.itemCount = 10;
                            controller.startCount = 0;
                           }
                             controller.viewSalesOrder();
                         },
-                        selectedItem: controller.distributorName.isEmpty
-                            ? null
-                            : controller.distributorName,
                       ),
                     ),
                     Container(

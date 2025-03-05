@@ -85,8 +85,8 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
           body: GetBuilder<SalesOrderController>(
             init: SalesOrderController(),
             initState: (_) {},
-            didChangeDependencies: (state) {
-              Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
+            didChangeDependencies: (state)async {
+               await Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
                       (value) => state.controller?.secondaryCustomerIdAndName
                       .addAll(value));
               Get.put(HelperContrller()).customerIdAndName().then(

@@ -178,24 +178,24 @@ class OfficeExpenseController extends GetxController {
     }
   }
 
-  void createOfficeExpense(){
+  void createOfficeExpense() {
     if (dateController.text.isEmpty) {
       showToast("Date Must Not Be Empty");
-    }if (fromPlaceController.text.isEmpty) {
+    } else if (fromPlaceController.text.isEmpty) {
       showToast("FromPlace Name Must Not be Empty");
-    }if (toPlaceController.text.isEmpty) {
+    } else if (toPlaceController.text.isEmpty) {
       showToast("Destination Must Not Be Empty");
-    }if (fareController.text.isEmpty) {
+    } else if (fareController.text.isEmpty) {
       showToast("Fare Must Not Be Empty");
-    }if (kilometerController .text.isEmpty) {
+    } else if (kilometerController.text.isEmpty) {
       showToast("KiloMeter Must Not Be Empty");
-    }if (expensesToSend.isEmpty) {
+    } else if (expensesToSend.isEmpty) {
       showToast("Add An Expense");
-    }else{
+    } else {
       sendOfficeExpenseEditToBackend(expensesToSend);
     }
-
   }
+
 
 
 

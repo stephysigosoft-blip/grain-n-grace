@@ -10,7 +10,7 @@ class ViewThirdSalesOrderController extends GetxController {
 
   List<Customer> customerIdAndName = [];
   List<String> itemNameList = [];
-  List<String> employeeList = [];
+  List<Customer> employeeList = [];
   String distibutor_name = '';
   String distibutor_code = '';
   Customer? customers;

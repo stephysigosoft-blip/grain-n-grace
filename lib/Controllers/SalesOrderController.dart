@@ -58,14 +58,16 @@ class SalesOrderController extends GetxController {
   String distributorName = "";
   String deliveryStatus = "";
   String batchNo = "";
-  String brandName = "";
+  String? brandName;
   List<SalesData> salesData = <SalesData>[].obs;
 
   String? employeeCode;
+  String? whatsappFilePath;
+  String? accountHead;
 
   List<LiveStockData> liveStockData = [];
   List<String> itemCodeList = [];
-  List<String> employeeList = [];
+  List<Customer> employeeList = [];
   List<String> itemNameList = [];
   List<String> customerNameList = [];
   List<String> secondaryCustomerNameList = [];
@@ -155,6 +157,7 @@ class SalesOrderController extends GetxController {
     TaxTemplateData? taxTemplateData = getTaxTemplateFromItemName(tax);
     print(taxTemplateData?.taxTemplate ?? "NO");
     debugPrint("The Acccount head is ${taxTemplateData?.accountHead}");
+    accountHead=taxTemplateData?.accountHead;
     final isItemPresentInList = taxesitems.firstWhereOrNull((element) =>
         element['tax_template'] == data["item_tax_template"].split(' ').first);
     if (taxTemplateData != null) {
@@ -355,9 +358,8 @@ class SalesOrderController extends GetxController {
         "delivery_date": "${selectedDate}",
         "customer": "${distributorName}",
         "is_sample_so": 1,
-        "cost_center": "test - GNG",
         "items": orderitems,
-        "taxes": taxesitems
+        "taxes":accountHead==""||accountHead==null?[]:taxesitems
       });
       dio.options.headers["Authorization"] = "$token";
       print(body);
@@ -378,7 +380,7 @@ class SalesOrderController extends GetxController {
         if (e.response?.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response?.data['exception'] ?? "Error occured");
+          showToast(e.response?.data["exception"] ?? "Error occured");
         }
       }
       Get.back();
@@ -410,6 +412,7 @@ class SalesOrderController extends GetxController {
         if (e.response!.statusCode == 404) {
           showToast("Error 404");
         } else {
+          debugPrint(e.response!.data['exception'] ?? "Error occured");
           showToast(e.response!.data['exception'] ?? "Error occured");
         }
       }
@@ -557,17 +560,19 @@ class SalesOrderController extends GetxController {
       var token = await getSavedObject("token") ?? "";
       var url = ApiConfigs.BASE_URL + ApiEndPoints.createSalesOrder;
       Dio dio = Dio();
-      var totalTaxRate = getTaxRateAndCharges();
+      if(orderitems.isNotEmpty){
+        for (var item in orderitems) {
+          item.remove("brand"); // Remove "brand" key from each map
+        }
+      }
       var body = jsonEncode({
         "delivery_date": "${selectedDate}",
         "customer": "${distributorName}",
         'secondary_customer': "${secondaryCustomer}",
         "secondary_sales_order": "1",
-        //primary order creation value will be 0 and on secodary order careatin value will be 1
         "items": orderitems,
-        "taxes": taxesitems,
-        // "total_taxes_and_charges": "${totalTaxRate.toStringAsFixed(2)}",
-        // "base_grand_total": "${finalAmountController.text.trim()}"
+        "taxes":accountHead==""||accountHead==null?[]:taxesitems
+
       });
       print(body);
       dio.options.headers["Authorization"] = "$token";
@@ -580,7 +585,6 @@ class SalesOrderController extends GetxController {
         finalAmountController.clear();
         schemeController.clear();
         showToast("Secondary sales order created");
-        // NewSalesOrder requests = NewSalesOrder.fromJson(response.data);
         Get.back();
       }
     } catch (error) {
@@ -629,13 +633,12 @@ class SalesOrderController extends GetxController {
         "delivery_date": "${selectedDate}",
         "customer": "${customer}",
         "secondary_sales_order": "0",
-        //primary order creation value will be 0 and on secodary order careatin value will be 1
         "items": orderitems,
         "base_grand_total": "${finalAmountController.text.trim()}"
       });
       print(body);
       dio.options.headers["Authorization"] = "$token";
-      var response = await dio.put(url, data: body);
+      var response = await dio.post(url, data: body);
       print(response.data);
       if (response.statusCode == 200) {
         print(response.data);
@@ -644,7 +647,6 @@ class SalesOrderController extends GetxController {
         finalAmountController.clear();
         schemeController.clear();
         showToast("primary sales order edited");
-        // NewSalesOrder requests = NewSalesOrder.fromJson(response.data);
         Get.back();
       }
     } catch (error) {
@@ -654,7 +656,8 @@ class SalesOrderController extends GetxController {
         if (e.response?.statusCode == 404) {
           showToast("Error 404");
         } else {
-          showToast(e.response?.data['exception'] ?? "Error occured");
+          debugPrint(e.response?.data ?? "Error occured");
+          showToast(e.response?.data ?? "Error occured");
         }
       }
       Get.back();
@@ -695,7 +698,6 @@ class SalesOrderController extends GetxController {
         "customer": "${customer}",
         "secondary_customer": "${secondaryCustomer}",
         "secondary_sales_order": "1",
-        //primary order creation value will be 0 and on secodary order careatin value will be 1
         "items": orderitems,
         "base_grand_total": "${finalAmountController.text.trim()}"
       });
@@ -738,12 +740,18 @@ class SalesOrderController extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.viewSecondarySalesOrder;
       Dio dio = Dio();
       var body = {
-        'filters':
-            '{"customer_name": "$customer","secondary_customer":"$secondaryCustomer","owner": "$employeeName","item_name":"$itemName","limit":$itemCount,"start":$startCount}'
+        'filters': jsonEncode({
+          "customer_name": customer,
+          "secondary_customer": secondaryCustomer,
+          "owner": employeeName,
+          "item_name": itemName,
+          "limit": itemCount,
+          "start": startCount
+        })
       };
       print(body);
       dio.options.headers["Authorization"] = "$token";
-      var response = await dio.get(url, queryParameters: body);
+      var response = await dio.get(url,queryParameters: body);
       if (response.statusCode == 200) {
         print(jsonEncode(response.data));
         SecondarySalesOrderModel result =
@@ -1233,6 +1241,7 @@ class SalesOrderController extends GetxController {
     String basicAuth = base64Encode(utf8.encode(token));
     print('Basic Auth: $basicAuth');
     print(orderId);
+    print(token);
     try {
       var url = ApiConfigs.BASE_URL+ApiEndPoints.performaInvoice;;
       print('API URL: $url');
@@ -1251,46 +1260,56 @@ class SalesOrderController extends GetxController {
         final file = File('${dir.path}/data.pdf');
         await file.writeAsBytes(bytes, flush: true);
         filePath1.value = file.path;
+        whatsappFilePath=file.path;
         print('PDF saved successfully at ${file.path}');
       } else {
         showToast('Error: ${response.statusCode}');
         print('Error: ${response.statusCode}');
       }
     } catch (e) {
-      showToast(' Error: $e');
+      showErrorToast(' Error: $e');
       print('Error: $e');
+    }finally{
+      isReady.value = true;
+      update();
     }
-    isReady.value = true;
   }
 
-  Future<void> downloadPDF(String orderId) async {
+  Future<void> downloadProformaInvoice(String orderId) async {
     try {
       Dio dio = Dio();
       String url = ApiConfigs.BASE_URL+ApiEndPoints.performaInvoice;
-      String fileName = "/data/user/0/com.salesspark/app_flutter/data.pdf";
-      String username = "41d023e4401bc4c";
-      String password = "f4cfa20cfbed140";
-      Directory appDocDir = await getApplicationDocumentsDirectory();
-      String savePath = '${appDocDir.path}/$fileName';
-      String basicAuth = base64Encode(utf8.encode('$username:$password'));
+      debugPrint(employeeCode);
+      var token = await getSavedObject("Basic");
+      String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
+      dio.options.headers["Authorization"] = "Basic $basicAuth";
       dio.options.headers["Authorization"] = "Basic $basicAuth";
       Map<String, dynamic> queryParams = {"docname": orderId};
-      var response = await dio.download(url, savePath,
-          queryParameters: queryParams, onReceiveProgress: (received, total) {
-        if (total != -1) {
-          print("Downloading: ${(received / total * 100).toStringAsFixed(0)}%");
-        }
-      });
+      var response = await dio.post(url,
+          data: jsonEncode(queryParams),
+        options: Options(
+          responseType: ResponseType.bytes,
+          headers: {
+            'Authorization': basicAuth,
+            'Content-Type': 'application/json',
+          },
+        ),
+      );
       print(response);
       if (response.statusCode == 200) {
-        filePath1.value = savePath;
-        print("PDF downloaded and saved to: $savePath");
-        showToast("PDF downloaded and saved to: $savePath");
+        final Directory directory = await getApplicationDocumentsDirectory();
+        final String filePath = '${directory.path}/salary_slip_$employeeCode${monthController.text}${yearController.text}pdf';
+        final File file = File(filePath);
+        await file.writeAsBytes(response.data);
+        showToast('PDF downloaded and saved to: $filePath');
       } else {
-        print("Error downloading PDF: ${response.statusCode}");
+        print('Failed to download salary slip: ${response.statusCode}');
+        showToast('Error downloading PDF: ${response.statusCode}');
       }
     } catch (e) {
       print("Error occurred while downloading PDF: $e");
+    }finally{
+      update();
     }
   }
 
@@ -1400,26 +1419,24 @@ class SalesOrderController extends GetxController {
 
   var isReady2 = true.obs;
   Future<void> fetchingSalarySlip() async {
-    print(monthController.text);
-    print(yearController.text);
     isReady2.value = false;
     var token = await getSavedObject("Basic");
     print(token);
     filePath2.value = "";
     debugPrint(employeeCode);
-    Map<String, dynamic> data = {
+    Map<String, dynamic> body = {
       "employee_id": employeeCode,
       "month": monthController.text,
       "year": yearController.text
     };
-    debugPrint(data.toString());
+    debugPrint(body.toString());
     Dio dio = Dio();
     String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
     String url = ApiConfigs.BASE_URL + ApiEndPoints.getSalarySlip;
     try {
       var response = await dio.post(
         url,
-        data: data,
+        data: jsonEncode(body),
         options: Options(
           responseType: ResponseType.bytes,
           headers: {
@@ -1428,23 +1445,27 @@ class SalesOrderController extends GetxController {
           },
         ),
       );
-      if (response.statusCode == 200 || response.statusCode == 201) {
+      debugPrint(response.statusCode.toString());
+      if (response.statusCode == 200) {
         final bytes = response.data;
         final dir = await getApplicationDocumentsDirectory();
         final file = File('${dir.path}/data.pdf');
         await file.writeAsBytes(bytes, flush: true);
         filePath2.value = file.path;
+        whatsappFilePath=file.path;
         print('PDF saved successfully at ${file.path}');
       } else {
         showErrorToast("Cant Fetch${response.statusCode}");
         print('Failed to send data. Status code: ${response.statusCode}');
       }
     } on DioException catch (e) {
+      print(e.response?.statusCode);
       if(e.response?.statusCode==417){
         showToast("Salary Slip None not found");
       }
     } finally {
       isReady2.value = true;
+      update();
     }
   }
 
@@ -1489,35 +1510,41 @@ class SalesOrderController extends GetxController {
     try {
       Dio dio = Dio();
       String url = ApiConfigs.BASE_URL + ApiEndPoints.getSalarySlip;
-      var employeeCode = await getSavedObject("employeeCode");
       debugPrint(employeeCode);
-      String fileName = "/data/user/0/com.salesspark/app_flutter/data.pdf";
       var token = await getSavedObject("Basic");
       String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
-      Directory appDocDir = await getApplicationDocumentsDirectory();
-      String savePath = '${appDocDir.path}/$fileName';
       dio.options.headers["Authorization"] = "Basic $basicAuth";
       Map<String, dynamic> queryParams = {
         "employee_id": employeeCode,
         "month": monthController.text,
         "year": yearController.text
       };
-      var response = await dio.download(url, savePath,
-          queryParameters: queryParams, onReceiveProgress: (received, total) {
-        if (total != -1) {
-          print("Downloading: ${(received / total * 100).toStringAsFixed(0)}%");
-        }
-      });
+      print(queryParams);
+      var response = await dio.post(url,
+          data: jsonEncode(queryParams),
+        options: Options(
+          responseType: ResponseType.bytes,
+          headers: {
+            'Authorization': basicAuth,
+            'Content-Type': 'application/json',
+          },
+        ),
+      );
       print(response);
       if (response.statusCode == 200) {
-        filePath1.value = savePath;
-        print("PDF downloaded and saved to: $savePath");
-        showToast("PDF downloaded and saved to: $savePath");
+        final Directory directory = await getApplicationDocumentsDirectory();
+        final String filePath = '${directory.path}/salary_slip_$employeeCode${monthController.text}${yearController.text}pdf';
+        final File file = File(filePath);
+        await file.writeAsBytes(response.data);
+         showToast('PDF downloaded and saved to: $filePath');
       } else {
-        print("Error downloading PDF: ${response.statusCode}");
+        print('Failed to download salary slip: ${response.statusCode}');
+        showToast('Error downloading PDF: ${response.statusCode}');
       }
     } catch (e) {
       print("Error occurred while downloading PDF: $e");
+    }finally{
+      update();
     }
   }
 

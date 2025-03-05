@@ -97,6 +97,11 @@ class DropDownWidget extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.only(top: 1.h, left: 15, right: 15),
       child: DropdownSearch<Customer>(
+        popupProps: PopupProps.menu(
+          showSelectedItems: false,
+          showSearchBox: true,
+          searchDelay: Duration(microseconds: 500),
+        ),
         dropdownButtonProps: DropdownButtonProps(
           icon: icon,
         ),

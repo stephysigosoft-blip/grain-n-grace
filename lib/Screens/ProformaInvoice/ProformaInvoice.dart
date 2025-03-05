@@ -44,6 +44,14 @@ class _ProformainvoiceState extends State<Proformainvoice> {
       },
       builder: (controller) {
         return Scaffold(
+          floatingActionButton:controller.whatsappFilePath!=null?FloatingActionButton(
+            onPressed: () {
+              print(controller.whatsappFilePath);
+              onSharePDFFile(context,controller.whatsappFilePath??"");
+            },
+            child: Icon(Icons.share),
+            tooltip: 'Share',
+          ):SizedBox(),
           appBar: AppBar(
             backgroundColor: colorPrimary,
             titleSpacing: 0,
@@ -118,11 +126,10 @@ class _ProformainvoiceState extends State<Proformainvoice> {
                           ),
                           onPressed: () {
                             if(controller.idController.text.isNotEmpty){
-                              controller.downloadPDF( controller.idController.text);
+                              controller.downloadProformaInvoice( controller.idController.text);
                             }else{
                               showToast("ID Must Not Be Empty");
                             }
-
                           },
                           child: Text(
                             "DOWNLOAD",
@@ -185,14 +192,6 @@ class _ProformainvoiceState extends State<Proformainvoice> {
               ),
             ),
           ),
-          floatingActionButton: selectedOrderId.isEmpty
-              ? Container()
-              : FloatingActionButton.extended(
-                  onPressed: () {
-
-                  },
-                  label: Icon(Icons.share),
-                ),
         );
       },
     );

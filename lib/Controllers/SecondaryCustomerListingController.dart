@@ -13,7 +13,7 @@ import 'HelperController.dart';
 class SecondaryCustomerListingController extends GetxController {
   RxBool isLoading = false.obs;
   List<String> distributorsData = <String>[].obs;
-  List<String> employeeList = [];
+  List<Customer> employeeList = [];
   List<Message1> customerList = <Message1>[].obs;
   List<Customer> customerIdAndName = [];
   String customer = "";
@@ -128,7 +128,7 @@ class SecondaryCustomerListingController extends GetxController {
       print("ds name"+ body.toString());
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
-      print(response.data);
+      print("the response from secondary customer is ${response.data}");
         ViewSecondaryCustomerModel result =
         ViewSecondaryCustomerModel.fromJson(response.data);
         // customerList = result.message;

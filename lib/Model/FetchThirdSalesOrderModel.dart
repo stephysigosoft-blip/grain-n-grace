@@ -1,39 +1,39 @@
 class FetchThirdSalesOrderForEditingModel {
-  final String? name;
-  final DateTime? creation;
-  final DateTime? modified;
-  final String? modifiedBy;
-  final String? owner;
-  final int? docstatus;
-  final String? title;
-  final String? namingSeries;
-  final String? customer;
-  final String? customerName;
-  final String? company;
-  final DateTime? transactionDate;
-  final DateTime? deliveryDate;
-  final String? customerAddress;
-  final String? addressDisplay;
-  final String? contactPerson;
-  final String? contactDisplay;
-  final String? contactMobile;
-  final String? contactEmail;
-  final String? companyAddress;
-  final String? companyAddressDisplay;
-  final String? shippingAddressName;
-  final String? shippingAddress;
-  final String? customerGroup;
-  final String? territory;
-  final String? currency;
-  final double? totalQty;
-  final double? baseTotal;
-  final double? baseNetTotal;
-  final double? grandTotal;
-  final String? paymentTermsTemplate;
-  final String? tcName;
-  final String? terms;
-  final String? secondaryCustomer;
-  final String? taxCategory;
+  final dynamic name;
+  final dynamic creation;
+  final dynamic modified;
+  final dynamic modifiedBy;
+  final dynamic owner;
+  final dynamic docstatus;
+  final dynamic title;
+  final dynamic namingSeries;
+  final dynamic customer;
+  final dynamic customerName;
+  final dynamic company;
+  final dynamic transactionDate;
+  final dynamic deliveryDate;
+  final dynamic customerAddress;
+  final dynamic addressDisplay;
+  final dynamic contactPerson;
+  final dynamic contactDisplay;
+  final dynamic contactMobile;
+  final dynamic contactEmail;
+  final dynamic companyAddress;
+  final dynamic companyAddressDisplay;
+  final dynamic shippingAddressName;
+  final dynamic shippingAddress;
+  final dynamic customerGroup;
+  final dynamic territory;
+  final dynamic currency;
+  final dynamic totalQty;
+  final dynamic baseTotal;
+  final dynamic baseNetTotal;
+  final dynamic grandTotal;
+  final dynamic paymentTermsTemplate;
+  final dynamic tcName;
+  final dynamic terms;
+  final dynamic secondaryCustomer;
+  final dynamic taxCategory;
   final List<SalesOrderItem>? items;
 
   FetchThirdSalesOrderForEditingModel({
@@ -120,15 +120,15 @@ class FetchThirdSalesOrderForEditingModel {
 }
 
 class SalesOrderItem {
-  final String? name;
-  final DateTime? creation;
-  final DateTime? modified;
-  final String? modifiedBy;
-  final String? itemCode;
-  final String? itemName;
-  final double? qty;
-  final double? rate;
-  final double? amount;
+  final dynamic name;
+  final dynamic creation;
+  final dynamic modified;
+  final dynamic modifiedBy;
+  final dynamic itemCode;
+  final dynamic itemName;
+  final dynamic qty;
+  final dynamic rate;
+  final dynamic amount;
 
   SalesOrderItem({
     this.name,

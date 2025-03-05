@@ -130,15 +130,7 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                   initState: (_) {},
                   didChangeDependencies: (state) async {
                     await Get.put(HelperContrller()).fetchEmployee().then(
-                          (value) {
-                        List<String> employeeNames = value
-                            .map((employee) => employee['employeeName'] as String)
-                            .toList();
-                        state.controller?.employeeList.addAll(employeeNames);
-                      },
-                    );
-                    // await Get.put(HelperContrller()).fetchEmployee().then(
-                    //         (value) => state.controller?.employeeList.addAll(value));
+                            (value) => state.controller?.employeeList.addAll(value));
                   },
                   builder: (controller) {
                     return Column(
@@ -152,12 +144,15 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                         Container(
                           padding: EdgeInsets.symmetric(horizontal: 15),
                           height: 65,
-                          child: DropdownSearch<String>(
+                          child: DropdownSearch<Customer>(
                             popupProps: PopupProps.menu(
                               showSelectedItems: false,
                               showSearchBox: true,
                             ),
                             items: controller.employeeList,
+                            itemAsString: (Customer customer) {
+                              return customer.customerName;
+                            },
                             dropdownDecoratorProps: DropDownDecoratorProps(
                               dropdownSearchDecoration: InputDecoration(
                                 fillColor: Colors.white,
@@ -206,14 +201,8 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                               ),
                             ),
                             onChanged: (value)async {
-                              String selectedEmployeeName = value!;
-                              var employeeDetails=  await Get.put(HelperContrller()).fetchEmployee();
-                              var selectedEmployee = employeeDetails.firstWhere(
-                                    (employee) => employee['employeeName'] == selectedEmployeeName,
-                              );
-                              var selectedUserId = selectedEmployee['userId'];
-                              print('Selected Employee: $selectedEmployeeName, User ID: $selectedUserId');
-                              controller.customerId=selectedUserId.toString();
+                              String? selectedEmployeeName = value?.customerName;
+                              controller.customerId=value?.customerId;
                               controller.customerList.clear();
                               controller.itemCount = 10;
                               controller.startCount = 0;

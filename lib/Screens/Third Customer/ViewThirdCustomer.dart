@@ -38,14 +38,8 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
         body: GetBuilder<ViewThirdCustomerController>(
           init: ViewThirdCustomerController(),
           initState: (state) {
-            Get.put(HelperContrller()).fetchEmployee().then(
-                  (value) {
-                List<String> employeeNames = value
-                    .map((employee) => employee['employeeName'] as String)
-                    .toList();
-                state.controller?.employeeList.addAll(employeeNames);
-              },
-            );
+             Get.put(HelperContrller()).fetchEmployee().then(
+                    (value) => state.controller?.employeeList.addAll(value));
             Get.put(ViewThirdCustomerController()).getDistributors();
             Get.put(HelperContrller()).getSecondaryCustomer().then(
                     (value) => state.controller?.customerNameList.addAll(value));
@@ -63,7 +57,7 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
-                DropDownWidgetWithStringValue(
+                DropDownWidget(
                     hintText: Strings.employee,
                     labelText: Strings.employee,
                     icon: Image.asset(
@@ -72,8 +66,8 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
                       width: 14,
                       color: Colors.grey.shade900,
                     ),
-                    itemAsString: (value) {
-                      return value;
+                    itemAsString: (Customer customer) {
+                      return customer.customerName;
                     },
                     items: controller.employeeList,
                     onChanged: (value) {

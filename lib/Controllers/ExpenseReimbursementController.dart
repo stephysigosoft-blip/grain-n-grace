@@ -55,7 +55,7 @@ class ExpenseReimbursementController extends GetxController {
   Modes? modes;
   DateTime? month;
   String? formatteddateToSend;
-  List<String> employeeList = [];
+  List<Customer> employeeList = [];
 
   TextEditingController fromPlacenameController = TextEditingController();
   TextEditingController toPlacenameController = TextEditingController();
@@ -80,6 +80,7 @@ class ExpenseReimbursementController extends GetxController {
 
   void onInit() {
     dateController.text = DateFormat('yyyy-MM-dd').format(DateTime.now());
+    claimTypeList.clear();
     dropdownItems.clear();
     expensesToSend.clear();
     expenseTypeList.clear();
@@ -171,27 +172,30 @@ class ExpenseReimbursementController extends GetxController {
 
   CreateExpense() async {
     expenses.clear();
+
     if (dateController.text.isEmpty) {
       showToast("Date Must Not Be Empty");
     }
-    if (fromPlacenameController.text.isEmpty) {
+    else if (fromPlacenameController.text.isEmpty) {
       showToast("From Place Must Not Be Empty");
     }
-    if (kilometerController.text.isEmpty) {
+    else if (kilometerController.text.isEmpty) {
       showToast("Please Enter The Kilometer");
     }
-    if (toPlacenameController.text.toString() == '') {
+    else if (toPlacenameController.text.toString().isEmpty) {
       showToast("Please enter to place");
     }
-    if (fareController.text.toString() == '') {
+    else if (fareController.text.toString().isEmpty) {
       showToast("Please enter fare");
-      if (expensesToSend.isEmpty) {
-        showToast("Add An Expense ");
-      }
-    } else {
+    }
+    else if (expensesToSend.isEmpty) {
+      showToast("Add An Expense ");
+    }
+    else {
       createExpense(expensesToSend);
     }
   }
+
 
   Submit() async {
     if (month == null) {
@@ -353,6 +357,7 @@ class ExpenseReimbursementController extends GetxController {
 
   Future<List<ClaimTypes>> getClaimTypes() async {
     List<ClaimTypes> typeList = [];
+    expenseTypeList.clear();
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getClaimTypes;
@@ -559,14 +564,16 @@ class ExpenseReimbursementController extends GetxController {
   EditExpense? editExpense;
   final Dio dio = Dio();
 
-  Future<void> fetchExpenseEditData() async {
+  Future<void> fetchExpenseEditData(String claimId) async {
+    debugPrint("The Claim id id ${claimId}");
+    debugPrint("The Claim id id ${claimId}");
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.expenseClaimEDit;
       print(url);
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
-      Map<String, dynamic> queryParams = {"claim_id": "HR-EXP-2024-00004"};
+      Map<String, dynamic> queryParams = {"claim_id": claimId};
       Response response = await dio.get(url, queryParameters: queryParams);
       if (response.statusCode == 200) {
         var jsonResponse = response.data;
@@ -579,10 +586,15 @@ class ExpenseReimbursementController extends GetxController {
             print('Total Amount Claimed: ${editExpense?.totalClaimedAmount}');
             if (editExpense?.expenses != null) {
               for (var expense in editExpense!.expenses!) {
-                if (expense.expenseType != null &&
-                    expense.expenseType!.isNotEmpty &&
-                    !dropdownItems.contains(expense.expenseType!)) {
-                  dropdownItems.add(expense.expenseType!);
+                valueController.text = '';
+                final expenseType = expense.expenseType;
+                print('Expense Type: $expenseType');
+                print('Expense Amount: ${expense.amount}');
+                valueController=TextEditingController(text:expense.amount.toString());
+                if (expenseType?.isNotEmpty == true &&
+                    !dropdownItems.contains(expenseType)) {
+                  dropdownItems.add(expenseType!);
+                  claimTypeList.remove(expenseType);
                 }
               }
             }
@@ -591,20 +603,13 @@ class ExpenseReimbursementController extends GetxController {
           designationController.text = editExpense?.department ?? "";
           dateController.text =
               getFormattedDate(editExpense?.postingDate ?? "");
-          for (int i = 0; i < routeList.length; i++) {
-            if (routeList[i] == editExpense?.route) {
-              route = routeList[i];
-            }
-          }
-          for (int i = 0; i < modesList.length; i++) {
-            if (modesList[i].name == editExpense?.mode) {
-              modes = modesList[i].name;
-            }
-          }
+          route = routeList.firstWhere((r) => r == editExpense?.route);
+          modes = modesList.firstWhere((mode) => mode.name == editExpense?.mode);
           fromPlacenameController.text=editExpense?.expenses?.first.from??"";
           toPlacenameController.text=editExpense?.expenses?.first.to??"";
           kilometerController.text=editExpense?.expenses?.first.kilometer.toString()??"";
           fareController.text=editExpense?.expenses?.first.fare.toString()??"";
+          update();
         } else {
           print('Error: Invalid JSON structure.');
         }

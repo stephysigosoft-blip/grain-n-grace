@@ -140,13 +140,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                 initState: (_) {},
                 didChangeDependencies: (state) async {
                   await Get.put(HelperContrller()).fetchEmployee().then(
-                        (value) {
-                      List<String> employeeNames = value
-                          .map((employee) => employee['employeeName'] as String)
-                          .toList();
-                      state.controller?.employeeList.addAll(employeeNames);
-                    },
-                  );
+                          (value) => state.controller?.employeeList.addAll(value));
                 },
                 builder: (controller) {
                   return Column(
@@ -168,17 +162,14 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                             color: Colors.white,
                             borderRadius: BorderRadius.all(Radius.circular(80)),
                             border: Border.all(color: Colors.grey.shade300)),
-                        child: DropdownSearch<String>(
+                        child: DropdownSearch<Customer>(
                           popupProps: PopupProps.menu(
-                            showSelectedItems: true,
                             showSearchBox: true,
-                            // textStyle: TextStyle(
-                            //     color: colorPrimary.withOpacity(0.5),
-                            //     fontSize: 12,
-                            //     fontFamily: 'Poppins-Regular',
-                            //     fontWeight: FontWeight.bold),
                           ),
                           items: controller.employeeList,
+                          itemAsString: (Customer customer) {
+                            return customer.customerName;
+                          },
                           dropdownDecoratorProps: DropDownDecoratorProps(
                             dropdownSearchDecoration: InputDecoration(
                               border: InputBorder.none,
@@ -202,12 +193,8 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                             ),
                           ),
                           onChanged: (value)async {
-                            String selectedEmployeeName = value!;
-                             var employeeDetails=  await Get.put(HelperContrller()).fetchEmployee();
-                            var selectedEmployee = employeeDetails.firstWhere(
-                                  (employee) => employee['employeeName'] == selectedEmployeeName,
-                            );
-                            var selectedUserId = selectedEmployee['userId'];
+                            String? selectedEmployeeName = value?.customerName;
+                            var selectedUserId = value?.customerId;
                             print('Selected Employee: $selectedEmployeeName, User ID: $selectedUserId');
                              controller.customerId=selectedUserId.toString();
                             controller.customerList.clear();

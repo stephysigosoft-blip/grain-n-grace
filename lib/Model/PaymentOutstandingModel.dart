@@ -41,8 +41,8 @@ class Message {
   factory Message.fromJson(Map<String, dynamic> json) => Message(
     ageingRange: json["Ageing Range"]??"",
     customer: json["customer"]??"",
-    outstandingAmount: json["outstanding_amount"]??0.00,
-    totalOutstanding: json["total_outstanding"]??0.00,
+    outstandingAmount: json["outstanding_amount"]==null?0.00:json["outstanding_amount"],
+    totalOutstanding: json["total_outstanding"]==null?0.00:json["total_outstanding"],
   );
 
   Map<String, dynamic> toJson() => {

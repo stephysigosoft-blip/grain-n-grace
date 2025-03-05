@@ -629,7 +629,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                           controller.brandName =
                                               value.toString();
                                         },
-                                        selectedItem: controller.brandName),
+                                       ),
                                     SizedBox(
                                       height: 10,
                                     ),
@@ -712,7 +712,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                         BrandToItemModel? item = await Get
                                             .put(HelperContrller())
                                             .getItemBasedOnBrand(
-                                          controller.brandName,controller.packageSize
+                                          controller.brandName??"",controller.packageSize
                                         );
                                         print(item?.message?.message
                                             .toString());
@@ -729,7 +729,7 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                           }
                                         }
                                         controller.itemCode=itemCode?.itemCode??"";
-                                        // controller.getTaxAndItems(taxItemCode:controller.itemCode);
+                                        controller.getTaxAndItems(taxItemCode:controller.itemCode);
                                         PriceItem data = await Get.find<
                                             HelperContrller>()
                                             .priceList(

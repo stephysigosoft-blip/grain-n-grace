@@ -32,20 +32,24 @@ class ViewExpenseReimbursementModel {
 }
 
 class Message {
+
   final dynamic postingDate;
   final dynamic grandTotal;
   final dynamic approvalStatus;
+  final dynamic claimId;
 
   Message({
     required this.postingDate,
     required this.grandTotal,
     required this.approvalStatus,
+    required this.claimId
   });
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
         postingDate: DateTime.parse(json["posting_date"]),
         grandTotal: json["grand_total"],
         approvalStatus: json["approval_status"],
+          claimId: json["claim_id"]
       );
 
   Map<String, dynamic> toJson() => {
@@ -53,5 +57,6 @@ class Message {
             "${postingDate.year.toString().padLeft(4, '0')}-${postingDate.month.toString().padLeft(2, '0')}-${postingDate.day.toString().padLeft(2, '0')}",
         "grand_total": grandTotal,
         "approval_status": approvalStatus,
+           "claim_id":claimId
       };
 }

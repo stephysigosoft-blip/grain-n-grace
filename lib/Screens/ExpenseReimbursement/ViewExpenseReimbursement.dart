@@ -188,14 +188,8 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
           body: GetBuilder<ExpenseReimbursementController>(
               init: ExpenseReimbursementController(),
               initState: (state) {
-                 Get.put(HelperContrller()).fetchEmployee().then(
-                      (value) {
-                    List<String> employeeNames = value
-                        .map((employee) => employee['employeeName'] as String)
-                        .toList();
-                    state.controller?.employeeList.addAll(employeeNames);
-                  },
-                );
+                Get.put(HelperContrller()).fetchEmployee().then(
+                        (value) => state.controller?.employeeList.addAll(value));
               },
               didChangeDependencies: (state) async {},
               builder: (controller) {
@@ -355,7 +349,6 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
                                 height: 45,
                                 width: 130,
                                 onPressed: () {
-                                  // Get.to(EditExpenseReimbursment());
                                   controller.itemCount = 10;
                                   controller.startCount = 0;
                                   controller.expenseList.clear();
@@ -399,6 +392,8 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
                                                   return ItemExpense(
                                                     data: controller
                                                         .expenseList[i],
+                                                    id: controller
+                                                        .expenseList[i].claimId,
                                                   );
                                                 },
                                               ),

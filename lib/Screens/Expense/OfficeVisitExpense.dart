@@ -83,8 +83,7 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                     .then((value) => state.controller?.modesList.addAll(value));
               },
               didChangeDependencies: (state)async {
-               await state.controller?.getClaimTypes().then(
-                        (value) => state.controller?.claimTypeList.addAll(value));
+               await state.controller?.getClaimTypes();
               },
               builder: (controller) => Container(
                   width: MediaQuery.of(context).size.width,
@@ -189,75 +188,80 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                             ),
                           ),
                         ),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        Container(
-                          padding: EdgeInsets.symmetric(horizontal: 15),
-                          height: 65,
-                          child: DropdownSearch<Modes>(
-                            key: modeDropDownKey,
-                            popupProps: PopupProps.menu(
-                              showSelectedItems: false,
-                              showSearchBox: true,
-                            ),
-                            itemAsString: (Modes modes) => modes.name,
-                            items: controller.modesList,
-                            dropdownDecoratorProps: DropDownDecoratorProps(
-                              dropdownSearchDecoration: InputDecoration(
-                                fillColor: Colors.white,
-                                filled: true,
-                                border: OutlineInputBorder(
-                                    borderRadius: const BorderRadius.all(
-                                        Radius.circular(80)),
-                                    borderSide: BorderSide(
-                                        color: Colors.grey.shade300)),
-                                focusedBorder: OutlineInputBorder(
-                                    borderRadius: const BorderRadius.all(
-                                        Radius.circular(80)),
-                                    borderSide: BorderSide(
-                                        color: Colors.grey.shade300)),
-                                errorBorder: OutlineInputBorder(
-                                    borderRadius: const BorderRadius.all(
-                                        Radius.circular(80)),
-                                    borderSide: BorderSide(
-                                        color: Colors.grey.shade300)),
-                                focusedErrorBorder: OutlineInputBorder(
-                                    borderRadius: const BorderRadius.all(
-                                        Radius.circular(80)),
-                                    borderSide: BorderSide(
-                                        color: Colors.grey.shade300)),
-                                enabledBorder: OutlineInputBorder(
-                                    borderRadius: const BorderRadius.all(
-                                        Radius.circular(80)),
-                                    borderSide: BorderSide(
-                                        color: Colors.grey.shade300)),
-                                label: Text(
-                                  Strings.mode,
-                                  style: TextStyle(
-                                      color: Colors.black,
-                                      fontSize: 14,
-                                      fontFamily: 'Poppins-Regular',
-                                      fontWeight: FontWeight.normal),
+                        Padding(
+                          padding: const EdgeInsets.only(
+                              top: 15, left: 15, right: 15),
+                          child: Container(
+                            height: 60,
+                            child: DropdownSearch<Modes>(
+                              key: modeDropDownKey,
+                              popupProps: PopupProps.menu(
+                                showSelectedItems: false,
+                                showSearchBox: true,
+                              ),
+                              itemAsString: (Modes modes) => modes.name,
+                              items: controller.modesList,
+                              dropdownDecoratorProps: DropDownDecoratorProps(
+                                dropdownSearchDecoration: InputDecoration(
+                                  fillColor: Colors.white,
+                                  filled: true,
+                                  border: OutlineInputBorder(
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(80)),
+                                      borderSide: BorderSide(
+                                          color: Colors.grey.shade300)),
+                                  focusedBorder: OutlineInputBorder(
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(80)),
+                                      borderSide: BorderSide(
+                                          color: Colors.grey.shade300)),
+                                  errorBorder: OutlineInputBorder(
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(80)),
+                                      borderSide: BorderSide(
+                                          color: Colors.grey.shade300)),
+                                  focusedErrorBorder: OutlineInputBorder(
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(80)),
+                                      borderSide: BorderSide(
+                                          color: Colors.grey.shade300)),
+                                  enabledBorder: OutlineInputBorder(
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(80)),
+                                      borderSide: BorderSide(
+                                          color: Colors.grey.shade300)),
+                                  contentPadding: EdgeInsets.symmetric(
+                                      horizontal: 15, vertical: 15),
+                                  label: RichText(
+                                      text: TextSpan(
+                                          text: Strings.mode,
+                                          style: TextStyle(
+                                              color: Colors.black),
+                                          children: [
+                                            // TextSpan(
+                                            //   text: ' *',
+                                            //   style: TextStyle(color: Colors.red),
+                                            // )
+                                          ])),
                                 ),
                               ),
-                            ),
-                            dropdownButtonProps: DropdownButtonProps(
-                              icon: Image.asset(
-                                'lib/Assets/Images/upanddownarrow.png',
-                                height: 14,
-                                width: 14,
-                                color: Colors.grey.shade900,
+                              dropdownButtonProps: DropdownButtonProps(
+                                icon: Image.asset(
+                                  'lib/Assets/Images/upanddownarrow.png',
+                                  height: 14,
+                                  width: 14,
+                                  color: Colors.grey.shade900,
+                                ),
                               ),
+                              onChanged: (Modes? value) {
+                                controller.mode = value!.name;
+                                controller.modes = value;
+                                controller.fareController.text =
+                                    value.fare.toString();
+                                print(controller.distributor_name);
+                              },
+                              selectedItem: controller.modes,
                             ),
-                            onChanged: (Modes? value) {
-                              controller.mode = value!.name;
-                              controller.modes = value;
-                              controller.fareController.text =
-                                  value.fare.toString();
-                              print(controller.distributor_name);
-                            },
-                            selectedItem: controller.modes,
                           ),
                         ),
                         SizedBox(
