@@ -1479,7 +1479,7 @@ class SalesOrderController extends GetxController {
       'Authorization': basicAuth,
     };
     Map<String, dynamic> data = {
-      'customer': 'GNGI0275',
+      'customer': '$distributorName',
     };
     try {
       var response = await dio.post(

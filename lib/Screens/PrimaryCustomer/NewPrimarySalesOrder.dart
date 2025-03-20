@@ -97,7 +97,6 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
               state.controller?.dateController.text =
                   DateFormat('dd MMM yyyy').format(DateTime.now());
               state.controller?.update();
-              Get.put(SalesOrderController()).fetchCustomerAddress();
             },
             builder: (controller) {
               return controller.itemCodeType.isEmpty ||
@@ -262,12 +261,12 @@ class _NewPrimarySalesOrderState extends State<NewPrimarySalesOrder> {
                                   }
                                   return null;
                                 },
-                                onChanged: (Customer? value) {
+                                onChanged: (Customer? value)async {
                                   controller.distributorName =
                                       value!.customerId;
                                   customer = value;
-
                                   print(controller.distributorName);
+                                  await Get.put(SalesOrderController()).fetchCustomerAddress();
                                 },
                                 selectedItem: customer,
                               ),
