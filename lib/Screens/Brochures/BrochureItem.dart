@@ -12,12 +12,8 @@ class BrochureItem extends StatelessWidget {
       margin: EdgeInsets.only(left: 10,right: 10,top: 10,bottom: 10),
       child: ClipRRect(
           borderRadius: BorderRadius.circular(10.0),
-          child: Image
-              .network(
-            ApiConfigs.BASE_URL.replaceAll("/api/", '') +
-                data,
-            fit: BoxFit.contain,
-            // width: 100,
+          child: SfPdfViewer.network(
+            ApiConfigs.BASE_URL.replaceAll("/api/", '') + data,
           ),
       ),
     );

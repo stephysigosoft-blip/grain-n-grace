@@ -279,8 +279,8 @@ class NewThirdSalesOrderController extends GetxController {
     final Map<String, dynamic> salesOrderData = {
       "delivery_date": selectedDate,
       "primary_customer": distributorName,
-      "secondary_customer": "ECUST0001",
-      "third_customer":"TH-CUST-00003",
+      "secondary_customer": secondaryCustomer,
+      "third_customer":thirdCustomer,
       "items": filteredOrderItems
     };
     print(salesOrderData);

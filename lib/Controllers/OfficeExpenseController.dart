@@ -212,7 +212,7 @@ class OfficeExpenseController extends GetxController {
       String url =
           ApiConfigs.BASE_URL + ApiEndPoints.createOfficeExpense;
       Map<String, dynamic> expenseData = {
-        "sales_person": "${nameController.text}",
+        "employee": "${nameController.text}",
         "is_office_visit": 1,
         "expenses": []
       };

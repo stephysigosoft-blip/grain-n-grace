@@ -18,6 +18,7 @@ class BrochureController extends GetxController {
 
   void onInit() {
     getToken();
+    getBrochures();
     super.onInit();
   }
 
@@ -55,10 +56,6 @@ class BrochureController extends GetxController {
   }
 
   Future<void> downloadPDF(String fileName) async {
-    if (!await Permission.storage.request().isGranted) {
-      showToast('Storage permission is required');
-      return;
-    }
     try {
       Directory directory = Directory('/storage/emulated/0/Download');
       filePath = '${directory.path}/$fileName';

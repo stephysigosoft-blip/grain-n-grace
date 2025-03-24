@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -10,6 +11,7 @@ import 'package:cookie_jar/cookie_jar.dart';
 import 'package:dio/dio.dart';
 import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 import 'package:grain_n_grace/Controllers/NewSalesOrderController.dart';
+import 'package:grain_n_grace/Model/GstCategoryModel.dart';
 import 'package:grain_n_grace/Model/brand_name_model.dart';
 import 'package:grain_n_grace/Model/tax_category_model.dart';
 import 'package:path_provider/path_provider.dart';
@@ -182,6 +184,9 @@ class HelperContrller extends GetxController {
       rethrow;
     }
   }
+
+
+
 
   Future<List<String>> getSecondaryCustomer() async {
     List<String> customerList = [];
@@ -671,6 +676,13 @@ class HelperContrller extends GetxController {
     }
     return [];
   }
+
+
+
+
+
+
+
 
   Future<List<String>> fetchBrandName() async {
     String token = await getSavedObject("Basic");

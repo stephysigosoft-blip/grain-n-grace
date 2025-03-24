@@ -357,9 +357,8 @@ class SalesOrderController extends GetxController {
       var body = jsonEncode({
         "delivery_date": "${selectedDate}",
         "customer": "${distributorName}",
-        "is_sample_so": 1,
         "items": orderitems,
-        "taxes":accountHead==""||accountHead==null?[]:taxesitems
+        "taxes":taxesitems
       });
       dio.options.headers["Authorization"] = "$token";
       print(body);
@@ -571,7 +570,7 @@ class SalesOrderController extends GetxController {
         'secondary_customer': "${secondaryCustomer}",
         "secondary_sales_order": "1",
         "items": orderitems,
-        "taxes":accountHead==""||accountHead==null?[]:taxesitems
+        "taxes":taxesitems
 
       });
       print(body);

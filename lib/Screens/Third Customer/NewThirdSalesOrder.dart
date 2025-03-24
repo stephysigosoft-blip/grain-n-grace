@@ -119,6 +119,11 @@ class _NewThirdSalesOrderState extends State<NewThirdSalesOrder> {
                             ),
                             itemAsString: (Customer customer) => customer.customerName,
                             items: controller.secondaryCustomerIdAndName,
+                            onChanged: (value) {
+                              if(value!=null){
+                                controller.secondaryCustomer=value.customerId;
+                              }
+                            },
                           ),
                           SizedBox(height: 15),
                           DropDownWidget(
@@ -132,7 +137,11 @@ class _NewThirdSalesOrderState extends State<NewThirdSalesOrder> {
                             ),
                             itemAsString: (Customer customer) => customer.customerName,
                             items: controller.thirdCustomerList,
-                            onChanged: (p0) {},
+                            onChanged: (value) {
+                              if(value!=null){
+                                controller.thirdCustomer=value.customerId;
+                              }
+                            },
                           ),
                           SizedBox(height: 15),
                           DropDownWidgetWithTypeItem(

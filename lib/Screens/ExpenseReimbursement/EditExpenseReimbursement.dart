@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -60,7 +63,7 @@ class _EditExpenseReimbursmentState extends State<EditExpenseReimbursment> {
                       init: ExpenseReimbursementController(),
                       initState: (_) {},
                       didChangeDependencies: (state) async {
-                        await  Get.put(ExpenseReimbursementController()).fetchExpenseEditData(widget.expenseId.toString());
+                        state.controller?.isLoading2=true;
                        await  Get.put(ExpenseReimbursementController()).getClaimTypes();
                         await Get.put(HelperContrller()).getRoutes().then(
                                 (value) =>
@@ -74,6 +77,7 @@ class _EditExpenseReimbursmentState extends State<EditExpenseReimbursment> {
                         await Get.put(HelperContrller()).getModes().then(
                                 (value) =>
                                 state.controller?.modesList.addAll(value));
+                       await  state.controller?.fetchExpenseEditData(widget.expenseId.toString());
                       },
                       builder: (controller) {
                         return controller.isLoading2==true
@@ -195,9 +199,9 @@ class _EditExpenseReimbursmentState extends State<EditExpenseReimbursment> {
                               ),
                               Padding(
                                 padding: const EdgeInsets.only(
-                                    top: 15, left: 10, right: 10),
+                                    top: 15, left: 15, right: 15),
                                 child: SizedBox(
-                                    height: 60,
+                                    height: 50,
                                     child: DropdownSearch<String>(
                                       popupProps: const PopupProps.menu(
                                         showSelectedItems: true,
@@ -250,7 +254,7 @@ class _EditExpenseReimbursmentState extends State<EditExpenseReimbursment> {
                                                     style: TextStyle(
                                                         color: Colors.black),
                                                     children: [
-                                                      // TextSpan(
+                                                      // TextSpan( `x
                                                       //   text: ' *',
                                                       //   style: TextStyle(color: Colors.red),
                                                       // )
@@ -283,159 +287,166 @@ class _EditExpenseReimbursmentState extends State<EditExpenseReimbursment> {
                                           : controller.route,
                                     )),
                               ),
-                              SizedBox(
-                                height: 15,
-                              ),
-                              Container(
-                                padding: EdgeInsets.symmetric(horizontal: 15),
-                                height: 65,
-                                child: DropdownSearch<Customer>(
-                                  popupProps: PopupProps.menu(
-                                    showSelectedItems: false,
-                                    showSearchBox: true,
-                                  ),
-                                  itemAsString: (Customer customer) =>
-                                  customer.customerName,
-                                  items: controller.distributorList,
-                                  dropdownDecoratorProps:
-                                  DropDownDecoratorProps(
-                                    dropdownSearchDecoration: InputDecoration(
-                                      fillColor: Colors.white,
-                                      filled: true,
-                                      border: OutlineInputBorder(
-                                          borderRadius:
-                                          const BorderRadius.all(
-                                              Radius.circular(80)),
-                                          borderSide: BorderSide(
-                                              color: Colors.grey.shade300)),
-                                      focusedBorder: OutlineInputBorder(
-                                          borderRadius:
-                                          const BorderRadius.all(
-                                              Radius.circular(80)),
-                                          borderSide: BorderSide(
-                                              color: Colors.grey.shade300)),
-                                      errorBorder: OutlineInputBorder(
-                                          borderRadius:
-                                          const BorderRadius.all(
-                                              Radius.circular(80)),
-                                          borderSide: BorderSide(
-                                              color: Colors.grey.shade300)),
-                                      focusedErrorBorder: OutlineInputBorder(
-                                          borderRadius:
-                                          const BorderRadius.all(
-                                              Radius.circular(80)),
-                                          borderSide: BorderSide(
-                                              color: Colors.grey.shade300)),
-                                      enabledBorder: OutlineInputBorder(
-                                          borderRadius:
-                                          const BorderRadius.all(
-                                              Radius.circular(80)),
-                                          borderSide: BorderSide(
-                                              color: Colors.grey.shade300)),
-                                      label: Text(
-                                        Strings.distributor_name,
-                                        style: TextStyle(
-                                            color: Colors.black,
-                                            fontSize: 14,
-                                            fontFamily: 'Poppins-Regular',
-                                            fontWeight: FontWeight.normal),
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                    top: 15, left: 15, right: 15),
+                                child: SizedBox(
+                                  height: 50,
+                                  child: DropdownSearch<Customer>(
+                                    popupProps: PopupProps.menu(
+                                      showSelectedItems: false,
+                                      showSearchBox: true,
+                                    ),
+                                    itemAsString: (Customer customer) =>
+                                    customer.customerName,
+                                    items: controller.distributorList,
+                                    dropdownDecoratorProps:
+                                    DropDownDecoratorProps(
+                                      dropdownSearchDecoration: InputDecoration(
+                                        fillColor: Colors.white,
+                                        filled: true,
+                                        border: OutlineInputBorder(
+                                            borderRadius:
+                                            const BorderRadius.all(
+                                                Radius.circular(80)),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade300)),
+                                        focusedBorder: OutlineInputBorder(
+                                            borderRadius:
+                                            const BorderRadius.all(
+                                                Radius.circular(80)),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade300)),
+                                        errorBorder: OutlineInputBorder(
+                                            borderRadius:
+                                            const BorderRadius.all(
+                                                Radius.circular(80)),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade300)),
+                                        focusedErrorBorder: OutlineInputBorder(
+                                            borderRadius:
+                                            const BorderRadius.all(
+                                                Radius.circular(80)),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade300)),
+                                        enabledBorder: OutlineInputBorder(
+                                            borderRadius:
+                                            const BorderRadius.all(
+                                                Radius.circular(80)),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade300)),
+                                        hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
+                                        contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+                                        label: Text(
+                                          Strings.distributor_name,
+                                          style: TextStyle(
+                                              color: Colors.black,
+                                              fontSize: 14,
+                                              fontFamily: 'Poppins-Regular',
+                                              fontWeight: FontWeight.normal),
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                  dropdownButtonProps: DropdownButtonProps(
-                                    icon: Image.asset(
-                                      'lib/Assets/Images/upanddownarrow.png',
-                                      height: 14,
-                                      width: 14,
-                                      color: Colors.grey.shade900,
+                                    dropdownButtonProps: DropdownButtonProps(
+                                      icon: Image.asset(
+                                        'lib/Assets/Images/upanddownarrow.png',
+                                        height: 14,
+                                        width: 14,
+                                        color: Colors.grey.shade900,
+                                      ),
                                     ),
+                                    onChanged: (Customer? value) {
+                                      controller.distributor_code =
+                                          value!.customerId;
+                                      customer = value;
+                                      controller.customers = value;
+                                      controller.distributor_name =
+                                          value.customerName;
+                                      print(controller.distributor_name);
+                                    },
+                                    selectedItem:controller.customers,
                                   ),
-                                  onChanged: (Customer? value) {
-                                    controller.distributor_code =
-                                        value!.customerId;
-                                    customer = value;
-                                    controller.customers = value;
-                                    controller.distributor_name =
-                                        value.customerName;
-                                    print(controller.distributor_name);
-                                  },
-                                  selectedItem:controller.customers,
                                 ),
                               ),
                               SizedBox(
                                 height: 10,
                               ),
-                              Container(
-                                padding: EdgeInsets.symmetric(horizontal: 15),
-                                height: 65,
-                                child: DropdownSearch<Modes>(
-                                  popupProps: PopupProps.menu(
-                                    showSelectedItems: false,
-                                    showSearchBox: true,
-                                  ),
-                                  itemAsString: (Modes modes) => modes.name,
-                                  items: controller.modesList,
-                                  dropdownDecoratorProps:
-                                  DropDownDecoratorProps(
-                                    dropdownSearchDecoration: InputDecoration(
-                                      fillColor: Colors.white,
-                                      filled: true,
-                                      border: OutlineInputBorder(
-                                          borderRadius:
-                                          const BorderRadius.all(
-                                              Radius.circular(80)),
-                                          borderSide: BorderSide(
-                                              color: Colors.grey.shade300)),
-                                      focusedBorder: OutlineInputBorder(
-                                          borderRadius:
-                                          const BorderRadius.all(
-                                              Radius.circular(80)),
-                                          borderSide: BorderSide(
-                                              color: Colors.grey.shade300)),
-                                      errorBorder: OutlineInputBorder(
-                                          borderRadius:
-                                          const BorderRadius.all(
-                                              Radius.circular(80)),
-                                          borderSide: BorderSide(
-                                              color: Colors.grey.shade300)),
-                                      focusedErrorBorder: OutlineInputBorder(
-                                          borderRadius:
-                                          const BorderRadius.all(
-                                              Radius.circular(80)),
-                                          borderSide: BorderSide(
-                                              color: Colors.grey.shade300)),
-                                      enabledBorder: OutlineInputBorder(
-                                          borderRadius:
-                                          const BorderRadius.all(
-                                              Radius.circular(80)),
-                                          borderSide: BorderSide(
-                                              color: Colors.grey.shade300)),
-                                      label: Text(
-                                        Strings.mode,
-                                        style: TextStyle(
-                                            color: Colors.black,
-                                            fontSize: 14,
-                                            fontFamily: 'Poppins-Regular',
-                                            fontWeight: FontWeight.normal),
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                    top: 15, left: 15, right: 15),
+                                child: SizedBox(
+                                  height: 50,
+                                  child: DropdownSearch<Modes>(
+                                    popupProps: PopupProps.menu(
+                                      showSelectedItems: false,
+                                      showSearchBox: true,
+                                    ),
+                                    itemAsString: (Modes modes) => modes.name,
+                                    items: controller.modesList,
+                                    dropdownDecoratorProps:
+                                    DropDownDecoratorProps(
+                                      dropdownSearchDecoration: InputDecoration(
+                                        fillColor: Colors.white,
+                                        filled: true,
+                                        border: OutlineInputBorder(
+                                            borderRadius:
+                                            const BorderRadius.all(
+                                                Radius.circular(80)),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade300)),
+                                        focusedBorder: OutlineInputBorder(
+                                            borderRadius:
+                                            const BorderRadius.all(
+                                                Radius.circular(80)),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade300)),
+                                        errorBorder: OutlineInputBorder(
+                                            borderRadius:
+                                            const BorderRadius.all(
+                                                Radius.circular(80)),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade300)),
+                                        focusedErrorBorder: OutlineInputBorder(
+                                            borderRadius:
+                                            const BorderRadius.all(
+                                                Radius.circular(80)),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade300)),
+                                        enabledBorder: OutlineInputBorder(
+                                            borderRadius:
+                                            const BorderRadius.all(
+                                                Radius.circular(80)),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey.shade300)),
+                                        hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
+                                          contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+                                        label: Text(
+                                          Strings.mode,
+                                          style: TextStyle(
+                                              color: Colors.black,
+                                              fontSize: 14,
+                                              fontFamily: 'Poppins-Regular',
+                                              fontWeight: FontWeight.normal),
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                  dropdownButtonProps: DropdownButtonProps(
-                                    icon: Image.asset(
-                                      'lib/Assets/Images/upanddownarrow.png',
-                                      height: 14,
-                                      width: 14,
-                                      color: Colors.grey.shade900,
+                                    dropdownButtonProps: DropdownButtonProps(
+                                      icon: Image.asset(
+                                        'lib/Assets/Images/upanddownarrow.png',
+                                        height: 14,
+                                        width: 14,
+                                        color: Colors.grey.shade900,
+                                      ),
                                     ),
+                                    onChanged: (Modes? value) {
+                                      controller.mode = value!.name;
+                                      controller.modes = value;
+                                      controller.fareController.text =
+                                          value.fare.toString();
+                                      print(controller.distributor_name);
+                                    },
+                                    selectedItem: controller.modes,
                                   ),
-                                  onChanged: (Modes? value) {
-                                    controller.mode = value!.name;
-                                    controller.modes = value;
-                                    controller.fareController.text =
-                                        value.fare.toString();
-                                    print(controller.distributor_name);
-                                  },
-                                  selectedItem: controller.modes,
                                 ),
                               ),
                               SizedBox(
@@ -476,100 +487,139 @@ class _EditExpenseReimbursmentState extends State<EditExpenseReimbursment> {
                               SizedBox(
                                 height: 10,
                               ),
-                              ListView.builder(
-                                shrinkWrap: true,
-                                physics: NeverScrollableScrollPhysics(),
-                                itemCount: controller.dropdownItems.length,
-                                itemBuilder: (context, index) {
-                                  var image = (controller.attachmentslist.length > index)
-                                      ? controller.attachmentslist[index]
-                                      : null;
-                                  return Column(
-                                    children: [
-                                      CustomTextField(
-                                        textInputType: TextInputType.number,
-                                        controller: controller.valueController,
-                                        label: controller.dropdownItems[index],
-                                        isRequired: false,
-                                        onChanged: (value) {
-                                        controller.Value = double.parse(value!); // Assigning value when textchanges
-                                        return  null;
-                                        },
-                                        onFieldSubmitted: (p0) {
-                                          // controller.addExpenseToSend(
-                                          //     expenseType: controller.dropdownItems[index].toString(),
-                                          //     amount: Value??0.00,
-                                          //     expenseDate:controller.dateController.text,
-                                          //     fileType: "jpg",
-                                          //     description: "Expense",
-                                          //     from: controller.fromPlacenameController.text,
-                                          //     kilometer: controller.kilometerController.text,
-                                          //     isVehicle: "1",
-                                          //     to: controller.toPlacenameController.text,
-                                          //     expenseMode: "Cash",
-                                          //     customFare: "25.00",
-                                          //     farePerKilometer:controller.fareController.text);
-                                          // print(controller.expensesToSend);
-
-                                        },
+                          ListView.builder(
+                            shrinkWrap: true,
+                            physics: NeverScrollableScrollPhysics(),
+                            itemCount: controller.dropdownItems.length,
+                            itemBuilder: (context, index) {
+                              var image =
+                              (controller.attachmentslist.length >
+                                  index)
+                                  ? controller.attachmentslist[index]
+                                  : null;
+                              double Value = 0.00;
+                              return Column(
+                                children: [
+                                  CustomTextField(
+                                      textInputType: TextInputType.number,
+                                      controller: controller.valueController,
+                                      label:
+                                      controller.dropdownItems[index],
+                                      isRequired: false,
+                                      onChanged: (value) {
+                                        if (value != null &&
+                                            value.isNotEmpty) {
+                                          Value = double.parse(value);
+                                          String base64Image = '';
+                                          if (index >= 0 &&
+                                              index <
+                                                  controller
+                                                      .attachmentslist
+                                                      .length) {
+                                            String? imagePath = controller
+                                                .attachmentslist[index]
+                                                ?.path;
+                                            File imageFile =
+                                            File(imagePath ?? "");
+                                            List<int> imageBytes =
+                                            imageFile
+                                                .readAsBytesSync();
+                                            base64Image =
+                                                base64Encode(imageBytes);
+                                          }
+                                         controller.editExpenseToSend(
+                                             expenseType: controller
+                                                 .dropdownItems[index]
+                                                 .toString(),
+                                             defaultAccount: "Food Allowance - GNG",
+                                             amount: Value ?? 0.00,
+                                             image:  base64Image
+                                                 .toString() ??"");
+                                          print(
+                                              controller.expensesToSend);
+                                        }
+                                      }),
+                                  InkWell(
+                                    onTap: () {
+                                      showDialouge(context, index);
+                                    },
+                                    child: Container(
+                                      width: double.infinity,
+                                      margin: EdgeInsets.symmetric(
+                                          horizontal: 15, vertical: 10),
+                                      padding: const EdgeInsets.all(10),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.all(
+                                            Radius.circular(10)),
+                                        border: Border.all(
+                                            color: colorPrimaryDark
+                                                .withOpacity(0.2)),
                                       ),
-                                      InkWell(
-                                        onTap: () {
-                                          showDialouge(context,index);
-                                        },
-                                        child: Container(
-                                          width: double.infinity,
-                                          margin: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-                                          padding: const EdgeInsets.all(10),
-                                          decoration: BoxDecoration(
-                                            color: Colors.white,
-                                            borderRadius: BorderRadius.all(Radius.circular(10)),
-                                            border: Border.all(color: colorPrimaryDark.withOpacity(0.2)),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                        MainAxisAlignment.start,
+                                        crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                        children: [
+                                          image != null
+                                              ? Image.file(
+                                            controller
+                                                .attachmentslist[
+                                            index]!,
+                                            height: 100,
+                                            width: 100,
+                                            fit: BoxFit.fill,
+                                          )
+                                              : Image.asset(
+                                            "lib/Assets/Images/addPhoto.png",
+                                            height: 100,
+                                            width: 100,
+                                            fit: BoxFit.fill,
                                           ),
-                                          child: Row(
-                                            mainAxisAlignment: MainAxisAlignment.start,
-                                            crossAxisAlignment: CrossAxisAlignment.center,
-                                            children: [
-                                              image != null
-                                                  ? Image.file(
-                                                controller.attachmentslist[index]!,
-                                                height: 100,
-                                                width: 100,
-                                                fit: BoxFit.fill,
-                                              )
-                                                  : Image.asset(
-                                                "lib/Assets/Images/addPhoto.png",
-                                                height: 100,
-                                                width: 100,
-                                                fit: BoxFit.fill,
-                                              ),
-                                              SizedBox(width: 10),
-                                              Expanded(
-                                                child: Column(
-                                                  mainAxisAlignment: MainAxisAlignment.center,
-                                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                                  mainAxisSize: MainAxisSize.min,
-                                                  children: [
-                                                    Text(
-                                                      Strings.attachbillifany,
-                                                      style: TextStyle(
-                                                        color: colorPrimaryDark,
-                                                        fontSize: 15,
-                                                        fontFamily: 'Poppins-Regular',
-                                                        fontWeight: FontWeight.normal,
-                                                      ),
-                                                    ),
-                                                  ],
+                                          SizedBox(width: 10),
+                                          Expanded(
+                                            child: Column(
+                                              mainAxisAlignment:
+                                              MainAxisAlignment
+                                                  .center,
+                                              crossAxisAlignment:
+                                              CrossAxisAlignment
+                                                  .start,
+                                              mainAxisSize:
+                                              MainAxisSize.min,
+                                              children: [
+                                                Text(
+                                                  (controller.attachmentslist
+                                                      .length >
+                                                      index)
+                                                      ? controller
+                                                      .attachmentslist[
+                                                  index]
+                                                      .toString()
+                                                      : Strings
+                                                      .attachbillifany,
+                                                  style: TextStyle(
+                                                    color:
+                                                    colorPrimaryDark,
+                                                    fontSize: 15,
+                                                    fontFamily:
+                                                    'Poppins-Regular',
+                                                    fontWeight:
+                                                    FontWeight.normal,
+                                                  ),
                                                 ),
-                                              ),
-                                            ],
+                                              ],
+                                            ),
                                           ),
-                                        ),
+                                        ],
                                       ),
-                                    ],
-                                  );
-                                },
-                              ),
+                                    ),
+                                  ),
+                                ],
+                              );
+                            },
+                          ),
                               DropDownWidgetWithStringValue(
                                 hintText: Strings.addBill,
                                 labelText: Strings.addBill,
@@ -585,6 +635,7 @@ class _EditExpenseReimbursmentState extends State<EditExpenseReimbursment> {
                                 items: controller.expenseTypeList,
                                 onChanged: (value) {
                                   setState(() {
+                                    controller.valueController.clear();
                                     controller.dropdownItems.add(value!);
                                     controller.expenseTypeList.remove(value);
                                   });
@@ -692,7 +743,7 @@ class _EditExpenseReimbursmentState extends State<EditExpenseReimbursment> {
                                     Expanded(
                                         child: GradientButton(
                                             onPressed: () {
-                                              controller.sendExpenseEditToBackend(controller.expenses);
+                                              controller.sendExpenseEditToBackend(controller.expensesToSend);
                                               controller.expenses.clear();
                                               controller.attachmentslist.clear();
                                               setState(() {

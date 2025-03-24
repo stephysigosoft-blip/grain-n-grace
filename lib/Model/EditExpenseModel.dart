@@ -154,6 +154,7 @@ class Expense {
   final String? to;
   final double? kilometer;
   final double? fare;
+  final String? attatch;
 
   Expense({
     this.name,
@@ -172,7 +173,8 @@ class Expense {
     this.from,
     this.to,
     this.kilometer,
-    this.fare
+    this.fare,
+    this.attatch
   });
 
   factory Expense.fromJson(Map<String, dynamic> json) {
@@ -194,6 +196,7 @@ class Expense {
       to: json['to'],
       kilometer: json['kilometer'],
       fare: json['fare_per_kilometer'],
+      attatch: json['attach'],
     );
   }
 
@@ -215,7 +218,8 @@ class Expense {
       'from': from,
       'to': to,
       'kilometer':kilometer,
-      "fare_per_kilometer":fare
+      "fare_per_kilometer":fare,
+      "attach":attatch
     };
   }
 }

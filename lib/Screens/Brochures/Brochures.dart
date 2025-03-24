@@ -90,24 +90,24 @@ class _BrochuresState extends State<Brochures> {
               )
             ],
           ),
-          body:  controller.isLoading.value
-                  ? Center(
-                    child: CircularProgressIndicator(),
-                  )
-                  : controller.brochureList.length == 0
-                  ? NoDataWidget()
-                  : SfPdfViewer.network(
-                  ApiConfigs.BASE_URL.replaceAll("/api/", '') +controller.brochureList.first,headers: {"Authorization":controller.token},),
-              // ListView.builder(
-              //       itemCount: controller.brochureList.length,
-              //       shrinkWrap: true,
-              //       itemBuilder: (context, index) {
-              //         return  BrochureItem(data:controller.brochureList[index]);
-              //       },
-              //     );
-            
-          
-    
+        body: controller.isLoading.value
+            ? Center(
+          child: CircularProgressIndicator(),
+        ) : controller.brochureList.isEmpty
+            ? NoDataWidget()
+            : Column(
+          children: [
+            Expanded(
+              child: ListView.builder(
+                itemCount: controller.brochureList.length,
+                shrinkWrap: true,
+                itemBuilder: (context, index) {
+                  return BrochureItem(data: controller.brochureList[index]);
+                },
+              ),
+            ),
+          ],
+        ),
         floatingActionButton: FloatingActionButton.extended(
                     onPressed: () async {
 _onSharePDFFile(context,controller.filePath);

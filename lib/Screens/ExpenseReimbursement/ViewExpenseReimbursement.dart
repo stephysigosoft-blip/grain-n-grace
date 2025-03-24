@@ -187,11 +187,11 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
           ),
           body: GetBuilder<ExpenseReimbursementController>(
               init: ExpenseReimbursementController(),
-              initState: (state) {
-                Get.put(HelperContrller()).fetchEmployee().then(
+              initState: (state) {},
+              didChangeDependencies: (state) async {
+               await Get.put(HelperContrller()).fetchEmployee().then(
                         (value) => state.controller?.employeeList.addAll(value));
               },
-              didChangeDependencies: (state) async {},
               builder: (controller) {
                 return Container(
                     margin: EdgeInsets.all(15),
@@ -201,13 +201,16 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          DropdownSearch(
+                          DropdownSearch<Customer>(
                             popupProps: PopupProps.menu(
                               showSelectedItems: false,
                               showSearchBox: true,
                               searchDelay: Duration(microseconds: 500),
                             ),
-                            items:controller.employeeList,
+                            items: controller.employeeList,
+                            itemAsString: (Customer customer) {
+                              return customer.customerName;
+                            },
                             dropdownDecoratorProps: DropDownDecoratorProps(
                               dropdownSearchDecoration: InputDecoration(
                                 fillColor: Colors.white,

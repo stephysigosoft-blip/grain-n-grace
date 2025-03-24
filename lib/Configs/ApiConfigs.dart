@@ -26,7 +26,7 @@ abstract class BaseUrlConfig {
 class GrainAndGrace implements BaseUrlConfig {
   //https://gfiuat.frappe.cloud (live url)
   //https://fimuat.grainngrace.co(TEST URL)
-  static const String url ="https://gfi15uat.frappe.cloud/";
+  static const String url ="https://fim.grainngrace.co/";
 
   @override
   String get baseUrl => "$url/api/";
@@ -172,7 +172,7 @@ class ApiEndPoints {
   static String batchNoList = "method/batch_no_list";
   static String getCompetitorList = "method/get_competitor_profile_list";
   static String getSalesPersonName = "method/sales_person_list";
-  static String postEditExpenseReimbursement = "method/grain_n_grace.grain_n_grace.api.generic.create_third_sales_order";
+  static String postEditExpenseReimbursement = "method/grain_n_grace.grain_n_grace.api.generic.edit_expense_claim";
   static String createThirdSalesOrder= "method/grain_n_grace.grain_n_grace.api.generic.create_third_sales_order";
   static String fetchproformaInvoice="method/grain_n_grace.grain_n_grace.api.document.generate_so_pd";
   static String fetchEmployee="method/grain_n_grace.grain_n_grace.api.generic.get_subordinate_sales_persons";

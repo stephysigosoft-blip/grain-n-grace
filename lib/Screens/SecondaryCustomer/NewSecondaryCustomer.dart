@@ -76,8 +76,11 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
               initState: (state) {
                 Get.put(HelperContrller()).customerIdAndName().then(
                         (value) => state.controller?.customerIdAndName.addAll(value));
-                Get.put(HelperContrller()).fetchTaxCategory().then((value) =>
-                state.controller?.gstCategoryData.addAll(value));
+                // Get.put(HelperContrller()).fetchTaxCategory().then((value) =>
+                // state.controller?.gstCategoryData.addAll(value));
+              },
+              didChangeDependencies: (state) {
+                state.controller?.getGstCategory();
               },
               builder: (controller) {
                 return controller.isLoading.value

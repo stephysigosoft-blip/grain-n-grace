@@ -336,6 +336,7 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                                           description: "Expense",
                                           image: base64Image.toString());
                                       print(controller.expensesToSend);
+                                      print(controller.dateController.text);
                                     }
                                   },
 
