@@ -86,10 +86,10 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
             init: SalesOrderController(),
             initState: (_) {},
             didChangeDependencies: (state)async {
-               await Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
+               await Get.put(HelperContrller()).secondaryCustomerIdAndName("").then(
                       (value) => state.controller?.secondaryCustomerIdAndName
                       .addAll(value));
-              Get.put(HelperContrller()).customerIdAndName().then(
+              Get.put(HelperContrller()).customerIdAndName("").then(
                   (value) => state.controller?.customerIdAndName.addAll(value));
               Get.put(HelperContrller()).itemNameAndCode().then(
                   (value) => state.controller?.itemCodeType.addAll(value));
@@ -191,9 +191,13 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                               }
                               return null;
                             },
-                            onChanged: (Customer? value) {
+                            onChanged: (Customer? value)async {
                               controller.distributorName = value!.customerId;
                               customer = value;
+                              final helperController = Get.find<HelperContrller>();
+                              final result = await helperController.secondaryCustomerIdAndName(controller.distributorName.toString());
+                              controller.secondaryCustomerIdAndName.clear();
+                              controller.secondaryCustomerIdAndName.addAll(result);
                               print(controller.distributorName);
                             },
                             selectedItem: customer,

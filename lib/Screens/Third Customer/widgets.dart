@@ -79,6 +79,7 @@ class DropDownWidget extends StatelessWidget {
   final List<Customer> items;
   final void Function(Customer?)? onChanged;
   final String Function(Customer?)? validator;
+  final bool isRequired;
 
   // Constructor with required parameters
   const DropDownWidget({
@@ -90,6 +91,7 @@ class DropDownWidget extends StatelessWidget {
     required this.items,
     this.onChanged,
     this.validator,  this.selectedItem,
+    required this.isRequired
   });
 
   @override
@@ -141,12 +143,20 @@ class DropDownWidget extends StatelessWidget {
             ),
             hintText: hintText,
             label:RichText(
-                text: TextSpan(text:labelText, style: TextStyle(color: Colors.black), children: [
+              text: TextSpan(
+                text: labelText,
+                style: TextStyle(color: Colors.black),
+                children: isRequired
+                    ? [
                   TextSpan(
                     text: ' *',
                     style: TextStyle(color: Colors.red),
-                  )
-                ])),
+                  ),
+                ]
+                    : [],
+              ),
+            ),
+
           ),
         ),
       ),
@@ -617,10 +627,6 @@ class DropDownWidgetWithStringValue extends StatelessWidget {
             hintText: hintText,
             label: RichText(
                 text: TextSpan(text:labelText, style: TextStyle(color: Colors.black), children: [
-                  TextSpan(
-                    text: ' *',
-                    style: TextStyle(color: Colors.red),
-                  )
                 ])),
           ),
         ),

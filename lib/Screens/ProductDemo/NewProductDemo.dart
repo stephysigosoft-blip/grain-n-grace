@@ -85,7 +85,7 @@ class _NewProductDemoState extends State<NewProductDemo> {
                       await Get.put(HelperContrller()).getChefName().then(
                           (value) => state.controller?.chefs.addAll(value));
                       var controller = Get.put(HelperContrller());
-                      controller.customerIdAndName().then((value) =>
+                      controller.customerIdAndName("").then((value) =>
                           state.controller?.customerList.addAll(value));
                       controller.itemNameAndCode().then(
                           (value) => state.controller?.itemList.addAll(value));

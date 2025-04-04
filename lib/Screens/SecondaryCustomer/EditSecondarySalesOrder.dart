@@ -124,18 +124,7 @@ class _EditSecondarySalesOrderState extends State<EditSecondarySalesOrder> {
           init: SalesOrderController(),
           initState: (_) {},
           didChangeDependencies: (state) {
-            // Get.put(HelperContrller())
-            //     .secondaryCustomerIdAndName()
-            //     .then((value) {
-            //   value.forEach((e) {
-            //     if (secondarycustomers.customerId == e.customerId) {
-            //       secondarycustomers.customerName = e.customerName;
-            //       setState(() {});
-            //     }
-            //   });
-            //   state.controller?.secondaryCustomerIdAndName.addAll(value);
-            // });
-            Get.put(HelperContrller()).customerIdAndName().then(
+            Get.put(HelperContrller()).customerIdAndName("").then(
                 (value) => state.controller?.customerIdAndName.addAll(value));
             Get.put(HelperContrller())
                 .itemNameAndCode()

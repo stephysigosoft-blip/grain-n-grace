@@ -105,7 +105,7 @@ class _NewStockReturnState extends State<NewStockReturn> {
               // });
               String? name = await state.controller?.getSalesPersonName() ?? "";
               state.controller?.salePersonController.text = name;
-              await Get.put(HelperContrller()).customerIdAndName().then(
+              await Get.put(HelperContrller()).customerIdAndName("").then(
                   (value) => state.controller?.customerIdAndName.addAll(value));
               await Get.put(HelperContrller()).itemNameAndCode().then((value) {
                 state.controller?.itemCodeType.addAll(value);

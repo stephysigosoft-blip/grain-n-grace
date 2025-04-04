@@ -7,6 +7,7 @@ import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:grain_n_grace/Configs/ApiConfigs.dart';
+import 'package:grain_n_grace/Controllers/HelperController.dart';
 import 'package:grain_n_grace/Model/LeaveApproverModel.dart';
 import 'package:grain_n_grace/Model/LeaveBalanceModel.dart';
 import 'package:grain_n_grace/Model/LeaveReportModel.dart';
@@ -31,6 +32,7 @@ class LeaveController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool isLoadings = false.obs;
   var loadMore = false.obs;
+  List<Customer> employeeList =[];
 
   List<Message> leavelist = [];
   List<Datum> leaveapplicationlist = [];
@@ -41,6 +43,8 @@ class LeaveController extends GetxController {
   String fromDate = "";
   String toData = "";
   String leavetype = "";
+  String employee="";
+  Customer? employeeName;
   int? totalDays = 0;
 
   int itemCount = 10;

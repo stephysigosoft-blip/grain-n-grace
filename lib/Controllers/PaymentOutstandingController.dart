@@ -24,7 +24,7 @@ class PaymentOutstandingController extends GetxController{
   
   assignCustomerName() async {
     customerList.clear();
-    await Get.put(HelperContrller()).customerIdAndName().then(
+    await Get.put(HelperContrller()).customerIdAndName("").then(
             (value) {
               customerList.addAll(value);});
     customer = customerList[0]!;

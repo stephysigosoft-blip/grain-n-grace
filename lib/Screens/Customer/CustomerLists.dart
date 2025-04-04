@@ -85,7 +85,7 @@ class _CustomerListsState extends State<CustomerLists> {
             init: ReportController(),
             initState: (_) {},
             didChangeDependencies: (state) async {
-              await Get.put(HelperContrller()).customerIdAndName().then(
+              await Get.put(HelperContrller()).customerIdAndName("").then(
                   (value) => state.controller?.customerNameAndId.addAll(value));
             },
             builder: (controller) {

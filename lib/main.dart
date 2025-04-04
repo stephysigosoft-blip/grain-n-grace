@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 
@@ -13,6 +14,10 @@ import 'Screens/Splash/Splash.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await FlutterDownloader.initialize(
+    debug: true,
+    ignoreSsl: true,
+  );
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   await ApiConfigs.loadPersistedCompany();
   await Upgrader.clearSavedSettings();

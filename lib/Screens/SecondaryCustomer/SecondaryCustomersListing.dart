@@ -36,49 +36,54 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
   Customer? customer;
   @override
   void dispose() {
-    // scrollController.removeListener(scrollControllerAction);
+    scrollController.removeListener(scrollControllerAction);
     scrollController.dispose();
     super.dispose();
   }
 
   @override
   void initState() {
-    // scrollController.addListener(scrollControllerAction);
+    scrollController.addListener(scrollControllerAction);
     super.initState();
   }
 
-  scrollControllerAction() async {
-    if (scrollController.position.maxScrollExtent ==
-        scrollController.position.pixels) {
-      // limit = 10;
-      Get.find<SecondaryCustomerListingController>().itemCount =
-          Get.find<SecondaryCustomerListingController>().itemCount + 10;
-      Get.find<SecondaryCustomerListingController>().startCount =
-          Get.find<SecondaryCustomerListingController>().startCount + 10;
-      loadMoreItems();
-      print('end');
+  void scrollControllerAction() async {
+    print('scrollControllerAction triggered');
+    final controller = Get.find<SecondaryCustomerListingController>();
+    print('Scroll Position: ${scrollController.position.pixels}');
+    print('Max Scroll Extent: ${scrollController.position.maxScrollExtent}');
+    if (scrollController.position.pixels >=
+        scrollController.position.maxScrollExtent - 200) {
+      if (!controller.isLoading1.value) {
+        controller.itemCount += 10;
+        controller.startCount += 10;
+        await loadMoreItems();
+        print('Fetching more data...');
+      }
     }
   }
 
+
+
   Future<void> loadMoreItems() async {
+    final controller = Get.find<SecondaryCustomerListingController>();
+    if (controller.isLoading1.value) return;
     try {
-      Get.find<SecondaryCustomerListingController>().loadMore(true);
-      List<Message1> data = await Get.find<SecondaryCustomerListingController>()
-          .viewSecondaryCustomersAPICall();
+      controller.isLoading1.value = true;
+      List<Message1> data = await controller.viewSecondaryCustomersAPICall();
       if (data.isNotEmpty) {
-        Get.find<SecondaryCustomerListingController>()
-            .customerList
-            .addAll(data);
-        Get.find<SecondaryCustomerListingController>().update();
+        controller.customerList.addAll(data);
+        controller.update(); // Refresh UI
       }
-      print(
-          'array length:${Get.find<SecondaryCustomerListingController>().customerList.length}');
-      Get.find<SecondaryCustomerListingController>().loadMore(false);
-      Get.find<SecondaryCustomerListingController>().update();
+      print('Total customers: ${controller.customerList.length}');
     } catch (error) {
-      print(error.toString());
+      print('Load more error: $error');
+    } finally {
+      controller.isLoading1.value = false;
+      controller.update();
     }
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -203,9 +208,6 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                             onChanged: (value)async {
                               String? selectedEmployeeName = value?.customerName;
                               controller.customerId=value?.customerId;
-                              controller.customerList.clear();
-                              controller.itemCount = 10;
-                              controller.startCount = 0;
                               controller.viewSecondaryCustomers();
                             },
                           ),
@@ -286,137 +288,6 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                         SizedBox(
                           height: 10,
                         ),
-                        // Container(
-                        //   padding: EdgeInsets.symmetric(horizontal: 15),
-                        //   height: 65,
-                        //   child: DropdownSearch<Customer>(
-                        //     popupProps: PopupProps.menu(
-                        //       showSelectedItems: false,
-                        //       showSearchBox: true,
-                        //     ),
-                        //     itemAsString: (Customer customer) =>
-                        //         customer.customerName,
-                        //     items: controller.customerIdAndName,
-                        //     dropdownDecoratorProps: DropDownDecoratorProps(
-                        //       dropdownSearchDecoration: InputDecoration(
-                        //         fillColor: Colors.white,
-                        //         filled: true,
-                        //         border: OutlineInputBorder(
-                        //             borderRadius: const BorderRadius.all(
-                        //                 Radius.circular(80)),
-                        //             borderSide: BorderSide(
-                        //                 color: Colors.grey.shade300)),
-                        //         focusedBorder: OutlineInputBorder(
-                        //             borderRadius: const BorderRadius.all(
-                        //                 Radius.circular(80)),
-                        //             borderSide: BorderSide(
-                        //                 color: Colors.grey.shade300)),
-                        //         errorBorder: OutlineInputBorder(
-                        //             borderRadius: const BorderRadius.all(
-                        //                 Radius.circular(80)),
-                        //             borderSide: BorderSide(
-                        //                 color: Colors.grey.shade300)),
-                        //         focusedErrorBorder: OutlineInputBorder(
-                        //             borderRadius: const BorderRadius.all(
-                        //                 Radius.circular(80)),
-                        //             borderSide: BorderSide(
-                        //                 color: Colors.grey.shade300)),
-                        //         enabledBorder: OutlineInputBorder(
-                        //             borderRadius: const BorderRadius.all(
-                        //                 Radius.circular(80)),
-                        //             borderSide: BorderSide(
-                        //                 color: Colors.grey.shade300)),
-                        //         label: Text(
-                        //           Strings.territory,
-                        //           style: TextStyle(
-                        //               color: colorPrimary.withOpacity(0.5),
-                        //               fontSize: 12,
-                        //               fontFamily: 'Poppins-Regular',
-                        //               fontWeight: FontWeight.bold),
-                        //         ),
-                        //       ),
-                        //     ),
-                        //     dropdownButtonProps: DropdownButtonProps(
-                        //       icon: Image.asset(
-                        //         'lib/Assets/Images/upanddownarrow.png',
-                        //         height: 14,
-                        //         width: 14,
-                        //         color: Colors.grey.shade900,
-                        //       ),
-                        //     ),
-                        //     onChanged: (Customer? value) {
-                        //       controller.customer = value!.customerId;
-                        //       customer = value;
-                        //       controller.customers = value;
-                        //       controller.distibutor_name = value.customerName;
-                        //       controller.customerList.clear();
-                        //       controller.viewSecondaryCustomers();
-                        //       print(controller.customer);
-                        //     },
-                        //     selectedItem: controller.customers,
-                        //   ),
-                        // ),
-                        // Container(
-                        //   width: double.infinity,
-                        //   height: 65,
-                        //   margin:
-                        //       EdgeInsets.only(top: 2.h, left: 15, right: 15),
-                        //   padding: EdgeInsets.only(
-                        //     left: 15,
-                        //     right: 15,
-                        //   ),
-                        //   // margin: EdgeInsets.only(bottom:
-                        //   // 10),
-                        //   decoration: BoxDecoration(
-                        //       color: Colors.white,
-                        //       borderRadius:
-                        //           BorderRadius.all(Radius.circular(80)),
-                        //       border: Border.all(color: Colors.grey.shade300)),
-                        //   child: DropdownSearch<String>(
-                        //     popupProps: PopupProps.menu(
-                        //       showSelectedItems: true,
-                        //       showSearchBox: true,
-                        //       // textStyle: TextStyle(
-                        //       //     color: colorPrimary.withOpacity(0.5),
-                        //       //     fontSize: 12,
-                        //       //     fontFamily: 'Poppins-Regular',
-                        //       //     fontWeight: FontWeight.bold),
-                        //     ),
-                        //     items: controller.distributorsData,
-                        //     dropdownDecoratorProps: DropDownDecoratorProps(
-                        //       dropdownSearchDecoration: InputDecoration(
-                        //         border: InputBorder.none,
-                        //         label: Text(
-                        //           Strings.distributor_name,
-                        //           style: TextStyle(
-                        //               color: colorPrimary.withOpacity(0.5),
-                        //               fontSize: 12,
-                        //               fontFamily: 'Poppins-Regular',
-                        //               fontWeight: FontWeight.bold),
-                        //         ),
-                        //       ),
-                        //     ),
-                        //     dropdownButtonProps: DropdownButtonProps(
-                        //       icon: Image.asset(
-                        //         'lib/Assets/Images/upanddownarrow.png',
-                        //         height: 14,
-                        //         width: 14,
-                        //         color: Colors.grey.shade900,
-                        //       ),
-                        //     ),
-                        //     onChanged: (value) {
-                        //       controller.distibutor_name = value!;
-                        //
-                        //       controller.customerList.clear();
-                        //       controller.itemCount = 10;
-                        //       controller.startCount = 0;
-                        //       controller.viewSecondaryCustomers();
-                        //     },
-                        //     selectedItem: controller.distributorsData.isNotEmpty
-                        //         ? controller.distributorsData.first
-                        //         : "",
-                        //   ),
-                        // ),
                         Obx(() => controller.isLoading1.value
                             ? const Expanded(
                                 child: Center(
@@ -508,23 +379,14 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                       : Column(
                                           children: [
                                             ListView.builder(
-                                              physics:
-                                                  NeverScrollableScrollPhysics(),
+                                              physics:NeverScrollableScrollPhysics(),
                                               shrinkWrap: true,
                                               itemBuilder:
                                                   (BuildContext context,
                                                       int i) {
-                                                // List<Images> prescriptions =
-                                                //     previousPrescriptionsList[index].images;
-                                                // if (persons[index].id == "") {
-                                                //   visible = false;
-                                                // } else {
-                                                //   visible = true;
-                                                // }
                                                 final DateFormat formatter =
                                                     DateFormat('dd MMM yyy');
-                                                // final String bookingDateFormated =
-                                                // formatter.format(previousPrescriptionsList[index].createdAt);
+                                        final item = controller.customerList[i];
                                                 return ExpansionTileCustom(
                                                     editClick: () {
                                                       Get.to(EditSecondaryCustomer(
@@ -689,72 +551,6 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                             SizedBox(
                                                               height: 15,
                                                             ),
-                                                            // Container(
-                                                            //   padding: EdgeInsets
-                                                            //       .only(
-                                                            //           left: 10,
-                                                            //           right: 10,
-                                                            //           bottom:
-                                                            //               0),
-                                                            //   child: Row(
-                                                            //     mainAxisAlignment:
-                                                            //         MainAxisAlignment
-                                                            //             .spaceBetween,
-                                                            //     crossAxisAlignment:
-                                                            //         CrossAxisAlignment
-                                                            //             .start,
-                                                            //     children: [
-                                                            //       Expanded(
-                                                            //         flex: 1,
-                                                            //         child: Text(
-                                                            //             Strings
-                                                            //                 .location,
-                                                            //             style: TextStyle(
-                                                            //                 color: Colors
-                                                            //                     .grey.shade600,
-                                                            //                 fontSize:
-                                                            //                     13,
-                                                            //                 fontWeight:
-                                                            //                     FontWeight.normal,
-                                                            //                 fontFamily: "Poppins-Regular")),
-                                                            //       ),
-                                                            //       Text(" : ",
-                                                            //           style: TextStyle(
-                                                            //               color: Colors
-                                                            //                   .black,
-                                                            //               fontSize:
-                                                            //                   13,
-                                                            //               fontWeight: FontWeight
-                                                            //                   .normal,
-                                                            //               fontFamily:
-                                                            //                   "Poppins-Regular")),
-                                                            //       SizedBox(
-                                                            //         width: 5,
-                                                            //       ),
-                                                            //       Expanded(
-                                                            //         flex: 1,
-                                                            //         child: Text(
-                                                            //             controller
-                                                            //                 .customerList[i]
-                                                            //                 .shopAddress.toString(),
-                                                            //             textAlign:
-                                                            //                 TextAlign
-                                                            //                     .start,
-                                                            //             style: TextStyle(
-                                                            //                 color: Colors
-                                                            //                     .black,
-                                                            //                 fontSize:
-                                                            //                     13,
-                                                            //                 fontWeight:
-                                                            //                     FontWeight.bold,
-                                                            //                 fontFamily: "Poppins-Regular")),
-                                                            //       ),
-                                                            //     ],
-                                                            //   ),
-                                                            // ),
-                                                            // SizedBox(
-                                                            //   height: 15,
-                                                            // ),
                                                             Container(
                                                               padding: EdgeInsets
                                                                   .only(
@@ -1108,23 +904,17 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                             ],
                                                           ),
                                                         ),
-
-                                                        // MySeparator(
-                                                        //   color: lineColor,
-                                                        //   height: 1,
-                                                        // ),
                                                       ],
                                                     )));
                                               },
                                               itemCount: controller
                                                   .customerList.length,
                                             ),
-                                            controller.loadMore.value
-                                                ? const Center(
-                                                    child:
-                                                        CircularProgressIndicator(),
-                                                  )
-                                                : SizedBox()
+                                            if (controller.loadMore.value)
+                                              Padding(
+                                                padding: const EdgeInsets.all(8.0),
+                                                child: Center(child: CircularProgressIndicator()),
+                                              ),
                                           ],
                                         ),
                                 ),

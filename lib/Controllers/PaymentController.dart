@@ -77,7 +77,7 @@ class PaymentController extends GetxController {
     customerNames = customerName[0];
     getEntry("1");
    mainLoading = false;
-    await Get.put(HelperContrller()).customerIdAndName().then(
+    await Get.put(HelperContrller()).customerIdAndName("").then(
             (value) {
               customerIDName.addAll(value);
             });
@@ -97,7 +97,7 @@ class PaymentController extends GetxController {
     customerNames = customerName[0];
     // getEntry("1");
     mainLoading = false;
-    await Get.put(HelperContrller()).customerIdAndName().then(
+    await Get.put(HelperContrller()).customerIdAndName("").then(
             (value) {
           customerIDName.addAll(value);
         });

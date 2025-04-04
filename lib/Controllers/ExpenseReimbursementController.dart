@@ -37,6 +37,7 @@ class ExpenseReimbursementController extends GetxController {
   RxBool isLoading1 = false.obs;
   List<String> dropdownItems = [];
   List<GetExpenseClaim> editExpenseItems = [];
+  List<String> textFieldValues = [];
 
   String from_date = '';
   String to_date = '';
@@ -78,6 +79,7 @@ class ExpenseReimbursementController extends GetxController {
   final ImagePicker picker = ImagePicker();
   List<Map<String, dynamic>> expenses = [];
   List<Map<String, dynamic>> expensesToSend = [];
+  String selectedValue='Add Bill';
 
   void onInit() {
     dateController.text = DateFormat('yyyy-MM-dd').format(DateTime.now());
@@ -184,9 +186,7 @@ class ExpenseReimbursementController extends GetxController {
       showToast("Please enter to place");
     } else if (fareController.text.toString().isEmpty) {
       showToast("Please enter fare");
-    } else if (expensesToSend.isEmpty) {
-      showToast("Add An Expense ");
-    } else {
+    }  else {
       createExpense(expensesToSend);
     }
   }
@@ -217,9 +217,9 @@ class ExpenseReimbursementController extends GetxController {
     try {
       Map<String, dynamic> expenseData = {
         "employee": "$employee_code",
-        "designation": "Sales Executive",
+        "designation": "${designationController.text}",
         "route": route.toString(),
-        "mode": "Bike",
+        "mode": "$mode",
         "expenses": []
       };
       for (int i = 0; i < expensesDataList.length; i++) {
@@ -239,9 +239,9 @@ class ExpenseReimbursementController extends GetxController {
           "fare_per_kilometer": expense["fare_per_kilometer"],
           "attach": expense["image"],
         });
+      }
         print(expenseData);
         print(attachmentslist.length);
-        print(expense["image"].length);
         dio.options.headers["Authorization"] = "$token";
         Response response = await dio.post(
           url,
@@ -256,7 +256,6 @@ class ExpenseReimbursementController extends GetxController {
           showToast("Expense reimbursement added successfully");
           Get.back();
           Get.back();
-        }
       }
     } catch (error) {
       isLoading(false);
@@ -490,8 +489,8 @@ class ExpenseReimbursementController extends GetxController {
       required String isVehicle,
       required String to,
       required String expenseMode,
-      required String customFare,
-      required String farePerKilometer,
+      required double customFare,
+      required double farePerKilometer,
       required String image}) {
     final existingExpenseIndex = expensesToSend.indexWhere(
       (expense) => expense['expense_type'] == expenseType,
@@ -541,6 +540,7 @@ class ExpenseReimbursementController extends GetxController {
     int retryCount = 0;
     const maxRetries = 3;
     debugPrint("The Claim id id ${claimId}");
+    textFieldValues.clear();
     claimIdToSend=claimId;
     nameController.clear();
     designationController.clear();
@@ -595,8 +595,7 @@ class ExpenseReimbursementController extends GetxController {
                 final expenseType = expense.expenseType;
                 print('Expense Type: $expenseType');
                 print('Expense Amount: ${expense.amount}');
-                valueController =
-                    TextEditingController(text: expense.amount.toString());
+                textFieldValues.add(expense.amount.toString());
                 if (expenseType?.isNotEmpty == true &&
                     !dropdownItems.contains(expenseType)) {
                   dropdownItems.add(expenseType!);

@@ -37,14 +37,15 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
 
   @override
   void initState() {
+    controller.name=widget.salesData.name;
     controller.customer = widget.salesData.customer;
     controller.distributorName = widget.salesData.customer;
     controller.itemCode = widget.salesData.itemCode;
     controller.itemName = widget.salesData.itemName;
     controller.brandName=widget.salesData.brand;
-    controller.packageSize = widget.salesData.packagingSize.isEmpty
-        ? 0.00
-        : double.tryParse(widget.salesData.packagingSize) ?? 0.00;
+    controller.packageSize =
+        widget.salesData.packagingSize.isNotEmpty?
+        double.parse(widget.salesData.packagingSize):0.00;
     customer = Customer(
         customerId: widget.salesData.customer,
         customerName: widget.salesData.customerName);
@@ -71,14 +72,14 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await controller.getTaxAndItems(taxItemCode: widget.salesData.itemCode);
-      if (itemForm.currentState!
-          .validate()) {
-        controller.addItems();
-        setState(() {
-          itemCode = null;
-          itemName = null;
-        });
-      }
+      // if (itemForm.currentState!
+      //     .validate()) {
+      //   // controller.addItems();
+      //   setState(() {
+      //     itemCode = null;
+      //     itemName = null;
+      //   });
+      // }
       controller.taxTemplate = controller
           .getTaxTemplateFromItemName(widget.salesData.itemTaxTemplate);
       controller.update(); // controller.addItems();
@@ -137,7 +138,7 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
             await Get.put(HelperContrller()).getPackageSize().then(
                     (value) =>
                     state.controller?.packageSizeList.addAll(value!));
-            await Get.put(HelperContrller()).customerIdAndName().then(
+            await Get.put(HelperContrller()).customerIdAndName("").then(
                 (value) => state.controller?.customerIdAndName.addAll(value));
             await Get.put(HelperContrller()).itemNameAndCode().then((value) {
               state.controller?.itemCodeType.addAll(value);
@@ -672,7 +673,7 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                           BrandToItemModel? item = await Get
                                               .put(HelperContrller())
                                               .getItemBasedOnBrand(
-                                              controller.brandName??"",controller.packageSize
+                                              controller.brandName??"",controller.packageSize??0.00
                                           );
                                           print(item?.message?.message
                                               .toString());
@@ -730,6 +731,7 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
 
                                           setState(() {});
                                         },
+                                        selectedItem: controller.packageSize,
                                       ),
                                       SizedBox(
                                         height: 10,
@@ -966,7 +968,9 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                         onPressed: () {
                                           if (formKey.currentState!
                                               .validate()) {
-                                            controller.editPrimarySalesOrder();
+                                            controller.editPrimarySalesOrder(
+                                              name1: controller.name
+                                            );
                                           }
                                         },
                                         height: 40,

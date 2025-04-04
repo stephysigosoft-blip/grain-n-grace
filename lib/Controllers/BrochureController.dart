@@ -36,6 +36,8 @@ class BrochureController extends GetxController {
         brochureList.clear();
         jsonData.map((e) => brochureList.add(e['brochure'])).toList();
         isLoading(false);
+        print(brochureList.length);
+        print(brochureList[0].toString());
         String fileName =
             brochureList.first.split('/').last.replaceAll(' ', '');
         await downloadPDF(fileName);
@@ -43,9 +45,10 @@ class BrochureController extends GetxController {
         update();
       }
     } catch (error) {
-      isLoading(false);
-
       rethrow;
+    }finally{
+      isLoading(false);
+      update();
     }
   }
 

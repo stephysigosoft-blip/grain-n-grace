@@ -104,7 +104,6 @@ req_perm()async{
               actions: [
                 InkWell(
                   onTap: () {
-                    _selectDateRange(context);
                     Get.to(NotificationsListing());
                   },
                   child: Container(

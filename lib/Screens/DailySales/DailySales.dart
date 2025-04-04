@@ -121,7 +121,7 @@ class _DailySalesState extends State<DailySales> {
           init: ReportController(),
           initState: (_) {},
           didChangeDependencies: (state) async {
-            await Get.put(HelperContrller()).customerIdAndName().then(
+            await Get.put(HelperContrller()).customerIdAndName("").then(
                 (value) => state.controller?.customerNameAndId.addAll(value));
             await Get.put(HelperContrller())
                 .getItemName()

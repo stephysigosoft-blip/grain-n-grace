@@ -65,8 +65,7 @@ class _ThirdCustomerState extends State<NewThirdCustomer> {
             actions: [
               InkWell(
                 onTap: () {
-                  Get.put(HelperContrller()).secondaryCustomerIdAndName();
-                  // Get.to(NotificationsListing());
+                  Get.to(NotificationsListing());
                 },
                 child: Container(
                   margin: const EdgeInsets.only(right: 15),
@@ -82,10 +81,10 @@ class _ThirdCustomerState extends State<NewThirdCustomer> {
           body: GetBuilder(
             init: NewThirdSalesOrderController(),
             initState: (state) {
-              Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
+              Get.put(HelperContrller()).secondaryCustomerIdAndName("").then(
                       (value) => state.controller?.secondaryCustomerIdAndName
                       .addAll(value));
-              Get.put(HelperContrller()).customerIdAndName().then(
+              Get.put(HelperContrller()).customerIdAndName("").then(
                       (value) => state.controller?.customerIdAndName.addAll(value));
             },
             builder: (controller) {
@@ -103,6 +102,7 @@ class _ThirdCustomerState extends State<NewThirdCustomer> {
                           children: [
                             SizedBox(height: 10),
                             DropDownWidget(
+                                isRequired: false,
                                 hintText: Strings.primary_customer_name,
                                 labelText: Strings.primary_customer_name,
                                 icon: Image.asset(
@@ -120,13 +120,18 @@ class _ThirdCustomerState extends State<NewThirdCustomer> {
                                   }
                                   return "";
                                 },
-                                onChanged: (value) {
+                                onChanged: (value)async {
                                  if(value!=null){
-                                   controller.primaryCustomer=value.customerName;
+                                   controller.primaryCustomer=value.customerId;
+                                   final helperController = Get.find<HelperContrller>();
+                                   final result = await helperController.secondaryCustomerIdAndName(controller.primaryCustomer.toString());
+                                   controller.secondaryCustomerIdAndName.clear();
+                                   controller.secondaryCustomerIdAndName.addAll(result);
                                  }
                                 }
                             ),
                             DropDownWidget(
+                                isRequired: false,
                                 hintText: Strings.secondaryCustomerName,
                                 labelText: Strings.secondaryCustomerName,
                                 icon: Image.asset(

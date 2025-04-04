@@ -120,25 +120,19 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
             init: SalesOrderController(),
             initState: (_) {},
             didChangeDependencies: (state) async {
-              await Get.put(HelperContrller()).customerIdAndName().then(
+              await Get.put(HelperContrller()).customerIdAndName("").then(
                   (value) => state.controller?.customerIdAndName.addAll(value));
               await Get.put(HelperContrller()).getItemName().then(
                   (value) => state.controller?.itemNameList.addAll(value));
-              await Get.put(HelperContrller())
-                  .secondaryCustomerIdAndName()
-                  .then((value) => state.controller?.secondaryCustomerIdAndName
-                      .addAll(value));
               state.controller?.update();
               await Get.put(HelperContrller()).fetchEmployee().then(
-                      (value) => state.controller?.employeeList.addAll(value));
-              Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
-                      (value) => state.controller?.secondaryCustomerIdAndName
+                  (value) => state.controller?.employeeList.addAll(value));
+              Get.put(HelperContrller()).secondaryCustomerIdAndName("").then(
+                  (value) => state.controller?.secondaryCustomerIdAndName
                       .addAll(value));
             },
             builder: (controller) {
-              return controller.secondaryCustomerIdAndName.isEmpty ||
-                      controller.customerIdAndName.isEmpty ||
-                      controller.itemNameList.isEmpty
+              return controller.itemNameList.isEmpty
                   ? Center(
                       child: CircularProgressIndicator(),
                     )
@@ -151,7 +145,7 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                              Padding(
+                            Padding(
                               padding:
                                   const EdgeInsets.symmetric(horizontal: 15),
                               child: DropdownSearch<Customer>(
@@ -161,7 +155,7 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                                   searchDelay: Duration(microseconds: 500),
                                 ),
                                 itemAsString: (Customer customer) {
-                                   return customer.customerName;
+                                  return customer.customerName;
                                 },
                                 items: controller.employeeList,
                                 dropdownDecoratorProps: DropDownDecoratorProps(
@@ -208,8 +202,9 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                                   return null;
                                 },
                                 onChanged: (value) {
-                                  if(value!=null){
-                                    controller.employeeName = value.customerName;
+                                  if (value != null) {
+                                    controller.employeeName =
+                                        value.customerName;
                                     controller.secondarySalesOrderList.clear();
                                     controller.itemCount = 10;
                                     controller.startCount = 0;
@@ -274,16 +269,19 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                                   }
                                   return null;
                                 },
-                                onChanged: (Customer? value) {
+                                onChanged: (Customer? value) async {
                                   controller.customer = value!.customerId;
                                   customer = value;
-                                  if (
-                                      controller.secondaryCustomerIdAndName.isNotEmpty) {
+                                  final helperController = Get.find<HelperContrller>();
+                                  final result = await helperController.secondaryCustomerIdAndName(controller.customer.toString());
+                                    controller.secondaryCustomerIdAndName.clear();
+                                    controller.secondaryCustomerIdAndName.addAll(result);
                                     controller.secondarySalesOrderList.clear();
                                     controller.itemCount = 10;
                                     controller.startCount = 0;
+                                    secondarycustomers=null;
                                     controller.viewSecondarySalesOrder();
-                                  }
+                                    controller.update();
                                   print(controller.customer);
                                 },
                                 selectedItem: customer,
@@ -299,7 +297,7 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                                   showSearchBox: true,
                                 ),
                                 itemAsString: (Customer customer) =>
-                                customer.customerName,
+                                    customer.customerName,
                                 items: controller.secondaryCustomerIdAndName,
                                 dropdownDecoratorProps: DropDownDecoratorProps(
                                   dropdownSearchDecoration: InputDecoration(
@@ -321,13 +319,11 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                                           borderSide: BorderSide(
                                               color: Colors.grey.shade300)),
                                       focusedErrorBorder: OutlineInputBorder(
-                                          borderRadius: const BorderRadius.all(
-                                              Radius.circular(80)),
-                                          borderSide: BorderSide(
-                                              color: Colors.grey.shade300)),
+                                          borderRadius: const BorderRadius.all(Radius.circular(80)),
+                                          borderSide: BorderSide(color: Colors.grey.shade300)),
                                       enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                       hintText: Strings.secondarycustomers,
-                                      label:  RichText(text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.secondaryCustomerName, children: [])),
+                                      label: RichText(text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.secondaryCustomerName, children: [])),
                                       hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                                       contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                                 ),
@@ -390,10 +386,8 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                                           borderSide: BorderSide(
                                               color: Colors.grey.shade300)),
                                       focusedErrorBorder: OutlineInputBorder(
-                                          borderRadius: const BorderRadius.all(
-                                              Radius.circular(80)),
-                                          borderSide: BorderSide(
-                                              color: Colors.grey.shade300)),
+                                          borderRadius: const BorderRadius.all(Radius.circular(80)),
+                                          borderSide: BorderSide(color: Colors.grey.shade300)),
                                       enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                       hintText: Strings.itemName,
                                       label: RichText(text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.itemName, children: [])),

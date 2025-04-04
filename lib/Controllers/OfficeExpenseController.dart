@@ -189,8 +189,6 @@ class OfficeExpenseController extends GetxController {
       showToast("Fare Must Not Be Empty");
     } else if (kilometerController.text.isEmpty) {
       showToast("KiloMeter Must Not Be Empty");
-    } else if (expensesToSend.isEmpty) {
-      showToast("Add An Expense");
     } else {
       sendOfficeExpenseEditToBackend(expensesToSend);
     }

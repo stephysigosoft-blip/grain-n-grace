@@ -131,9 +131,7 @@ class _DailyConsolidationState extends State<DailyConsolidation> {
           body: GetBuilder<SalesOrderController>(
             init: SalesOrderController(),
             didChangeDependencies: (state) async {
-              //   await Get.put(HelperContrller()).getCustomerName().then(
-              //       (value) => state.controller?.customerNameList.addAll(value));
-              await Get.put(HelperContrller()).customerIdAndName().then(
+              await Get.put(HelperContrller()).customerIdAndName("").then(
                   (value) => state.controller?.customerIdAndName.addAll(value));
               state.controller?.update();
             },

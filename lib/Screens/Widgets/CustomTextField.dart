@@ -19,6 +19,7 @@ class CustomTextField extends StatelessWidget {
   final bool readOnly;
   final Function()? onTap;
   final int length;
+  final String? initialValue;
 
   const CustomTextField({
     Key? key,
@@ -36,6 +37,7 @@ class CustomTextField extends StatelessWidget {
     this.onTap,
     this.onChanged,
     this.onFieldSubmitted,
+    this.initialValue,
     this.padding = const EdgeInsets.only(left: 15, right: 15, top: 10), this.onEditComplete,
   }) : super(key: key);
 
@@ -102,6 +104,7 @@ class CustomTextField extends StatelessWidget {
         onEditingComplete: onEditComplete,
         onFieldSubmitted: onFieldSubmitted,
         textInputAction: TextInputAction.next,
+        initialValue: initialValue,
       ),
     );
   }

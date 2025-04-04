@@ -28,6 +28,9 @@ class ViewThirdCustomerController extends GetxController {
   String customerId="";
   String primaryCustomer_name="";
   String secondaryCustomer_name="";
+  String employee ="";
+  String primaryCustomer ="";
+  String secondaryCustomer ="";
 
 
 
@@ -139,20 +142,16 @@ class ViewThirdCustomerController extends GetxController {
       'Authorization': basicAuth,
       'Content-Type': 'application/json',
     };
-
     var filtersJson = {
-      "primary_customer": "",
-      "secondary_customer": "",
-      "owner": ""
+      "primary_customer": "$primaryCustomer",
+      "secondary_customer": "$secondaryCustomer",
+      "owner": "$employee"
     };
-
     var queryParameters = {
       'fields': '["*"]',
       'filters': filtersJson,
     };
-
     print(apiUrl + queryParameters.toString());
-
     try {
       dio.options.headers = headers;
       print("Fetching data from: $apiUrl");

@@ -50,7 +50,6 @@ class SecondaryCustomerListingController extends GetxController {
       print(url);
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
-        customerList.clear();
         jsonData
             .map((e) => customerList.add(Customer(
             customerId: e['name'], customerName: e['customer_name'])))
@@ -80,7 +79,6 @@ class SecondaryCustomerListingController extends GetxController {
   //     print(response.data);
   //     List<dynamic> jsonData = response.data['data'];
   //     if (response.statusCode == 200) {
-  //       customerList.clear();
   //       jsonData.map((e) => customerList.add(e['name'])).toList();
   //       distributorsData = customerList;
   //       distibutor_name = distributorsData.first;
@@ -112,9 +110,7 @@ class SecondaryCustomerListingController extends GetxController {
   viewSecondaryCustomersAPICall() async {
     try {
       isLoading(true);
-      // customerList.clear();
       var token = await getSavedObject("token") ?? "";
-
       var url = ApiConfigs.BASE_URL + ApiEndPoints.viewSeondaryCustomer;
       print("ds name"+url);
       Dio dio = Dio();
@@ -122,9 +118,6 @@ class SecondaryCustomerListingController extends GetxController {
         'filters':
         '{"customer":"$distibutor_name","owner":"$customerId","limit":"$itemCount","start":"$startCount"}'
       };
-      // var body = {
-      //   'filters': '{"customer_name": "","territory": ""}'
-      // };
       print("ds name"+ body.toString());
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
@@ -158,7 +151,6 @@ class SecondaryCustomerListingController extends GetxController {
     return null;
   }
   viewSecondaryCustomers() async {
-    customerList.clear();
     itemCount = 10;
     startCount = 0;
     try {

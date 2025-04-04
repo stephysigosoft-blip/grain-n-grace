@@ -70,9 +70,9 @@ class _BrochuresState extends State<Brochures> {
               Strings.brochures,
               style: TextStyle(
                   color: Colors.white,
-                  fontSize: 18,
-                  fontFamily: 'Poppins-Regular',
-                  fontWeight: FontWeight.bold),
+                 fontSize: 18,
+                 fontFamily: 'Poppins-Regular',
+                 fontWeight: FontWeight.bold),
             ),
             actions: [
               InkWell(

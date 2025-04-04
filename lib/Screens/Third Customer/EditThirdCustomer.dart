@@ -65,8 +65,7 @@ class _ThirdCustomerState extends State<EditThirdCustomer> {
             actions: [
               InkWell(
                 onTap: () {
-                  Get.put(HelperContrller()).secondaryCustomerIdAndName();
-                  // Get.to(NotificationsListing());
+                  Get.to(NotificationsListing());
                 },
                 child: Container(
                   margin: const EdgeInsets.only(right: 15),
@@ -85,10 +84,10 @@ class _ThirdCustomerState extends State<EditThirdCustomer> {
               final Map<String, dynamic>? args = Get.arguments as Map<String, dynamic>?;
               int index = args != null && args['index'] != null ? args['index'] as int : 0;
               Get.put(NewThirdSalesOrderController()).fetchThirdCustomers(index);
-              Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
+              Get.put(HelperContrller()).secondaryCustomerIdAndName("").then(
                       (value) => state.controller?.secondaryCustomerIdAndName
                       .addAll(value));
-              Get.put(HelperContrller()).customerIdAndName().then(
+              Get.put(HelperContrller()).customerIdAndName("").then(
                       (value) => state.controller?.customerIdAndName.addAll(value));
             },
             builder: (controller) {
@@ -109,6 +108,7 @@ class _ThirdCustomerState extends State<EditThirdCustomer> {
                             children: [
                               SizedBox(height: 10),
                               DropDownWidget(
+                                  isRequired: false,
                                   hintText: Strings.primary_customer_name,
                                   labelText: Strings.primary_customer_name,
                                   icon: Image.asset(
@@ -134,6 +134,7 @@ class _ThirdCustomerState extends State<EditThirdCustomer> {
                                   }
                               ),
                               DropDownWidget(
+                                  isRequired: false,
                                   hintText: Strings.secondaryCustomerName,
                                   labelText: Strings.secondaryCustomerName,
                                   icon: Image.asset(

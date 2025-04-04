@@ -119,8 +119,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
             actions: [
               InkWell(
                 onTap: () {
-                  Get.put(HelperContrller()).fetchEmployee();
-                  // Get.to(NotificationsListing());
+                  Get.to(NotificationsListing());
                 },
                 child: Container(
                   margin: EdgeInsets.only(right: 15),

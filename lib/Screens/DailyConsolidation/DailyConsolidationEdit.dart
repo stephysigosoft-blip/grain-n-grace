@@ -95,21 +95,8 @@ class _DailyConsolidationEditState extends State<DailyConsolidationEdit> {
         didChangeDependencies: (state) async {
           state.controller?.quantityController.text =
               widget.data.quantity != "No result" ? widget.data.quantity : "";
-          await Get.put(HelperContrller()).customerIdAndName().then(
+          await Get.put(HelperContrller()).customerIdAndName("").then(
               (value) => state.controller?.customerIdAndName.addAll(value));
-
-          // await Get.put(HelperContrller())
-          //     .secondaryCustomerIdAndName()
-          //     .then((value) {
-          //   state.controller?.secondaryCustomerIdAndName.addAll(value);
-          //   value.forEach((element) {
-          //     if (secondaryCustomer != null &&
-          //         element.customerId == secondaryCustomer!.customerId) {
-          //       state.controller?.secondaryCustomer = element.customerId;
-          //       secondaryCustomer!.customerName = element.customerName;
-          //     }
-          //   });
-          // });
           await Get.put(HelperContrller()).itemNameAndCode().then((value) {
             state.controller?.itemCodeType.addAll(value);
             value.forEach((element) {

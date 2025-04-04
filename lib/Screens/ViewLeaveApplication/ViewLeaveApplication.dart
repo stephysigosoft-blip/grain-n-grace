@@ -6,6 +6,7 @@ import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:grain_n_grace/Controllers/HelperController.dart';
 import 'package:grain_n_grace/Controllers/LeaveController.dart';
 import 'package:grain_n_grace/Model/LeaveApplicationModel.dart';
 import 'package:grain_n_grace/Screens/Widgets/NoDataWidget.dart';
@@ -28,11 +29,21 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
   final formKey = GlobalKey<FormState>();
   ScrollController scrollController = ScrollController();
 
+  late final HelperContrller helperController;
+
   @override
   void initState() {
-    scrollController.addListener(scrollControllerAction);
     super.initState();
+    scrollController.addListener(scrollControllerAction);
+    helperController = Get.put(HelperContrller());
+    helperController.fetchEmployee().then((value) {
+      if (value.isNotEmpty) {
+        leaveController.employeeList.addAll(value);
+      }
+    });
   }
+
+
 
   scrollControllerAction() async {
     if (scrollController.position.maxScrollExtent ==
@@ -134,9 +145,8 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
                                 ),
                                     Padding(
                                   padding: const EdgeInsets.all(8.0),
-                                  child: DropdownSearch<String>(
+                                  child: DropdownSearch<Customer>(
                                       popupProps: PopupProps.menu(
-                                        showSelectedItems: true,
                                         showSearchBox: true,
                                         // textStyle: TextStyle(
                                         //     color: colorPrimary.withOpacity(0.5),
@@ -144,7 +154,10 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
                                         //     fontFamily: 'Poppins-Regular',
                                         //     fontWeight: FontWeight.bold),
                                       ),
-                                      items: leaveController.leavetypelist,
+                                      items: leaveController.employeeList,
+                                    itemAsString: (Customer customer) {
+                                      return customer.customerName;
+                                    },
                                       dropdownDecoratorProps:
                                           DropDownDecoratorProps(
                                         dropdownSearchDecoration:
@@ -211,12 +224,15 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
                                         return null;
                                       },
                                       onChanged: (Value) {
-                                        leaveController.leavetype = Value!;
+                                        if(Value!=null){
+                                          leaveController.employee = Value.customerName;
+                                        }
                                       },
                                       selectedItem:
-                                          leaveController.leavetype.isEmpty
+                                          leaveController.employeeName==null
                                               ? null
-                                              : leaveController.leavetype),
+                                              : leaveController.employeeName
+                                  ),
                                 ),
                                 SizedBox(
                                   height: 10,

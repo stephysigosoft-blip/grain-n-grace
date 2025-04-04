@@ -35,6 +35,11 @@ class NewExpenseReimbursment extends StatefulWidget {
 class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
   Customer? customer;
   DateTime? selectedDate;
+  String? selectedDropDownValue = "Add Bill";
+  Key dropDownKey = UniqueKey();
+  RxString selectedItem = "Add Bill".obs;
+  RxnString selectedValue = RxnString(null); // using RxnString for GetX reactivity
+
 
   @override
   Widget build(BuildContext context) {
@@ -92,7 +97,7 @@ class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
                         .getClaimTypes();
                     await Get.put(HelperContrller()).getRoutes().then(
                         (value) => state.controller?.routeList.addAll(value));
-                    await Get.put(HelperContrller()).customerIdAndName().then(
+                    await Get.put(HelperContrller()).customerIdAndName("").then(
                         (value) =>
                             state.controller?.distributorList.addAll(value));
                     await Get.put(HelperContrller()).getModes().then(
@@ -583,8 +588,8 @@ class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
                                                         .toPlacenameController
                                                         .text,
                                                     expenseMode: "Cash",
-                                                    customFare: "0.00",
-                                                    farePerKilometer:"0.00",
+                                                    customFare: 0.00,
+                                                    farePerKilometer: 0.00,
                                                     image: base64Image
                                                             .toString() ??
                                                         "");
@@ -673,7 +678,8 @@ class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
                                     );
                                   },
                                 ),
-                                DropDownWidgetWithStringValue(
+                                Obx(() => DropDownWidgetWithStringValue(
+                                  key: dropDownKey,
                                   hintText: Strings.addBill,
                                   labelText: Strings.addBill,
                                   icon: Image.asset(
@@ -682,17 +688,20 @@ class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
                                     width: 14,
                                     color: Colors.grey.shade900,
                                   ),
-                                  itemAsString: (value) {
-                                    return value;
-                                  },
+                                  selectedItem: selectedValue.value,
+                                  itemAsString: (value) => value,
                                   items: controller.expenseTypeList,
                                   onChanged: (value) {
-                                    setState(() {
-                                      controller.dropdownItems.add(value!);
+                                    if (value != null) {
+                                      controller.dropdownItems.add(value);
                                       controller.expenseTypeList.remove(value);
-                                    });
+                                      selectedValue.value = null;
+                                      value=null;
+                                      dropDownKey = UniqueKey();
+                                      controller.update();
+                                    }
                                   },
-                                ),
+                                )),
                                 Container(
                                   width: double.infinity,
                                   margin: EdgeInsets.symmetric(

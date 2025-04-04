@@ -70,7 +70,7 @@ class PaymentOutStanding extends StatelessWidget {
                 // Get.put(PaymentOutstandingController()).assignCustomerName();
               },
               didChangeDependencies: (state) async {
-                await Get.put(HelperContrller()).customerIdAndName().then(
+                await Get.put(HelperContrller()).customerIdAndName("").then(
                     (value) => state.controller?.customerList.addAll(value));
                 state.controller?.getPaymentOutstandingReport();
                 state.controller?.update();
@@ -152,6 +152,7 @@ class PaymentOutStanding extends StatelessWidget {
                                     controller.customer = value;
                                     controller.customer_name =
                                         value.customerName;
+                                    controller.message.clear();
                                     controller.update();
                                   },
                                   selectedItem: controller.customer,
@@ -170,7 +171,6 @@ class PaymentOutStanding extends StatelessWidget {
                                       onTap: () {
                                         controller
                                             .getPaymentOutstandingReport();
-                                        showToast( controller.message.last.totalOutstanding.toString());
                                         controller.update();
                                       },
                                       child: Container(

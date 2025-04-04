@@ -5,6 +5,7 @@ import 'package:grain_n_grace/Controllers/HelperController.dart';
 import 'package:grain_n_grace/Model/TaxTemplateModel.dart';
 import 'package:grain_n_grace/Resource/Strings.dart';
 import 'package:grain_n_grace/Screens/LeaveApplication/LeaveApplication.dart';
+import 'package:grain_n_grace/Screens/Notifications/NotificationsListing.dart';
 import 'package:grain_n_grace/Screens/Third%20Customer/widgets.dart';
 import 'package:sizer/sizer.dart';
 import '../../Controllers/NewSalesOrderController.dart';
@@ -36,7 +37,7 @@ class _EditThirdSalesOrderState extends State<EditThirdSalesOrder> {
         return Scaffold(
             appBar: AppBarWidget(
                 onTap1: () {
-                  Get.put(HelperContrller()).fetchThirdCustomers();
+                  Get.to(NotificationsListing());
                 },
                 title: Strings.editThirdSalesOrder),
             body: GetBuilder<NewThirdSalesOrderController>(
@@ -44,14 +45,14 @@ class _EditThirdSalesOrderState extends State<EditThirdSalesOrder> {
               initState: (state) {
               },
               didChangeDependencies: (state) async {
-              await  Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
+              await  Get.put(HelperContrller()).secondaryCustomerIdAndName("").then(
                         (value) => state.controller?.secondaryCustomerIdAndName
                         .addAll(value));
-             await   Get.put(HelperContrller()).customerIdAndName().then((value) =>
+             await   Get.put(HelperContrller()).customerIdAndName("").then((value) =>
                     state.controller?.customerIdAndName.addAll(value));
               await  Get.put(HelperContrller()).itemNameAndCode().then(
                         (value) => state.controller?.itemCodeType.addAll(value));
-              await  Get.put(HelperContrller()).fetchThirdCustomers().then((value) =>
+              await  Get.put(HelperContrller()).fetchThirdCustomers("").then((value) =>
                     state.controller?.thirdCustomerList.addAll(value));
                 state.controller?.finalAmountController.clear();
                 String? index =
@@ -94,6 +95,7 @@ class _EditThirdSalesOrderState extends State<EditThirdSalesOrder> {
                             ),
                             SizedBox(height: 15),
                             DropDownWidget(
+                              isRequired: false,
                               hintText: Strings.primary_customer_name,
                               labelText: Strings.primary_customer_name,
                               icon: Image.asset(
@@ -120,6 +122,7 @@ class _EditThirdSalesOrderState extends State<EditThirdSalesOrder> {
                             ),
                             SizedBox(height: 15),
                             DropDownWidget(
+                              isRequired: false,
                               hintText: Strings.secondaryCustomerName,
                               labelText: Strings.secondaryCustomerName,
                               icon: Image.asset(
@@ -141,6 +144,7 @@ class _EditThirdSalesOrderState extends State<EditThirdSalesOrder> {
                             ),
                             SizedBox(height: 15),
                             DropDownWidget(
+                              isRequired: false,
                               hintText: Strings.thirdCustomername,
                               labelText: Strings.thirdCustomername,
                               icon: Image.asset(
@@ -375,8 +379,7 @@ class _EditThirdSalesOrderState extends State<EditThirdSalesOrder> {
                             SizedBox(height: 15),
                             CancelAndSubmitButtonSet(
                               onCancelPressed: () {
-                                Get.put(HelperContrller())
-                                    .fetchThirdCustomers();
+                               Get.back();
                               },
                               onSavePressed: () {
                                 if (controller

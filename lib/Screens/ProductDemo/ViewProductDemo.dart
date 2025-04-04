@@ -125,7 +125,7 @@ class _ViewProductDemoState extends State<ViewProductDemo> {
             init: ChefController(),
             initState: (_) {},
             didChangeDependencies: (state) async {
-              await Get.put(HelperContrller()).customerIdAndName().then(
+              await Get.put(HelperContrller()).customerIdAndName("").then(
                   (value) => state.controller?.customerList.addAll(value));
               await Get.put(HelperContrller())
                   .itemNameAndCode()

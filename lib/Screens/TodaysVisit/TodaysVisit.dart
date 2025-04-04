@@ -83,19 +83,14 @@ class _TodaysVisitState extends State<TodaysVisit> {
             body: GetBuilder<EmployeeController>(
               init: EmployeeController(),
               initState: (state) {
-                 Get.put(HelperContrller()).fetchThirdCustomers().then(
+                 Get.put(HelperContrller()).fetchThirdCustomers("").then(
                         (value) => state.controller?.thirdCustomer.addAll(value));
-                 Get.put(HelperContrller()).customerIdAndName().then(
+                 Get.put(HelperContrller()).customerIdAndName("").then(
                          (value) =>
                          state.controller?.customerIdAndName.addAll(value));
-                 Get.put(HelperContrller()).customerIdAndName().then(
+                 Get.put(HelperContrller()).secondaryCustomerIdAndName("").then(
                          (value) =>
                          state.controller?.secondaryCustomerIdAndName.addAll(value));
-                 // Get.put(HelperContrller())
-                 //     .secondaryCustomerIdAndName()
-                 //     .then((value) => state
-                 //     .controller?.secondaryCustomerIdAndName
-                 //     .addAll(value));
               },
               didChangeDependencies: (state) async {
                 await Get.put(HelperContrller())
@@ -107,14 +102,6 @@ class _TodaysVisitState extends State<TodaysVisit> {
               },
               builder: (controller) {
                 return
-                  // controller.secondaryCustomerIdAndName.isEmpty ||
-                  //       controller.routeList.isEmpty ||
-                  //       controller.customerIdAndName.isEmpty
-                  //   ? Center(
-                  //       child: CircularProgressIndicator(),
-                  //     )
-                  //   :
-
                 SizedBox(
                         width: MediaQuery.of(context).size.width,
                         height: MediaQuery.of(context).size.height,
@@ -206,7 +193,7 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                         ]),
                                       ),
                                       SizedBox(
-                                        width: 165,
+                                        width: 140,
                                         child: Padding(
                                           padding:
                                               const EdgeInsets.only(left: 15),
@@ -455,10 +442,15 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                               color: Colors.grey.shade900,
                                             ),
                                           ),
-                                          onChanged: (Customer? value) {
+                                          onChanged: (Customer? value)async {
                                             if (value != null) {
                                               controller.secondaryCustomer =
                                                   value?.customerId ?? "";
+                                              final helperController = Get.find<HelperContrller>();
+                                              final result = await helperController.fetchThirdCustomers(controller.secondaryCustomer.toString());
+                                              controller.thirdCustomer.clear();
+                                              controller.thirdCustomer.addAll(result);
+                                              setState(() {});
                                               secondaryCustomer = value;
                                               print(
                                                   controller.secondaryCustomer);
@@ -481,7 +473,9 @@ class _TodaysVisitState extends State<TodaysVisit> {
                                         items: controller.thirdCustomer,
                                         onChanged: (p0) {
 
-                                        },),
+                                        },
+                                        isRequired: false,
+                                      ),
 
                                       SizedBox(
                                         height: 10,

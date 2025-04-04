@@ -31,6 +31,8 @@ class OfficeVisitExpense extends StatefulWidget {
 class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
   DateTime? selectedDate;
   final modeDropDownKey = GlobalKey<DropdownSearchState>();
+  Key dropdownKey = UniqueKey();
+  RxnString selectedValue = RxnString(null);
 
   @override
   Widget build(BuildContext context) {
@@ -82,8 +84,8 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                     .getModes()
                     .then((value) => state.controller?.modesList.addAll(value));
               },
-              didChangeDependencies: (state)async {
-               await state.controller?.getClaimTypes();
+              didChangeDependencies: (state) async {
+                await state.controller?.getClaimTypes();
               },
               builder: (controller) => Container(
                   width: MediaQuery.of(context).size.width,
@@ -235,14 +237,13 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                                   label: RichText(
                                       text: TextSpan(
                                           text: Strings.mode,
-                                          style: TextStyle(
-                                              color: Colors.black),
+                                          style: TextStyle(color: Colors.black),
                                           children: [
-                                            // TextSpan(
-                                            //   text: ' *',
-                                            //   style: TextStyle(color: Colors.red),
-                                            // )
-                                          ])),
+                                        // TextSpan(
+                                        //   text: ' *',
+                                        //   style: TextStyle(color: Colors.red),
+                                        // )
+                                      ])),
                                 ),
                               ),
                               dropdownButtonProps: DropdownButtonProps(
@@ -318,20 +319,27 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                                   label: controller.dropdownItems[index],
                                   isRequired: false,
                                   onChanged: (value) {
-                                    if(value!=null&& value.isNotEmpty){
+                                    if (value != null && value.isNotEmpty) {
                                       Value = double.parse(value);
                                       String base64Image = '';
-                                      if (index >= 0 && index < controller.attachmentslist.length) {
-                                        String? imagePath = controller.attachmentslist[index]?.path;
-                                        File imageFile = File(imagePath??"");
-                                        List<int> imageBytes = imageFile.readAsBytesSync();
+                                      if (index >= 0 &&
+                                          index <
+                                              controller
+                                                  .attachmentslist.length) {
+                                        String? imagePath = controller
+                                            .attachmentslist[index]?.path;
+                                        File imageFile = File(imagePath ?? "");
+                                        List<int> imageBytes =
+                                            imageFile.readAsBytesSync();
                                         base64Image = base64Encode(imageBytes);
                                       }
                                       controller.addOrUpdateExpense(
-                                          expenseDate:controller.convertDateFormat(controller.dateController.text),
-                                          amount: Value??0.00,
+                                          expenseDate: controller
+                                              .convertDateFormat(controller
+                                                  .dateController.text),
+                                          amount: Value ?? 0.00,
                                           expenseType:
-                                          controller.dropdownItems[index],
+                                              controller.dropdownItems[index],
                                           fileType: "jpg",
                                           description: "Expense",
                                           image: base64Image.toString());
@@ -339,7 +347,6 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                                       print(controller.dateController.text);
                                     }
                                   },
-
                                 ),
                                 InkWell(
                                   onTap: () {
@@ -414,6 +421,7 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                           },
                         ),
                         DropDownWidgetWithStringValue(
+                          key: dropdownKey,
                           hintText: Strings.addBill,
                           labelText: Strings.addBill,
                           icon: Image.asset(
@@ -425,14 +433,18 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                           itemAsString: (value) {
                             return value;
                           },
+                          selectedItem: selectedValue.value,
                           items: controller.expenseType,
                           onChanged: (value) {
-                            setState(() {
-                                controller.dropdownItems.add(value!);
-                                controller.expenseType.remove(value);
-                            });
+                            if (value != null) {
+                              controller.dropdownItems.add(value);
+                              controller.expenseType.remove(value);
+                              selectedValue.value = null;
+                              value=null;
+                              dropdownKey = UniqueKey();
+                              controller.update();
+                            }
                           },
-                          selectedItem: Strings.addBill,
                         ),
                         Container(
                           width: double.infinity,

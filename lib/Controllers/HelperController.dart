@@ -238,18 +238,21 @@ class HelperContrller extends GetxController {
     }
   }
 
-  Future<List<Customer>> customerIdAndName() async {
+  Future<List<Customer>> customerIdAndName(String employee_Id) async {
     List<Customer> customerList = [];
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getDistributors;
       print(url);
-
       dio.options.headers["Authorization"] = "$token";
-      var response = await dio.get(url, queryParameters: {
+      Map<String, dynamic> queryParams = {
         "fields": '["name","customer_name"]',
-        "limit_page_length": "10000"
-      });
+        "limit_page_length": "10000",
+      };
+      if (employee_Id.isNotEmpty) {
+        queryParams["filters"] = '[["employee", "=", "$employee_Id"]]';
+      }
+      var response = await dio.get(url, queryParameters: queryParams);
       print(url);
       if (response.statusCode == 200) {
         List<dynamic> jsonData = response.data['data'];
@@ -268,15 +271,19 @@ class HelperContrller extends GetxController {
     }
   }
 
-  Future<List<Customer>> secondaryCustomerIdAndName() async {
+  Future<List<Customer>> secondaryCustomerIdAndName(String primary_Customer) async {
     List<Customer> customerList = [];
     try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getSecondaryCustomer;
       dio.options.headers["Authorization"] = "$token";
-      var response = await dio.get(url, queryParameters: {
-        "fields": '["name","end_customer"]'
-      });
+      Map<String, dynamic> queryParams = {
+        "fields": '["name","end_customer"]',
+      };
+      if (primary_Customer.isNotEmpty) {
+        queryParams["filters"] = '{"customer":"$primary_Customer"}';
+      }
+      var response = await dio.get(url, queryParameters:queryParams );
       print("Url for secondary Customer is  $url");
       print('Query Parameters: ${response.requestOptions.queryParameters}');
       print(response.data);
@@ -548,17 +555,22 @@ class HelperContrller extends GetxController {
     }
   }
 
-  Future<List<Customer>> fetchThirdCustomers() async {
+  Future<List<Customer>> fetchThirdCustomers(String Secondary_Id) async {
     List<Customer> customers = [];
     Dio dio = Dio();
     var token = await getSavedObject("Basic");
     String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
     String apiUrl = ApiConfigs.BASE_URL + ApiEndPoints.viewThirdCustomer;
     print("The Url is $apiUrl");
-
+    Map<String, dynamic> queryParams = {};
+    if (Secondary_Id.isNotEmpty) {
+      queryParams["filters"] = '{"secondary_customer":"$Secondary_Id"}';
+    }
     try {
+      print(queryParams);
       final response = await dio.get(
         apiUrl,
+        queryParameters: queryParams,
         options: Options(
           headers: {
             'Authorization': basicAuth,

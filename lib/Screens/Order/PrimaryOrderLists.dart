@@ -133,7 +133,7 @@ class _PrimaryOrderListsState extends State<PrimaryOrderLists> {
             init: ReportController(),
             initState: (_) {},
             didChangeDependencies: (state) async {
-              await Get.put(HelperContrller()).customerIdAndName().then(
+              await Get.put(HelperContrller()).customerIdAndName("").then(
                   (value) => state.controller?.customerNameAndId.addAll(value));
               state.controller?.fromDateController.text =
                   DateFormat('MMM yyyy').format(DateTime.now());

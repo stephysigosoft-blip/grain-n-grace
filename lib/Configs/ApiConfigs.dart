@@ -20,13 +20,13 @@ abstract class BaseUrlConfig {
       default:
         throw ArgumentError('Unknown BaseUrl: $url');
     }
-  }
+      }
 }
 
 class GrainAndGrace implements BaseUrlConfig {
   //https://gfiuat.frappe.cloud (live url)
   //https://fimuat.grainngrace.co(TEST URL)
-  static const String url ="https://fim.grainngrace.co/";
+  static const String url ="https://gfi15uat.frappe.cloud/";
 
   @override
   String get baseUrl => "$url/api/";
@@ -184,7 +184,6 @@ class ApiEndPoints {
   static String createOfficeExpense= "method/grain_n_grace.grain_n_grace.api.expense.create_expense_claim";
   static String createThirdCustomer= "method/grain_n_grace.grain_n_grace.api.generic.create_third_customer";
   static String getPackageSize= "method/grain_n_grace.grain_n_grace.api.generic.get_package_sizes";
-
   static String editThirdCustomer= "method/grain_n_grace.grain_n_grace.api.generic.edit_customer";
   static String editThirdSalesOrder= "method/grain_n_grace.grain_n_grace.api.order.edit_sales_order";
   static String getSalarySlip="method/grain_n_grace.grain_n_grace.api.document.get_salary_slip";

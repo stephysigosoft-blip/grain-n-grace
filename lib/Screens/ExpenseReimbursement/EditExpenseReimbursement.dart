@@ -11,6 +11,7 @@ import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:grain_n_grace/Controllers/ExpenseController.dart';
 import 'package:grain_n_grace/Resource/Strings.dart';
 import 'package:grain_n_grace/Screens/ExpenseReimbursement/widgets.dart';
+import 'package:grain_n_grace/Screens/Notifications/NotificationsListing.dart';
 import 'package:grain_n_grace/Screens/Third%20Customer/widgets.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -47,7 +48,7 @@ class _EditExpenseReimbursmentState extends State<EditExpenseReimbursment> {
                 appBar: AppBarWidget(
                   title: "Edit Expense Reimbursement",
                   onTap1: () {
-
+                    Get.to(NotificationsListing());
                   },
                 ),
                 body: Container(
@@ -69,7 +70,7 @@ class _EditExpenseReimbursmentState extends State<EditExpenseReimbursment> {
                                 (value) =>
                                 state.controller?.routeList.addAll(value));
                         await Get.put(HelperContrller())
-                            .customerIdAndName()
+                            .customerIdAndName("")
                             .then(
                                 (value) =>
                                 state.controller?.distributorList.addAll(
@@ -502,13 +503,16 @@ class _EditExpenseReimbursmentState extends State<EditExpenseReimbursment> {
                                 children: [
                                   CustomTextField(
                                       textInputType: TextInputType.number,
-                                      controller: controller.valueController,
                                       label:
                                       controller.dropdownItems[index],
                                       isRequired: false,
+                                      initialValue: controller.textFieldValues.isNotEmpty
+                                          ? controller.textFieldValues[index]
+                                          : '',
                                       onChanged: (value) {
                                         if (value != null &&
                                             value.isNotEmpty) {
+                                         controller.textFieldValues[index] = value;
                                           Value = double.parse(value);
                                           String base64Image = '';
                                           if (index >= 0 &&
@@ -638,6 +642,7 @@ class _EditExpenseReimbursmentState extends State<EditExpenseReimbursment> {
                                     controller.valueController.clear();
                                     controller.dropdownItems.add(value!);
                                     controller.expenseTypeList.remove(value);
+                                    controller.textFieldValues.add('');
                                   });
                                 },
                                 selectedItem:null,

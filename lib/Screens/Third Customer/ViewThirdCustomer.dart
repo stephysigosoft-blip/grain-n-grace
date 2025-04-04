@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/ViewThirdCustomerController.dart';
 import 'package:grain_n_grace/Screens/NoDataFound/NoDataFound.dart';
+import 'package:grain_n_grace/Screens/Notifications/NotificationsListing.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/ExpansionTileCustom.dart';
 import 'package:grain_n_grace/Screens/Third%20Customer/EditThirdCustomer.dart';
 import 'package:grain_n_grace/Screens/Third%20Customer/widgets.dart';
@@ -31,7 +32,7 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
     return  Sizer(builder: (context, orientation, deviceType) {
       return Scaffold(
         appBar:  AppBarWidget(onTap1: () {
-          Get.put(HelperContrller()).fetchThirdCustomers();
+          Get.to(NotificationsListing());
         },
           title: Strings.viewThirdCustomer,
         ),
@@ -43,9 +44,9 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
             Get.put(ViewThirdCustomerController()).getDistributors();
             Get.put(HelperContrller()).getSecondaryCustomer().then(
                     (value) => state.controller?.customerNameList.addAll(value));
-            Get.put(HelperContrller()).customerIdAndName().then(
+            Get.put(HelperContrller()).customerIdAndName("").then(
                     (value) => state.controller?.customerIdAndName.addAll(value));
-            Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
+            Get.put(HelperContrller()).secondaryCustomerIdAndName("").then(
                     (value) => state.controller?.secondaryCustomerIdAndName
                     .addAll(value));
           },
@@ -58,6 +59,7 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 DropDownWidget(
+                  isRequired: false,
                     hintText: Strings.employee,
                     labelText: Strings.employee,
                     icon: Image.asset(
@@ -70,12 +72,17 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
                       return customer.customerName;
                     },
                     items: controller.employeeList,
-                    onChanged: (value) {
+                    onChanged: (value)async {
+                    if(value!=null){
                       print(value);
                       controller.customerId=value.toString();
+                      controller.employee=value.customerId.toString();
+                      final helperController = Get.find<HelperContrller>();
+                      final result = await helperController.customerIdAndName(controller.employee.toString());
                       setState(() {
                         controller.fetchThirdCustomers();
                       });
+                    }
                     },
                 ),
                 DropDownWidgetWithStringValue(
@@ -91,13 +98,16 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
                     value,
                   items: controller.distributorsData,
                   onChanged: (value) {
-                    controller.distibutor_name=value.toString();
-                    setState(() {
-                      controller.fetchThirdCustomers();
-                    });
+                      if(value!=null){
+                        controller.distibutor_name=value.toString();
+                        setState(() {
+                          controller.fetchThirdCustomers();
+                        });
+                      }
                   },
                 ),
                 DropDownWidget(
+                  isRequired: false,
                     hintText: Strings.primary_customer_name,
                     labelText: Strings.primary_customer_name,
                     icon: Image.asset(
@@ -109,14 +119,21 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
                     itemAsString:(Customer customer) =>
                     customer.customerName,
                     items: controller.customerIdAndName,
-                    onChanged: (value) {
+                    onChanged: (value)async {
+                    if(value!=null){
                       controller.primaryCustomer_name=value.toString();
-                      setState(() {
+                      controller.primaryCustomer=value.customerId.toString();
+                      final helperController = Get.find<HelperContrller>();
+                      final result = await helperController.secondaryCustomerIdAndName(controller.primaryCustomer.toString());
+                      controller.secondaryCustomerIdAndName.clear();
+                      controller.secondaryCustomerIdAndName.addAll(result);
                         controller.fetchThirdCustomers();
-                      });
+                      controller.update();
+                    }
                     },
                 ),
                 DropDownWidget(
+                  isRequired: false,
                   hintText: Strings.secondaryCustomerName,
                   labelText: Strings.secondaryCustomerName,
                   icon: Image.asset(
@@ -129,10 +146,13 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
                   customer.customerName,
                   items: controller.secondaryCustomerIdAndName,
                   onChanged: (value) {
-                    controller.secondaryCustomer_name=value.toString();
-                    setState(() {
-                      controller.fetchThirdCustomers();
-                    });
+                    if(value!=null){
+                      controller.secondaryCustomer_name=value.toString();
+                      controller.secondaryCustomer=value.customerId.toString();
+                      setState(() {
+                        controller.fetchThirdCustomers();
+                      });
+                    }
                   },
                 ),
                Obx(() {

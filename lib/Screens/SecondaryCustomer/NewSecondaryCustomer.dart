@@ -57,8 +57,7 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
             actions: [
               InkWell(
                 onTap: () {
-                  Get.put(HelperContrller()).fetchTaxCategory();
-                  // Get.to(NotificationsListing());
+                  Get.to(NotificationsListing());
                 },
                 child: Container(
                   margin: const EdgeInsets.only(right: 15),
@@ -74,10 +73,8 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
           body: GetBuilder<SecondaryCustomerController>(
               init: SecondaryCustomerController(null),
               initState: (state) {
-                Get.put(HelperContrller()).customerIdAndName().then(
+                Get.put(HelperContrller()).customerIdAndName("").then(
                         (value) => state.controller?.customerIdAndName.addAll(value));
-                // Get.put(HelperContrller()).fetchTaxCategory().then((value) =>
-                // state.controller?.gstCategoryData.addAll(value));
               },
               didChangeDependencies: (state) {
                 state.controller?.getGstCategory();
@@ -98,73 +95,6 @@ class _NewSecondaryCustomerState extends State<NewSecondaryCustomer> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             SizedBox(height: 20),
-                            // Padding(
-                            //   padding: const EdgeInsets.only(top: 15,left: 10,right: 10),
-                            //   child: SizedBox(
-                            //       height: 60,
-                            //       child: DropdownSearch<String>(
-                            //         popupProps: const PopupProps.menu(
-                            //           showSelectedItems: true,
-                            //           showSearchBox: true,
-                            //         ),
-                            //         items: controller.distributorsData,
-                            //         dropdownDecoratorProps: DropDownDecoratorProps(
-                            //           dropdownSearchDecoration: InputDecoration(
-                            //               fillColor: Colors.white,
-                            //               filled: true,
-                            //               border: OutlineInputBorder(
-                            //                   borderRadius: const BorderRadius.all(
-                            //                       Radius.circular(80)),
-                            //                   borderSide: BorderSide(
-                            //                       color: Colors.grey.shade300)),
-                            //               focusedBorder: OutlineInputBorder(
-                            //                   borderRadius: const BorderRadius.all(
-                            //                       Radius.circular(80)),
-                            //                   borderSide: BorderSide(
-                            //                       color: Colors.grey.shade300)),
-                            //               errorBorder: OutlineInputBorder(
-                            //                   borderRadius: const BorderRadius.all(
-                            //                       Radius.circular(80)),
-                            //                   borderSide: BorderSide(
-                            //                       color: Colors.grey.shade300)),
-                            //               focusedErrorBorder: OutlineInputBorder(
-                            //                   borderRadius: const BorderRadius.all(
-                            //                       Radius.circular(80)),
-                            //                   borderSide: BorderSide(
-                            //                       color: Colors.grey.shade300)),
-                            //               enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
-                            //               hintText: Strings.distributor_name,
-                            //               label: RichText(
-                            //                   text: TextSpan(text: Strings.distributor_name, style: TextStyle(color: Colors.black), children: [
-                            //                     TextSpan(
-                            //                       text: ' *',
-                            //                       style: TextStyle(color: Colors.red),
-                            //                     )
-                            //                   ])),
-                            //               floatingLabelBehavior: FloatingLabelBehavior.never,
-                            //               hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
-                            //               contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
-                            //         ),
-                            //         autoValidateMode:
-                            //         AutovalidateMode.onUserInteraction,
-                            //
-                            //         dropdownButtonProps: DropdownButtonProps(
-                            //           icon: Image.asset(
-                            //             'lib/Assets/Images/upanddownarrow.png',
-                            //             height: 14,
-                            //             width: 14,
-                            //             color: Colors.grey.shade900,
-                            //           ),
-                            //         ),
-                            //         onChanged: (value) {
-                            //           controller.distributor_name = value!;
-                            //         },
-                            //         selectedItem:
-                            //         controller.distributor_name.isEmpty
-                            //             ? null
-                            //             : controller.distributor_name,
-                            //       )),
-                            // ),
                             CustomTextField(
                               controller: controller.nameController,
                               label: Strings.fullName,

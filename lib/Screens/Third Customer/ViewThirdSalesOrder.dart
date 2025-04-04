@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/ViewThirdSalesOrderController.dart';
 import 'package:grain_n_grace/Resource/Strings.dart';
 import 'package:grain_n_grace/Resource/colors.dart';
+import 'package:grain_n_grace/Screens/Notifications/NotificationsListing.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/EditPrimaryCustomer.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/ExpansionTileCustom.dart';
 import 'package:grain_n_grace/Screens/Third%20Customer/EditThirdSalesOrder.dart';
@@ -33,8 +34,11 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
       builder: (context, orientation, deviceType) {
         return Scaffold(
             backgroundColor: bgGray,
-            appBar:
-                AppBarWidget(onTap1: () {}, title: Strings.view_Third_sales),
+            appBar: AppBarWidget(
+                onTap1: () {
+                  Get.to(NotificationsListing());
+                },
+                title: Strings.view_Third_sales),
             body: GetBuilder<ViewThirdSalesOrderController>(
               init: ViewThirdSalesOrderController(),
               initState: (state) {
@@ -44,18 +48,19 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                 Get.put(HelperContrller())
                     .getItemName()
                     .then((value) => state.controller?.itemList.addAll(value));
-                Get.put(HelperContrller()).fetchThirdCustomers().then((value) =>
-                    state.controller?.thirdCustomerNameList.addAll(value));
+                Get.put(HelperContrller()).fetchThirdCustomers("").then(
+                    (value) =>
+                        state.controller?.thirdCustomerNameList.addAll(value));
                 Get.put(ViewThirdSalesOrderController()).getDistributors();
-                Get.put(HelperContrller()).secondaryCustomerIdAndName().then(
-                        (value) => state.controller?.secondaryCustomerIdAndName
+                Get.put(HelperContrller()).secondaryCustomerIdAndName("").then(
+                    (value) => state.controller?.secondaryCustomerIdAndName
                         .addAll(value));
                 Get.put(HelperContrller()).fetchEmployee().then(
-                        (value) => state.controller?.employeeList.addAll(value));
+                    (value) => state.controller?.employeeList.addAll(value));
               },
               builder: (controller) => SingleChildScrollView(
                 child: Container(
-                  height:  MediaQuery.of(context).size.height ,
+                  height: MediaQuery.of(context).size.height,
                   color: bgGray,
                   child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -63,6 +68,7 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         DropDownWidget(
+                          isRequired: false,
                           hintText: Strings.employee,
                           labelText: Strings.employee,
                           icon: Image.asset(
@@ -85,6 +91,7 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                           },
                         ),
                         DropDownWidget(
+                          isRequired: false,
                           hintText: Strings.primary_customer_name,
                           labelText: Strings.primary_customer_name,
                           icon: Image.asset(
@@ -96,16 +103,26 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                           itemAsString: (Customer customer) =>
                               customer.customerName,
                           items: controller.customerIdAndName,
-                          onChanged: (Customer? value) {
-                            if (value != null) {
-                              controller.primaryCustomerName = value.customerName;
-                              controller.thirdsalescontrollerlist.clear();
-                              controller.fetchThirdSalesData();
-                              setState(() {});
-                            }
+                          onChanged: (Customer? value) async {
+                            controller.primaryCustomerName =
+                                value!.customerName;
+                            controller.primaryCustomerId = value.customerId;
+                            final helperController =
+                                Get.find<HelperContrller>();
+                            final result = await helperController
+                                .secondaryCustomerIdAndName(
+                                    controller.primaryCustomerId.toString());
+                            controller.secondaryCustomerIdAndName.clear();
+                            controller.secondaryCustomerIdAndName
+                                .addAll(result);
+                            controller.thirdsalescontrollerlist.clear();
+                            controller.thirdsalescontrollerlist.clear();
+                            controller.fetchThirdSalesData();
+                            controller.update();
                           },
                         ),
                         DropDownWidget(
+                          isRequired: false,
                           hintText: Strings.secondaryCustomerName,
                           labelText: Strings.secondaryCustomerName,
                           icon: Image.asset(
@@ -114,18 +131,27 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                             width: 14,
                             color: Colors.grey.shade900,
                           ),
-                          itemAsString: (Customer customer) => customer.customerName,
+                          itemAsString: (Customer customer) =>
+                              customer.customerName,
                           items: controller.secondaryCustomerIdAndName,
-                          onChanged: (value) {
+                          onChanged: (value) async {
                             if (value != null) {
-                              controller.secondaryCustomerName = value.customerId;
-                              controller.thirdsalescontrollerlist.clear();
-                              controller.fetchThirdSalesData();
+                              controller.secondaryCustomerName =
+                                  value.customerId;
+                              final helperController =
+                                  Get.find<HelperContrller>();
+                              final result =
+                                  await helperController.fetchThirdCustomers(
+                                      controller.secondaryCustomerName
+                                          .toString());
+                              controller.thirdCustomerNameList.clear();
+                              controller.thirdCustomerNameList.addAll(result);
                               setState(() {});
                             }
                           },
                         ),
                         DropDownWidget(
+                            isRequired: false,
                             hintText: Strings.thirdCustomername,
                             labelText: Strings.thirdCustomername,
                             icon: Image.asset(
@@ -136,6 +162,14 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                             ),
                             itemAsString: (Customer customer) {
                               return customer.customerName;
+                            },
+                            onChanged: (value) {
+                              if (value != null) {
+                                controller.thirdCustomername = value.customerId;
+                                controller.thirdsalescontrollerlist.clear();
+                                controller.fetchThirdSalesData();
+                                setState(() {});
+                              }
                             },
                             items: controller.thirdCustomerNameList),
                         DropDownWidgetWithStringValue(
@@ -168,16 +202,18 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                                           .thirdsalescontrollerlist.isEmpty
                                       ? NoDataWidget()
                                       : ListView.builder(
-                                    physics: BouncingScrollPhysics(),
+                                          physics: BouncingScrollPhysics(),
                                           itemCount: controller
                                               .thirdsalescontrollerlist.length,
                                           itemBuilder: (context, index) {
                                             var currency = controller
-                                                .thirdsalescontrollerlist[index];
+                                                    .thirdsalescontrollerlist[
+                                                index];
                                             return ExpansionTileCustom(
                                               editClick: () {
                                                 Get.to(EditThirdSalesOrder(),
-                                                    arguments: currency.name.toString());
+                                                    arguments: currency.name
+                                                        .toString());
                                               },
                                               title: Column(
                                                 children: [
@@ -186,15 +222,19 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                                                   ),
                                                   ExpansionTileRowWidget(
                                                       text1: Strings.item_code,
-                                                      text2: currency.items?[0].itemName
-                                                          .toString()??""),
+                                                      text2: currency.items?[0]
+                                                              .itemName
+                                                              .toString() ??
+                                                          ""),
                                                   const SizedBox(
                                                     height: 10,
                                                   ),
                                                   ExpansionTileRowWidget(
                                                       text1: Strings.item_name,
-                                                      text2: currency.items?[0].itemCode
-                                                          .toString()??""),
+                                                      text2: currency.items?[0]
+                                                              .itemCode
+                                                              .toString() ??
+                                                          ""),
                                                 ],
                                               ),
                                               children: [
@@ -207,42 +247,56 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                                                     mainAxisAlignment:
                                                         MainAxisAlignment.start,
                                                     crossAxisAlignment:
-                                                        CrossAxisAlignment.start,
+                                                        CrossAxisAlignment
+                                                            .start,
                                                     children: [
                                                       ExpansionTileRowWidget(
-                                                          text1: Strings.quantity,
-                                                          text2: currency.items?[0].qty
-                                                              .toString()??""),
+                                                          text1:
+                                                              Strings.quantity,
+                                                          text2: currency
+                                                                  .items?[0].qty
+                                                                  .toString() ??
+                                                              ""),
                                                       SizedBox(
                                                         height: 15,
                                                       ),
                                                       ExpansionTileRowWidget(
                                                           text1: Strings.rate,
-                                                          text2: currency.items?[0].baseRate
-                                                              .toString()??""),
+                                                          text2: currency
+                                                                  .items?[0]
+                                                                  .baseRate
+                                                                  .toString() ??
+                                                              ""),
                                                       SizedBox(
                                                         height: 15,
                                                       ),
                                                       ExpansionTileRowWidget(
                                                           text1: Strings
                                                               .basic_amount,
-                                                          text2: currency.items?[0].baseAmount
-                                                              .toString()??""),
+                                                          text2: currency
+                                                                  .items?[0]
+                                                                  .baseAmount
+                                                                  .toString() ??
+                                                              ""),
                                                       SizedBox(
                                                         height: 15,
                                                       ),
                                                       ExpansionTileRowWidget(
                                                           text1: Strings.tax,
-                                                          text2:currency.items?[0].tax
-                                                              .toString()??""),
+                                                          text2: currency
+                                                                  .items?[0].tax
+                                                                  .toString() ??
+                                                              ""),
                                                       SizedBox(
                                                         height: 15,
                                                       ),
                                                       ExpansionTileRowWidget(
                                                           text1: Strings
                                                               .final_amount,
-                                                          text2: currency.grandTotal
-                                                              .toString()??""),
+                                                          text2: currency
+                                                                  .grandTotal
+                                                                  .toString() ??
+                                                              ""),
                                                       SizedBox(
                                                         height: 15,
                                                       ),
@@ -266,8 +320,12 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                                                             ),
                                                             EditButton(
                                                               onPressed: () {
-                                                                Get.to(EditThirdSalesOrder(),
-                                                                    arguments: currency.name.toString());
+                                                                Get.to(
+                                                                    EditThirdSalesOrder(),
+                                                                    arguments:
+                                                                        currency
+                                                                            .name
+                                                                            .toString());
                                                               },
                                                             ),
                                                           ]),
@@ -280,7 +338,10 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                                         ));
                             }
                           },
-                        ),SizedBox(height: 80,)
+                        ),
+                        SizedBox(
+                          height: 80,
+                        )
                       ]),
                 ),
               ),

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Model/ThirdSalesOrderModel.dart';
@@ -15,7 +17,9 @@ class ViewThirdSalesOrderController extends GetxController {
   String distibutor_code = '';
   Customer? customers;
   String employee = '';
-  String? primaryCustomerName;
+  String primaryCustomerName='';
+  String primaryCustomerId="";
+  String thirdCustomername="";
   String secondaryCustomerName = '';
   String itemName = '';
   List<String> customerNameList = [];
@@ -26,6 +30,7 @@ class ViewThirdSalesOrderController extends GetxController {
   List<Message1> customerList = <Message1>[].obs;
   List<Customer> secondaryCustomerIdAndName = [];
   List<String> secondaryCustomerIdAndName2 = [];
+
 
 
   Future<List<Customer>> getDistributors() async {
@@ -66,28 +71,32 @@ class ViewThirdSalesOrderController extends GetxController {
   List<ThirdSalesOrderModel> thirdsalescontrollerlist = <ThirdSalesOrderModel>[];
   var isLoading = false.obs;
   Future<void> fetchThirdSalesData() async {
-    var token = await getSavedObject("token");
-    print(token.toString());
     Dio dio = Dio();
+    var token = await getSavedObject("Basic");
+    String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
+    Map<String, dynamic> headers = {
+      'Authorization': basicAuth,
+      'Content-Type': 'application/json',
+    };
+    var filtersJson = {
+      "owner": employee,
+      "primary_customer": primaryCustomerName,
+      "secondary_customer": secondaryCustomerName,
+      "third_customer": thirdCustomername
+    };
+    var queryParameters = {
+      'fields': '["*"]',
+      'filters': jsonEncode(filtersJson),
+    };
+    String encodedFilters = jsonEncode(filtersJson);
+    print(encodedFilters.toString());
     try {
       isLoading.value = true;
-      var url = ApiConfigs.BASE_URL + ApiEndPoints.viewThirdSalesOrder+'?fields=["*"]';
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.viewThirdSalesOrder;
       print(url);
-      dio.options.headers["Authorization"] = "$token";
-      var body = {
-        "fields": ["*"],
-        "filters": [
-          ["is_third_so", "=", 1],
-          ["customer_name", "=", "$primaryCustomerName"],
-          ["secondary_customer", "=", "$secondaryCustomerName"],
-          ["owner", "=", "$employee"],
-          ["item_name", "=", "$itemName"]
-        ],
-        "limit": 10,
-        "start": 0
-      };
-      var response = await dio.get(url,queryParameters: body);
-      print("Filters $body");
+      dio.options.headers = headers;
+      var response = await dio.get(url,queryParameters:queryParameters);
+      print("Filters $encodedFilters");
       print("The Response Obtained From Backend Is  $response");
       if (response.statusCode == 200) {
         Map<String, dynamic> responseData = response.data;
@@ -103,7 +112,7 @@ class ViewThirdSalesOrderController extends GetxController {
         print('Error: ${response.statusCode}');
       }
     } catch (e) {
-      print('Error: $e');
+      print('Error: ${e.toString()}');
     } finally {
       isLoading.value = false;
     }

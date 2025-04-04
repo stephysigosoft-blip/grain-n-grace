@@ -81,7 +81,7 @@ class SalesData {
         tax: json["tax"].toString(),
         finalAmount: json["final_amount"].toString(),
         brand: json["brand"] != null ? json["brand"].toString() : "",
-       packagingSize:  json["sample_order_package_size"] != null ? json["sample_order_package_size"].toString() : "",
+       packagingSize:  json["package_size"] != null ? json["package_size"].toString() : "",
   );
 
   Map<String, dynamic> toJson() => {
@@ -101,6 +101,6 @@ class SalesData {
         "tax": tax,
         "final_amount": finalAmount,
         "brand":brand,
-        "sample_order_package_size":packagingSize
+        "package_size":packagingSize
       };
 }
