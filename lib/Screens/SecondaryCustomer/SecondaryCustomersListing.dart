@@ -48,17 +48,13 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
   }
 
   void scrollControllerAction() async {
-    print('scrollControllerAction triggered');
     final controller = Get.find<SecondaryCustomerListingController>();
-    print('Scroll Position: ${scrollController.position.pixels}');
-    print('Max Scroll Extent: ${scrollController.position.maxScrollExtent}');
     if (scrollController.position.pixels >=
         scrollController.position.maxScrollExtent - 200) {
       if (!controller.isLoading1.value) {
         controller.itemCount += 10;
         controller.startCount += 10;
         await loadMoreItems();
-        print('Fetching more data...');
       }
     }
   }
@@ -66,20 +62,21 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
 
 
   Future<void> loadMoreItems() async {
+    print('Fetching more data...');
     final controller = Get.find<SecondaryCustomerListingController>();
     if (controller.isLoading1.value) return;
     try {
-      controller.isLoading1.value = true;
+      controller.loadMore.value = true;
       List<Message1> data = await controller.viewSecondaryCustomersAPICall();
       if (data.isNotEmpty) {
         controller.customerList.addAll(data);
-        controller.update(); // Refresh UI
+        controller.update();
       }
       print('Total customers: ${controller.customerList.length}');
     } catch (error) {
       print('Load more error: $error');
     } finally {
-      controller.isLoading1.value = false;
+      controller.loadMore.value = false;
       controller.update();
     }
   }
@@ -149,14 +146,14 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                         Container(
                           padding: EdgeInsets.symmetric(horizontal: 15),
                           height: 65,
-                          child: DropdownSearch<Customer>(
+                          child: DropdownSearch<Employee>(
                             popupProps: PopupProps.menu(
                               showSelectedItems: false,
                               showSearchBox: true,
                             ),
                             items: controller.employeeList,
-                            itemAsString: (Customer customer) {
-                              return customer.customerName;
+                            itemAsString: (Employee employee) {
+                              return employee.customerName;
                             },
                             dropdownDecoratorProps: DropDownDecoratorProps(
                               dropdownSearchDecoration: InputDecoration(
@@ -208,6 +205,8 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                             onChanged: (value)async {
                               String? selectedEmployeeName = value?.customerName;
                               controller.customerId=value?.customerId;
+                              controller.distributorsData.clear();
+                              final result = await controller.getDistributors(selectedEmployeeName.toString());
                               controller.viewSecondaryCustomers();
                             },
                           ),
@@ -218,14 +217,13 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                         Container(
                           padding: EdgeInsets.symmetric(horizontal: 15),
                           height: 65,
-                          child: DropdownSearch<Customer>(
+                          child: DropdownSearch<String>(
                             popupProps: PopupProps.menu(
                               showSelectedItems: false,
                               showSearchBox: true,
                             ),
-                            itemAsString: (Customer customer) =>
-                                customer.customerName,
-                            items: controller.customerIdAndName,
+                            items: controller.distributorsData,
+                            itemAsString: (String? distributor) => distributor ?? '',
                             dropdownDecoratorProps: DropDownDecoratorProps(
                               dropdownSearchDecoration: InputDecoration(
                                 fillColor: Colors.white,
@@ -273,14 +271,16 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                 color: Colors.grey.shade900,
                               ),
                             ),
-                            onChanged: (Customer? value) {
-                              controller.customer = value!.customerId;
-                              customer = value;
-                              controller.customers = value;
-                              controller.distibutor_name = value.customerId;
-                              controller.customerList.clear();
-                              controller.viewSecondaryCustomers();
-                              print(controller.customer);
+                            onChanged: (value) {
+                              if (value != null) {
+                                controller.customer = value;
+                                controller.distibutor_name = value;
+                                controller.customerList.clear();
+                                controller.viewSecondaryCustomers();
+                                print(controller.customer);
+                              } else {
+                                print("No customer selected");
+                              }
                             },
                             // selectedItem: controller.customers,
                           ),

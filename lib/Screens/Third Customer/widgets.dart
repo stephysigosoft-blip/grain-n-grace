@@ -671,3 +671,101 @@ class AttachBillWidget extends StatelessWidget {
 
 
 
+
+class DropDownWidgetWithEmployee extends StatelessWidget {
+  final String hintText;
+  final String labelText;
+  final Image icon;
+  final String Function(Employee) itemAsString;
+  final Employee? selectedItem;
+  final List<Employee> items;
+  final void Function(Employee?)? onChanged;
+  final String Function(Employee?)? validator;
+  final bool isRequired;
+
+  // Constructor with required parameters
+  const DropDownWidgetWithEmployee({
+    super.key,
+    required this.hintText,
+    required this.labelText,
+    required this.icon,
+    required this.itemAsString,
+    required this.items,
+    this.onChanged,
+    this.validator,  this.selectedItem,
+    required this.isRequired
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.only(top: 1.h, left: 15, right: 15),
+      child: DropdownSearch<Employee>(
+        popupProps: PopupProps.menu(
+          showSelectedItems: false,
+          showSearchBox: true,
+          searchDelay: Duration(microseconds: 500),
+        ),
+        dropdownButtonProps: DropdownButtonProps(
+          icon: icon,
+        ),
+        itemAsString: itemAsString,
+        items: items,
+        onChanged: onChanged,
+        validator: validator,
+        selectedItem: selectedItem ,
+        dropdownDecoratorProps: DropDownDecoratorProps(
+          dropdownSearchDecoration: InputDecoration(
+            fillColor: Colors.white,
+            filled: true,
+            contentPadding: const EdgeInsets.only(left: 15, right: 15),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(80)),
+              borderSide: BorderSide(color: Colors.grey.shade300),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(80)),
+              borderSide: BorderSide(color: Colors.grey.shade300),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(80)),
+              borderSide: BorderSide(color: Colors.grey.shade300),
+            ),
+            errorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(80)),
+              borderSide: BorderSide(color: Colors.grey.shade300),
+            ),
+            focusedErrorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(80)),
+              borderSide: BorderSide(color: Colors.grey.shade300),
+            ),
+            disabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(80)),
+              borderSide: BorderSide(color: Colors.grey.shade300),
+            ),
+            hintText: hintText,
+            label:RichText(
+              text: TextSpan(
+                text: labelText,
+                style: TextStyle(color: Colors.black),
+                children: isRequired
+                    ? [
+                  TextSpan(
+                    text: ' *',
+                    style: TextStyle(color: Colors.red),
+                  ),
+                ]
+                    : [],
+              ),
+            ),
+
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
+
+

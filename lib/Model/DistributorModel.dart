@@ -2,7 +2,6 @@
 //
 //     final distributorModel = distributorModelFromJson(jsonString);
 
-import 'package:meta/meta.dart';
 import 'dart:convert';
 
 DistributorModel distributorModelFromJson(String str) => DistributorModel.fromJson(json.decode(str));
@@ -10,33 +9,57 @@ DistributorModel distributorModelFromJson(String str) => DistributorModel.fromJs
 String distributorModelToJson(DistributorModel data) => json.encode(data.toJson());
 
 class DistributorModel {
-  List<Datum> data;
+  DistributorModelMessage message;
 
   DistributorModel({
-    required this.data,
+    required this.message,
   });
 
   factory DistributorModel.fromJson(Map<String, dynamic> json) => DistributorModel(
-    data: List<Datum>.from(json["data"].map((x) => Datum.fromJson(x))),
+    message: DistributorModelMessage.fromJson(json["message"]),
   );
 
   Map<String, dynamic> toJson() => {
-    "data": List<dynamic>.from(data.map((x) => x.toJson())),
+    "message": message.toJson(),
   };
 }
 
-class Datum {
-  String customerName;
+class DistributorModelMessage {
+  bool success;
+  List<MessageElement> message;
 
-  Datum({
-    required this.customerName,
+  DistributorModelMessage({
+    required this.success,
+    required this.message,
   });
 
-  factory Datum.fromJson(Map<String, dynamic> json) => Datum(
+  factory DistributorModelMessage.fromJson(Map<String, dynamic> json) => DistributorModelMessage(
+    success: json["success"],
+    message: List<MessageElement>.from(json["message"].map((x) => MessageElement.fromJson(x))),
+  );
+
+  Map<String, dynamic> toJson() => {
+    "success": success,
+    "message": List<dynamic>.from(message.map((x) => x.toJson())),
+  };
+}
+
+class MessageElement {
+  String customerName;
+  String customerId;
+
+  MessageElement({
+    required this.customerName,
+    required this.customerId
+  });
+
+  factory MessageElement.fromJson(Map<String, dynamic> json) => MessageElement(
     customerName: json["customer_name"],
+    customerId: json["name"],
   );
 
   Map<String, dynamic> toJson() => {
     "customer_name": customerName,
+    "name": customerId,
   };
 }

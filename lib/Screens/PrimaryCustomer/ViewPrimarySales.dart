@@ -114,8 +114,6 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
             init: SalesOrderController(),
             initState: (_) {},
             didChangeDependencies: (state) async {
-              await Get.put(HelperContrller()).getCustomerName().then(
-                  (value) => state.controller?.customerNameList.addAll(value));
               await Get.put(HelperContrller()).fetchEmployee().then(
                       (value) => state.controller?.employeeList.addAll(value));
             },
@@ -140,13 +138,13 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                           borderRadius:
                               const BorderRadius.all(Radius.circular(80)),
                           border: Border.all(color: Colors.grey.shade300)),
-                      child: DropdownSearch<Customer>(
+                      child: DropdownSearch<Employee>(
                         popupProps: const PopupProps.menu(
                           showSearchBox: true,
                         ),
                         items: controller.employeeList,
-                        itemAsString: (Customer customer) {
-                          return customer.customerName;
+                        itemAsString: (Employee employee) {
+                          return employee.customerName;
                         },
                         dropdownDecoratorProps: DropDownDecoratorProps(
                           dropdownSearchDecoration: InputDecoration(
@@ -171,10 +169,12 @@ class _ViewPrimarySalesState extends State<ViewPrimarySales> {
                             color: Colors.grey.shade900,
                           ),
                         ),
-                        onChanged: (value) {
+                        onChanged: (value)async {
                           if(value!=null){
                            controller.employeeName=value.customerName;
                            controller.salesData.clear();
+                           controller.customerNameList.clear();
+                           final result2 = await controller.getDistributors(controller.employeeName.toString());
                            controller.itemCount = 10;
                            controller.startCount = 0;
                           }

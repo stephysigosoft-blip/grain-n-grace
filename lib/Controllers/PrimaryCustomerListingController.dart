@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:get/state_manager.dart';
@@ -13,8 +15,8 @@ import '../Utils/Utils.dart';
 class PrimaryCustomerListingController extends GetxController {
   RxBool isLoading = false.obs;
   List<String> territoryData = <String>[].obs;
-  List<String> distributorsData = <String>[].obs;
-  List<Customer> employeeList =[];
+  List<String> distributorsData = [];
+  List<Employee> employeeList =[];
   List<Message> customerList = <Message>[].obs;
   String?customerId;
 
@@ -29,36 +31,52 @@ class PrimaryCustomerListingController extends GetxController {
   void onInit() {
     // TODO: implement onInit
     super.onInit();
-    getDistributors();
+    getDistributors("");
   }
 
-  Future<void> getDistributors() async {
+  Future<void> getDistributors(String employee_Id) async {
     try {
       isLoading(true);
-      var token = await getSavedObject("token");
+      var token = await getSavedObject("Basic");
+      String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getDistributors;
       Dio dio = new Dio();
       dio.options.headers["Authorization"] = "$token";
       print(url);
-      Response response = await dio.get(url, queryParameters: {
-        "fields": '["customer_name"]',
-        "limit_page_length": "100000"
-      });
+      Map<String, dynamic> queryParams = {
+        "fields": jsonEncode(["customer_name", "name"]),
+        "filters": '{"sales_person":"$employee_Id"}',
+      };
+      print("Queery params is : $queryParams");
+      final response = await dio.get(
+        url,
+        queryParameters: queryParams,
+        options: Options(
+          headers: {
+            'Authorization': basicAuth,
+          },
+        ),
+      );
       DistributorModel requests = DistributorModel.fromJson(response.data);
-
-      if (response.statusCode == 200) {
-        for (int i = 0; i < requests.data.length; i++) {
-          distributorsData.add(requests.data.elementAt(i).customerName);
+      if (response.data['message']['success']==true) {
+        for (var message in requests.message.message) {
+          if (message.customerName != null && message.customerName.isNotEmpty) {
+            distributorsData.add(message.customerName);
+          }
         }
-        distibutor_name = distributorsData.first;
-        getTerritoryData();
-      } else {
+        print("fetched list is: ${distributorsData}");
+        print(distributorsData.runtimeType);
+      } else if(response.data['message']['success']==false){
+        print(response.data['message']['message']);
         isLoading(false);
       }
       // return requests;
     } catch (error) {
       isLoading(false);
       showErrorMessage(error);
+    }
+    finally{
+      getTerritoryData();
     }
   }
 

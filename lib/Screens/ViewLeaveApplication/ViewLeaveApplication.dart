@@ -145,7 +145,7 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
                                 ),
                                     Padding(
                                   padding: const EdgeInsets.all(8.0),
-                                  child: DropdownSearch<Customer>(
+                                  child: DropdownSearch<Employee>(
                                       popupProps: PopupProps.menu(
                                         showSearchBox: true,
                                         // textStyle: TextStyle(
@@ -155,8 +155,8 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
                                         //     fontWeight: FontWeight.bold),
                                       ),
                                       items: leaveController.employeeList,
-                                    itemAsString: (Customer customer) {
-                                      return customer.customerName;
+                                    itemAsString: (Employee employee) {
+                                      return employee.customerName;
                                     },
                                       dropdownDecoratorProps:
                                           DropDownDecoratorProps(
@@ -225,6 +225,8 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
                                       },
                                       onChanged: (Value) {
                                         if(Value!=null){
+                                          leaveController.employeeName =
+                                              Value;
                                           leaveController.employee = Value.customerName;
                                         }
                                       },

@@ -1,13 +1,12 @@
 import 'dart:io';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
-import 'package:grain_n_grace/Utils/Utils.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
-
 import '../../Configs/ApiConfigs.dart';
 import '../../Controllers/BrochureController.dart';
 import '../../Resource/Strings.dart';
@@ -22,26 +21,29 @@ class Brochures extends StatefulWidget {
   @override
   State<Brochures> createState() => _BrochuresState();
 }
- void _onSharePDFFile(BuildContext context, String pdfFilePath) async {
-    final box = context.findRenderObject() as RenderBox?;
-    try {
-      final pdfFile = File(pdfFilePath);
-      if (!await pdfFile.exists()) {
-       showToast("PDF file not found!");
-        
-        return;
-      }
-       await Share.shareXFiles(
-        [
-          XFile(pdfFilePath),
-        ],
-        sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
-      );
-
-    } catch (e) {
-    showToast( "Failed to share PDF file: $e");
+Future<void> _downloadAndSharePdf(String fileUrl) async {
+  try {
+    final fileUrlInUse = ApiConfigs.BASE_URL.replaceAll("/api/", '') + fileUrl;
+    final tempDir = await getTemporaryDirectory();
+    final filePath = '${tempDir.path}/leaflet.pdf';
+    final dio = Dio();
+    final response = await dio.download(
+      fileUrlInUse,
+      filePath,
+      options: Options(responseType: ResponseType.bytes),
+    );
+    final file = File(filePath);
+    if (!await file.exists()) {
+      debugPrint('File does not exist after download.');
+      return;
     }
+    await Future.delayed(const Duration(milliseconds: 300));
+    await Share.shareFiles([file.path], text: 'Check out this brochure!');
+  } catch (e) {
+    debugPrint('Error sharing PDF: $e');
   }
+}
+
 class _BrochuresState extends State<Brochures> {
   @override
   Widget build(BuildContext context) {
@@ -95,22 +97,28 @@ class _BrochuresState extends State<Brochures> {
           child: CircularProgressIndicator(),
         ) : controller.brochureList.isEmpty
             ? NoDataWidget()
-            : Column(
-          children: [
-            Expanded(
-              child: ListView.builder(
-                itemCount: controller.brochureList.length,
-                shrinkWrap: true,
-                itemBuilder: (context, index) {
-                  return BrochureItem(data: controller.brochureList[index]);
-                },
+            : SafeArea(
+              child: Container(
+                        height: MediaQuery.of(context).size.height,
+                child: StreamBuilder<Object>(
+                  stream: null,
+                  builder: (context, snapshot) {
+                    return ListView.builder(
+                      physics: NeverScrollableScrollPhysics(),
+                      shrinkWrap: true,
+                      itemCount: controller.brochureList.length,
+                      itemBuilder: (context, index) {
+                        return BrochureItem(data: controller.brochureList[index]);
+                      },
+                    );
+                  }
+                ),
               ),
             ),
-          ],
-        ),
         floatingActionButton: FloatingActionButton.extended(
                     onPressed: () async {
-_onSharePDFFile(context,controller.filePath);
+                      print(controller.brochureList[0]);
+                      _downloadAndSharePdf(controller.brochureList[0]);
                     }, label: Icon(Icons.share),
                   ),
 

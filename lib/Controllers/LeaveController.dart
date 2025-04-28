@@ -32,7 +32,7 @@ class LeaveController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool isLoadings = false.obs;
   var loadMore = false.obs;
-  List<Customer> employeeList =[];
+  List<Employee> employeeList =[];
 
   List<Message> leavelist = [];
   List<Datum> leaveapplicationlist = [];
@@ -44,7 +44,7 @@ class LeaveController extends GetxController {
   String toData = "";
   String leavetype = "";
   String employee="";
-  Customer? employeeName;
+  Employee? employeeName;
   int? totalDays = 0;
 
   int itemCount = 10;

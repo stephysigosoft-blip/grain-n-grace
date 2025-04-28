@@ -17,14 +17,14 @@ class _BrochureItemState extends State<BrochureItem> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 250,
-      margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      height: MediaQuery.of(context).size.height,
       child: Stack(
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(10.0),
             child: SfPdfViewer.network(
               ApiConfigs.BASE_URL.replaceAll("/api/", '') + widget.data,
+              pageLayoutMode: PdfPageLayoutMode.continuous, // Enable continuous page scrolling
               onDocumentLoaded: (details) {
                 WidgetsBinding.instance.addPostFrameCallback((_) {
                   if (mounted) {
@@ -46,14 +46,8 @@ class _BrochureItemState extends State<BrochureItem> {
             ),
           ),
           if (isLoading)
-            Container(
-              decoration: BoxDecoration(
-                color: Colors.white, // Match your PDF background
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: const Center(
-                child: CircularProgressIndicator(),
-              ),
+            const Center(
+              child: CircularProgressIndicator(),
             ),
         ],
       ),

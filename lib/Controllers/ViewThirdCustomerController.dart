@@ -13,7 +13,7 @@ import 'HelperController.dart';
 class ViewThirdCustomerController extends GetxController {
   List<Customer> customerIdAndName = [];
   List<String> itemNameList = [];
-  List<Customer> employeeList = [];
+  List<Employee> employeeList = [];
   String distibutor_name ="";
   String distibutor_code ="";
   List<String> distributorsData = [];
@@ -34,32 +34,48 @@ class ViewThirdCustomerController extends GetxController {
 
 
 
-  Future<void> getDistributors() async {
+  Future<void> getDistributors(String employee_Id) async {
     try {
-      var token = await getSavedObject("token");
+      isLoading(true);
+      var token = await getSavedObject("Basic");
+      String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getDistributors;
       Dio dio = new Dio();
       dio.options.headers["Authorization"] = "$token";
       print(url);
-      var response = await dio.get(url, queryParameters: {
-        "fields": '["customer_name"]',
-        "limit_page_length": "100000"
-      });
+      Map<String, dynamic> queryParams = {
+        "fields": jsonEncode(["customer_name", "name"]),
+        "filters": '{"sales_person":"$employee_Id"}',
+      };
+      print("Queery params is : $queryParams");
+      final response = await dio.get(
+        url,
+        queryParameters: queryParams,
+        options: Options(
+          headers: {
+            'Authorization': basicAuth,
+          },
+        ),
+      );
       DistributorModel requests = DistributorModel.fromJson(response.data);
-
-      if (response.statusCode == 200) {
-        for (int i = 0; i < requests.data.length; i++) {
-          distributorsData.add(requests.data.elementAt(i).customerName);
+      if (response.data['message']['success']==true) {
+        for (var message in requests.message.message) {
+          if (message.customerName != null && message.customerName.isNotEmpty) {
+            distributorsData.add(message.customerName);
+          }
         }
-        distibutor_name = distributorsData.first.trim();
-        print(distributorsData);
-      } else {
+        print("fetched list is: ${distributorsData}");
+        print(distributorsData.runtimeType);
+      } else if(response.data['message']['success']==false){
+        print(response.data['message']['message']);
         isLoading(false);
       }
       // return requests;
     } catch (error) {
+      isLoading(false);
       showErrorMessage(error);
     }
+
   }
 
 

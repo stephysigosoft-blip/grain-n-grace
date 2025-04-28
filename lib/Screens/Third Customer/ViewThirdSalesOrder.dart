@@ -41,22 +41,23 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                 title: Strings.view_Third_sales),
             body: GetBuilder<ViewThirdSalesOrderController>(
               init: ViewThirdSalesOrderController(),
-              initState: (state) {
-                Get.put(HelperContrller()).getSecondaryCustomer().then(
-                    (value) =>
+              didChangeDependencies: (state) async{
+                await  Get.put(HelperContrller()).fetchEmployee().then(
+                        (value) => state.controller?.employeeList.addAll(value));
+                await Get.put(HelperContrller()).customerIdAndName("").then(
+                        (value) => state.controller?.customerIdAndName.addAll(value));
+               await Get.put(HelperContrller()).getSecondaryCustomer().then(
+                        (value) =>
                         state.controller?.customerNameList.addAll(value));
-                Get.put(HelperContrller())
+              await  Get.put(HelperContrller())
                     .getItemName()
                     .then((value) => state.controller?.itemList.addAll(value));
-                Get.put(HelperContrller()).fetchThirdCustomers("").then(
-                    (value) =>
+              await  Get.put(HelperContrller()).fetchThirdCustomers("").then(
+                        (value) =>
                         state.controller?.thirdCustomerNameList.addAll(value));
-                Get.put(ViewThirdSalesOrderController()).getDistributors();
-                Get.put(HelperContrller()).secondaryCustomerIdAndName("").then(
-                    (value) => state.controller?.secondaryCustomerIdAndName
+              await  Get.put(HelperContrller()).secondaryCustomerIdAndName("").then(
+                        (value) => state.controller?.secondaryCustomerIdAndName
                         .addAll(value));
-                Get.put(HelperContrller()).fetchEmployee().then(
-                    (value) => state.controller?.employeeList.addAll(value));
               },
               builder: (controller) => SingleChildScrollView(
                 child: Container(
@@ -67,7 +68,7 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        DropDownWidget(
+                        DropDownWidgetWithEmployee(
                           isRequired: false,
                           hintText: Strings.employee,
                           labelText: Strings.employee,
@@ -77,8 +78,8 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                             width: 14,
                             color: Colors.grey.shade900,
                           ),
-                          itemAsString: (Customer customer) {
-                            return customer.customerName;
+                          itemAsString: (Employee employee) {
+                            return employee.customerName;
                           },
                           items: controller.employeeList,
                           onChanged: (value) {

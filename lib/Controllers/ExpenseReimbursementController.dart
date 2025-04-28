@@ -32,6 +32,7 @@ class ExpenseReimbursementController extends GetxController {
   int i = 0;
   int itemCount = 10;
   int startCount = 0;
+  String employeeId="";
   var loadMore = false.obs;
   double? Value;
   RxBool isLoading1 = false.obs;
@@ -57,7 +58,7 @@ class ExpenseReimbursementController extends GetxController {
   Modes? modes;
   DateTime? month;
   String? formatteddateToSend;
-  List<Customer> employeeList = [];
+  List<Employee> employeeList = [];
 
   TextEditingController fromPlacenameController = TextEditingController();
   TextEditingController toPlacenameController = TextEditingController();
@@ -288,7 +289,7 @@ class ExpenseReimbursementController extends GetxController {
       // };
       var body = {
         "filters":
-            '{"month":"${DateFormat("MMMM").format(month!)}","year":"${DateFormat("yyyy").format(month!)}", "limit":$itemCount, "start": $startCount}'
+            '{"month":"${DateFormat("MMMM").format(month!)}","year":"${DateFormat("yyyy").format(month!)}","limit":$itemCount,"start":$startCount,"employee":"$employeeId"}'
       };
       print(url);
       print(body);

@@ -60,7 +60,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
           Get.find<PrimaryCustomerListingController>().itemCount + 10;
       Get.find<PrimaryCustomerListingController>().startCount =
           Get.find<PrimaryCustomerListingController>().startCount + 10;
-      // loadMoreItems();
+      loadMoreItems();
       print('end');
     }
   }
@@ -161,13 +161,13 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                             color: Colors.white,
                             borderRadius: BorderRadius.all(Radius.circular(80)),
                             border: Border.all(color: Colors.grey.shade300)),
-                        child: DropdownSearch<Customer>(
+                        child: DropdownSearch<Employee>(
                           popupProps: PopupProps.menu(
                             showSearchBox: true,
                           ),
                           items: controller.employeeList,
-                          itemAsString: (Customer customer) {
-                            return customer.customerName;
+                          itemAsString: (Employee employee) {
+                            return employee.customerName;
                           },
                           dropdownDecoratorProps: DropDownDecoratorProps(
                             dropdownSearchDecoration: InputDecoration(
@@ -199,6 +199,8 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                             controller.customerList.clear();
                             controller.itemCount = 10;
                             controller.startCount = 0;
+                            controller.distributorsData.clear();
+                            final result = await controller.getDistributors(selectedEmployeeName.toString());
                             controller.viewPrimaryCustomers();                       },
                         ),
                       ),
@@ -220,13 +222,9 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                           popupProps: PopupProps.menu(
                             showSelectedItems: true,
                             showSearchBox: true,
-                            // textStyle: TextStyle(
-                            //     color: colorPrimary.withOpacity(0.5),
-                            //     fontSize: 12,
-                            //     fontFamily: 'Poppins-Regular',
-                            //     fontWeight: FontWeight.bold),
                           ),
                           items: controller.distributorsData,
+                          itemAsString: (String? distributor) => distributor ?? '',
                           dropdownDecoratorProps: DropDownDecoratorProps(
                             dropdownSearchDecoration: InputDecoration(
                               border: InputBorder.none,
@@ -251,7 +249,6 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                           ),
                           onChanged: (value) {
                             controller.distibutor_name = value!;
-
                             controller.customerList.clear();
                             controller.itemCount = 10;
                             controller.startCount = 0;

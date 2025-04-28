@@ -41,7 +41,7 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
           initState: (state) {
              Get.put(HelperContrller()).fetchEmployee().then(
                     (value) => state.controller?.employeeList.addAll(value));
-            Get.put(ViewThirdCustomerController()).getDistributors();
+            Get.put(ViewThirdCustomerController()).getDistributors("");
             Get.put(HelperContrller()).getSecondaryCustomer().then(
                     (value) => state.controller?.customerNameList.addAll(value));
             Get.put(HelperContrller()).customerIdAndName("").then(
@@ -58,7 +58,7 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
-                DropDownWidget(
+                DropDownWidgetWithEmployee(
                   isRequired: false,
                     hintText: Strings.employee,
                     labelText: Strings.employee,
@@ -68,17 +68,21 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
                       width: 14,
                       color: Colors.grey.shade900,
                     ),
-                    itemAsString: (Customer customer) {
-                      return customer.customerName;
+                    itemAsString: (Employee employee) {
+                      return employee.customerName;
                     },
                     items: controller.employeeList,
                     onChanged: (value)async {
                     if(value!=null){
                       print(value);
-                      controller.customerId=value.toString();
-                      controller.employee=value.customerId.toString();
+                      controller.customerId=value.customerName.toString();
+                      controller.employee=value.customerName.toString();
                       final helperController = Get.find<HelperContrller>();
                       final result = await helperController.customerIdAndName(controller.employee.toString());
+                      controller.customerIdAndName.addAll(result);
+                      controller.distributorsData.clear();
+                      print("the customer id to send   ${controller.customerId.toString()}");
+                      final result2 = await controller.getDistributors(controller.customerId.toString());
                       setState(() {
                         controller.fetchThirdCustomers();
                       });

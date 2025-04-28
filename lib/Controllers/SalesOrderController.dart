@@ -9,6 +9,7 @@ import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:get/get.dart';
 import 'package:grain_n_grace/Controllers/HelperController.dart';
 import 'package:grain_n_grace/Controllers/NewSalesOrderController.dart';
+import 'package:grain_n_grace/Model/DistributorModel.dart';
 import 'package:grain_n_grace/Model/LeaveApproverModel.dart';
 import 'package:grain_n_grace/Model/SalesOrderIdModel.dart';
 import 'package:grain_n_grace/Model/ViewSalesOrderModel.dart';
@@ -70,7 +71,7 @@ class SalesOrderController extends GetxController {
 
   List<LiveStockData> liveStockData = [];
   List<String> itemCodeList = [];
-  List<Customer> employeeList = [];
+  List<Employee> employeeList = [];
   List<String> itemNameList = [];
   List<String> customerNameList = [];
   List<String> secondaryCustomerNameList = [];
@@ -113,6 +114,7 @@ class SalesOrderController extends GetxController {
   void onInit() {
     super.onInit();
     LeaveApprover();
+    getDistributors("");
   }
 
   @override
@@ -144,6 +146,51 @@ class SalesOrderController extends GetxController {
       //2023-03-06
       selectedDate = DateFormat('yyyy-MM-dd').format(date);
       dateController.text = DateFormat('dd MMM yyyy').format(date);
+    }
+  }
+
+
+
+
+
+  Future<void> getDistributors(String employee_Id) async {
+    try {
+      var token = await getSavedObject("Basic");
+      String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.getDistributors;
+      Dio dio = new Dio();
+      dio.options.headers["Authorization"] = "$token";
+      print(url);
+      Map<String, dynamic> queryParams = {
+        "fields": jsonEncode(["customer_name", "name"]),
+        "filters": employee_Id.isNotEmpty ? '{"sales_person":"$employee_Id"}' : '{}',
+      };
+      print("Queery params is : $queryParams");
+      final response = await dio.get(
+        url,
+        queryParameters: queryParams,
+        options: Options(
+          headers: {
+            'Authorization': basicAuth,
+          },
+        ),
+      );
+      DistributorModel requests = DistributorModel.fromJson(response.data);
+      if (response.data['message']['success']==true) {
+        for (var message in requests.message.message) {
+          if (message.customerName != null && message.customerName.isNotEmpty) {
+            customerNameList.add(message.customerName);
+          }
+        }
+        print("fetched list is: ${customerNameList}");
+        print(customerNameList.runtimeType);
+      } else if(response.data['message']['success']==false){
+        print(response.data['message']['message']);
+        isLoading(false);
+      }
+      // return requests;
+    } catch (error) {
+      showErrorMessage(error);
     }
   }
 
@@ -1565,8 +1612,8 @@ class SalesOrderController extends GetxController {
         ),
         data: data,
       );
-
-      if (response.statusCode == 200) {
+       print("The response is $response");
+      if (response.data['message']['success']==true) {
         var jsonData = response.data['message'];
         CustomerAddressModel customerAddressModel =
             CustomerAddressModel.fromJson(jsonData);
@@ -1574,8 +1621,8 @@ class SalesOrderController extends GetxController {
           customerAddresses.addAll(customerAddressModel.addresses!);
         }
         print('Customer addresses: $customerAddresses');
-      } else {
-        print('Error: ${response.statusCode}');
+      } else if (response.data['message']['success']==false){
+        showToast(response.data['message']['adresses']);
       }
     } on DioException catch (e) {
       print('Request failed: ${e.response?.statusCode}, ${e.response?.data}');

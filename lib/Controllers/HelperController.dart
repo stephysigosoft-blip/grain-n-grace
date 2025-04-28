@@ -137,20 +137,31 @@ class HelperContrller extends GetxController {
   Future<List<String>> getCustomerName() async {
     List<String> customerList = [];
     try {
-      var token = await getSavedObject("token");
+      var token = await getSavedObject("Basic");
+      String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getDistributors;
       print(url);
-
-      dio.options.headers["Authorization"] = "$token";
-      var response = await dio.get(url, queryParameters: {
-        "fields": '["customer_name"]',
-        "limit_page_length": "5000000"
-      });
-      List<dynamic> jsonData = response.data['data'];
+      Map<String, dynamic> queryParams = {
+        "fields": jsonEncode(["customer_name", "name"]),
+        "filters": '{}',
+      };
+      print(queryParams);
+      final response = await dio.get(
+        url,
+        queryParameters: queryParams,
+        options: Options(
+          headers: {
+            'Authorization': basicAuth,
+          },
+        ),
+      );
+      print(response);
+      List<dynamic> jsonData = response.data['message']['message'];
       if (response.statusCode == 200) {
         customerList.clear();
         jsonData.map((e) => customerList.add(e['customer_name'])).toList();
       }
+      print("the fetched customer list is $customerList");
       return customerList;
     } on DioException catch (error) {
       showToast(error.response!.data['exception'].runtimeType == String
@@ -241,25 +252,34 @@ class HelperContrller extends GetxController {
   Future<List<Customer>> customerIdAndName(String employee_Id) async {
     List<Customer> customerList = [];
     try {
-      var token = await getSavedObject("token");
+      var token = await getSavedObject("Basic");
+      String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getDistributors;
       print(url);
       dio.options.headers["Authorization"] = "$token";
       Map<String, dynamic> queryParams = {
-        "fields": '["name","customer_name"]',
-        "limit_page_length": "10000",
+        "fields": jsonEncode(["customer_name","name"]),
+        "filters": employee_Id.isNotEmpty ? '{"sales_person":"$employee_Id"}' : '{}',
       };
-      if (employee_Id.isNotEmpty) {
-        queryParams["filters"] = '[["employee", "=", "$employee_Id"]]';
-      }
-      var response = await dio.get(url, queryParameters: queryParams);
+      print(queryParams);
+      final response = await dio.get(
+        url,
+        queryParameters: queryParams,
+        options: Options(
+          headers: {
+            'Authorization': basicAuth,
+          },
+        ),
+      );
       print(url);
+      print(response);
       if (response.statusCode == 200) {
-        List<dynamic> jsonData = response.data['data'];
+        List<dynamic> jsonData = response.data['message']['message'];
         customerList.clear();
         jsonData.map((e) {
           customerList.add(Customer(
-              customerId: e['name'], customerName: e['customer_name']));
+              customerId: e['name'] ?? '',
+              customerName: e['customer_name'] ?? ''));
         }).toList();
       }
       return customerList;
@@ -562,15 +582,17 @@ class HelperContrller extends GetxController {
     String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
     String apiUrl = ApiConfigs.BASE_URL + ApiEndPoints.viewThirdCustomer;
     print("The Url is $apiUrl");
-    Map<String, dynamic> queryParams = {};
-    if (Secondary_Id.isNotEmpty) {
-      queryParams["filters"] = '{"secondary_customer":"$Secondary_Id"}';
-    }
+    var filtersJson = {
+      "owner":  "",
+      "primary_customer":  "",
+      "secondary_customer": Secondary_Id.isNotEmpty ? Secondary_Id : "",
+      "third_customer":  ""
+    };
     try {
-      print(queryParams);
+      print(filtersJson);
       final response = await dio.get(
         apiUrl,
-        queryParameters: queryParams,
+        queryParameters: filtersJson,
         options: Options(
           headers: {
             'Authorization': basicAuth,
@@ -593,7 +615,7 @@ class HelperContrller extends GetxController {
             .toList();
         if (customers.isNotEmpty) {
           print("Third customers: ${customers.map((c) => c.customerName).toList()}");
-        } else {
+        } else if(customers.isEmpty) {
           print("No third customers available.");
         }
       } else {
@@ -614,12 +636,11 @@ class HelperContrller extends GetxController {
 
 
 
-  Future<List<Customer>> fetchEmployee() async {
+  Future<List<Employee>> fetchEmployee() async {
     Dio dio = Dio();
     var token = await getSavedObject("Basic");
     String url = ApiConfigs.BASE_URL + ApiEndPoints.fetchEmployee;
     String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
-
     try {
       var response = await dio.get(
         url,
@@ -629,14 +650,16 @@ class HelperContrller extends GetxController {
           },
         ),
       );
+      print(response);
       if (response.statusCode == 200) {
         print('Success: ${response.data}');
         Map<String, dynamic> jsonData = response.data['message'];
         SalesResponse salesResponse = SalesResponse.fromJson(jsonData);
-        List<Customer> employeeDetails = salesResponse.messages.map((message) {
-          return Customer(
+        List<Employee> employeeDetails = salesResponse.messages.map((message) {
+          return Employee(
             customerName: message.salesPerson,
-            customerId: message.userId,  // Assuming message has a userId field
+            customerId: message.userId,
+            employee:message.employee
           );
         }).toList();
 
@@ -824,6 +847,13 @@ class HelperContrller extends GetxController {
 }
 
 
+class Employee {
+  String customerId;
+  String customerName;
+  String employee;
+
+  Employee({required this.customerId, required this.customerName, required this.employee});
+}
 
 
 
@@ -904,14 +934,16 @@ class SalesResponse {
 class SalesMessage {
   final String salesPerson;
   final String userId;
+  final String employee;
 
-  SalesMessage({required this.salesPerson, required this.userId});
+  SalesMessage({required this.salesPerson, required this.userId,required this.employee});
 
   // Factory method to create a SalesMessage object from JSON
   factory SalesMessage.fromJson(Map<String, dynamic> json) {
     return SalesMessage(
       salesPerson: json['sales_person'] ?? '',
       userId: json['user_id'] ?? '',
+      employee: json['employee'] ?? '',
     );
   }
 
@@ -920,12 +952,13 @@ class SalesMessage {
     return {
       'sales_person': salesPerson,
       'user_id': userId,
+      'employee': employee,
     };
   }
 
   @override
   String toString() {
-    return 'SalesMessage{salesPerson: $salesPerson, userId: $userId}';
+    return 'SalesMessage{salesPerson: $salesPerson, userId: $userId, employee: $employee}';
   }
 }
 

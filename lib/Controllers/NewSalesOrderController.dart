@@ -512,7 +512,6 @@ class NewThirdSalesOrderController extends GetxController {
   Future<void> getRoute() async {
     try {
       isLoading(true);
-
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getRoute;
       Dio dio = new Dio();

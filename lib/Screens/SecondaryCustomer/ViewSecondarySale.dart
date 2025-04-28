@@ -148,14 +148,14 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                             Padding(
                               padding:
                                   const EdgeInsets.symmetric(horizontal: 15),
-                              child: DropdownSearch<Customer>(
+                              child: DropdownSearch<Employee>(
                                 popupProps: PopupProps.menu(
                                   showSelectedItems: false,
                                   showSearchBox: true,
                                   searchDelay: Duration(microseconds: 500),
                                 ),
-                                itemAsString: (Customer customer) {
-                                  return customer.customerName;
+                                itemAsString: (Employee employee) {
+                                  return employee.customerName;
                                 },
                                 items: controller.employeeList,
                                 dropdownDecoratorProps: DropDownDecoratorProps(

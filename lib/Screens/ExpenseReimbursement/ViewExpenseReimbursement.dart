@@ -201,15 +201,15 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          DropdownSearch<Customer>(
+                          DropdownSearch<Employee>(
                             popupProps: PopupProps.menu(
                               showSelectedItems: false,
                               showSearchBox: true,
                               searchDelay: Duration(microseconds: 500),
                             ),
                             items: controller.employeeList,
-                            itemAsString: (Customer customer) {
-                              return customer.customerName;
+                            itemAsString: (Employee employee) {
+                              return employee.customerName;
                             },
                             dropdownDecoratorProps: DropDownDecoratorProps(
                               dropdownSearchDecoration: InputDecoration(
@@ -275,6 +275,12 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
                               }
                               return null;
                             },
+                            onChanged: (value) {
+                              if(value!=null){
+                                controller.employeeId =value.employee;
+                                print('employee id:${value.employee}');
+                              }
+                            },
                           ),
                           SizedBox(height: 15),
                           InkWell(
@@ -284,7 +290,6 @@ class _ViewExpenseReimbursementState extends State<ViewExpenseReimbursement> {
                             child: Container(
                               width: double.infinity,
                               height: 53,
-                              // Same height as DropdownSearch's adjusted height
                               decoration: BoxDecoration(
                                 color: Colors.white,
                                 borderRadius: BorderRadius.circular(100),

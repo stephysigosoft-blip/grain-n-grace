@@ -155,7 +155,7 @@ class SecondaryCustomerController extends GetxController {
       mobileController = TextEditingController(text: data?.mobileNo);
     }
     getCustomerGroup();
-    getDistributors();
+    getDistributors("");
     getTerritoryData();
     getComapnyName();
     getRoute();
@@ -271,33 +271,44 @@ class SecondaryCustomerController extends GetxController {
     }
   }
 
-  Future<List<Customer>> getDistributors() async {
+
+
+
+  Future<List<Customer>> getDistributors(String employee_Id) async {
     List<Customer> customerList = [];
     try {
-      var token = await getSavedObject("token");
+      var token = await getSavedObject("Basic");
+      String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getDistributors;
       Dio dio = Dio();
-      dio.options.headers["Authorization"] = "$token";
-      var response = await dio.get(url, queryParameters: {
-        "fields": '["name","customer_name"]',
-        "limit_page_length": "10000"
-      });
+      Map<String, dynamic> queryParams = {
+        "fields": jsonEncode(["customer_name", "name"]),
+        "filters": employee_Id.isNotEmpty ? '{"sales_person":"$employee_Id"}' : '{}',
+      };
+      print(queryParams);
+      final response = await dio.get(
+        url,
+        queryParameters: queryParams,
+        options: Options(
+          headers: {
+            'Authorization': basicAuth,
+          },
+        ),
+      );
       print(response.data);
-      List<dynamic> jsonData = response.data['data'];
-      if (response.statusCode == 200) {
+      if (response.data['message']['success']==true) {
+        List<dynamic> jsonData = response.data['message']['message'];
         customerList.clear();
-        jsonData
-            .map((e) =>
-            customerList.add(Customer(
-                customerId: e['name'], customerName: e['customer_name'])))
-            .toList();
+        jsonData.map((e) {
+          customerList.add(Customer(
+              customerId: e['name'] ?? '',
+              customerName: e['customer_name'] ?? '')); // Safely access `customer_name`
+        }).toList();
         customerIdAndName = customerList;
         customers = customerIdAndName.first;
         distributor_name = customerIdAndName.first.customerName;
         distributor_code = customerIdAndName.first.customerId;
-        // distributorsData = customerList;
         if (data != null) {
-          //from edit page
           for (int i = 0; i < customerList.length; i++) {
             if (data?.customer != null &&
                 data?.customer == customerList[i].customerName) {
@@ -312,6 +323,9 @@ class SecondaryCustomerController extends GetxController {
         }
         isLoading(false);
         update();
+      } else if(response.data['message']['success']==false){
+        print(response.data['message']['message']);
+        isLoading(false);
       }
       return customerList;
     } catch (error) {
