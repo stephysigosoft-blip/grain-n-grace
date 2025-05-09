@@ -39,6 +39,7 @@ class ExpenseReimbursementController extends GetxController {
   List<String> dropdownItems = [];
   List<GetExpenseClaim> editExpenseItems = [];
   List<String> textFieldValues = [];
+  String base64Image = '';
 
   String from_date = '';
   String to_date = '';
@@ -144,11 +145,7 @@ class ExpenseReimbursementController extends GetxController {
     CroppedFile? croppedFile = await ImageCropper().cropImage(
       sourcePath: file.path,
       aspectRatioPresets: [
-        CropAspectRatioPreset.square,
         CropAspectRatioPreset.ratio3x2,
-        CropAspectRatioPreset.original,
-        CropAspectRatioPreset.ratio4x3,
-        CropAspectRatioPreset.ratio16x9
       ],
       uiSettings: [
         AndroidUiSettings(
@@ -238,7 +235,7 @@ class ExpenseReimbursementController extends GetxController {
           "expense_mode": expense["expense_mode"],
           "custom_fare": expense["custom_fare"],
           "fare_per_kilometer": expense["fare_per_kilometer"],
-          "attach": expense["image"],
+          "image": expense["image"],
         });
       }
         print(expenseData);
@@ -596,6 +593,7 @@ class ExpenseReimbursementController extends GetxController {
                 final expenseType = expense.expenseType;
                 print('Expense Type: $expenseType');
                 print('Expense Amount: ${expense.amount}');
+                print('Expense image: ${expense.attatch.toString()}');
                 textFieldValues.add(expense.amount.toString());
                 if (expenseType?.isNotEmpty == true &&
                     !dropdownItems.contains(expenseType)) {

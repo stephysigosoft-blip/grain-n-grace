@@ -551,7 +551,6 @@ class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
                                               if (value != null &&
                                                   value.isNotEmpty) {
                                                 Value = double.parse(value!);
-                                                String base64Image = '';
                                                 if (index >= 0 &&
                                                     index <
                                                         controller
@@ -561,11 +560,11 @@ class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
                                                       .attachmentslist[index]
                                                       ?.path;
                                                   File imageFile =
-                                                      File(imagePath ?? "");
+                                                      File(imagePath!);
                                                   List<int> imageBytes =
                                                       imageFile
                                                           .readAsBytesSync();
-                                                  base64Image =
+                                                 controller.base64Image =
                                                       base64Encode(imageBytes);
                                                 }
                                                 controller.addOrUpdateExpense(
@@ -590,9 +589,7 @@ class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
                                                     expenseMode: "Cash",
                                                     customFare: 0.00,
                                                     farePerKilometer: 0.00,
-                                                    image: base64Image
-                                                            .toString() ??
-                                                        "");
+                                                    image:controller.base64Image);
                                                 print(
                                                     controller.expensesToSend);
                                               }
@@ -600,6 +597,32 @@ class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
                                         InkWell(
                                           onTap: () {
                                             showDialouge(context, index);
+                                            controller.addOrUpdateExpense(
+                                                expenseType: controller
+                                                    .dropdownItems[index]
+                                                    .toString(),
+                                                amount: Value ?? 0.00,
+                                                expenseDate: controller
+                                                    .dateController.text,
+                                                fileType: "jpg",
+                                                description: "Expense",
+                                                from: controller
+                                                    .fromPlacenameController
+                                                    .text,
+                                                kilometer: controller
+                                                    .kilometerController
+                                                    .text,
+                                                isVehicle: "1",
+                                                to: controller
+                                                    .toPlacenameController
+                                                    .text,
+                                                expenseMode: "Cash",
+                                                customFare: 0.00,
+                                                farePerKilometer: 0.00,
+                                                image:controller.base64Image);
+                                            print(
+                                                controller.expensesToSend);
+                                            print("Base 64 length ${controller.base64Image.length}");
                                           },
                                           child: Container(
                                             width: double.infinity,

@@ -46,6 +46,7 @@ class OfficeExpenseController extends GetxController {
   String mode = '';
   Modes? modes;
   String distributor_name = '';
+  String base64Image = '';
   String fetchDateInitially() {
     var now = DateTime.now();
     var formatter = DateFormat('dd MMM yyyy');
@@ -116,11 +117,7 @@ class OfficeExpenseController extends GetxController {
     CroppedFile? croppedFile = await ImageCropper().cropImage(
       sourcePath: file.path,
       aspectRatioPresets: [
-        CropAspectRatioPreset.square,
         CropAspectRatioPreset.ratio3x2,
-        CropAspectRatioPreset.original,
-        CropAspectRatioPreset.ratio4x3,
-        CropAspectRatioPreset.ratio16x9
       ],
       uiSettings: [
         AndroidUiSettings(
@@ -254,13 +251,11 @@ class OfficeExpenseController extends GetxController {
     required String description,
     required String image
   }) {
-    // Check if the expenseType already exists
     final existingExpenseIndex = expensesToSend.indexWhere(
           (expense) => expense['expense_type'] == expenseType,
     );
 
     if (existingExpenseIndex != -1) {
-      // If the expenseType exists, update the existing expense
       expensesToSend[existingExpenseIndex] = {
         "expense_date": expenseDate,
         "amount": amount,
@@ -270,7 +265,6 @@ class OfficeExpenseController extends GetxController {
         "image": image
       };
     } else {
-      // If the expenseType does not exist, add a new expense
       expensesToSend.add({
         "expense_date": expenseDate,
         "amount": amount,

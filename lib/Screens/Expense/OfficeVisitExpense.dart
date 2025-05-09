@@ -321,7 +321,6 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                                   onChanged: (value) {
                                     if (value != null && value.isNotEmpty) {
                                       Value = double.parse(value);
-                                      String base64Image = '';
                                       if (index >= 0 &&
                                           index <
                                               controller
@@ -331,7 +330,8 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                                         File imageFile = File(imagePath ?? "");
                                         List<int> imageBytes =
                                             imageFile.readAsBytesSync();
-                                        base64Image = base64Encode(imageBytes);
+                                        controller.base64Image =
+                                            base64Encode(imageBytes);
                                       }
                                       controller.addOrUpdateExpense(
                                           expenseDate: controller
@@ -342,7 +342,7 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                                               controller.dropdownItems[index],
                                           fileType: "jpg",
                                           description: "Expense",
-                                          image: base64Image.toString());
+                                          image: controller.base64Image);
                                       print(controller.expensesToSend);
                                       print(controller.dateController.text);
                                     }
@@ -351,6 +351,18 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                                 InkWell(
                                   onTap: () {
                                     showDialouge(context, index);
+                                    controller.addOrUpdateExpense(
+                                        expenseDate:
+                                            controller.convertDateFormat(
+                                                controller.dateController.text),
+                                        amount: Value ?? 0.00,
+                                        expenseType:
+                                            controller.dropdownItems[index],
+                                        fileType: "jpg",
+                                        description: "Expense",
+                                        image: controller.base64Image);
+                                    print(controller.expensesToSend);
+                                    print(controller.dateController.text);
                                   },
                                   child: Container(
                                     width: double.infinity,
@@ -440,7 +452,7 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                               controller.dropdownItems.add(value);
                               controller.expenseType.remove(value);
                               selectedValue.value = null;
-                              value=null;
+                              value = null;
                               dropdownKey = UniqueKey();
                               controller.update();
                             }

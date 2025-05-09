@@ -514,7 +514,6 @@ class _EditExpenseReimbursmentState extends State<EditExpenseReimbursment> {
                                             value.isNotEmpty) {
                                          controller.textFieldValues[index] = value;
                                           Value = double.parse(value);
-                                          String base64Image = '';
                                           if (index >= 0 &&
                                               index <
                                                   controller
@@ -528,7 +527,7 @@ class _EditExpenseReimbursmentState extends State<EditExpenseReimbursment> {
                                             List<int> imageBytes =
                                             imageFile
                                                 .readAsBytesSync();
-                                            base64Image =
+                                           controller.base64Image =
                                                 base64Encode(imageBytes);
                                           }
                                          controller.editExpenseToSend(
@@ -537,7 +536,7 @@ class _EditExpenseReimbursmentState extends State<EditExpenseReimbursment> {
                                                  .toString(),
                                              defaultAccount: "Food Allowance - GNG",
                                              amount: Value ?? 0.00,
-                                             image:  base64Image
+                                             image: controller.base64Image
                                                  .toString() ??"");
                                           print(
                                               controller.expensesToSend);
@@ -546,6 +545,14 @@ class _EditExpenseReimbursmentState extends State<EditExpenseReimbursment> {
                                   InkWell(
                                     onTap: () {
                                       showDialouge(context, index);
+                                      controller.editExpenseToSend(
+                                          expenseType: controller
+                                              .dropdownItems[index]
+                                              .toString(),
+                                          defaultAccount: "Food Allowance - GNG",
+                                          amount: Value ?? 0.00,
+                                          image:controller.base64Image
+                                              .toString() ??"");
                                     },
                                     child: Container(
                                       width: double.infinity,
