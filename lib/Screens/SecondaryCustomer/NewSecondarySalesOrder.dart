@@ -271,12 +271,12 @@ class _NewSecondarySalesOrderState extends State<NewSecondarySalesOrder> {
                                 color: Colors.grey.shade900,
                               ),
                             ),
-                            // onChanged: (Customer? value) {
-                            //   controller.secondaryCustomer = value!.customerId;
-                            //   secondarycustomers = value;
-                            //   print(controller.secondaryCustomer);
-                            // },
-                            // selectedItem: secondarycustomers,
+                            onChanged: (Customer? value) {
+                              controller.secondaryCustomer = value!.customerId;
+                              secondarycustomers = value;
+                              print("The Secondary Customer Is ${controller.secondaryCustomer}");
+                            },
+                            selectedItem: secondarycustomers,
                           ),
                         ),
 

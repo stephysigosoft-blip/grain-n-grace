@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:grain_n_grace/Controllers/HelperController.dart';
 import 'package:grain_n_grace/Controllers/ReportController.dart';
 import 'package:grain_n_grace/Model/AttendanceModel.dart';
 import 'package:grain_n_grace/Screens/Pdf%20Viewer/PdfViewer.dart';
@@ -37,6 +38,9 @@ class _MonthlyAttendanceState extends State<MonthlyAttendance> {
 
   @override
   void initState() {
+    Get.put(HelperContrller()).fetchEmployee().then(
+            (value) => reportController.employeeList.addAll(value));
+
     scrollController.addListener(scrollControllerAction);
     super.initState();
   }
@@ -143,267 +147,278 @@ class _MonthlyAttendanceState extends State<MonthlyAttendance> {
               )
             ],
           ),
-          body: Obx(() => Container(
-              margin: EdgeInsets.all(15),
-              color: bgGray,
-              child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    DropdownSearch(
-                      popupProps: PopupProps.menu(
-                        showSelectedItems: false,
-                        showSearchBox: true,
-                        searchDelay: Duration(microseconds: 500),
-                      ),
-                      items: [],
-                      dropdownDecoratorProps: DropDownDecoratorProps(
-                        dropdownSearchDecoration: InputDecoration(
-                          fillColor: Colors.white,
-                          filled: true,
-                          border: OutlineInputBorder(
-                            borderRadius:
-                                const BorderRadius.all(Radius.circular(80)),
-                            borderSide: BorderSide(color: Colors.grey.shade300),
-                          ),
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius:
-                                const BorderRadius.all(Radius.circular(80)),
-                            borderSide: BorderSide(color: Colors.grey.shade300),
-                          ),
-                          errorBorder: OutlineInputBorder(
-                            borderRadius:
-                                const BorderRadius.all(Radius.circular(80)),
-                            borderSide: BorderSide(color: Colors.grey.shade300),
-                          ),
-                          focusedErrorBorder: OutlineInputBorder(
-                            borderRadius:
-                                const BorderRadius.all(Radius.circular(80)),
-                            borderSide: BorderSide(color: Colors.grey.shade300),
-                          ),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius:
-                                const BorderRadius.all(Radius.circular(80)),
-                            borderSide: BorderSide(color: Colors.grey.shade300),
-                          ),
-                          hintText: Strings.employee,
-                          label: RichText(
-                            text: TextSpan(
-                              style: const TextStyle(color: Colors.black),
-                              text: Strings.employee,
-                              children: [],
+          body: Obx(() {
+            return Container(
+                margin: EdgeInsets.all(15),
+                color: bgGray,
+                child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      DropdownSearch<Employee>(
+                        popupProps: PopupProps.menu(
+                          showSelectedItems: false,
+                          showSearchBox: true,
+                          searchDelay: Duration(microseconds: 500),
+                        ),
+                        items: reportController.employeeList,
+                        itemAsString: (Employee employee) {
+                          return employee.customerName;
+                        },
+                        dropdownDecoratorProps: DropDownDecoratorProps(
+                          dropdownSearchDecoration: InputDecoration(
+                            fillColor: Colors.white,
+                            filled: true,
+                            border: OutlineInputBorder(
+                              borderRadius:
+                                  const BorderRadius.all(Radius.circular(80)),
+                              borderSide:
+                                  BorderSide(color: Colors.grey.shade300),
                             ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius:
+                                  const BorderRadius.all(Radius.circular(80)),
+                              borderSide:
+                                  BorderSide(color: Colors.grey.shade300),
+                            ),
+                            errorBorder: OutlineInputBorder(
+                              borderRadius:
+                                  const BorderRadius.all(Radius.circular(80)),
+                              borderSide:
+                                  BorderSide(color: Colors.grey.shade300),
+                            ),
+                            focusedErrorBorder: OutlineInputBorder(
+                              borderRadius:
+                                  const BorderRadius.all(Radius.circular(80)),
+                              borderSide:
+                                  BorderSide(color: Colors.grey.shade300),
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius:
+                                  const BorderRadius.all(Radius.circular(80)),
+                              borderSide:
+                                  BorderSide(color: Colors.grey.shade300),
+                            ),
+                            hintText: Strings.employee,
+                            label: RichText(
+                              text: TextSpan(
+                                style: const TextStyle(color: Colors.black),
+                                text: Strings.employee,
+                                children: [],
+                              ),
+                            ),
+                            contentPadding: EdgeInsets.symmetric(
+                                horizontal: 15,
+                                vertical:
+                                    15), // Adjusted padding to match InkWell height
                           ),
-                          contentPadding: EdgeInsets.symmetric(
-                              horizontal: 15,
-                              vertical:
-                                  15), // Adjusted padding to match InkWell height
                         ),
+                        autoValidateMode: AutovalidateMode.onUserInteraction,
+                        dropdownButtonProps: DropdownButtonProps(
+                          icon: Image.asset(
+                            'lib/Assets/Images/upanddownarrow.png',
+                            height: 14,
+                            width: 14,
+                            color: Colors.grey.shade900,
+                          ),
+                        ),
+                        validator: (value) {
+                          if (value == null) {
+                            return "Enter ${Strings.employee}";
+                          }
+                          return null;
+                        },
                       ),
-                      autoValidateMode: AutovalidateMode.onUserInteraction,
-                      dropdownButtonProps: DropdownButtonProps(
-                        icon: Image.asset(
-                          'lib/Assets/Images/upanddownarrow.png',
-                          height: 14,
-                          width: 14,
-                          color: Colors.grey.shade900,
-                        ),
-                      ),
-                      validator: (value) {
-                        if (value == null) {
-                          return "Enter ${Strings.employee}";
-                        }
-                        return null;
-                      },
-                    ),
-                    SizedBox(height: 15),
-                    InkWell(
-                      onTap: () {
-                        _selectDateRange(context);
-                      },
-                      child: Container(
-                        width: double.infinity,
-                        height:
-                            53, // Same height as DropdownSearch's adjusted height
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(100),
-                          border: Border.all(color: Colors.grey.shade400),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(left: 15),
-                                  child: Text(
-                                    Strings.month,
-                                    style: TextStyle(
-                                      color: Colors.grey.shade600,
-                                      fontFamily: 'Poppins-Regular',
-                                      fontSize: 12,
+                      SizedBox(height: 15),
+                      InkWell(
+                        onTap: () {
+                          _selectDateRange(context);
+                        },
+                        child: Container(
+                          width: double.infinity,
+                          height:
+                              53, // Same height as DropdownSearch's adjusted height
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(100),
+                            border: Border.all(color: Colors.grey.shade400),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 15),
+                                    child: Text(
+                                      Strings.month,
+                                      style: TextStyle(
+                                        color: Colors.grey.shade600,
+                                        fontFamily: 'Poppins-Regular',
+                                        fontSize: 12,
+                                      ),
                                     ),
                                   ),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.only(left: 15),
-                                  child: Text(
-                                    startdateformat == null
-                                        ? DateFormat("MMMM yyyy")
-                                            .format(month_Controller!)
-                                        : DateFormat("MMMM yyyy")
-                                            .format(startdateformat!),
-                                    style: TextStyle(
-                                      fontFamily: 'Poppins-Regular',
-                                      fontSize: 13,
-                                      color: Colors.grey.shade800,
-                                      fontWeight: FontWeight.bold,
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 15),
+                                    child: Text(
+                                      startdateformat == null
+                                          ? DateFormat("MMMM yyyy")
+                                              .format(month_Controller!)
+                                          : DateFormat("MMMM yyyy")
+                                              .format(startdateformat!),
+                                      style: TextStyle(
+                                        fontFamily: 'Poppins-Regular',
+                                        fontSize: 13,
+                                        color: Colors.grey.shade800,
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                     ),
                                   ),
+                                ],
+                              ),
+                              IconButton(
+                                onPressed: () {
+                                  _selectDateRange(context);
+                                },
+                                icon: Icon(
+                                  Icons.calendar_today_outlined,
+                                  color: Colors.grey.shade700,
                                 ),
-                              ],
-                            ),
-                            IconButton(
-                              onPressed: () {
-                                _selectDateRange(context);
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        height: 10,
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Container(
+                            alignment: Alignment.topRight,
+                            margin: EdgeInsets.only(right: 10),
+                            child: InkWell(
+                              onTap: () async {
+                                var data = await reportController.downloadPdf(
+                                    attendanceController.attendlist,
+                                    title: <String>[
+                                      'Date',
+                                      'Attendance',
+                                    ]);
+                                if (data.isNotEmpty) {
+                                  Get.to(() => PdfPreviewPage(
+                                        title: "Monthly Attendance",
+                                        dataList: data,
+                                      ));
+                                } else {
+                                  showToast("Error creating pdf");
+                                }
                               },
-                              icon: Icon(
-                                Icons.calendar_today_outlined,
-                                color: Colors.grey.shade700,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    SizedBox(
-                      height: 10,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Container(
-                          alignment: Alignment.topRight,
-                          margin: EdgeInsets.only(right: 10),
-                          child: InkWell(
-                            onTap: () async {
-                              var data = await reportController.downloadPdf(
-                                  attendanceController.attendlist,
-                                  title: <String>[
-                                    'Date',
-                                    'Attendance',
-                                  ]);
-                              if (data.isNotEmpty) {
-                                Get.to(() => PdfPreviewPage(
-                                      title: "Monthly Attendance",
-                                      dataList: data,
-                                    ));
-                              } else {
-                                showToast("Error creating pdf");
-                              }
-                            },
-                            overlayColor:
-                                MaterialStateProperty.all(Colors.grey),
-                            child: Container(
-                              width: 175,
-                              height: 45,
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(100),
-                                border: Border.all(
-                                    color: Color(0xff554625), width: 2),
-                              ),
-                              child: Center(
-                                child: Text(
-                                  Strings.download,
-                                  style: TextStyle(
-                                      fontFamily: "Poppins-Regular",
-                                      color: Color(0xff554625),
-                                      fontWeight: FontWeight.bold),
+                              overlayColor:
+                                  MaterialStateProperty.all(Colors.grey),
+                              child: Container(
+                                width: 175,
+                                height: 45,
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(100),
+                                  border: Border.all(
+                                      color: Color(0xff554625), width: 2),
+                                ),
+                                child: Center(
+                                  child: Text(
+                                    Strings.download,
+                                    style: TextStyle(
+                                        fontFamily: "Poppins-Regular",
+                                        color: Color(0xff554625),
+                                        fontWeight: FontWeight.bold),
+                                  ),
                                 ),
                               ),
                             ),
                           ),
-                        ),
-                        Container(
-                          alignment: Alignment.topRight,
-                          margin: EdgeInsets.only(right: 15),
-                          child: GradientButton(
-                              height: 45,
-                              width: 130,
-                              onPressed: () async {
-                                attendanceController.itemCount = 10;
-                                attendanceController.startCount = 0;
-                                attendanceController.attendlist.clear();
-                                await attendanceController
-                                    .viewSMonthlyAttendance(
-                                        startdateformat == null
-                                            ? month_Controller
-                                            : startdateformat);
+                          Container(
+                            alignment: Alignment.topRight,
+                            margin: EdgeInsets.only(right: 15),
+                            child: GradientButton(
+                                height: 45,
+                                width: 130,
+                                onPressed: () async {
+                                  attendanceController.itemCount = 10;
+                                  attendanceController.startCount = 0;
+                                  attendanceController.attendlist.clear();
+                                  await attendanceController
+                                      .viewSMonthlyAttendance(
+                                          startdateformat == null
+                                              ? month_Controller
+                                              : startdateformat);
 
-                                /* Navigator.push(
+                                  /* Navigator.push(
                   context, MaterialPageRoute(builder: (context) => Home()));*/
-                              },
-                              borderRadius: BorderRadius.circular(80),
-                              child: Text(Strings.view.toUpperCase(),
-                                  style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 13,
-                                      fontFamily: 'Poppins-Regular',
-                                      fontWeight: FontWeight.w600))),
-                        ),
-                      ],
-                    ),
-                    SizedBox(
-                      height: 10,
-                    ),
-                    Expanded(
-                      child: attendanceController.isLoading.value
-                          ? const Center(
-                              child: CircularProgressIndicator(
-                                color: colorPrimary,
+                                },
+                                borderRadius: BorderRadius.circular(80),
+                                child: Text(Strings.view.toUpperCase(),
+                                    style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 13,
+                                        fontFamily: 'Poppins-Regular',
+                                        fontWeight: FontWeight.w600))),
+                          ),
+                        ],
+                      ),
+                      SizedBox(
+                        height: 10,
+                      ),
+                      Expanded(
+                        child: attendanceController.isLoading.value
+                            ? const Center(
+                                child: CircularProgressIndicator(
+                                  color: colorPrimary,
+                                ),
+                              )
+                            : SingleChildScrollView(
+                                controller: scrollController,
+                                child: attendanceController.attendlist.length ==
+                                        0
+                                    ? NoDataWidget()
+                                    : Column(
+                                        children: [
+                                          ListView.builder(
+                                              shrinkWrap: true,
+                                              physics:
+                                                  NeverScrollableScrollPhysics(),
+                                              itemCount: attendanceController
+                                                  .attendlist.length,
+                                              itemBuilder: (context, i) {
+                                                return ItemMonthlySale(
+                                                    status: attendanceController
+                                                        .attendlist[i].status,
+                                                    date: DateFormat(
+                                                            'dd MMM yyyy')
+                                                        .format(
+                                                      attendanceController
+                                                          .attendlist[i]
+                                                          .attendanceDate,
+                                                    ));
+                                              }),
+                                          attendanceController.loadMore.value
+                                              ? const Center(
+                                                  child:
+                                                      CircularProgressIndicator(),
+                                                )
+                                              : SizedBox()
+                                        ],
+                                      ),
                               ),
-                            )
-                          : SingleChildScrollView(
-                              controller: scrollController,
-                              child: attendanceController.attendlist.length == 0
-                                  ? NoDataWidget()
-                                  : Column(
-                                      children: [
-                                        ListView.builder(
-                                            shrinkWrap: true,
-                                            physics:
-                                                NeverScrollableScrollPhysics(),
-                                            itemCount: attendanceController
-                                                .attendlist.length,
-                                            itemBuilder: (context, i) {
-                                              return ItemMonthlySale(
-                                                  status: attendanceController
-                                                      .attendlist[i].status,
-                                                  date:
-                                                      DateFormat('dd MMM yyyy')
-                                                          .format(
-                                                    attendanceController
-                                                        .attendlist[i]
-                                                        .attendanceDate,
-                                                  ));
-                                            }),
-                                        attendanceController.loadMore.value
-                                            ? const Center(
-                                                child:
-                                                    CircularProgressIndicator(),
-                                              )
-                                            : SizedBox()
-                                      ],
-                                    ),
-                            ),
-                    )
-                  ]))));
+                      )
+                    ]));
+          }));
     });
   }
 }

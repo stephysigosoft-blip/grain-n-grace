@@ -587,10 +587,10 @@ class DropDownWidgetWithStringValue extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.only(top: 1.h, left: 15, right: 15),
       child: DropdownSearch<String>(
-        selectedItem: selectedItem,
         dropdownButtonProps: DropdownButtonProps(
           icon: icon,
         ),
+        selectedItem: selectedItem,
         itemAsString: itemAsString,
         items: items,
         onChanged:onChanged,

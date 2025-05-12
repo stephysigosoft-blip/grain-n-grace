@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/state_manager.dart';
+import 'package:grain_n_grace/Controllers/NewSalesOrderController.dart';
 import 'package:grain_n_grace/Model/EditExpenseModel.dart';
 import 'package:grain_n_grace/Model/GetExpenseReimbursementModel.dart';
 import 'package:grain_n_grace/Resource/Strings.dart';
@@ -18,6 +19,7 @@ import 'package:grain_n_grace/Utils/GeneralDateFormat.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
+import 'package:path_provider/path_provider.dart';
 
 import '../Configs/ApiConfigs.dart';
 
@@ -30,7 +32,7 @@ class ExpenseReimbursementController extends GetxController {
   List<Message> expenseList = <Message>[].obs;
 
   int i = 0;
-  int itemCount = 10;
+  int itemCount = 20;
   int startCount = 0;
   String employeeId="";
   var loadMore = false.obs;
@@ -40,6 +42,7 @@ class ExpenseReimbursementController extends GetxController {
   List<GetExpenseClaim> editExpenseItems = [];
   List<String> textFieldValues = [];
   String base64Image = '';
+  String? selectedExpenseTypeEdit;
 
   String from_date = '';
   String to_date = '';
@@ -60,6 +63,8 @@ class ExpenseReimbursementController extends GetxController {
   DateTime? month;
   String? formatteddateToSend;
   List<Employee> employeeList = [];
+
+
 
   TextEditingController fromPlacenameController = TextEditingController();
   TextEditingController toPlacenameController = TextEditingController();
@@ -82,6 +87,8 @@ class ExpenseReimbursementController extends GetxController {
   List<Map<String, dynamic>> expenses = [];
   List<Map<String, dynamic>> expensesToSend = [];
   String selectedValue='Add Bill';
+  List<String?> base64List = [];
+  double value = 0.0;
 
   void onInit() {
     dateController.text = DateFormat('yyyy-MM-dd').format(DateTime.now());
@@ -99,23 +106,99 @@ class ExpenseReimbursementController extends GetxController {
       print('image size: ${await File(img.path).length()}');
       final XFile? croppedFile = await cropImage(img);
       final XFile? compressedFile =
-          croppedFile != null ? await compressFile(croppedFile) : croppedFile;
+      croppedFile != null ? await compressFile(croppedFile) : croppedFile;
       if (compressedFile != null) {
+        final File finalImage = File(compressedFile.path);
         if (attachmentslist.length <= index) {
           attachmentslist.length = index + 1;
         }
-        final File finalImage = File(compressedFile.path);
+        if (base64List.length <= index) {
+          base64List.length = index + 1;
+        }
         if (attachmentslist[index]?.path != finalImage.path) {
           attachmentslist[index] = finalImage;
+          final bytes = await finalImage.readAsBytes();
+          base64List[index] = base64Encode(bytes);
+          addOrUpdateExpense(
+              expenseType:
+                  dropdownItems[index]
+                  .toString(),
+              amount: value,
+              expenseDate: dateController.text,
+              fileType: "jpg",
+              description: "Expense",
+              from: fromPlacenameController
+                  .text,
+              kilometer: kilometerController
+                  .text,
+              isVehicle: "1",
+              to: toPlacenameController
+                  .text,
+              expenseMode: "Cash",
+              customFare: 0.00,
+              farePerKilometer: 0.00,
+              image:base64List[index]??"");
+          print(expensesToSend);
         }
       }
     } else {
       if (attachmentslist.length > index) {
         attachmentslist[index] = null;
       }
+      if (base64List.length > index) {
+        base64List[index] = null;
+      }
     }
     update();
   }
+
+
+
+
+  Future<void> getImageForEdit(ImageSource media, int index) async {
+    final XFile? img = await picker.pickImage(source: media);
+    if (img != null) {
+      print('image size: ${await File(img.path).length()}');
+      final XFile? croppedFile = await cropImage(img);
+      final XFile? compressedFile =
+      croppedFile != null ? await compressFile(croppedFile) : croppedFile;
+      if (compressedFile != null) {
+        final File finalImage = File(compressedFile.path);
+        if (attachmentslist.length <= index) {
+          attachmentslist.length = index + 1;
+        }
+        if (base64List.length <= index) {
+          base64List.length = index + 1;
+        }
+        if (attachmentslist[index]?.path != finalImage.path) {
+          attachmentslist[index] = finalImage;
+          final bytes = await finalImage.readAsBytes();
+          base64List[index] = base64Encode(bytes);
+          editExpenseToSend(
+              expenseType:dropdownItems[index]
+                  .toString(),
+              amount: value != null && value != 0.0 ? value : expensesToSend[index]["amount"],
+              image:base64List[index]??"",
+              fromPlace: fromPlacenameController
+                  .text,
+              toPlace: toPlacenameController
+                  .text,
+              kilometer: kilometerController.text
+          );
+          print(expensesToSend);
+        }
+      }
+    } else {
+      if (attachmentslist.length > index) {
+        attachmentslist[index] = null;
+      }
+      if (base64List.length > index) {
+        base64List[index] = null;
+      }
+    }
+    update();
+  }
+
 
   Future<XFile> compressFile(XFile file) async {
     print('Compressing file...');
@@ -171,9 +254,9 @@ class ExpenseReimbursementController extends GetxController {
     return null;
   }
 
+bool isButtonDisabled=false;
   CreateExpense() async {
     expenses.clear();
-
     if (dateController.text.isEmpty) {
       showToast("Date Must Not Be Empty");
     } else if (fromPlacenameController.text.isEmpty) {
@@ -225,7 +308,7 @@ class ExpenseReimbursementController extends GetxController {
         expenseData["expenses"].add({
           "expense_type": expense["expense_type"],
           "amount": expense["amount"],
-          "expense_date": expense["expense_date"],
+          "expense_date": dateController.text,
           "file_type": expense["file_type"],
           "description": expense["description"],
           "from": expense["from"],
@@ -405,11 +488,18 @@ class ExpenseReimbursementController extends GetxController {
 
   Future<void> sendExpenseEditToBackend(
       List<Map<String, dynamic>> expensesDataList) async {
-    var now = new DateTime.now();
-    var formatter = new DateFormat('yyyy-MM-dd');
-    formattedDate = formatter.format(now);
+    print(dateController.text);
+    if (dateController.text.isNotEmpty) {
+      print('Parsing date: ${dateController.text}');
+      DateTime parsedDate = DateFormat('dd MMM yyyy').parse(dateController.text.trim());
+      formattedDate = DateFormat('yyyy-MM-dd').format(parsedDate);
+      print(formattedDate);
+    } else {
+      print('Date input is empty.');
+    }
     print(formattedDate);
-    var token = await getSavedObject("token");
+    var token = await getSavedObject("Basic");
+    String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
     final Dio dio = Dio();
     try {
       String url =
@@ -418,26 +508,36 @@ class ExpenseReimbursementController extends GetxController {
       Map<String, dynamic> expenseData = {
         "expense_claim": claimIdToSend,
         "posting_date": formattedDate,
+        "customer": customers?.customerId.toString(),
+        "route": route,
+        "mode": modes?.name.toString(),
         "expenses": []
       };
       for (int i = 0; i < expensesDataList.length; i++) {
         var expense = expensesDataList[i];
         expenseData["expenses"].add({
           "expense_type": expense["expense_type"],
-          "default_account": expense["default_account"],
           "amount": expense["amount"],
-          "attach": expense["image"]??""
+          "file_type": "jpg",
+          "description": "Expense",
+          "from": fromPlacenameController.text,
+          "kilometer": kilometerController.text,
+          "to": toPlacenameController.text,
+          "attach": expense["image"]??"",
         });
       }
       print(jsonEncode(expenseData));
-      dio.options.headers["Authorization"] = "$token";
       Response response = await dio.post(
         url,
         data: expenseData,
-          options: Options(headers: {
-          HttpHeaders.contentTypeHeader: "application/json",})
+        options: Options(
+          headers: {
+            'Authorization': basicAuth,
+          },
+        ),
       );
       if (response.statusCode == 200) {
+        print(response.data);
         showToast('Expense edited successfully');
         Get.back();
         Get.back();
@@ -446,35 +546,46 @@ class ExpenseReimbursementController extends GetxController {
       }
     } catch (e) {
       print('Error while sending expense edit: $e');
+      showErrorToast(e.toString());
     }
   }
 
 
-  void editExpenseToSend(
-      {required String expenseType,
-      required String defaultAccount,
-      required double amount,
-      required String image}) {
+  void editExpenseToSend({
+    required String expenseType,
+    double? amount,
+    String? image,
+    String? fromPlace,
+    String? toPlace,
+    String? kilometer,
+  }) {
     final existingExpenseIndex = expensesToSend.indexWhere(
-      (expense) => expense['expense_type'] == expenseType,
+          (expense) => expense['expense_type'] == expenseType,
     );
 
     if (existingExpenseIndex != -1) {
+      final existingExpense = expensesToSend[existingExpenseIndex];
+
       expensesToSend[existingExpenseIndex] = {
         "expense_type": expenseType,
-        "amount": amount,
-        "default_account": defaultAccount,
-        "image": image
+        "amount": amount ?? existingExpense["amount"],
+        "image": image?.isNotEmpty == true ? image : existingExpense["image"],
+        "fromPlace": fromPlace ?? existingExpense["fromPlace"],
+        "toPlace": toPlace ?? existingExpense["toPlace"],
+        "kilometer": kilometer ?? existingExpense["kilometer"],
       };
     } else {
       expensesToSend.add({
         "expense_type": expenseType,
-        "amount": amount,
-        "default_account": defaultAccount,
-        "image": image
+        "amount": amount ?? 0.0,
+        "image": image ?? "",
+        "fromPlace": fromPlace ?? "",
+        "toPlace": toPlace ?? "",
+        "kilometer": kilometer ?? ""
       });
     }
   }
+
 
   void addOrUpdateExpense(
       {required String expenseType,
@@ -551,24 +662,26 @@ class ExpenseReimbursementController extends GetxController {
     fareController.clear();
     valueController.clear();
     dropdownItems.clear();
+    attachmentslist.clear();
     var token = await getSavedObject("token");
     Dio dio = Dio();
     dio.options.headers["Authorization"] = "$token";
+    print(token);
     try {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.expenseClaimEDit;
       print(url);
       Map<String, dynamic> queryParams = {"claim_id": claimId};
       Response response = await dio.get(url, queryParameters: queryParams);
+      print(response.toString());
       if (response.statusCode == 200) {
         var jsonResponse = response.data;
         if (jsonResponse != null && jsonResponse['message'] != null) {
           if (jsonResponse != null && jsonResponse['message'] != null) {
             var expenseData = jsonResponse['message']['message'][0];
             editExpense = EditExpense.fromJson(expenseData);
-            print('Expense Name: ${editExpense?.name}');
-            print('Employee Name: ${editExpense?.employeeName}');
-            print('Total Amount Claimed: ${editExpense?.totalClaimedAmount}');
             nameController.text = editExpense?.employeeName ?? "";
+            dateController.text=
+                getFormattedDate(editExpense?.postingDate ?? "");
             designationController.text = editExpense?.department ?? "";
             dateController.text =
                 getFormattedDate(editExpense?.postingDate ?? "");
@@ -577,8 +690,12 @@ class ExpenseReimbursementController extends GetxController {
               orElse: () => '',
             );
             modes = modesList.firstWhere(
-              (mode) => mode.name == editExpense?.mode,
+                  (mode) => mode.name == editExpense?.mode,
               orElse: () => modesList.first,
+            );
+            customers= distributorList.firstWhere(
+              (customer) => customer == editExpense?.customer,
+              orElse: () => distributorList.first,
             );
             fromPlacenameController.text =
                 editExpense?.expenses?.first.from ?? "";
@@ -587,24 +704,41 @@ class ExpenseReimbursementController extends GetxController {
                 editExpense?.expenses?.first.kilometer.toString() ?? "";
             fareController.text =
                 editExpense?.expenses?.first.fare.toString() ?? "";
+            fareController.text = modes?.fare.toString() ?? '';
             if (editExpense?.expenses != null) {
-              for (var expense in editExpense!.expenses!) {
+              for (int i = 0; i < editExpense!.expenses!.length; i++) {
+                final expense = editExpense!.expenses![i];
                 valueController.text = '';
                 final expenseType = expense.expenseType;
-                print('Expense Type: $expenseType');
-                print('Expense Amount: ${expense.amount}');
-                print('Expense image: ${expense.attatch.toString()}');
                 textFieldValues.add(expense.amount.toString());
                 if (expenseType?.isNotEmpty == true &&
                     !dropdownItems.contains(expenseType)) {
                   dropdownItems.add(expenseType!);
                   expenseTypeList.remove(expenseType);
+                  if (expense.attatch?.isNotEmpty ?? false) {
+                    Uint8List bytes = base64Decode(expense.attatch!);
+                    final tempDir = await getTemporaryDirectory();
+                    final file = await File('${tempDir.path}/attachment_${DateTime.now().millisecondsSinceEpoch}.png').create();
+                    await file.writeAsBytes(bytes);
+                    if (attachmentslist.length <= i) {
+                      attachmentslist.length = i + 1;
+                    }
+                    attachmentslist[i] = file;
+                  }else{
+                    if (attachmentslist.length <= i) {
+                      attachmentslist.length = i + 1;
+                    }
+                    attachmentslist[i] = null;
+                  }
                   editExpenseToSend(
                     expenseType: expenseType ?? "",
-                    defaultAccount: "Food Allowance - GNG",
                     amount: expense.amount ?? 0.00,
-                    image:expense.attatch??"",
+                    image:expense.attatch==null?"":expense.attatch!,
+                    fromPlace: fromPlacenameController.text,
+                    toPlace: toPlacenameController.text,
+                    kilometer: kilometerController.text,
                   );
+                  print(editExpense);
                 }
               }
             }

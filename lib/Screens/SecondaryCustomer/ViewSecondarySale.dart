@@ -204,7 +204,8 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                                 onChanged: (value) {
                                   if (value != null) {
                                     controller.employeeName =
-                                        value.customerName;
+                                        value.customerId;
+                                    print("The employee is ${controller.employeeName}");
                                     controller.secondarySalesOrderList.clear();
                                     controller.itemCount = 10;
                                     controller.startCount = 0;
@@ -343,7 +344,7 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                                 ),
                                 onChanged: (value) {
                                   controller.secondaryCustomer =
-                                      value!.customerName;
+                                      value!.customerId;
                                   secondarycustomers = value;
                                   if (controller.customer.isNotEmpty &&
                                       controller.itemName.isNotEmpty) {

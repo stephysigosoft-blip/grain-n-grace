@@ -27,6 +27,7 @@ class EditExpense {
   final bool? isOfficeVisit;
   String? route;
   String? mode;
+  String? customer;
   final List<Expense>? expenses;
 
   EditExpense({
@@ -58,6 +59,7 @@ class EditExpense {
     this.isOfficeVisit,
     this.route,
     this.mode,
+    this.customer,
     this.expenses,
   });
 
@@ -96,6 +98,7 @@ class EditExpense {
       isOfficeVisit: json['is_office_visit'] == 1,
       route: json['route'],
       mode: json['mode'],
+      customer:json['customer'] ,
       expenses: expenses,
     );
   }
@@ -130,6 +133,7 @@ class EditExpense {
       'is_office_visit': isOfficeVisit == true ? 1 : 0,
       "route":route,
       "mode":mode,
+      "customer":customer,
       'expenses': expenses?.map((e) => e.toJson()).toList(),
 
     };

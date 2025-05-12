@@ -4,6 +4,7 @@ import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
+import 'package:grain_n_grace/Controllers/HelperController.dart';
 import 'package:grain_n_grace/Resource/Strings.dart';
 import 'package:grain_n_grace/Screens/TodaysVisit/CustomTodaysList.dart';
 import 'package:grain_n_grace/Utils/Utils.dart';
@@ -125,11 +126,13 @@ class _TodaysVisitView extends State<TodaysVisitView> {
           body: GetBuilder<ReportController>(
             init: ReportController(),
             initState: (_) {},
-            didChangeDependencies: (state) {
+            didChangeDependencies: (state) async {
               state.controller?.fromDateController.text =
                   DateFormat('dd MMM yyyy').format(DateTime.now());
               state.controller?.toDateController.text =
                   DateFormat('dd MMM yyyy').format(DateTime.now());
+              await Get.put(HelperContrller()).fetchEmployee().then(
+                      (value) => state.controller?.employeeList.addAll(value));
             },
             builder: (controller) {
               return SizedBox(
@@ -143,16 +146,18 @@ class _TodaysVisitView extends State<TodaysVisitView> {
                       SizedBox(
                         height: 20,
                       ),
-
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 15),
-                        child: DropdownSearch(
+                        child: DropdownSearch<Employee>(
                           popupProps: PopupProps.menu(
                             showSelectedItems: false,
                             showSearchBox: true,
                             searchDelay: Duration(microseconds: 500),
                           ),
-                          items: [],
+                          items:controller.employeeList,
+                          itemAsString: (Employee employee) {
+                            return employee.customerName;
+                          },
                           dropdownDecoratorProps: DropDownDecoratorProps(
                             dropdownSearchDecoration: InputDecoration(
                               fillColor: Colors.white,

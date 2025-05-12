@@ -2,6 +2,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
+import 'package:grain_n_grace/Controllers/HelperController.dart';
 import 'package:grain_n_grace/Model/ExpenseReportModel.dart';
 import 'package:intl/intl.dart';
 import '../Configs/ApiConfigs.dart';
@@ -15,6 +16,7 @@ class ExpenseController extends GetxController {
   TextEditingController toDateController = TextEditingController();
  String fromDate = "";
   String toData = "";
+  List<Employee> employeeList =[];
 
   Future<String> selectMonth(BuildContext context) async {
     DateTime? date = await showDatePicker(
@@ -64,7 +66,8 @@ class ExpenseController extends GetxController {
       //   'filters':
       //   '{"from_date":"2023-05-01","to_date":"2023-09-31","limit":"${itemCount}","start":"${startCount}"}'
       // };
-      print(body);
+      print("url $url");
+      print("body $body");
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: body);
        print(response.data);

@@ -119,10 +119,11 @@ class PrimaryCustomerListingController extends GetxController {
       var token = await getSavedObject("token") ?? "";
       print(distibutor_name + " " + territory);
       var url = ApiConfigs.BASE_URL + ApiEndPoints.viewPrimaryCustomer;
+      print(url);
       Dio dio = Dio();
       var body = {
         'filters':
-            '{"customer_name":"$distibutor_name", "territory":"$territory","owner":"$customerId","limit":"$itemCount","start":"$startCount"}'
+            '{"customer_name":"$distibutor_name", "territory":"$territory","limit":"$itemCount","start":"$startCount"}'
       };
       print("response "+body.toString());
       // var body = {

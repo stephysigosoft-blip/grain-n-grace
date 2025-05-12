@@ -74,8 +74,10 @@ class ViewThirdCustomerController extends GetxController {
     } catch (error) {
       isLoading(false);
       showErrorMessage(error);
+    }finally{
+      isLoading(false);
+      update();
     }
-
   }
 
 
@@ -164,7 +166,6 @@ class ViewThirdCustomerController extends GetxController {
       "owner": "$employee"
     };
     var queryParameters = {
-      'fields': '["*"]',
       'filters': filtersJson,
     };
     print(apiUrl + queryParameters.toString());

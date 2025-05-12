@@ -93,7 +93,8 @@ class ViewThirdSalesOrderController extends GetxController {
       "owner": employee.isNotEmpty ? employee : "",
       "primary_customer": primaryCustomerName.isNotEmpty ? primaryCustomerName : "",
       "secondary_customer": secondaryCustomerName.isNotEmpty ? secondaryCustomerName : "",
-      "third_customer": thirdCustomername.isNotEmpty ? thirdCustomername : ""
+      "third_customer": thirdCustomername.isNotEmpty ? thirdCustomername : "",
+      "item_name": itemName.isNotEmpty ? itemName : ""
     };
     try {
       isLoading.value = true;

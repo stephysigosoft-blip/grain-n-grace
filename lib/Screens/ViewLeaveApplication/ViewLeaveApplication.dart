@@ -227,7 +227,7 @@ class _ViewLeaveApplicationState extends State<ViewLeaveApplication> {
                                         if(Value!=null){
                                           leaveController.employeeName =
                                               Value;
-                                          leaveController.employee = Value.customerName;
+                                          leaveController.employee = Value.employee;
                                         }
                                       },
                                       selectedItem:

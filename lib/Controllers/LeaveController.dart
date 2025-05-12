@@ -133,7 +133,7 @@ class LeaveController extends GetxController {
       print(token);
       var body = {
         "fields": '["*"]',
-        "filters": '[["leave_type","=","${leavetype}"]]',
+        "filters": '[["leave_type","=","${leavetype}"],["employee","=","${employee}"]]',
         "limit_page_length": 10
       };
       print(body);

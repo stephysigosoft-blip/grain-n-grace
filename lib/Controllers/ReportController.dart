@@ -35,6 +35,7 @@ class ReportController extends GetxController {
   List<SecondaryOrderListData> secondaryOrderList =
       <SecondaryOrderListData>[].obs;
   List<ChefData> chefsList = <ChefData>[].obs;
+  List<Employee> employeeList =[];
 
   String customer = '';
   String fromDate = DateFormat('yyyy-MM-dd').format(DateTime.now());
@@ -134,7 +135,7 @@ class ReportController extends GetxController {
           showToast(e.response!.data['exception']);
         }
       }
-      throw Exception(error);
+      throw Exception(error.toString());
     } finally {
       isLoading(false);
       update();
@@ -192,10 +193,12 @@ class ReportController extends GetxController {
       "filters":
           '{"from_date":"$fromDate","to_date": "$toData","limit":$itemCount,"start":$startCount}'
     };
+    print("url $url");
+    print('body:$body');
     dio.options.headers["Authorization"] = "$token";
     var response = await dio.get(url, queryParameters: body);
+    print("response ${response.data['message']}");
     if (response.statusCode == 200) {
-      print(jsonEncode(response.data));
       TodaysVisitModel data = TodaysVisitModel.fromJson(response.data);
       return data.message;
     }

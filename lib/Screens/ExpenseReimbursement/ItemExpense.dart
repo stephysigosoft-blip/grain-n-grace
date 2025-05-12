@@ -61,7 +61,7 @@ class ItemExpense extends StatelessWidget {
                         Expanded(
                           flex: 1,
                           child: Text(
-                              getFormattedDate(data.postingDate.toString()),
+                              getFormattedDate(data.expenseDate.toString()),
                               textAlign: TextAlign.start,
                               style: TextStyle(
                                   color: Colors.black,

@@ -8,6 +8,7 @@ import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:grain_n_grace/Controllers/ExpenseReimbursementController.dart';
+import 'package:grain_n_grace/Controllers/NewSalesOrderController.dart';
 import 'package:grain_n_grace/Resource/colors.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
@@ -45,8 +46,10 @@ class OfficeExpenseController extends GetxController {
   List<String> dropdownItems=[];
   String mode = '';
   Modes? modes;
+  double value = 0.0;
   String distributor_name = '';
   String base64Image = '';
+  List<String?> base64List = [];
   String fetchDateInitially() {
     var now = DateTime.now();
     var formatter = DateFormat('dd MMM yyyy');
@@ -69,22 +72,38 @@ class OfficeExpenseController extends GetxController {
       final XFile? compressedFile =
       croppedFile != null ? await compressFile(croppedFile) : croppedFile;
       if (compressedFile != null) {
-        if (attachmentslist.length <= index) {
-          attachmentslist.length =
-              index + 1;
-        }
         final File finalImage = File(compressedFile.path);
+        if (attachmentslist.length <= index) {
+          attachmentslist.length = index + 1;
+        }
+        if (base64List.length <= index) {
+          base64List.length = index + 1;
+        }
         if (attachmentslist[index]?.path != finalImage.path) {
           attachmentslist[index] = finalImage;
+          final bytes = await finalImage.readAsBytes();
+          base64List[index] = base64Encode(bytes);
+          addOrUpdateExpense(
+              expenseDate: convertDateFormat(dateController.text),
+              amount: value,
+              expenseType:dropdownItems[index],
+              fileType: "jpg",
+              description: "Expense",
+              image:base64List[index]??"");
+          print(expensesToSend);
         }
       }
     } else {
       if (attachmentslist.length > index) {
         attachmentslist[index] = null;
       }
+      if (base64List.length > index) {
+        base64List[index] = null;
+      }
     }
     update();
   }
+
 
 
   Future<XFile> compressFile(XFile file) async {
@@ -197,24 +216,28 @@ class OfficeExpenseController extends GetxController {
 
   Future<void> sendOfficeExpenseEditToBackend(
       List<Map<String, dynamic>> expensesDataList) async {
-    var now = new DateTime.now();
-    var formatter = new DateFormat('yyyy-MM-dd');
-    formattedDate = formatter.format(now);
-    print(formattedDate);
+    if (dateController.text.isNotEmpty) {
+      print('Parsing date: ${dateController.text}');
+      DateTime parsedDate = DateFormat('dd MMM yyyy').parse(dateController.text.trim());
+      formattedDate = DateFormat('yyyy-MM-dd').format(parsedDate);
+      print(formattedDate);
+    } else {
+      print('Date input is empty.');
+    }
     var token = await getSavedObject("token");
     final Dio dio = Dio();
     try {
       String url =
           ApiConfigs.BASE_URL + ApiEndPoints.createOfficeExpense;
       Map<String, dynamic> expenseData = {
-        "employee": "${nameController.text}",
+        "employee": "${employee_code.toString()}",
         "is_office_visit": 1,
         "expenses": []
       };
       for (int i = 0; i < expensesDataList.length; i++) {
         var expense = expensesDataList[i];
         expenseData["expenses"].add({
-          "expense_date": expense["expense_date"] ?? '',
+          "expense_date":formattedDate,
           "amount": expense["amount"] ?? 0.00,
           "expense_type":expense["expense_type"],
           "file_type": expense["file_type"] ?? 'jpg',
@@ -230,6 +253,7 @@ class OfficeExpenseController extends GetxController {
       );
       if (response.statusCode == 200) {
         showToast('${response.data["message"]["message"]}');
+        print('${response.data["message"]["message"]}');
         Get.back();
         Get.back();
       } else {
@@ -237,6 +261,7 @@ class OfficeExpenseController extends GetxController {
       }
     } catch (e) {
       print('Error while sending expense edit: $e');
+      showErrorToast(e.toString());
     }
   }
 

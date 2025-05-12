@@ -171,7 +171,7 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                                     context: context,
                                     initialDate: selectedDate ?? DateTime.now(),
                                     firstDate: DateTime(1900),
-                                    lastDate: DateTime(2100));
+                                    lastDate: DateTime.now());
                                 if (selectedDate != null) {
                                   controller.dateController.text =
                                       DateFormat('dd MMM yyyy')
@@ -320,7 +320,7 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                                   isRequired: false,
                                   onChanged: (value) {
                                     if (value != null && value.isNotEmpty) {
-                                      Value = double.parse(value);
+                                      controller.value = double.parse(value);
                                       if (index >= 0 &&
                                           index <
                                               controller
@@ -337,12 +337,14 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                                           expenseDate: controller
                                               .convertDateFormat(controller
                                                   .dateController.text),
-                                          amount: Value ?? 0.00,
+                                          amount: controller.value,
                                           expenseType:
                                               controller.dropdownItems[index],
                                           fileType: "jpg",
                                           description: "Expense",
-                                          image: controller.base64Image);
+                                          image: (controller.base64List.length > index && controller.base64List[index] != null)
+                                              ? controller.base64List[index]??''
+                                              : "");
                                       print(controller.expensesToSend);
                                       print(controller.dateController.text);
                                     }
@@ -351,18 +353,6 @@ class _OfficeVisitExpenseState extends State<OfficeVisitExpense> {
                                 InkWell(
                                   onTap: () {
                                     showDialouge(context, index);
-                                    controller.addOrUpdateExpense(
-                                        expenseDate:
-                                            controller.convertDateFormat(
-                                                controller.dateController.text),
-                                        amount: Value ?? 0.00,
-                                        expenseType:
-                                            controller.dropdownItems[index],
-                                        fileType: "jpg",
-                                        description: "Expense",
-                                        image: controller.base64Image);
-                                    print(controller.expensesToSend);
-                                    print(controller.dateController.text);
                                   },
                                   child: Container(
                                     width: double.infinity,

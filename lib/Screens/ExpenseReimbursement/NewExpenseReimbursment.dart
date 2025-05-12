@@ -193,12 +193,13 @@ class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
                                             initialDate:
                                                 selectedDate ?? DateTime.now(),
                                             firstDate: DateTime(1900),
-                                            lastDate: DateTime(2100));
+                                            lastDate: DateTime.now());
                                         if (selectedDate != null) {
                                           controller.dateController.text =
                                               DateFormat('yyyy-MM-dd')
                                                   .format(selectedDate!);
                                         }
+                                        print(controller.dateController.text);
                                       },
                                       controller: controller.dateController,
                                       decoration: InputDecoration(
@@ -550,7 +551,7 @@ class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
                                             onChanged: (value) {
                                               if (value != null &&
                                                   value.isNotEmpty) {
-                                                Value = double.parse(value!);
+                                                controller.value = double.parse(value!);
                                                 if (index >= 0 &&
                                                     index <
                                                         controller
@@ -571,7 +572,7 @@ class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
                                                     expenseType: controller
                                                         .dropdownItems[index]
                                                         .toString(),
-                                                    amount: Value ?? 0.00,
+                                                    amount: controller.value,
                                                     expenseDate: controller
                                                         .dateController.text,
                                                     fileType: "jpg",
@@ -589,7 +590,9 @@ class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
                                                     expenseMode: "Cash",
                                                     customFare: 0.00,
                                                     farePerKilometer: 0.00,
-                                                    image:controller.base64Image);
+                                                  image: (controller.base64List.length > index && controller.base64List[index] != null)
+                                                      ? controller.base64List[index]!
+                                                      : "");
                                                 print(
                                                     controller.expensesToSend);
                                               }
@@ -597,32 +600,6 @@ class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
                                         InkWell(
                                           onTap: () {
                                             showDialouge(context, index);
-                                            controller.addOrUpdateExpense(
-                                                expenseType: controller
-                                                    .dropdownItems[index]
-                                                    .toString(),
-                                                amount: Value ?? 0.00,
-                                                expenseDate: controller
-                                                    .dateController.text,
-                                                fileType: "jpg",
-                                                description: "Expense",
-                                                from: controller
-                                                    .fromPlacenameController
-                                                    .text,
-                                                kilometer: controller
-                                                    .kilometerController
-                                                    .text,
-                                                isVehicle: "1",
-                                                to: controller
-                                                    .toPlacenameController
-                                                    .text,
-                                                expenseMode: "Cash",
-                                                customFare: 0.00,
-                                                farePerKilometer: 0.00,
-                                                image:controller.base64Image);
-                                            print(
-                                                controller.expensesToSend);
-                                            print("Base 64 length ${controller.base64Image.length}");
                                           },
                                           child: Container(
                                             width: double.infinity,
@@ -834,7 +811,14 @@ class _NewExpenseReimbursmentState extends State<NewExpenseReimbursment> {
                                       Expanded(
                                           child: GradientButton(
                                               onPressed: () {
-                                                controller.CreateExpense();
+                                                if (!controller.isButtonDisabled) {
+                                                  controller.isButtonDisabled = true;
+                                                  controller.CreateExpense();
+                                                  Future.delayed(Duration(seconds: 6), () {
+                                                    controller.isButtonDisabled = false;
+                                                    controller.update();
+                                                  });
+                                                }
                                               },
                                               height: 40,
                                               borderRadius:

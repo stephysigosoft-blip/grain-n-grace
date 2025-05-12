@@ -32,7 +32,7 @@ class TodayVisitData {
   String name;
   DateTime? date;
   String route;
-  int single;
+  dynamic single;
   int joint;
   String? withWhom;
   String? customer;

@@ -52,9 +52,10 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
           },
           builder: (controller) =>
           Container(
+            height: MediaQuery.of(context).size.height,
             color: bgGray,
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -160,11 +161,13 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
                   },
                 ),
                Obx(() {
-             if (controller.isLoading.value) {
-         return CircularProgressIndicator();
-           } else {
+                 if(controller.isLoading.value) {
+                   return Center(child: CircularProgressIndicator());
+                 } else if (controller.viewThirdCustomerList.isEmpty) {
+                 return NoResultFoundWidget();
+                 }  else {
                return  Expanded(
-                   child:controller.viewThirdCustomerList.isEmpty?NoResultFoundWidget():
+                   child:
                    ListView.builder(
                  itemCount:controller.viewThirdCustomerList.length ,
                  itemBuilder: (context, index) {
@@ -312,9 +315,8 @@ class _ViewThirdCustomerState extends State<ViewThirdCustomer> {
                                        height: 1,
                                      ),
                                      EditButton(onPressed:() {
-                                       Get.to(NewThirdCustomer(), arguments: {
+                                       Get.to(EditThirdCustomer(), arguments: {
                                          'index': index,
-                                         'type': 'Edit',
                                        });
                                      }, )
                                    ]),

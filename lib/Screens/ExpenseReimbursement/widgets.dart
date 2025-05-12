@@ -95,7 +95,7 @@ void showDialouge(BuildContext context,int index) {
                       //if user click this button, user can upload image from gallery
                       onPressed: () {
                         Navigator.pop(context);
-                        controller.getImage(ImageSource.gallery,index);
+                        controller.getImageForEdit(ImageSource.gallery,index);
                       },
                       child: Row(
                         children: [
@@ -112,7 +112,7 @@ void showDialouge(BuildContext context,int index) {
                       //if user click this button. user can upload image from camera
                       onPressed: () {
                         Navigator.pop(context);
-                        controller.getImage(ImageSource.camera,index);
+                        controller.getImageForEdit(ImageSource.camera,index);
                       },
                       child: Row(
                         children: [

@@ -1,9 +1,11 @@
+import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/get_instance.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
+import 'package:grain_n_grace/Controllers/HelperController.dart';
 import 'package:grain_n_grace/Controllers/ReportController.dart';
 import 'package:grain_n_grace/Model/ExpenseReportModel.dart';
 import 'package:grain_n_grace/Screens/Pdf%20Viewer/PdfViewer.dart';
@@ -127,7 +129,10 @@ class _ExpensePageState extends State<Expense> {
             body: GetBuilder<ExpenseController>(
               init: ExpenseController(),
               initState: (_) {},
-              didChangeDependencies: (state) async {},
+              didChangeDependencies: (state) async {
+                await Get.put(HelperContrller()).fetchEmployee().then(
+                        (value) => state.controller?.employeeList.addAll(value));
+              },
               builder: (controller) {
                 return Form(
                   key: formKey,
@@ -136,7 +141,71 @@ class _ExpensePageState extends State<Expense> {
                     children: [
                       SizedBox(
                         height: 15,
+                      ),  Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 15),
+                        child: DropdownSearch<Employee>(
+                          popupProps: PopupProps.menu(
+                            showSelectedItems: false,
+                            showSearchBox: true,
+                            searchDelay: Duration(microseconds: 500),
+                          ),
+                          items:controller.employeeList,
+                          itemAsString: (Employee employee) {
+                            return employee.customerName;
+                          },
+                          dropdownDecoratorProps: DropDownDecoratorProps(
+                            dropdownSearchDecoration: InputDecoration(
+                              fillColor: Colors.white,
+                              filled: true,
+                              border: OutlineInputBorder(
+                                borderRadius: const BorderRadius.all(Radius.circular(80)),
+                                borderSide: BorderSide(color: Colors.grey.shade300),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: const BorderRadius.all(Radius.circular(80)),
+                                borderSide: BorderSide(color: Colors.grey.shade300),
+                              ),
+                              errorBorder: OutlineInputBorder(
+                                borderRadius: const BorderRadius.all(Radius.circular(80)),
+                                borderSide: BorderSide(color: Colors.grey.shade300),
+                              ),
+                              focusedErrorBorder: OutlineInputBorder(
+                                borderRadius: const BorderRadius.all(Radius.circular(80)),
+                                borderSide: BorderSide(color: Colors.grey.shade300),
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: const BorderRadius.all(Radius.circular(80)),
+                                borderSide: BorderSide(color: Colors.grey.shade300),
+                              ),
+                              hintText: Strings.employee,
+                              label: RichText(
+                                text: TextSpan(
+                                  style: const TextStyle(color: Colors.black),
+                                  text: Strings.employee,
+                                  children: [],
+                                ),
+                              ),
+                              contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15), // Adjusted padding to match InkWell height
+                            ),
+                          ),
+                          autoValidateMode: AutovalidateMode.onUserInteraction,
+                          dropdownButtonProps: DropdownButtonProps(
+                            icon: Image.asset(
+                              'lib/Assets/Images/upanddownarrow.png',
+                              height: 14,
+                              width: 14,
+                              color: Colors.grey.shade900,
+                            ),
+                          ),
+                          validator: (value) {
+                            if (value == null) {
+                              return "Enter ${Strings.employee}";
+                            }
+                            return null;
+                          },
+                        ),
                       ),
+                      SizedBox(height: 15),
                       Container(
                         margin: EdgeInsets.symmetric(horizontal: 15),
                         child: Row(

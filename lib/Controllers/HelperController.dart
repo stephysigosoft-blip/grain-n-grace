@@ -583,10 +583,7 @@ class HelperContrller extends GetxController {
     String apiUrl = ApiConfigs.BASE_URL + ApiEndPoints.viewThirdCustomer;
     print("The Url is $apiUrl");
     var filtersJson = {
-      "owner":  "",
-      "primary_customer":  "",
       "secondary_customer": Secondary_Id.isNotEmpty ? Secondary_Id : "",
-      "third_customer":  ""
     };
     try {
       print(filtersJson);
@@ -599,14 +596,14 @@ class HelperContrller extends GetxController {
           },
         ),
       );
-      if (response.statusCode == 200) {
+      if (response.statusCode==200) {
         var jsonData = response.data["message"];
         List<dynamic> customerData = jsonData['message'];
+        print("The response is ${response.data}");
         var customerList = customerData
             .map((customer) => ViewThirdCustomerModel.fromJson(customer))
             .toList();
         print(response.data);
-        // Convert the ThirdCustomerModel list into a List<Customer>
         customers = customerList
             .map((thirdCustomer) => Customer(
           customerId: thirdCustomer.name.toString(),
@@ -618,8 +615,8 @@ class HelperContrller extends GetxController {
         } else if(customers.isEmpty) {
           print("No third customers available.");
         }
-      } else {
-        print("No data available in the response.");
+      } else if(response.data["message"]["success"]=="false") {
+        showToast(response.data["message"]["message"]);
       }
     } catch (e) {
       print("Failed to fetch data: $e");

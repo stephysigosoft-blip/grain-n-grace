@@ -61,7 +61,7 @@ class _NewThirdSalesOrderState extends State<NewThirdSalesOrder> {
                 state.controller?.update();
               },
               builder: (controller) {
-                if (controller.thirdCustomerList.isEmpty) {
+                if (controller.customerIdAndName.isEmpty) {
                   return Center(child: CircularProgressIndicator());
                 } else {
                   return SafeArea(

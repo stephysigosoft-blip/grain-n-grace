@@ -84,7 +84,7 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                           items: controller.employeeList,
                           onChanged: (value) {
                             if (value != null) {
-                              controller.employee = value.customerName;
+                              controller.employee = value.customerId;
                               controller.thirdsalescontrollerlist.clear();
                               controller.fetchThirdSalesData();
                               setState(() {});
@@ -117,7 +117,6 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                             controller.secondaryCustomerIdAndName
                                 .addAll(result);
                             controller.thirdsalescontrollerlist.clear();
-                            controller.thirdsalescontrollerlist.clear();
                             controller.fetchThirdSalesData();
                             controller.update();
                           },
@@ -141,13 +140,14 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                                   value.customerId;
                               final helperController =
                                   Get.find<HelperContrller>();
-                              final result =
+                              List<Customer> result =
                                   await helperController.fetchThirdCustomers(
                                       controller.secondaryCustomerName
                                           .toString());
-                              controller.thirdCustomerNameList.clear();
                               controller.thirdCustomerNameList.addAll(result);
-                              setState(() {});
+                              print(controller.thirdCustomerNameList.length);
+                              controller.fetchThirdSalesData();
+                              controller.update();
                             }
                           },
                         ),
@@ -164,6 +164,7 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                             itemAsString: (Customer customer) {
                               return customer.customerName;
                             },
+                            items: controller.thirdCustomerNameList,
                             onChanged: (value) {
                               if (value != null) {
                                 controller.thirdCustomername = value.customerId;
@@ -172,7 +173,7 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                                 setState(() {});
                               }
                             },
-                            items: controller.thirdCustomerNameList),
+                        ),
                         DropDownWidgetWithStringValue(
                           hintText: Strings.item_name,
                           labelText: Strings.item_name,

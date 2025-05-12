@@ -236,7 +236,7 @@ class ReportsItems extends StatelessWidget {
         ),
         InkWell(
           onTap: (() {
-            Get.to(const TodaysVisit());
+            Get.to(const TodaysVisitView());
           }),
           child: Row(
             children: [
