@@ -30,6 +30,7 @@ class ChefController extends GetxController {
   String secondaryCustomer = "";
   String radioButtonItem = 'Approved';
   String dates = "";
+  List<String> distributorsData = [];
 
   List<Customer> customerList = [];
   List<Customer> secondaryCustomerList = [];
@@ -373,6 +374,54 @@ class ChefController extends GetxController {
     } catch (error) {
       showErrorMessage(error);
       rethrow;
+    }
+  }
+
+
+
+  Future<void> getDistributors(String employee_Id) async {
+    try {
+      isLoading(true);
+      var token = await getSavedObject("Basic");
+      String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
+      var url = ApiConfigs.BASE_URL + ApiEndPoints.getDistributors;
+      Dio dio = new Dio();
+      dio.options.headers["Authorization"] = "$token";
+      print(url);
+      Map<String, dynamic> queryParams = {
+        "fields": jsonEncode(["customer_name", "name"]),
+        "filters": '{"sales_person":"$employee_Id"}',
+      };
+      print("Queery params is : $queryParams");
+      final response = await dio.get(
+        url,
+        queryParameters: queryParams,
+        options: Options(
+          headers: {
+            'Authorization': basicAuth,
+          },
+        ),
+      );
+      DistributorModel requests = DistributorModel.fromJson(response.data);
+      if (response.data['message']['success']==true) {
+        for (var message in requests.message.message) {
+          if (message.customerName != null && message.customerName.isNotEmpty) {
+            distributorsData.add(message.customerName);
+          }
+        }
+        print("fetched list is: ${distributorsData}");
+        print(distributorsData.runtimeType);
+      } else if(response.data['message']['success']==false){
+        print(response.data['message']['message']);
+        isLoading(false);
+      }
+      // return requests;
+    } catch (error) {
+      isLoading(false);
+      showErrorMessage(error);
+    }finally{
+      isLoading(false);
+      update();
     }
   }
 }

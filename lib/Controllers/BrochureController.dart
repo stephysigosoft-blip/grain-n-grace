@@ -18,7 +18,7 @@ class BrochureController extends GetxController {
 
   void onInit() {
     getToken();
-    getBrochures();
+    // getBrochures();
     super.onInit();
   }
 
@@ -34,6 +34,7 @@ class BrochureController extends GetxController {
       List<dynamic> jsonData = response.data['message'];
       if (response.statusCode == 200) {
         brochureList.clear();
+        print(response.data);
         jsonData.map((e) => brochureList.add(e['brochure'])).toList();
         isLoading(false);
         print(brochureList.length);

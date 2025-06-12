@@ -82,9 +82,13 @@ class _ViewthirdSalesOrderState extends State<ViewthirdSalesOrder> {
                             return employee.customerName;
                           },
                           items: controller.employeeList,
-                          onChanged: (value) {
+                          onChanged: (value) async{
                             if (value != null) {
                               controller.employee = value.customerId;
+                              controller.customerIdAndName.clear();
+                              final helper = Get.put(HelperContrller());
+                              final result = await helper.customerIdAndName(value.customerName);
+                              controller.customerIdAndName.addAll(result);
                               controller.thirdsalescontrollerlist.clear();
                               controller.fetchThirdSalesData();
                               setState(() {});

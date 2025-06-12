@@ -28,11 +28,8 @@ class PrimaryCustomerListingController extends GetxController {
   int startCount = 0;
   var loadMore = false.obs;
   RxBool isLoading1 = false.obs;
-  void onInit() {
-    // TODO: implement onInit
-    super.onInit();
-    getDistributors("");
-  }
+  String? selectedEmployeeName;
+
 
   Future<void> getDistributors(String employee_Id) async {
     try {
@@ -123,7 +120,7 @@ class PrimaryCustomerListingController extends GetxController {
       Dio dio = Dio();
       var body = {
         'filters':
-            '{"customer_name":"$distibutor_name", "territory":"$territory","limit":"$itemCount","start":"$startCount"}'
+            '{"sales_person": "$selectedEmployeeName","customer_name":"$distibutor_name", "territory":"$territory","limit":"$itemCount","start":"$startCount"}'
       };
       print("response "+body.toString());
       // var body = {

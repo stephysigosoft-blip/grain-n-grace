@@ -1,5 +1,4 @@
 // ignore_for_file: prefer_const_constructors
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -14,6 +13,7 @@ import 'package:grain_n_grace/Screens/Home/NavigationDrawer/ReportsItem.dart';
 import 'package:grain_n_grace/Screens/Home/NavigationDrawer/SalesOrderItems.dart';
 import 'package:grain_n_grace/Screens/Home/NavigationDrawer/SettingsItems.dart';
 import 'package:grain_n_grace/Screens/Notifications/NotificationsListing.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import 'package:sizer/sizer.dart';
 import 'package:store_redirect/store_redirect.dart';
@@ -32,7 +32,24 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
+  String versionCode = "1.0.0";
+
+  @override
+  void initState() {
+    super.initState();
+    _printVersionCode();
+  }
+
+  void _printVersionCode() async {
+    final packageInfo = await PackageInfo.fromPlatform();
+    print('App version: ${packageInfo.version}');
+    setState(() {
+      versionCode = packageInfo.version;
+    });
+  }
+
   final scaffoldKey = GlobalKey<ScaffoldState>();
+
   @override
   Widget build(BuildContext context) {
     return Sizer(
@@ -472,6 +489,15 @@ class _HomeState extends State<Home> {
                       ),
                       SizedBox(
                         height: 20,
+                      ),
+                      Text("v$versionCode",
+                          style: TextStyle(
+                              fontFamily: "Poppins-Regular",
+                              color: Color(0xff554625),
+                              fontWeight: FontWeight.bold,
+                              fontSize: 14)),
+                      SizedBox(
+                        height: 5,
                       ),
                       UpgradeAlert(
                           child: InkWell(

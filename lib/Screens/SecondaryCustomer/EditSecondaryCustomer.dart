@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -23,6 +25,7 @@ class EditSecondaryCustomer extends StatefulWidget {
   EditSecondaryCustomer({Key? key, required Message1 this.data})
       : super(key: key);
   Message1 data;
+
   @override
   State<EditSecondaryCustomer> createState() => _EditSecondaryCustomerState();
 }
@@ -164,7 +167,9 @@ class _EditSecondaryCustomerState extends State<EditSecondaryCustomer> {
                               label: Strings.fullName,
                               isRequired: true,
                             ),
-                            SizedBox(height: 10,),
+                            SizedBox(
+                              height: 10,
+                            ),
                             Container(
                               padding: EdgeInsets.symmetric(horizontal: 15),
                               height: 60,
@@ -251,7 +256,7 @@ class _EditSecondaryCustomerState extends State<EditSecondaryCustomer> {
                             ),
                             Padding(
                               padding:
-                              EdgeInsets.only(left: 15, right: 15, top: 10),
+                                  EdgeInsets.only(left: 15, right: 15, top: 10),
                               child: Container(
                                 height: 50,
                                 child: DropdownSearch<String>(
@@ -261,7 +266,7 @@ class _EditSecondaryCustomerState extends State<EditSecondaryCustomer> {
                                   ),
                                   items: controller.customerGroupData,
                                   dropdownDecoratorProps:
-                                  DropDownDecoratorProps(
+                                      DropDownDecoratorProps(
                                     dropdownSearchDecoration: InputDecoration(
                                       fillColor: Colors.white,
                                       filled: true,
@@ -296,14 +301,18 @@ class _EditSecondaryCustomerState extends State<EditSecondaryCustomer> {
                                               style: TextStyle(
                                                   color: Colors.black),
                                               children: [
-                                                TextSpan(
-                                                  text: ' *',
-                                                  style:
+                                            TextSpan(
+                                              text: ' *',
+                                              style:
                                                   TextStyle(color: Colors.red),
-                                                )
-                                              ])),
-                                      hintStyle:  TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
-                                      contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+                                            )
+                                          ])),
+                                      hintStyle: TextStyle(
+                                          color: Colors.black,
+                                          fontSize: 14.0,
+                                          fontFamily: "Poppins-Regular"),
+                                      contentPadding: EdgeInsets.symmetric(
+                                          horizontal: 15, vertical: 15),
                                     ),
                                   ),
                                   dropdownButtonProps: DropdownButtonProps(
@@ -315,7 +324,7 @@ class _EditSecondaryCustomerState extends State<EditSecondaryCustomer> {
                                     ),
                                   ),
                                   onChanged: (value) {
-                                    controller.customerGroup=value;
+                                    controller.customerGroup = value;
                                   },
                                   selectedItem: controller.customerGroup,
                                 ),
@@ -323,7 +332,7 @@ class _EditSecondaryCustomerState extends State<EditSecondaryCustomer> {
                             ),
                             Padding(
                               padding:
-                              EdgeInsets.only(left: 15, right: 15, top: 10),
+                                  EdgeInsets.only(left: 15, right: 15, top: 10),
                               child: Container(
                                 height: 50,
                                 child: DropdownSearch<String>(
@@ -333,7 +342,7 @@ class _EditSecondaryCustomerState extends State<EditSecondaryCustomer> {
                                   ),
                                   items: controller.territoryData,
                                   dropdownDecoratorProps:
-                                  DropDownDecoratorProps(
+                                      DropDownDecoratorProps(
                                     dropdownSearchDecoration: InputDecoration(
                                       fillColor: Colors.white,
                                       filled: true,
@@ -368,14 +377,18 @@ class _EditSecondaryCustomerState extends State<EditSecondaryCustomer> {
                                               style: TextStyle(
                                                   color: Colors.black),
                                               children: [
-                                                TextSpan(
-                                                  text: ' *',
-                                                  style:
+                                            TextSpan(
+                                              text: ' *',
+                                              style:
                                                   TextStyle(color: Colors.red),
-                                                )
-                                              ])),
-                                      hintStyle:  TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
-                                      contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+                                            )
+                                          ])),
+                                      hintStyle: TextStyle(
+                                          color: Colors.black,
+                                          fontSize: 14.0,
+                                          fontFamily: "Poppins-Regular"),
+                                      contentPadding: EdgeInsets.symmetric(
+                                          horizontal: 15, vertical: 15),
                                     ),
                                   ),
                                   dropdownButtonProps: DropdownButtonProps(
@@ -387,8 +400,9 @@ class _EditSecondaryCustomerState extends State<EditSecondaryCustomer> {
                                     ),
                                   ),
                                   onChanged: (value) {
-                                    controller.territoryTosend=value;
+                                    controller.territoryTosend = value;
                                   },
+                                  selectedItem: controller.territory,
                                 ),
                               ),
                             ),
@@ -397,9 +411,10 @@ class _EditSecondaryCustomerState extends State<EditSecondaryCustomer> {
                               controller: controller.taxIdController,
                               label: Strings.taxID,
                               isRequired: false,
-                            ),  Padding(
+                            ),
+                            Padding(
                               padding:
-                              EdgeInsets.only(left: 15, right: 15, top: 10),
+                                  EdgeInsets.only(left: 15, right: 15, top: 10),
                               child: Container(
                                 height: 50,
                                 child: DropdownSearch<String>(
@@ -409,7 +424,7 @@ class _EditSecondaryCustomerState extends State<EditSecondaryCustomer> {
                                   ),
                                   items: controller.gstCategoryData,
                                   dropdownDecoratorProps:
-                                  DropDownDecoratorProps(
+                                      DropDownDecoratorProps(
                                     dropdownSearchDecoration: InputDecoration(
                                       fillColor: Colors.white,
                                       filled: true,
@@ -444,14 +459,18 @@ class _EditSecondaryCustomerState extends State<EditSecondaryCustomer> {
                                               style: TextStyle(
                                                   color: Colors.black),
                                               children: [
-                                                TextSpan(
-                                                  text: ' *',
-                                                  style:
+                                            TextSpan(
+                                              text: ' *',
+                                              style:
                                                   TextStyle(color: Colors.red),
-                                                )
-                                              ])),
-                                      hintStyle:  TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
-                                      contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+                                            )
+                                          ])),
+                                      hintStyle: TextStyle(
+                                          color: Colors.black,
+                                          fontSize: 14.0,
+                                          fontFamily: "Poppins-Regular"),
+                                      contentPadding: EdgeInsets.symmetric(
+                                          horizontal: 15, vertical: 15),
                                       // label: Text(
                                       //   Strings.distributor_name,
                                       //   style: TextStyle(
@@ -473,7 +492,7 @@ class _EditSecondaryCustomerState extends State<EditSecondaryCustomer> {
                                   onChanged: (value) {
                                     controller.gstCategory = value!;
                                   },
-                                  selectedItem: controller.gstCategory==null
+                                  selectedItem: controller.gstCategory == null
                                       ? null
                                       : controller.gstCategory,
                                 ),
@@ -488,7 +507,8 @@ class _EditSecondaryCustomerState extends State<EditSecondaryCustomer> {
                               controller: controller.shopAddressController,
                               label: Strings.addressline2,
                               isRequired: true,
-                            ), CustomTextField(
+                            ),
+                            CustomTextField(
                               controller: controller.cityController,
                               label: Strings.city,
                               isRequired: true,
@@ -496,54 +516,52 @@ class _EditSecondaryCustomerState extends State<EditSecondaryCustomer> {
                             Padding(
                               padding: const EdgeInsets.only(
                                   left: 15, right: 15, top: 10),
-                              child:  DropdownSearch<String>(
+                              child: DropdownSearch<String>(
                                 popupProps: const PopupProps.menu(
                                   showSelectedItems: true,
                                   showSearchBox: true,
                                 ),
                                 items: controller.stateData,
-                                dropdownDecoratorProps:
-                                DropDownDecoratorProps(
-                                  dropdownSearchDecoration:
-                                  InputDecoration(
+                                dropdownDecoratorProps: DropDownDecoratorProps(
+                                  dropdownSearchDecoration: InputDecoration(
                                       fillColor: Colors.white,
                                       filled: true,
                                       border: OutlineInputBorder(
-                                          borderRadius: const BorderRadius.all(Radius.circular(
-                                              80)),
+                                          borderRadius: const BorderRadius.all(
+                                              Radius.circular(80)),
                                           borderSide: BorderSide(
-                                              color: Colors.grey
-                                                  .shade300)),
+                                              color: Colors.grey.shade300)),
                                       focusedBorder: OutlineInputBorder(
                                           borderRadius: const BorderRadius.all(
-                                              Radius.circular(
-                                                  80)),
+                                              Radius.circular(80)),
                                           borderSide: BorderSide(
-                                              color: Colors.grey
-                                                  .shade300)),
+                                              color: Colors.grey.shade300)),
                                       errorBorder: OutlineInputBorder(
-                                          borderRadius: const BorderRadius.all(Radius.circular(80)),
-                                          borderSide: BorderSide(color: Colors.grey.shade300)),
-                                      focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                          borderRadius: const BorderRadius.all(
+                                              Radius.circular(80)),
+                                          borderSide: BorderSide(
+                                              color: Colors.grey.shade300)),
+                                      focusedErrorBorder: OutlineInputBorder(
+                                          borderRadius: const BorderRadius.all(
+                                              Radius.circular(80)),
+                                          borderSide: BorderSide(
+                                              color: Colors.grey.shade300)),
                                       enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
                                       hintText: Strings.stateorprovince,
                                       label: RichText(
                                           text: TextSpan(text: Strings.stateorprovince, style: TextStyle(color: Colors.black), children: [
-                                            TextSpan(
-                                              text: ' *',
-                                              style: TextStyle(
-                                                  color:
-                                                  Colors.red),
-                                            )
-                                          ])),
+                                        TextSpan(
+                                          text: ' *',
+                                          style: TextStyle(color: Colors.red),
+                                        )
+                                      ])),
                                       // floatingLabelBehavior: FloatingLabelBehavior.never,
                                       hintStyle: TextStyle(color: Colors.black, fontSize: 14.0, fontFamily: "Poppins-Regular"),
                                       contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                                 ),
-                                autoValidateMode: AutovalidateMode
-                                    .onUserInteraction,
-                                dropdownButtonProps:
-                                DropdownButtonProps(
+                                autoValidateMode:
+                                    AutovalidateMode.onUserInteraction,
+                                dropdownButtonProps: DropdownButtonProps(
                                   icon: Image.asset(
                                     'lib/Assets/Images/upanddownarrow.png',
                                     height: 14,
@@ -552,10 +570,11 @@ class _EditSecondaryCustomerState extends State<EditSecondaryCustomer> {
                                   ),
                                 ),
                                 onChanged: (value) {
-                                  if(value!=null){
-                                    controller.state=value;
+                                  if (value != null) {
+                                    controller.state = value;
                                   }
                                 },
+                                selectedItem: controller.state,
                               ),
                             ),
                             Container(
@@ -781,16 +800,14 @@ class _EditSecondaryCustomerState extends State<EditSecondaryCustomer> {
                                               : SizedBox(
                                                   height: 100,
                                                   width: 100,
-                                                  child: Image.network(
-                                                    ApiConfigs.BASE_URL
-                                                            .replaceAll(
-                                                                "/api/", '') +
-                                                        controller
-                                                            .data?.uploadPhoto,
-                                                    height: 100,
+                                                  child: Image.memory(
+                                                    base64Decode(controller
+                                                        .data?.uploadPhoto!),
                                                     width: 100,
-                                                    // width: 100,
-                                                  ))
+                                                    height: 100,
+                                                    fit: BoxFit.cover,
+                                                  ),
+                                                )
                                           : Image.file(
                                               controller.profilepic!,
                                               height: 100,

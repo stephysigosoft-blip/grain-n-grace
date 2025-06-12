@@ -61,6 +61,7 @@ class HelperContrller extends GetxController {
     }
   }
 
+
   Future<List<String>> getRoutes() async {
     List<String> routeList = [];
     try {
@@ -336,10 +337,10 @@ class HelperContrller extends GetxController {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getItem;
       print(url);
-
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
         "fields": '["item_code","item_name","stock_uom"]',
+        "filters": '{"disabled": ["=", "0"]}',
         "limit_page_length": "50000"
       });
       print(url);
@@ -667,6 +668,7 @@ class HelperContrller extends GetxController {
         return [];
       }
     } catch (e) {
+      showErrorToast(e.toString());
       print('Failed to fetch data: $e');
       return [];
     }
@@ -700,7 +702,6 @@ class HelperContrller extends GetxController {
         return taxCategoryNames;
       }
     } on DioException catch (error) {
-      // Error handling with a default message if exception exists
       final errorMessage = error.response?.data['exception'] ??
           "Oops! Something went wrong. Please try again.";
       showToast(errorMessage);
@@ -743,7 +744,8 @@ class HelperContrller extends GetxController {
         return productNames;
       }
     } on DioException catch (error) {
-      debugPrint("Error: ${error.response?.data}");
+      showErrorToast(error.response?.data['exception'] ??
+          "Oops! Something went wrong. Please try again.");
       return [];
     }
     return [];
@@ -768,6 +770,7 @@ class HelperContrller extends GetxController {
       }
       return null;
     } catch (e) {
+      showErrorToast(e.toString());
       print('Error: $e');
       return null;
     }
@@ -801,6 +804,7 @@ class HelperContrller extends GetxController {
       }
       return null;
     } catch (e) {
+      showErrorToast(e.toString());
       print('Error: $e');
       return null;
     }

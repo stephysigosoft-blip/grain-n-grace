@@ -106,9 +106,9 @@ class _NewThirdSalesOrderState extends State<NewThirdSalesOrder> {
                                 items: controller.customerIdAndName,
                                 validator: (value) {
                                   if (value == null) {
-                                    return "select a Primary customer";
+                                    return "Enter distributor name";
                                   }
-                                  return "";
+                                  return null;
                                 },
                                 onChanged: (value) async {
                                   controller.distributorName =
@@ -190,9 +190,9 @@ class _NewThirdSalesOrderState extends State<NewThirdSalesOrder> {
                                 items: controller.itemCodeType,
                                 validation: (value) {
                                   if (value == null) {
-                                    return "select a Item Code customer";
+                                    return "select a Item Code";
                                   }
-                                  return "";
+                                  return null;
                                 },
                                 onChanged: (value) async {
                                   if (value != null) {
@@ -250,6 +250,12 @@ class _NewThirdSalesOrderState extends State<NewThirdSalesOrder> {
                                 ),
                                 itemAsString: (item) => item.itemName,
                                 items: controller.itemCodeType,
+                                validation: (value) {
+                                  if (value == null) {
+                                    return "select a Item Name";
+                                  }
+                                  return null;
+                                },
                                 onChanged: (value) async {
                                   if (value != null) {
                                     controller.itemName = value.itemName;
@@ -357,6 +363,7 @@ class _NewThirdSalesOrderState extends State<NewThirdSalesOrder> {
                                 itemAsString: (item) => item.taxTemplate,
                                 items: controller.taxTemplateList,
                                 selectedItem: controller.taxTemplate,
+                                validator: (_) => null,
                                 onChanged: (TaxTemplateData? value) async {
                                   if (value != null) {
                                     controller.taxTemplate = value;
@@ -371,18 +378,20 @@ class _NewThirdSalesOrderState extends State<NewThirdSalesOrder> {
                               ),
                               SizedBox(height: 15),
                               AddNewItemButton(
-                                buttonText: Strings.addNewItem,
-                                onPressed: () {
-                                  setState(() {
-                                    controller.addItems();
-                                    itemCode = null;
-                                    itemName = null;
-                                    tax = null;
-                                    controller.finalAmountController.text =
-                                        controller.getFinalAmount();
-                                  });
-                                },
-                              ),
+                                  buttonText: Strings.addNewItem,
+                                  onPressed: () {
+                                    if (itemFormKey.currentState!.validate()) {
+                                      print("pressed");
+                                      setState(() {
+                                        controller.addItems();
+                                        itemName = null;
+                                        itemCode = null;
+                                        tax = null;
+                                        controller.finalAmountController.text =
+                                            controller.getFinalAmount();
+                                      });
+                                    };
+                                  }),
                               SizedBox(height: 15),
                               CustomTextField(
                                 readOnly: true,

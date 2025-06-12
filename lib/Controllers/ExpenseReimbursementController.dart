@@ -474,6 +474,7 @@ bool isButtonDisabled=false;
             response.data['message'].isNotEmpty) {
           var name = response.data['message']['employee_name'];
           employee_code = response.data['message']['name'] ?? "";
+          print("the eomployee code feteched for expense is${employee_code}");
           var designation = response.data['message']['designation'];
           nameController.text = name.toString();
           designationController.text = designation.toString();
@@ -680,11 +681,13 @@ bool isButtonDisabled=false;
             var expenseData = jsonResponse['message']['message'][0];
             editExpense = EditExpense.fromJson(expenseData);
             nameController.text = editExpense?.employeeName ?? "";
-            dateController.text=
-                getFormattedDate(editExpense?.postingDate ?? "");
             designationController.text = editExpense?.department ?? "";
-            dateController.text =
-                getFormattedDate(editExpense?.postingDate ?? "");
+            print("Expense Date: ${editExpense?.expenses?.first.expenseDate}");
+            if (editExpense?.expenses?.first.expenseDate != null) {
+              dateController.text = getFormattedDate(editExpense?.expenses!.first.expenseDate??"") ?? "";
+            } else {
+              dateController.text = "";
+            }
             route = routeList.firstWhere(
               (r) => r == editExpense?.route,
               orElse: () => '',

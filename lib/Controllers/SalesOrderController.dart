@@ -157,6 +157,7 @@ class SalesOrderController extends GetxController {
     try {
       var token = await getSavedObject("Basic");
       String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
+      print(token);
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getDistributors;
       Dio dio = new Dio();
       dio.options.headers["Authorization"] = "$token";
@@ -1583,7 +1584,7 @@ class SalesOrderController extends GetxController {
     } on DioException catch (e) {
       print(e.response?.statusCode);
       if (e.response?.statusCode == 417) {
-        showToast("Salary Slip None not found");
+      showErrorToast(e.message);
       }
     } finally {
       isReady2.value = true;

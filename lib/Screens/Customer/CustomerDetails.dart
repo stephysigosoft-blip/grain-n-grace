@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/get_instance.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:grain_n_grace/Configs/ApiConfigs.dart';
 import 'package:grain_n_grace/Controllers/PaymentController.dart';
 import 'package:grain_n_grace/Screens/PrimaryCustomer/Person.dart';
 import 'package:intl/intl.dart';
@@ -113,8 +114,10 @@ class _CustomerDetailsState extends State<CustomerDetails> {
                                     decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(10),
                                         image: DecorationImage(
-                                          image: AssetImage(
-                                              'lib/Assets/Images/appicon.png'),
+                                          image: AssetImage(ApiConfigs.BASE_URL
+                                                  .contains('aro.matrixindia')
+                                              ? 'lib/Assets/Images/matrix2.png'
+                                              : 'lib/Assets/Images/appicon.png'),
                                         )),
                                   )
                                 : CachedNetworkImage(

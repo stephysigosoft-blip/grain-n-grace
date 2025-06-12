@@ -20,8 +20,8 @@ class ViewSecondaryCustomerModel {
 
   factory ViewSecondaryCustomerModel.fromJson(Map<String, dynamic> json) =>
       ViewSecondaryCustomerModel(
-        message:
-            List<Message1>.from(json["message"].map((x) => Message1.fromJson(x))),
+        message: List<Message1>.from(
+            json["message"].map((x) => Message1.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -38,6 +38,13 @@ class Message1 {
   dynamic shopAddress;
   dynamic mobileNo;
   dynamic uploadPhoto;
+  dynamic email;
+  dynamic primaryAddress;
+  dynamic customerGroup;
+  dynamic territory;
+  dynamic taxId;
+  dynamic gstCategory;
+  dynamic state;
 
   Message1({
     required this.name,
@@ -48,6 +55,13 @@ class Message1 {
     required this.shopAddress,
     required this.mobileNo,
     required this.uploadPhoto,
+    required this.email,
+    required this.primaryAddress,
+    required this.customerGroup,
+    required this.territory,
+    required this.taxId,
+    required this.gstCategory,
+    required this.state,
   });
 
   factory Message1.fromJson(Map<String, dynamic> json) => Message1(
@@ -59,6 +73,13 @@ class Message1 {
         shopAddress: json["shop_address"] ?? "",
         mobileNo: json["mobile_no"] ?? "",
         uploadPhoto: json["upload_photo"] ?? "",
+        email: json["email_id"] ?? "",
+        primaryAddress: json["primary_address"] ?? "",
+        customerGroup: json["customer_group"] ?? "",
+        territory: json["territory"] ?? "",
+        taxId: json["tax_id"] ?? "",
+        gstCategory: json["gst_category"] ?? "",
+        state: json["state"] ?? "",
       );
 
   Map<String, dynamic> toJson() => {
@@ -70,5 +91,12 @@ class Message1 {
         "shop_address": shopAddress,
         "mobile_no": mobileNo,
         "upload_photo": uploadPhoto,
+        "email_id": email,
+        "primary_address": primaryAddress,
+        "customer_group": customerGroup,
+        "territory": territory,
+        "tax_id": taxId,
+        "gst_category": gstCategory,
+        " state": state
       };
 }

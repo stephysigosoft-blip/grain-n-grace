@@ -201,11 +201,14 @@ class _ViewSecondarySaleState extends State<ViewSecondarySale> {
                                   }
                                   return null;
                                 },
-                                onChanged: (value) {
+                                onChanged: (value)async {
                                   if (value != null) {
                                     controller.employeeName =
                                         value.customerId;
-                                    print("The employee is ${controller.employeeName}");
+                                    controller.customerIdAndName.clear();
+                                    final helper = Get.put(HelperContrller());
+                                    final result = await helper.customerIdAndName(value.customerName);
+                                    controller.customerIdAndName.addAll(result);
                                     controller.secondarySalesOrderList.clear();
                                     controller.itemCount = 10;
                                     controller.startCount = 0;
