@@ -61,6 +61,7 @@ class HelperContrller extends GetxController {
     }
   }
 
+
   Future<List<String>> getRoutes() async {
     List<String> routeList = [];
     try {
@@ -336,10 +337,10 @@ class HelperContrller extends GetxController {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getItem;
       print(url);
-
       dio.options.headers["Authorization"] = "$token";
       var response = await dio.get(url, queryParameters: {
         "fields": '["item_code","item_name","stock_uom"]',
+        "filters": '{"disabled": ["=", "0"]}',
         "limit_page_length": "50000"
       });
       print(url);

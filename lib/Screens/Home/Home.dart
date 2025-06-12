@@ -32,7 +32,9 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
+
   final scaffoldKey = GlobalKey<ScaffoldState>();
+  String? version;
   @override
   Widget build(BuildContext context) {
     return Sizer(
@@ -472,6 +474,9 @@ class _HomeState extends State<Home> {
                       ),
                       SizedBox(
                         height: 20,
+                      ), Text("v1.0.12"),
+                      SizedBox(
+                        height: 5,
                       ),
                       UpgradeAlert(
                           child: InkWell(

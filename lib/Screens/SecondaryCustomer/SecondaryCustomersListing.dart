@@ -1,4 +1,6 @@
-    import 'package:dropdown_search/dropdown_search.dart';
+    import 'dart:convert';
+
+import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -673,29 +675,24 @@ class _SecondaryCustomersListingState extends State<SecondaryCustomersListing> {
                                                                   Expanded(
                                                                     flex: 1,
                                                                     child:
-                                                                        Align(
-                                                                      alignment:
-                                                                          Alignment
-                                                                              .topLeft,
+                                                                    Align(
+                                                                      alignment: Alignment.topLeft,
                                                                       child: controller.customerList[i].uploadPhoto == null ||
-                                                                              controller.customerList[i].uploadPhoto ==
-                                                                                  "" ||
-                                                                              controller.customerList[i].uploadPhoto ==
-                                                                                  "null"
-                                                                          ? Image
-                                                                              .asset(
-                                                                              'lib/Assets/Images/photo.png',
-                                                                              width: 100,
-                                                                              height: 100,
-                                                                            )
-                                                                          : Image
-                                                                              .network(
-                                                                              ApiConfigs.BASE_URL.replaceAll("/api/", '') + controller.customerList[i].uploadPhoto,
-                                                                              height: 100,
-                                                                              width: 100,
-                                                                              // width: 100,
-                                                                            ),
-                                                                    ),
+                                                                          controller.customerList[i].uploadPhoto == "" ||
+                                                                          controller.customerList[i].uploadPhoto == "null"
+                                                                          ? Image.asset(
+                                                                        'lib/Assets/Images/photo.png',
+                                                                        width: 100,
+                                                                        height: 100,
+                                                                      )
+                                                                          : Image.memory(
+                                                                        base64Decode(controller.customerList[i].uploadPhoto!),
+                                                                        width: 100,
+                                                                        height: 100,
+                                                                        fit: BoxFit.cover,
+                                                                      ),
+                                                                    )
+
                                                                   ),
                                                                 ],
                                                               ),

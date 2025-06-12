@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
+import 'package:grain_n_grace/Utils/Utils.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../Configs/ApiConfigs.dart';
@@ -118,6 +119,7 @@ class _BrochuresState extends State<Brochures> {
         floatingActionButton: FloatingActionButton.extended(
                     onPressed: () async {
                       print(controller.brochureList[0]);
+                      showToast("Download in progress. Please wait...");
                       _downloadAndSharePdf(controller.brochureList[0]);
                     }, label: Icon(Icons.share),
                   ),

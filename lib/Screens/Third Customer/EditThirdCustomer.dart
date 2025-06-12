@@ -1,5 +1,6 @@
 // ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables, sort_child_properties_last
 
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:dropdown_search/dropdown_search.dart';
@@ -329,18 +330,37 @@ class _ThirdCustomerState extends State<EditThirdCustomer> {
                                       mainAxisAlignment: MainAxisAlignment.start,
                                       crossAxisAlignment: CrossAxisAlignment.center,
                                       children: [
-                                        controller.attachment != null
-                                            ? Image.file(
-                                          controller.attachment!,
-                                          height: 100,
-                                          width: 100,
-                                          fit: BoxFit.fill,
-                                        )
-                                            : Image.asset(
+                                        controller.attachment == null
+                                            ? controller.imageFromBackend ==
+                                            null ||
+                                            controller
+                                                .imageFromBackend ==
+                                                "" ||
+                                            controller
+                                                .imageFromBackend ==
+                                                "null"
+                                            ? Image.asset(
                                           "lib/Assets/Images/addPhoto.png",
                                           height: 100,
                                           width: 100,
                                           fit: BoxFit.fill,
+                                        )
+                                            : SizedBox(
+                                          height: 100,
+                                          width: 100,
+                                          child: Image.memory(
+                                            base64Decode(controller
+                                                .imageFromBackend??""),
+                                            width: 100,
+                                            height: 100,
+                                            fit: BoxFit.cover,
+                                          ),
+                                        )
+                                            : Image.file(
+                                          controller.attachment!,
+                                          height: 100,
+                                          width: 100,
+                                          // width: 100,
                                         ),
                                         SizedBox(
                                           width: 10,
@@ -355,7 +375,7 @@ class _ThirdCustomerState extends State<EditThirdCustomer> {
                                               children: [
                                                 Text(
                                                   controller.attachment!=null?
-                                                  controller.attachment.toString():
+                                                  "/data/user/0/com.salesspark/cache/compressed_image_cropper_1750676667403.jpg":
                                                   Strings.uploadPhoto,
                                                   style: TextStyle(
                                                       color: colorPrimaryDark,

@@ -78,7 +78,7 @@ class DropDownWidget extends StatelessWidget {
   final Customer? selectedItem;
   final List<Customer> items;
   final void Function(Customer?)? onChanged;
-  final String Function(Customer?)? validator;
+  final String? Function(Customer?)? validator;
   final bool isRequired;
 
   // Constructor with required parameters
@@ -291,7 +291,7 @@ class DropDownWidgetWithTypeItem extends StatelessWidget {
   final List<ItemData> items;
   final void Function(ItemData?)? onChanged;
   final ItemData? selectedItem;
-  final String Function(ItemData?)? validation;
+  final String? Function(ItemData?)? validation;
   const DropDownWidgetWithTypeItem({
     super.key,
     required this.hintText,
@@ -370,6 +370,7 @@ class DropDownWidgetWithTaxTemplate extends StatelessWidget {
   final List<TaxTemplateData> items;
   final void Function(TaxTemplateData?)? onChanged;
   final TaxTemplateData? selectedItem;
+  final String? Function(String?)? validator;
 
   const DropDownWidgetWithTaxTemplate({
     super.key,
@@ -379,7 +380,7 @@ class DropDownWidgetWithTaxTemplate extends StatelessWidget {
     required this.itemAsString,
     required this.items,
     this.onChanged,
-    this.selectedItem
+    this.selectedItem, this.validator
   });
 
   @override

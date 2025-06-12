@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:cookie_jar/cookie_jar.dart';
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 import 'package:path_provider/path_provider.dart';
@@ -33,6 +34,7 @@ class HomeController extends GetxController {
   String month = '';
   String distributors = '';
   String secondaryCustomerValue = '';
+  String info = '';
   NotificationController notificationController = NotificationController();
 
   @override
@@ -72,6 +74,7 @@ class HomeController extends GetxController {
     }
     update();
   }
+
 
   assignSecondaryName() async {
     await Get.put(HelperContrller()).getSecondaryCustomer().then((value) {

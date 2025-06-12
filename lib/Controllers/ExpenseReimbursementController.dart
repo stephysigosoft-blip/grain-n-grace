@@ -680,11 +680,13 @@ bool isButtonDisabled=false;
             var expenseData = jsonResponse['message']['message'][0];
             editExpense = EditExpense.fromJson(expenseData);
             nameController.text = editExpense?.employeeName ?? "";
-            dateController.text=
-                getFormattedDate(editExpense?.postingDate ?? "");
             designationController.text = editExpense?.department ?? "";
-            dateController.text =
-                getFormattedDate(editExpense?.postingDate ?? "");
+            print("Expense Date: ${editExpense?.expenses?.first.expenseDate}");
+            if (editExpense?.expenses?.first.expenseDate != null) {
+              dateController.text = getFormattedDate(editExpense?.expenses!.first.expenseDate??"") ?? "";
+            } else {
+              dateController.text = "";
+            }
             route = routeList.firstWhere(
               (r) => r == editExpense?.route,
               orElse: () => '',

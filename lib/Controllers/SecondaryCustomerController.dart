@@ -150,9 +150,14 @@ class SecondaryCustomerController extends GetxController {
     // TODO: implement onInit
     super.onInit();
     if (data != null) {
+      print("The primaryAddress  is ${data?.primaryAddress}");
       nameController = TextEditingController(text: data?.endCustomer);
       shopAddressController = TextEditingController(text: data?.shopAddress);
+      primaryAddressController=TextEditingController(text: data?.primaryAddress);
       mobileController = TextEditingController(text: data?.mobileNo);
+      cityController= TextEditingController(text:data?.route);
+      emailIdController=TextEditingController(text: data?.email);
+      taxIdController=TextEditingController(text: data?.taxId);
     }
     getCustomerGroup();
     getDistributors("");
@@ -160,6 +165,7 @@ class SecondaryCustomerController extends GetxController {
     getComapnyName();
     getRoute();
     getStates();
+    getGstCategory();
   }
 
   createOrEditSecondaryCustomerSubmit() async {
@@ -545,7 +551,6 @@ class SecondaryCustomerController extends GetxController {
   Future<void> getCustomerGroup() async {
     try {
       isLoading(true);
-
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.getCustomerGroup;
       Dio dio = new Dio();
@@ -563,19 +568,18 @@ class SecondaryCustomerController extends GetxController {
               .elementAt(i)
               .name);
         }
+        print("The Customer Group Fetched ${data?.customerGroup}");
         if (data != null) {
-          //from edit page
           for (int i = 0; i < customerGroupData.length; i++) {
-            if (data1?.customerGroup != null &&
-                data1?.customerGroup == customerGroupData[i]) {
-              customer_group = customerGroupData[i];
+            if (data?.customerGroup != null &&
+                data?.customerGroup == customerGroupData[i]) {
+              customerGroup = customerGroupData[i];
               update();
             }
           }
         }
-
-        if (data1?.customerGroup == null) {
-          customer_group = '';
+        if (data?.customerGroup == null) {
+          customerGroup = '';
         }
         isLoading(false);
         update();
@@ -610,17 +614,17 @@ class SecondaryCustomerController extends GetxController {
               .elementAt(i)
               .name);
         }
+        print("The Terittory Data Fetched ${data?.territory}");
         if (data != null) {
-          //from edit page
           for (int i = 0; i < territoryData.length; i++) {
-            if (data1?.territory != null &&
-                data1?.territory == territoryData[i]) {
+            if (data?.territory != null &&
+                data?.territory == territoryData[i]) {
               territory = territoryData[i];
               update();
             }
           }
         }
-        if (data1?.territory == null) {
+        if (data?.territory == null) {
           territory = '';
         }
         isLoading(false);
@@ -652,18 +656,18 @@ class SecondaryCustomerController extends GetxController {
         for (int i = 0; i < requests.message.length; i++) {
           gstCategoryData.add(requests.message.elementAt(i));
         }
+        print("The gstCategory Fetched is ${data?.gstCategory}");
         if (data != null) {
-          //from edit page
           for (int i = 0; i < gstCategoryData.length; i++) {
-            if (data1?.gstCategory != null &&
-                data1?.gstCategory == gstCategoryData[i]) {
-              gstCategoryController = gstCategoryData[i];
+            if (data?.gstCategory != null &&
+                data?.gstCategory == gstCategoryData[i]) {
+              gstCategory = gstCategoryData[i];
               update();
             }
           }
         }
-        if (data1?.gstCategory == null) {
-          gstCategoryController = '';
+        if (data?.gstCategory == null) {
+          gstCategory = '';
         }
         isLoading(false);
         update();
@@ -726,5 +730,13 @@ class SecondaryCustomerController extends GetxController {
       'Uttarakhand',
       'West Bengal'
     ];
+    print("The state fetched is ${data?.state}");
+    for (int i = 0; i < stateData.length; i++) {
+      if (data?.state != null &&
+          data?.state == stateData[i]) {
+        state = stateData[i];
+        update();
+      }
+    }
   }
 }

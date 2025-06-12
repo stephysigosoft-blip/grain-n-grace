@@ -28,7 +28,7 @@ class _SplashState extends State<Splash> {
   void initState() {
     super.initState();
     startTime();
-    //checkMaintenance();
+    // checkMaintenance();
   }
 
   startTime() async {

@@ -102,14 +102,13 @@ class _ProductDemoFeedbackState extends State<ProductDemoFeedback> {
                 initState: (_) {},
                 didChangeDependencies: (state) async {
                   ChefController chefController = Get.find<ChefController>();
-
                   await Get.put(HelperContrller())
                       .getChefName()
                       .then((value) => state.controller?.chefs.addAll(value));
                   var controller = Get.put(HelperContrller());
-                  controller.customerIdAndName("").then(
+                 await controller.customerIdAndName("").then(
                       (value) => state.controller?.customerList.addAll(value));
-                  controller.itemNameAndCode().then(
+                 await controller.itemNameAndCode().then(
                       (value) => state.controller?.itemList.addAll(value));
                   chefController.fetchproductdemoitems();
                 },

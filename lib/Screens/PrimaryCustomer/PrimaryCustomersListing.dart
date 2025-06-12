@@ -48,7 +48,7 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
 
   @override
   void initState() {
-    // scrollController.addListener(scrollControllerAction);
+    scrollController.addListener(scrollControllerAction);
     super.initState();
   }
 
@@ -192,15 +192,14 @@ class _PrimaryCustomersListingState extends State<PrimaryCustomersListing> {
                             ),
                           ),
                           onChanged: (value)async {
-                            String? selectedEmployeeName = value?.customerName;
+                         controller.selectedEmployeeName = value?.customerName;
                             var selectedUserId = value?.customerId;
-                            print('Selected Employee: $selectedEmployeeName, User ID: $selectedUserId');
                              controller.customerId=selectedUserId.toString();
                             controller.customerList.clear();
                             controller.itemCount = 10;
                             controller.startCount = 0;
                             controller.distributorsData.clear();
-                            final result = await controller.getDistributors(selectedEmployeeName.toString());
+                            final result = await controller.getDistributors(controller.selectedEmployeeName.toString());
                             controller.viewPrimaryCustomers();                       },
                         ),
                       ),

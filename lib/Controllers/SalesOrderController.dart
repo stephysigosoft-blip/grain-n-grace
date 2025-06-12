@@ -1583,7 +1583,7 @@ class SalesOrderController extends GetxController {
     } on DioException catch (e) {
       print(e.response?.statusCode);
       if (e.response?.statusCode == 417) {
-        showToast("Salary Slip None not found");
+      showErrorToast(e.message);
       }
     } finally {
       isReady2.value = true;

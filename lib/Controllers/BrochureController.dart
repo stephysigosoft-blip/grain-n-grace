@@ -18,7 +18,7 @@ class BrochureController extends GetxController {
 
   void onInit() {
     getToken();
-    getBrochures();
+    // getBrochures();
     super.onInit();
   }
 

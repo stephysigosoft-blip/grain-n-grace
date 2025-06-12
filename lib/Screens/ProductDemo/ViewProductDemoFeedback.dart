@@ -129,9 +129,7 @@ class _ViewProductDemoFeedBackState extends State<ViewProductDemoFeedBack> {
               body: GetBuilder<ChefController>(
                   init: ChefController(),
                   didChangeDependencies: (state) async {
-                    await Get.put(HelperContrller()).getDistributors().then(
-                        (value) =>
-                            state.controller?.distributorList.addAll(value));
+                   await state.controller?.getDistributors("");
                   },
                   initState: (_) {},
                   builder: (controller) {
