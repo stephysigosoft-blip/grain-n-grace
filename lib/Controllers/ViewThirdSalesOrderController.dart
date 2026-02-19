@@ -10,7 +10,6 @@ import '../Utils/Utils.dart';
 import 'HelperController.dart';
 
 class ViewThirdSalesOrderController extends GetxController {
-
   List<Customer> customerIdAndName = [];
   List<String> itemNameList = [];
   List<Employee> employeeList = [];
@@ -18,9 +17,9 @@ class ViewThirdSalesOrderController extends GetxController {
   String distibutor_code = '';
   Customer? customers;
   String employee = '';
-  String primaryCustomerName='';
-  String primaryCustomerId="";
-  String thirdCustomername="";
+  String primaryCustomerName = '';
+  String primaryCustomerId = "";
+  String thirdCustomername = "";
   String secondaryCustomerName = '';
   String itemName = '';
   List<String> customerNameList = [];
@@ -32,8 +31,6 @@ class ViewThirdSalesOrderController extends GetxController {
   List<Customer> secondaryCustomerIdAndName = [];
   List<String> secondaryCustomerIdAndName2 = [];
   String? employee_Id;
-
-
 
   // Future<void> getDistributors(String employee_Id) async {
   //   try {
@@ -76,9 +73,8 @@ class ViewThirdSalesOrderController extends GetxController {
   //   }
   // }
 
-
-
-  List<ThirdSalesOrderModel> thirdsalescontrollerlist = <ThirdSalesOrderModel>[];
+  List<ThirdSalesOrderModel> thirdsalescontrollerlist =
+      <ThirdSalesOrderModel>[];
   var isLoading = false.obs;
   Future<void> fetchThirdSalesData() async {
     Dio dio = Dio();
@@ -91,8 +87,10 @@ class ViewThirdSalesOrderController extends GetxController {
     };
     var filtersJson = {
       "owner": employee.isNotEmpty ? employee : "",
-      "primary_customer": primaryCustomerName.isNotEmpty ? primaryCustomerName : "",
-      "secondary_customer": secondaryCustomerName.isNotEmpty ? secondaryCustomerName : "",
+      "primary_customer":
+          primaryCustomerName.isNotEmpty ? primaryCustomerName : "",
+      "secondary_customer":
+          secondaryCustomerName.isNotEmpty ? secondaryCustomerName : "",
       "third_customer": thirdCustomername.isNotEmpty ? thirdCustomername : "",
       "item_name": itemName.isNotEmpty ? itemName : ""
     };
@@ -101,20 +99,22 @@ class ViewThirdSalesOrderController extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.viewThirdSalesOrder;
       print(url);
       dio.options.headers = headers;
-      var response = await dio.get(url,queryParameters:filtersJson);
+      var response = await dio.get(url, queryParameters: filtersJson);
       print("The filter passed $filtersJson");
       print("The Response Obtained From Backend Is  $response");
-      if (response.data['message']["success"]=="True") {
+      if (response.data['message']["success"] == "True") {
         Map<String, dynamic> responseData = response.data;
         List<dynamic> dataList = responseData['message']['message'];
         if (dataList.isNotEmpty) {
           thirdsalescontrollerlist.clear();
           thirdsalescontrollerlist.addAll(
-            dataList.map((json) => ThirdSalesOrderModel.fromJson(json)).toList(),
+            dataList
+                .map((json) => ThirdSalesOrderModel.fromJson(json))
+                .toList(),
           );
           print(thirdsalescontrollerlist.first.name);
         }
-      } else if(response.data['message']["success"]=="False") {
+      } else if (response.data['message']["success"] == "False") {
         showToast(response.data['message']["message"]);
       }
     } catch (e) {
@@ -123,11 +123,4 @@ class ViewThirdSalesOrderController extends GetxController {
       isLoading.value = false;
     }
   }
-
-
-
-
-
-
-
 }

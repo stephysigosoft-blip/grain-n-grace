@@ -1,0 +1,325 @@
+﻿Running Gradle task 'assembleDebug'...                          
+flutter : Warning: Flutter support for your project's Android Gradle Plugin version (Android Gradle Plugin version 
+8.2.2) will soon be dropped. Please upgrade your Android Gradle Plugin version to a version of at least Android Gradle 
+Plugin version 8.6.0 soon.
+At line:1 char:1
++ flutter build apk --debug 2>&1 | Out-File -FilePath "build_output_jav ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: Flutte...ion 8.6.0 soon.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+
+Potential fix: Your project's AGP version is typically defined in the plugins block of the `settings.gradle` file 
+(C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android/settings.gradle), by a plugin with the id of 
+com.android.application. 
+If you don't see a plugins block, your project was likely created with an older template version. In this case it is 
+most likely defined in the top-level build.gradle file 
+(C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android/build.gradle) by the following line in the dependencies 
+block of the buildscript: "classpath 'com.android.tools.build:gradle:<version>'".
+
+Warning: Flutter support for your project's Kotlin version (1.9.22) will soon be dropped. Please upgrade your Kotlin 
+version to a version of at least 2.1.0 soon.
+Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+
+Potential fix: Your project's KGP version is typically defined in the plugins block of the `settings.gradle` file 
+(C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android/settings.gradle), by a plugin with the id of 
+org.jetbrains.kotlin.android. 
+If you don't see a plugins block, your project was likely created with an older template version, in which case it is 
+most likely defined in the top-level build.gradle file 
+(C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android/build.gradle) by the ext.kotlin_version property.
+
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\com\salesspark\MainActivity.java:3: 
+error: package io.flutter.embedding.android does not exist
+import io.flutter.embedding.android.FlutterActivity;
+                                   ^
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\com\salesspark\MainActivity.java:5: 
+error: cannot find symbol
+public class MainActivity extends FlutterActivity {
+                                  ^
+  symbol: class FlutterActivity
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:5: error: cannot find symbol
+import io.flutter.Log;
+                 ^
+  symbol:   class Log
+  location: package io.flutter
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:7: error: package io.flutter.embedding.engine does not exist
+import io.flutter.embedding.engine.FlutterEngine;
+                                  ^
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:17: error: cannot find symbol
+  public static void registerWith(@NonNull FlutterEngine flutterEngine) {
+                                           ^
+  symbol:   class FlutterEngine
+  location: class GeneratedPluginRegistrant
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:19: error: package io.flutter.plugins.connectivity does not exist
+      flutterEngine.getPlugins().add(new io.flutter.plugins.connectivity.ConnectivityPlugin());
+                                                                        ^
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:21: error: cannot find symbol
+      Log.e(TAG, "Error registering plugin connectivity, io.flutter.plugins.connectivity.ConnectivityPlugin", e);
+      ^
+  symbol:   variable Log
+  location: class GeneratedPluginRegistrant
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:24: error: package dev.fluttercommunity.plus.device_info does not exist
+      flutterEngine.getPlugins().add(new dev.fluttercommunity.plus.device_info.DeviceInfoPlusPlugin());
+                                                                              ^
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:26: error: cannot find symbol
+      Log.e(TAG, "Error registering plugin device_info_plus, 
+dev.fluttercommunity.plus.device_info.DeviceInfoPlusPlugin", e);
+      ^
+  symbol:   variable Log
+  location: class GeneratedPluginRegistrant
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:29: error: package vn.hunghd.flutterdownloader does not exist
+      flutterEngine.getPlugins().add(new vn.hunghd.flutterdownloader.FlutterDownloaderPlugin());
+                                                                    ^
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:31: error: cannot find symbol
+      Log.e(TAG, "Error registering plugin flutter_downloader, vn.hunghd.flutterdownloader.FlutterDownloaderPlugin", 
+e);
+      ^
+  symbol:   variable Log
+  location: class GeneratedPluginRegistrant
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:34: error: package com.fluttercandies.flutter_image_compress does not exist
+      flutterEngine.getPlugins().add(new com.fluttercandies.flutter_image_compress.ImageCompressPlugin());
+                                                                                  ^
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:36: error: cannot find symbol
+      Log.e(TAG, "Error registering plugin flutter_image_compress_common, 
+com.fluttercandies.flutter_image_compress.ImageCompressPlugin", e);
+      ^
+  symbol:   variable Log
+  location: class GeneratedPluginRegistrant
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:39: error: package com.dexterous.flutterlocalnotifications does not exist
+      flutterEngine.getPlugins().add(new com.dexterous.flutterlocalnotifications.FlutterLocalNotificationsPlugin());
+                                                                                ^
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:41: error: cannot find symbol
+      Log.e(TAG, "Error registering plugin flutter_local_notifications, 
+com.dexterous.flutterlocalnotifications.FlutterLocalNotificationsPlugin", e);
+      ^
+  symbol:   variable Log
+  location: class GeneratedPluginRegistrant
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:44: error: package io.endigo.plugins.pdfviewflutter does not exist
+      flutterEngine.getPlugins().add(new io.endigo.plugins.pdfviewflutter.PDFViewFlutterPlugin());
+                                                                         ^
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:46: error: cannot find symbol
+      Log.e(TAG, "Error registering plugin flutter_pdfview, io.endigo.plugins.pdfviewflutter.PDFViewFlutterPlugin", e);
+      ^
+  symbol:   variable Log
+  location: class GeneratedPluginRegistrant
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:49: error: package io.flutter.plugins.flutter_plugin_android_lifecycle does not exist
+      flutterEngine.getPlugins().add(new 
+io.flutter.plugins.flutter_plugin_android_lifecycle.FlutterAndroidLifecyclePlugin());
+                                                                                          ^
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:51: error: cannot find symbol
+      Log.e(TAG, "Error registering plugin flutter_plugin_android_lifecycle, 
+io.flutter.plugins.flutter_plugin_android_lifecycle.FlutterAndroidLifecyclePlugin", e);
+      ^
+  symbol:   variable Log
+  location: class GeneratedPluginRegistrant
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:54: error: package io.github.ponnamkarthik.toast.fluttertoast does not exist
+      flutterEngine.getPlugins().add(new io.github.ponnamkarthik.toast.fluttertoast.FlutterToastPlugin());
+                                                                                   ^
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:56: error: cannot find symbol
+      Log.e(TAG, "Error registering plugin fluttertoast, 
+io.github.ponnamkarthik.toast.fluttertoast.FlutterToastPlugin", e);
+      ^
+  symbol:   variable Log
+  location: class GeneratedPluginRegistrant
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:59: error: package hallo.folder_file_saver does not exist
+      flutterEngine.getPlugins().add(new hallo.folder_file_saver.FolderFileSaverPlugin());
+                                                                ^
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:61: error: cannot find symbol
+      Log.e(TAG, "Error registering plugin folder_file_saver, hallo.folder_file_saver.FolderFileSaverPlugin", e);
+      ^
+  symbol:   variable Log
+  location: class GeneratedPluginRegistrant
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:64: error: package io.flutter.plugins.googlemaps does not exist
+      flutterEngine.getPlugins().add(new io.flutter.plugins.googlemaps.GoogleMapsPlugin());
+                                                                      ^
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:66: error: cannot find symbol
+      Log.e(TAG, "Error registering plugin google_maps_flutter_android, 
+io.flutter.plugins.googlemaps.GoogleMapsPlugin", e);
+      ^
+  symbol:   variable Log
+  location: class GeneratedPluginRegistrant
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:69: error: package vn.hunghd.flutter.plugins.imagecropper does not exist
+      flutterEngine.getPlugins().add(new vn.hunghd.flutter.plugins.imagecropper.ImageCropperPlugin());
+                                                                               ^
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:71: error: cannot find symbol
+      Log.e(TAG, "Error registering plugin image_cropper, vn.hunghd.flutter.plugins.imagecropper.ImageCropperPlugin", 
+e);
+      ^
+  symbol:   variable Log
+  location: class GeneratedPluginRegistrant
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:74: error: package io.flutter.plugins.imagepicker does not exist
+      flutterEngine.getPlugins().add(new io.flutter.plugins.imagepicker.ImagePickerPlugin());
+                                                                       ^
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:76: error: cannot find symbol
+      Log.e(TAG, "Error registering plugin image_picker_android, io.flutter.plugins.imagepicker.ImagePickerPlugin", e);
+      ^
+  symbol:   variable Log
+  location: class GeneratedPluginRegistrant
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:79: error: package com.joutvhu.openfile does not exist
+      flutterEngine.getPlugins().add(new com.joutvhu.openfile.OpenFilePlusPlugin());
+                                                             ^
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:81: error: cannot find symbol
+      Log.e(TAG, "Error registering plugin open_file_plus, com.joutvhu.openfile.OpenFilePlusPlugin", e);
+      ^
+  symbol:   variable Log
+  location: class GeneratedPluginRegistrant
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:84: error: package dev.fluttercommunity.plus.packageinfo does not exist
+      flutterEngine.getPlugins().add(new dev.fluttercommunity.plus.packageinfo.PackageInfoPlugin());
+                                                                              ^
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:86: error: cannot find symbol
+      Log.e(TAG, "Error registering plugin package_info_plus, 
+dev.fluttercommunity.plus.packageinfo.PackageInfoPlugin", e);
+      ^
+  symbol:   variable Log
+  location: class GeneratedPluginRegistrant
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:89: error: package io.flutter.plugins.pathprovider does not exist
+      flutterEngine.getPlugins().add(new io.flutter.plugins.pathprovider.PathProviderPlugin());
+                                                                        ^
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:91: error: cannot find symbol
+      Log.e(TAG, "Error registering plugin path_provider_android, io.flutter.plugins.pathprovider.PathProviderPlugin", 
+e);
+      ^
+  symbol:   variable Log
+  location: class GeneratedPluginRegistrant
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:94: error: package com.baseflow.permissionhandler does not exist
+      flutterEngine.getPlugins().add(new com.baseflow.permissionhandler.PermissionHandlerPlugin());
+                                                                       ^
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:96: error: cannot find symbol
+      Log.e(TAG, "Error registering plugin permission_handler_android, 
+com.baseflow.permissionhandler.PermissionHandlerPlugin", e);
+      ^
+  symbol:   variable Log
+  location: class GeneratedPluginRegistrant
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:99: error: package app.rive.rive_native does not exist
+      flutterEngine.getPlugins().add(new app.rive.rive_native.RiveNativePlugin());
+                                                             ^
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:101: error: cannot find symbol
+      Log.e(TAG, "Error registering plugin rive_native, app.rive.rive_native.RiveNativePlugin", e);
+      ^
+  symbol:   variable Log
+  location: class GeneratedPluginRegistrant
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:104: error: package com.ivehement.saf does not exist
+      flutterEngine.getPlugins().add(new com.ivehement.saf.SafPlugin());
+                                                          ^
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:106: error: cannot find symbol
+      Log.e(TAG, "Error registering plugin saf, com.ivehement.saf.SafPlugin", e);
+      ^
+  symbol:   variable Log
+  location: class GeneratedPluginRegistrant
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:109: error: package dev.fluttercommunity.plus.share does not exist
+      flutterEngine.getPlugins().add(new dev.fluttercommunity.plus.share.SharePlusPlugin());
+                                                                        ^
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:111: error: cannot find symbol
+      Log.e(TAG, "Error registering plugin share_plus, dev.fluttercommunity.plus.share.SharePlusPlugin", e);
+      ^
+  symbol:   variable Log
+  location: class GeneratedPluginRegistrant
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:114: error: package io.flutter.plugins.sharedpreferences does not exist
+      flutterEngine.getPlugins().add(new io.flutter.plugins.sharedpreferences.SharedPreferencesPlugin());
+                                                                             ^
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:116: error: cannot find symbol
+      Log.e(TAG, "Error registering plugin shared_preferences_android, 
+io.flutter.plugins.sharedpreferences.SharedPreferencesPlugin", e);
+      ^
+  symbol:   variable Log
+  location: class GeneratedPluginRegistrant
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:119: error: package com.tekartik.sqflite does not exist
+      flutterEngine.getPlugins().add(new com.tekartik.sqflite.SqflitePlugin());
+                                                             ^
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:121: error: cannot find symbol
+      Log.e(TAG, "Error registering plugin sqflite_android, com.tekartik.sqflite.SqflitePlugin", e);
+      ^
+  symbol:   variable Log
+  location: class GeneratedPluginRegistrant
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:124: error: package com.danieldallos.storeredirect does not exist
+      flutterEngine.getPlugins().add(new com.danieldallos.storeredirect.StoreRedirectPlugin());
+                                                                       ^
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:126: error: cannot find symbol
+      Log.e(TAG, "Error registering plugin store_redirect, com.danieldallos.storeredirect.StoreRedirectPlugin", e);
+      ^
+  symbol:   variable Log
+  location: class GeneratedPluginRegistrant
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:129: error: package com.syncfusion.flutter.pdfviewer does not exist
+      flutterEngine.getPlugins().add(new com.syncfusion.flutter.pdfviewer.SyncfusionFlutterPdfViewerPlugin());
+                                                                         ^
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:131: error: cannot find symbol
+      Log.e(TAG, "Error registering plugin syncfusion_flutter_pdfviewer, 
+com.syncfusion.flutter.pdfviewer.SyncfusionFlutterPdfViewerPlugin", e);
+      ^
+  symbol:   variable Log
+  location: class GeneratedPluginRegistrant
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:134: error: package io.flutter.plugins.urllauncher does not exist
+      flutterEngine.getPlugins().add(new io.flutter.plugins.urllauncher.UrlLauncherPlugin());
+                                                                       ^
+C:\Users\STEPHY\StudioProjects\Sigosoft\grain-n-grace\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegis
+trant.java:136: error: cannot find symbol
+      Log.e(TAG, "Error registering plugin url_launcher_android, io.flutter.plugins.urllauncher.UrlLauncherPlugin", e);
+      ^
+  symbol:   variable Log
+  location: class GeneratedPluginRegistrant
+53 errors
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugJavaWithJavac'.
+> Compilation failed; see the compiler error output for details.
+
+* Try:
+> Run with --info option to get more log output.
+> Run with --scan to get full insights.
+
+BUILD FAILED in 25s
+Running Gradle task 'assembleDebug'...                             26.4s
+Gradle task assembleDebug failed with exit code 1

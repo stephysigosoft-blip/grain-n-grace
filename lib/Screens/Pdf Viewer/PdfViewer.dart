@@ -38,22 +38,20 @@ class _PdfPreviewPageState extends State<PdfPreviewPage> {
     try {
       final pdfFile = File(pdfFilePath);
       if (!await pdfFile.exists()) {
-       showToast("PDF file not found!");
-        
+        showToast("PDF file not found!");
+
         return;
       }
-       await Share.shareXFiles(
+      await Share.shareXFiles(
         [
           XFile(pdfFilePath),
         ],
         sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
       );
-
     } catch (e) {
-    showToast( "Failed to share PDF file: $e");
+      showToast("Failed to share PDF file: $e");
     }
   }
-
 
   bool isLoading = true;
   writeOnPdf() {
@@ -91,7 +89,7 @@ class _PdfPreviewPageState extends State<PdfPreviewPage> {
     file.writeAsBytesSync(await writeOnPdf());
     filePath =
         "/storage/emulated/0/Documents/$appName Documents/${name.replaceAll(':', '_')}.pdf";
-    await FolderFileSaver.saveFileIntoCustomDir(
+    await FolderFileSaver().saveFileIntoCustomDir(
       dirNamed: "Documents",
       filePath: file.path,
       removeOriginFile: true,

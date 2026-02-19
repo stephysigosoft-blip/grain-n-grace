@@ -37,15 +37,15 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
 
   @override
   void initState() {
-    controller.name=widget.salesData.name;
+    controller.name = widget.salesData.name;
     controller.customer = widget.salesData.customer;
     controller.distributorName = widget.salesData.customer;
     controller.itemCode = widget.salesData.itemCode;
     controller.itemName = widget.salesData.itemName;
-    controller.brandName=widget.salesData.brand;
-    controller.packageSize =
-        widget.salesData.packagingSize.isNotEmpty?
-        double.parse(widget.salesData.packagingSize):0.00;
+    controller.brandName = widget.salesData.brand;
+    controller.packageSize = widget.salesData.packagingSize.isNotEmpty
+        ? double.parse(widget.salesData.packagingSize)
+        : 0.00;
     customer = Customer(
         customerId: widget.salesData.customer,
         customerName: widget.salesData.customerName);
@@ -133,11 +133,11 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
         body: GetBuilder<SalesOrderController>(
           initState: (_) {},
           didChangeDependencies: (state) async {
-            await Get.put(HelperContrller()).fetchBrandName().then(
-                    (value) => state.controller?.brandNames.addAll(value));
+            await Get.put(HelperContrller())
+                .fetchBrandName()
+                .then((value) => state.controller?.brandNames.addAll(value));
             await Get.put(HelperContrller()).getPackageSize().then(
-                    (value) =>
-                    state.controller?.packageSizeList.addAll(value!));
+                (value) => state.controller?.packageSizeList.addAll(value!));
             await Get.put(HelperContrller()).customerIdAndName("").then(
                 (value) => state.controller?.customerIdAndName.addAll(value));
             await Get.put(HelperContrller()).itemNameAndCode().then((value) {
@@ -509,76 +509,54 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                       DropdownSearch(
                                           popupProps: const PopupProps.menu(
                                             searchDelay:
-                                            Duration(microseconds: 500),
+                                                Duration(microseconds: 500),
                                             showSearchBox: true,
                                           ),
                                           items: controller.brandNames,
                                           dropdownDecoratorProps:
-                                          DropDownDecoratorProps(
+                                              DropDownDecoratorProps(
                                             dropdownSearchDecoration:
-                                            InputDecoration(
-                                                fillColor: Colors.white,
-                                                filled: true,
-                                                border: OutlineInputBorder(
-                                                    borderRadius: const BorderRadius
-                                                        .all(Radius.circular(
-                                                        80)),
-                                                    borderSide: BorderSide(
-                                                        color: Colors.grey
-                                                            .shade300)),
-                                                focusedBorder: OutlineInputBorder(
-                                                    borderRadius: const BorderRadius
-                                                        .all(
-                                                        Radius.circular(
+                                                InputDecoration(
+                                                    fillColor: Colors.white,
+                                                    filled: true,
+                                                    border: OutlineInputBorder(
+                                                        borderRadius: const BorderRadius.all(Radius.circular(
                                                             80)),
-                                                    borderSide: BorderSide(
-                                                        color: Colors.grey
-                                                            .shade300)),
-                                                errorBorder: OutlineInputBorder(
-                                                    borderRadius: const BorderRadius
-                                                        .all(Radius.circular(80)),
-                                                    borderSide: BorderSide(
-                                                        color: Colors.grey
-                                                            .shade300)),
-                                                focusedErrorBorder: OutlineInputBorder(
-                                                    borderRadius: const BorderRadius
-                                                        .all(Radius.circular(80)),
-                                                    borderSide: BorderSide(
-                                                        color: Colors.grey
-                                                            .shade300)),
-                                                enabledBorder: OutlineInputBorder(
-                                                    borderRadius: const BorderRadius
-                                                        .all(Radius.circular(80)),
-                                                    borderSide: BorderSide(
-                                                        color: Colors.grey
-                                                            .shade300)),
-                                                hintText: Strings.brandName,
-                                                label: RichText(
-                                                    text: TextSpan(
-                                                        style: const TextStyle(
-                                                            color: Colors.black),
-                                                        text: Strings.brandName,
-                                                        children: [
-                                                          TextSpan(
-                                                              text: '*',
-                                                              style:
+                                                        borderSide: BorderSide(
+                                                            color: Colors.grey
+                                                                .shade300)),
+                                                    focusedBorder: OutlineInputBorder(
+                                                        borderRadius: const BorderRadius.all(
+                                                            Radius.circular(
+                                                                80)),
+                                                        borderSide: BorderSide(
+                                                            color: Colors.grey
+                                                                .shade300)),
+                                                    errorBorder: OutlineInputBorder(
+                                                        borderRadius: const BorderRadius.all(Radius.circular(80)),
+                                                        borderSide: BorderSide(color: Colors.grey.shade300)),
+                                                    focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                                    enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                                    hintText: Strings.brandName,
+                                                    label: RichText(
+                                                        text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.brandName, children: [
+                                                      TextSpan(
+                                                          text: '*',
+                                                          style:
                                                               const TextStyle(
                                                                   color: Colors
                                                                       .red)),
-                                                        ])),
-                                                contentPadding: EdgeInsets
-                                                    .symmetric(horizontal: 15,
-                                                    vertical: 15)),
+                                                    ])),
+                                                    contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                                           ),
                                           validator: (value) {
                                             if (value == null) {
-                                              return "Enter the ${Strings
-                                                  .brandName}";
+                                              return "Enter the ${Strings.brandName}";
                                             }
                                             return null;
                                           },
                                           dropdownButtonProps:
-                                          DropdownButtonProps(
+                                              DropdownButtonProps(
                                             icon: Image.asset(
                                               'lib/Assets/Images/upanddownarrow.png',
                                               height: 14,
@@ -598,67 +576,46 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                         popupProps: const PopupProps.menu(
                                           showSelectedItems: false,
                                           searchDelay:
-                                          Duration(microseconds: 500),
+                                              Duration(microseconds: 500),
                                           showSearchBox: true,
                                         ),
                                         items: controller.packageSizeList,
                                         dropdownDecoratorProps:
-                                        DropDownDecoratorProps(
+                                            DropDownDecoratorProps(
                                           dropdownSearchDecoration: InputDecoration(
                                               fillColor: Colors.white,
                                               filled: true,
                                               border: OutlineInputBorder(
-                                                  borderRadius: const BorderRadius
-                                                      .all(
-                                                      Radius.circular(80)),
+                                                  borderRadius:
+                                                      const BorderRadius.all(
+                                                          Radius.circular(80)),
                                                   borderSide: BorderSide(
                                                       color: Colors
                                                           .grey.shade300)),
                                               focusedBorder: OutlineInputBorder(
-                                                  borderRadius: const BorderRadius
-                                                      .all(
-                                                      Radius.circular(80)),
+                                                  borderRadius:
+                                                      const BorderRadius.all(
+                                                          Radius.circular(80)),
                                                   borderSide: BorderSide(
                                                       color: Colors
                                                           .grey.shade300)),
                                               errorBorder: OutlineInputBorder(
-                                                  borderRadius: const BorderRadius
-                                                      .all(
-                                                      Radius.circular(80)),
-                                                  borderSide: BorderSide(
-                                                      color: Colors.grey
-                                                          .shade300)),
-                                              focusedErrorBorder: OutlineInputBorder(
-                                                  borderRadius: const BorderRadius
-                                                      .all(Radius.circular(80)),
-                                                  borderSide: BorderSide(
-                                                      color: Colors.grey
-                                                          .shade300)),
-                                              enabledBorder: OutlineInputBorder(
-                                                  borderRadius: const BorderRadius
-                                                      .all(Radius.circular(80)),
-                                                  borderSide: BorderSide(
-                                                      color: Colors.grey
-                                                          .shade300)),
-                                              label: RichText(text: TextSpan(
-                                                  style: const TextStyle(
-                                                      color: Colors.black),
-                                                  text: Strings
-                                                      .sampleOrderpackage,
-                                                  children: [])),
-                                              contentPadding: EdgeInsets
-                                                  .symmetric(
-                                                  horizontal: 15, vertical: 15)),
+                                                  borderRadius:
+                                                      const BorderRadius.all(Radius.circular(80)),
+                                                  borderSide: BorderSide(color: Colors.grey.shade300)),
+                                              focusedErrorBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                              enabledBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(80)), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                              label: RichText(text: TextSpan(style: const TextStyle(color: Colors.black), text: Strings.sampleOrderpackage, children: [])),
+                                              contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
                                         ),
                                         validator: (value) {
                                           if (value == null) {
-                                            return "Enter the ${Strings
-                                                .sampleOrderpackage}";
+                                            return "Enter the ${Strings.sampleOrderpackage}";
                                           }
                                           return null;
                                         },
                                         dropdownButtonProps:
-                                        DropdownButtonProps(
+                                            DropdownButtonProps(
                                           icon: Image.asset(
                                             'lib/Assets/Images/upanddownarrow.png',
                                             height: 14,
@@ -667,67 +624,71 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                           ),
                                         ),
                                         onChanged: (value) async {
-                                          if(value!=null){
-                                            controller.packageSize=double.parse(value);
+                                          if (value != null) {
+                                            controller.packageSize =
+                                                double.parse(value);
                                           }
-                                          BrandToItemModel? item = await Get
-                                              .put(HelperContrller())
-                                              .getItemBasedOnBrand(
-                                              controller.brandName??"",controller.packageSize??0.00
-                                          );
+                                          BrandToItemModel? item =
+                                              await Get.put(HelperContrller())
+                                                  .getItemBasedOnBrand(
+                                                      controller.brandName ??
+                                                          "",
+                                                      controller.packageSize ??
+                                                          0.00);
                                           print(item?.message?.message
                                               .toString());
-                                          for (int i = 0; i <
-                                              controller.itemCodeType
-                                                  .length; i++) {
-                                            if (controller.itemCodeType[i]
-                                                .itemCode ==
+                                          for (int i = 0;
+                                              i <
+                                                  controller
+                                                      .itemCodeType.length;
+                                              i++) {
+                                            if (controller
+                                                    .itemCodeType[i].itemCode ==
                                                 item?.message?.message) {
                                               itemCode =
-                                              controller.itemCodeType[i];
+                                                  controller.itemCodeType[i];
                                               itemName =
-                                              controller.itemCodeType[i];
+                                                  controller.itemCodeType[i];
                                             }
                                           }
-                                          controller.itemCode=itemCode?.itemCode??"";
-                                          controller.getTaxAndItems(taxItemCode:controller.itemCode);
-                                          PriceItem data = await Get.find<
-                                              HelperContrller>()
-                                              .priceList(
-                                              customerId: controller
-                                                  .distributorName,
-                                              itemCode:
-                                              controller.itemCode,
-                                              customerName: customer
-                                                  ?.customerName ??
-                                                  "");
+                                          controller.itemCode =
+                                              itemCode?.itemCode ?? "";
+                                          controller.getTaxAndItems(
+                                              taxItemCode: controller.itemCode);
+                                          PriceItem data =
+                                              await Get.find<HelperContrller>()
+                                                  .priceList(
+                                                      customerId: controller
+                                                          .distributorName,
+                                                      itemCode:
+                                                          controller.itemCode,
+                                                      customerName: customer
+                                                              ?.customerName ??
+                                                          "");
                                           print('rate ${data.rate}');
                                           if (data.rate.isNotEmpty) {
                                             controller.rateController.text =
                                                 double.parse(data.rate)
                                                     .toStringAsFixed(2);
                                           }
-                                          controller.quantityController
-                                              .text = controller
-                                              .quantityController
-                                              .text
-                                              .isEmpty
-                                              ? ""
-                                              : controller
-                                              .quantityController.text;
-                                          if (controller.quantityController
-                                              .text.isNotEmpty) {
+                                          controller.quantityController.text =
+                                              controller.quantityController.text
+                                                      .isEmpty
+                                                  ? ""
+                                                  : controller
+                                                      .quantityController.text;
+                                          if (controller.quantityController.text
+                                              .isNotEmpty) {
                                             controller.basicAmountController
-                                                .text = (double.parse(
-                                                data.rate) *
-                                                double.parse(controller
-                                                    .quantityController
-                                                    .text))
-                                                .toStringAsFixed(2);
+                                                    .text =
+                                                (double.parse(data.rate) *
+                                                        double.parse(controller
+                                                            .quantityController
+                                                            .text))
+                                                    .toStringAsFixed(2);
                                           }
                                           controller.getTaxAndItems(
-                                              taxItemCode:
-                                              controller.itemCode);
+                                              taxItemCode: controller.itemCode);
 
                                           setState(() {});
                                         },
@@ -969,8 +930,7 @@ class _EditPrimarySalesOrderState extends State<EditPrimarySalesOrder> {
                                           if (formKey.currentState!
                                               .validate()) {
                                             controller.editPrimarySalesOrder(
-                                              name1: controller.name
-                                            );
+                                                name1: controller.name);
                                           }
                                         },
                                         height: 40,

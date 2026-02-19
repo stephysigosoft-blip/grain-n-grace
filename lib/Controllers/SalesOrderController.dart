@@ -15,7 +15,7 @@ import 'package:grain_n_grace/Model/SalesOrderIdModel.dart';
 import 'package:grain_n_grace/Model/ViewSalesOrderModel.dart';
 import 'package:grain_n_grace/Screens/SalarySlip/SalarySlip.dart';
 import 'package:intl/intl.dart';
-import 'package:open_file/open_file.dart';
+import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:saf/saf.dart';
@@ -59,7 +59,7 @@ class SalesOrderController extends GetxController {
   List<String> dropdownItems = [];
 
   String distributorName = "";
-  String primary_Id="";
+  String primary_Id = "";
   String deliveryStatus = "";
   String batchNo = "";
   String? brandName;
@@ -86,7 +86,7 @@ class SalesOrderController extends GetxController {
   String itemName = '';
   String secondaryCustomer = "";
   String customer = "";
-  String name="";
+  String name = "";
   var filePath1 = ''.obs;
   var filePath2 = "".obs;
   List<SecondarySalesOrder> secondarySalesOrderList = <SecondarySalesOrder>[];
@@ -149,10 +149,6 @@ class SalesOrderController extends GetxController {
     }
   }
 
-
-
-
-
   Future<void> getDistributors(String employee_Id) async {
     try {
       var token = await getSavedObject("Basic");
@@ -164,7 +160,8 @@ class SalesOrderController extends GetxController {
       print(url);
       Map<String, dynamic> queryParams = {
         "fields": jsonEncode(["customer_name", "name"]),
-        "filters": employee_Id.isNotEmpty ? '{"sales_person":"$employee_Id"}' : '{}',
+        "filters":
+            employee_Id.isNotEmpty ? '{"sales_person":"$employee_Id"}' : '{}',
       };
       print("Queery params is : $queryParams");
       final response = await dio.get(
@@ -177,7 +174,7 @@ class SalesOrderController extends GetxController {
         ),
       );
       DistributorModel requests = DistributorModel.fromJson(response.data);
-      if (response.data['message']['success']==true) {
+      if (response.data['message']['success'] == true) {
         for (var message in requests.message.message) {
           if (message.customerName != null && message.customerName.isNotEmpty) {
             customerNameList.add(message.customerName);
@@ -185,7 +182,7 @@ class SalesOrderController extends GetxController {
         }
         print("fetched list is: ${customerNameList}");
         print(customerNameList.runtimeType);
-      } else if(response.data['message']['success']==false){
+      } else if (response.data['message']['success'] == false) {
         print(response.data['message']['message']);
         isLoading(false);
       }
@@ -674,13 +671,14 @@ class SalesOrderController extends GetxController {
       var token = await getSavedObject("token") ?? "";
       var url;
       // if (name.isEmpty) {
-        url = ApiConfigs.BASE_URL + "method/grain_n_grace.grain_n_grace.api.order.edit_sales_order";
+      url = ApiConfigs.BASE_URL +
+          "method/grain_n_grace.grain_n_grace.api.order.edit_sales_order";
       // } else {
       //   url = ApiConfigs.BASE_URL + '${ApiEndPoints.createSalesOrder}/$name';
       // }
       Dio dio = Dio();
       var body = jsonEncode({
-        "sales_order":"$name1",
+        "sales_order": "$name1",
         "delivery_date": "${selectedDate}",
         "customer": "${customer}",
         "secondary_sales_order": "0",
@@ -1328,7 +1326,6 @@ class SalesOrderController extends GetxController {
     }
   }
 
-
   Future<void> downloadProformaInvoice(String orderId) async {
     try {
       if (!(await requestStoragePermission())) {
@@ -1383,7 +1380,7 @@ class SalesOrderController extends GetxController {
           );
         }
         if (await file.exists()) {
-          OpenFile.open(filePath);
+          OpenFilex.open(filePath);
         } else {
           showToast("File not found.");
         }
@@ -1399,9 +1396,6 @@ class SalesOrderController extends GetxController {
       update();
     }
   }
-
-
-
 
   Future<bool> requestStoragePermission() async {
     if (Platform.isAndroid) {
@@ -1584,7 +1578,7 @@ class SalesOrderController extends GetxController {
     } on DioException catch (e) {
       print(e.response?.statusCode);
       if (e.response?.statusCode == 417) {
-      showErrorToast(e.message);
+        showErrorToast(e.message);
       }
     } finally {
       isReady2.value = true;
@@ -1613,8 +1607,8 @@ class SalesOrderController extends GetxController {
         ),
         data: data,
       );
-       print("The response is $response");
-      if (response.data['message']['success']==true) {
+      print("The response is $response");
+      if (response.data['message']['success'] == true) {
         var jsonData = response.data['message'];
         CustomerAddressModel customerAddressModel =
             CustomerAddressModel.fromJson(jsonData);
@@ -1622,7 +1616,7 @@ class SalesOrderController extends GetxController {
           customerAddresses.addAll(customerAddressModel.addresses!);
         }
         print('Customer addresses: $customerAddresses');
-      } else if (response.data['message']['success']==false){
+      } else if (response.data['message']['success'] == false) {
         showToast(response.data['message']['adresses']);
       }
     } on DioException catch (e) {
@@ -1645,7 +1639,8 @@ class SalesOrderController extends GetxController {
         "month": monthController.text,
         "year": yearController.text,
       };
-      String fullUrl = Uri.parse(url).replace(queryParameters: queryParams).toString();
+      String fullUrl =
+          Uri.parse(url).replace(queryParameters: queryParams).toString();
       var response = await dio.get(
         fullUrl,
         options: Options(
@@ -1685,7 +1680,7 @@ class SalesOrderController extends GetxController {
           );
         }
         if (await file.exists()) {
-          OpenFile.open(filePath);
+          OpenFilex.open(filePath);
           showToast('PDF saved to: $filePath');
         } else {
           showToast('File not found after saving.');
@@ -1702,8 +1697,6 @@ class SalesOrderController extends GetxController {
       update();
     }
   }
-
-
 
   Future<List<String>> getSalesOrderId() async {
     Dio dio = Dio();

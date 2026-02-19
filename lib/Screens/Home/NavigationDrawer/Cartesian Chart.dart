@@ -24,7 +24,7 @@ class _CartesianChartState extends State<CartesianChart> {
                 height: 145,
                 child: SfCartesianChart(
                     primaryXAxis: CategoryAxis(),
-                    series: <ChartSeries>[
+                    series: <CartesianSeries<Message, String>>[
                       LineSeries<Message, String>(
                           dataSource: homeController.salesChartList,
                           color: colorPrimary,

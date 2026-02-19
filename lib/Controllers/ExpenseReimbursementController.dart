@@ -34,7 +34,7 @@ class ExpenseReimbursementController extends GetxController {
   int i = 0;
   int itemCount = 20;
   int startCount = 0;
-  String employeeId="";
+  String employeeId = "";
   var loadMore = false.obs;
   double? Value;
   RxBool isLoading1 = false.obs;
@@ -64,8 +64,6 @@ class ExpenseReimbursementController extends GetxController {
   String? formatteddateToSend;
   List<Employee> employeeList = [];
 
-
-
   TextEditingController fromPlacenameController = TextEditingController();
   TextEditingController toPlacenameController = TextEditingController();
   TextEditingController kilometerController = TextEditingController();
@@ -86,7 +84,7 @@ class ExpenseReimbursementController extends GetxController {
   final ImagePicker picker = ImagePicker();
   List<Map<String, dynamic>> expenses = [];
   List<Map<String, dynamic>> expensesToSend = [];
-  String selectedValue='Add Bill';
+  String selectedValue = 'Add Bill';
   List<String?> base64List = [];
   double value = 0.0;
 
@@ -106,7 +104,7 @@ class ExpenseReimbursementController extends GetxController {
       print('image size: ${await File(img.path).length()}');
       final XFile? croppedFile = await cropImage(img);
       final XFile? compressedFile =
-      croppedFile != null ? await compressFile(croppedFile) : croppedFile;
+          croppedFile != null ? await compressFile(croppedFile) : croppedFile;
       if (compressedFile != null) {
         final File finalImage = File(compressedFile.path);
         if (attachmentslist.length <= index) {
@@ -120,24 +118,19 @@ class ExpenseReimbursementController extends GetxController {
           final bytes = await finalImage.readAsBytes();
           base64List[index] = base64Encode(bytes);
           addOrUpdateExpense(
-              expenseType:
-                  dropdownItems[index]
-                  .toString(),
+              expenseType: dropdownItems[index].toString(),
               amount: value,
               expenseDate: dateController.text,
               fileType: "jpg",
               description: "Expense",
-              from: fromPlacenameController
-                  .text,
-              kilometer: kilometerController
-                  .text,
+              from: fromPlacenameController.text,
+              kilometer: kilometerController.text,
               isVehicle: "1",
-              to: toPlacenameController
-                  .text,
+              to: toPlacenameController.text,
               expenseMode: "Cash",
               customFare: 0.00,
               farePerKilometer: 0.00,
-              image:base64List[index]??"");
+              image: base64List[index] ?? "");
           print(expensesToSend);
         }
       }
@@ -152,16 +145,13 @@ class ExpenseReimbursementController extends GetxController {
     update();
   }
 
-
-
-
   Future<void> getImageForEdit(ImageSource media, int index) async {
     final XFile? img = await picker.pickImage(source: media);
     if (img != null) {
       print('image size: ${await File(img.path).length()}');
       final XFile? croppedFile = await cropImage(img);
       final XFile? compressedFile =
-      croppedFile != null ? await compressFile(croppedFile) : croppedFile;
+          croppedFile != null ? await compressFile(croppedFile) : croppedFile;
       if (compressedFile != null) {
         final File finalImage = File(compressedFile.path);
         if (attachmentslist.length <= index) {
@@ -175,16 +165,14 @@ class ExpenseReimbursementController extends GetxController {
           final bytes = await finalImage.readAsBytes();
           base64List[index] = base64Encode(bytes);
           editExpenseToSend(
-              expenseType:dropdownItems[index]
-                  .toString(),
-              amount: value != null && value != 0.0 ? value : expensesToSend[index]["amount"],
-              image:base64List[index]??"",
-              fromPlace: fromPlacenameController
-                  .text,
-              toPlace: toPlacenameController
-                  .text,
-              kilometer: kilometerController.text
-          );
+              expenseType: dropdownItems[index].toString(),
+              amount: value != null && value != 0.0
+                  ? value
+                  : expensesToSend[index]["amount"],
+              image: base64List[index] ?? "",
+              fromPlace: fromPlacenameController.text,
+              toPlace: toPlacenameController.text,
+              kilometer: kilometerController.text);
           print(expensesToSend);
         }
       }
@@ -198,7 +186,6 @@ class ExpenseReimbursementController extends GetxController {
     }
     update();
   }
-
 
   Future<XFile> compressFile(XFile file) async {
     print('Compressing file...');
@@ -227,9 +214,6 @@ class ExpenseReimbursementController extends GetxController {
   Future<XFile?> cropImage(XFile file) async {
     CroppedFile? croppedFile = await ImageCropper().cropImage(
       sourcePath: file.path,
-      aspectRatioPresets: [
-        CropAspectRatioPreset.ratio3x2,
-      ],
       uiSettings: [
         AndroidUiSettings(
             toolbarTitle: 'Crop your image',
@@ -238,9 +222,15 @@ class ExpenseReimbursementController extends GetxController {
             activeControlsWidgetColor: colorPrimary,
             toolbarWidgetColor: Colors.white,
             initAspectRatio: CropAspectRatioPreset.original,
-            lockAspectRatio: false),
+            lockAspectRatio: false,
+            aspectRatioPresets: [
+              CropAspectRatioPreset.ratio3x2,
+            ]),
         IOSUiSettings(
           title: 'Crop your image',
+          aspectRatioPresets: [
+            CropAspectRatioPreset.ratio3x2,
+          ],
         ),
         WebUiSettings(
           context: Get.context!,
@@ -254,7 +244,7 @@ class ExpenseReimbursementController extends GetxController {
     return null;
   }
 
-bool isButtonDisabled=false;
+  bool isButtonDisabled = false;
   CreateExpense() async {
     expenses.clear();
     if (dateController.text.isEmpty) {
@@ -267,7 +257,7 @@ bool isButtonDisabled=false;
       showToast("Please enter to place");
     } else if (fareController.text.toString().isEmpty) {
       showToast("Please enter fare");
-    }  else {
+    } else {
       createExpense(expensesToSend);
     }
   }
@@ -321,22 +311,22 @@ bool isButtonDisabled=false;
           "image": expense["image"],
         });
       }
-        print(expenseData);
-        print(attachmentslist.length);
-        dio.options.headers["Authorization"] = "$token";
-        Response response = await dio.post(
-          url,
-          options: Options(headers: {
-            HttpHeaders.contentTypeHeader: "application/json",
-          }),
-          data: expenseData,
-        );
-        if (response.statusCode == 200) {
-          print(response.data);
-          isLoading(false);
-          showToast("Expense reimbursement added successfully");
-          Get.back();
-          Get.back();
+      print(expenseData);
+      print(attachmentslist.length);
+      dio.options.headers["Authorization"] = "$token";
+      Response response = await dio.post(
+        url,
+        options: Options(headers: {
+          HttpHeaders.contentTypeHeader: "application/json",
+        }),
+        data: expenseData,
+      );
+      if (response.statusCode == 200) {
+        print(response.data);
+        isLoading(false);
+        showToast("Expense reimbursement added successfully");
+        Get.back();
+        Get.back();
       }
     } catch (error) {
       isLoading(false);
@@ -492,7 +482,8 @@ bool isButtonDisabled=false;
     print(dateController.text);
     if (dateController.text.isNotEmpty) {
       print('Parsing date: ${dateController.text}');
-      DateTime parsedDate = DateFormat('dd MMM yyyy').parse(dateController.text.trim());
+      DateTime parsedDate =
+          DateFormat('dd MMM yyyy').parse(dateController.text.trim());
       formattedDate = DateFormat('yyyy-MM-dd').format(parsedDate);
       print(formattedDate);
     } else {
@@ -524,7 +515,7 @@ bool isButtonDisabled=false;
           "from": fromPlacenameController.text,
           "kilometer": kilometerController.text,
           "to": toPlacenameController.text,
-          "attach": expense["image"]??"",
+          "attach": expense["image"] ?? "",
         });
       }
       print(jsonEncode(expenseData));
@@ -551,7 +542,6 @@ bool isButtonDisabled=false;
     }
   }
 
-
   void editExpenseToSend({
     required String expenseType,
     double? amount,
@@ -561,7 +551,7 @@ bool isButtonDisabled=false;
     String? kilometer,
   }) {
     final existingExpenseIndex = expensesToSend.indexWhere(
-          (expense) => expense['expense_type'] == expenseType,
+      (expense) => expense['expense_type'] == expenseType,
     );
 
     if (existingExpenseIndex != -1) {
@@ -586,7 +576,6 @@ bool isButtonDisabled=false;
       });
     }
   }
-
 
   void addOrUpdateExpense(
       {required String expenseType,
@@ -651,7 +640,7 @@ bool isButtonDisabled=false;
     const maxRetries = 3;
     debugPrint("The Claim id id ${claimId}");
     textFieldValues.clear();
-    claimIdToSend=claimId;
+    claimIdToSend = claimId;
     nameController.clear();
     designationController.clear();
     dateController.clear();
@@ -684,7 +673,9 @@ bool isButtonDisabled=false;
             designationController.text = editExpense?.department ?? "";
             print("Expense Date: ${editExpense?.expenses?.first.expenseDate}");
             if (editExpense?.expenses?.first.expenseDate != null) {
-              dateController.text = getFormattedDate(editExpense?.expenses!.first.expenseDate??"") ?? "";
+              dateController.text = getFormattedDate(
+                      editExpense?.expenses!.first.expenseDate ?? "") ??
+                  "";
             } else {
               dateController.text = "";
             }
@@ -693,10 +684,10 @@ bool isButtonDisabled=false;
               orElse: () => '',
             );
             modes = modesList.firstWhere(
-                  (mode) => mode.name == editExpense?.mode,
+              (mode) => mode.name == editExpense?.mode,
               orElse: () => modesList.first,
             );
-            customers= distributorList.firstWhere(
+            customers = distributorList.firstWhere(
               (customer) => customer == editExpense?.customer,
               orElse: () => distributorList.first,
             );
@@ -721,13 +712,15 @@ bool isButtonDisabled=false;
                   if (expense.attatch?.isNotEmpty ?? false) {
                     Uint8List bytes = base64Decode(expense.attatch!);
                     final tempDir = await getTemporaryDirectory();
-                    final file = await File('${tempDir.path}/attachment_${DateTime.now().millisecondsSinceEpoch}.png').create();
+                    final file = await File(
+                            '${tempDir.path}/attachment_${DateTime.now().millisecondsSinceEpoch}.png')
+                        .create();
                     await file.writeAsBytes(bytes);
                     if (attachmentslist.length <= i) {
                       attachmentslist.length = i + 1;
                     }
                     attachmentslist[i] = file;
-                  }else{
+                  } else {
                     if (attachmentslist.length <= i) {
                       attachmentslist.length = i + 1;
                     }
@@ -736,7 +729,7 @@ bool isButtonDisabled=false;
                   editExpenseToSend(
                     expenseType: expenseType ?? "",
                     amount: expense.amount ?? 0.00,
-                    image:expense.attatch==null?"":expense.attatch!,
+                    image: expense.attatch == null ? "" : expense.attatch!,
                     fromPlace: fromPlacenameController.text,
                     toPlace: toPlacenameController.text,
                     kilometer: kilometerController.text,

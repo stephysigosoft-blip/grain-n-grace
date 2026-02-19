@@ -39,7 +39,7 @@ class _CartesianBarChartState extends State<CartesianBarChart> {
                 primaryXAxis: CategoryAxis(
                     majorGridLines: const MajorGridLines(width: 0)
                 ),
-                series: <ChartSeries>[
+                series: <CartesianSeries>[
                   // Initialize line series
                   ColumnSeries<Collection, String>(
                       dataSource: homeController.collectionChartList,

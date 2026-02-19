@@ -50,7 +50,7 @@ class PrimaryCustomerController extends GetxController {
   String state = '';
   String image_url = '';
   String gstCategoryController = '';
-  Message?data;
+  Message? data;
 
   PrimaryCustomerController(this.data);
 
@@ -93,13 +93,6 @@ class PrimaryCustomerController extends GetxController {
   Future<XFile?> cropImage(XFile file) async {
     CroppedFile? croppedFile = await ImageCropper().cropImage(
       sourcePath: file.path,
-      aspectRatioPresets: [
-        CropAspectRatioPreset.square,
-        CropAspectRatioPreset.ratio3x2,
-        CropAspectRatioPreset.original,
-        CropAspectRatioPreset.ratio4x3,
-        CropAspectRatioPreset.ratio16x9
-      ],
       uiSettings: [
         AndroidUiSettings(
             toolbarTitle: 'Crop your image',
@@ -108,9 +101,23 @@ class PrimaryCustomerController extends GetxController {
             activeControlsWidgetColor: colorPrimary,
             toolbarWidgetColor: Colors.white,
             initAspectRatio: CropAspectRatioPreset.original,
-            lockAspectRatio: false),
+            lockAspectRatio: false,
+            aspectRatioPresets: [
+              CropAspectRatioPreset.square,
+              CropAspectRatioPreset.ratio3x2,
+              CropAspectRatioPreset.original,
+              CropAspectRatioPreset.ratio4x3,
+              CropAspectRatioPreset.ratio16x9
+            ]),
         IOSUiSettings(
           title: 'Crop your image',
+          aspectRatioPresets: [
+            CropAspectRatioPreset.square,
+            CropAspectRatioPreset.ratio3x2,
+            CropAspectRatioPreset.original,
+            CropAspectRatioPreset.ratio4x3,
+            CropAspectRatioPreset.ratio16x9
+          ],
         ),
         WebUiSettings(
           context: Get.context!,

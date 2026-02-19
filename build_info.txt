@@ -1,0 +1,9 @@
+﻿flutter : Could not find an option named "--info".
+At line:1 char:1
++ flutter build apk --debug --info 2>&1 | Out-File -FilePath "build_inf ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Could not find an option named "--info".:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Run 'flutter -h' (or 'flutter <command> -h') for available flutter commands and options.

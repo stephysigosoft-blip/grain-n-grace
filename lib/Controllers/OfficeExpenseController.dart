@@ -19,14 +19,13 @@ import '../Utils/Utils.dart';
 import 'HelperController.dart';
 
 class OfficeExpenseController extends GetxController {
-
   @override
   void onInit() {
-    dateController.text=fetchDateInitially();
+    dateController.text = fetchDateInitially();
     super.onInit();
   }
 
-  TextEditingController dateController =TextEditingController();
+  TextEditingController dateController = TextEditingController();
   TextEditingController nameController = TextEditingController();
   TextEditingController designationController = TextEditingController();
   TextEditingController fromPlaceController = TextEditingController();
@@ -35,15 +34,15 @@ class OfficeExpenseController extends GetxController {
   TextEditingController fareController = TextEditingController();
   String? formattedDate;
   String employee_code = '';
-  bool checkValue=false;
+  bool checkValue = false;
   final ImagePicker picker = ImagePicker();
   File? attachment = null;
   List<Modes> modesList = [];
   List<File?> attachmentslist = [];
   List<ClaimTypes> claimTypeList = [];
   List<Map<String, dynamic>> expensesToSend = [];
-  List<String> expenseType=[];
-  List<String> dropdownItems=[];
+  List<String> expenseType = [];
+  List<String> dropdownItems = [];
   String mode = '';
   Modes? modes;
   double value = 0.0;
@@ -70,7 +69,7 @@ class OfficeExpenseController extends GetxController {
       print('image size: ${await File(img.path).length()}');
       final XFile? croppedFile = await cropImage(img);
       final XFile? compressedFile =
-      croppedFile != null ? await compressFile(croppedFile) : croppedFile;
+          croppedFile != null ? await compressFile(croppedFile) : croppedFile;
       if (compressedFile != null) {
         final File finalImage = File(compressedFile.path);
         if (attachmentslist.length <= index) {
@@ -86,10 +85,10 @@ class OfficeExpenseController extends GetxController {
           addOrUpdateExpense(
               expenseDate: convertDateFormat(dateController.text),
               amount: value,
-              expenseType:dropdownItems[index],
+              expenseType: dropdownItems[index],
               fileType: "jpg",
               description: "Expense",
-              image:base64List[index]??"");
+              image: base64List[index] ?? "");
           print(expensesToSend);
         }
       }
@@ -104,14 +103,10 @@ class OfficeExpenseController extends GetxController {
     update();
   }
 
-
-
   Future<XFile> compressFile(XFile file) async {
     print('Compressing file...');
     final String targetPath = file.path.replaceFirst(
-        file.path.split("/").last,
-        "compressed_${file.path.split("/").last}"
-    );
+        file.path.split("/").last, "compressed_${file.path.split("/").last}");
     print('--------------------------------------------------------------');
     print('Target path: $targetPath');
     print('--------------------------------------------------------------');
@@ -135,9 +130,6 @@ class OfficeExpenseController extends GetxController {
   Future<XFile?> cropImage(XFile file) async {
     CroppedFile? croppedFile = await ImageCropper().cropImage(
       sourcePath: file.path,
-      aspectRatioPresets: [
-        CropAspectRatioPreset.ratio3x2,
-      ],
       uiSettings: [
         AndroidUiSettings(
             toolbarTitle: 'Crop your image',
@@ -146,9 +138,15 @@ class OfficeExpenseController extends GetxController {
             activeControlsWidgetColor: colorPrimary,
             toolbarWidgetColor: Colors.white,
             initAspectRatio: CropAspectRatioPreset.original,
-            lockAspectRatio: false),
+            lockAspectRatio: false,
+            aspectRatioPresets: [
+              CropAspectRatioPreset.ratio3x2,
+            ]),
         IOSUiSettings(
           title: 'Crop your image',
+          aspectRatioPresets: [
+            CropAspectRatioPreset.ratio3x2,
+          ],
         ),
         WebUiSettings(
           context: Get.context!,
@@ -163,9 +161,8 @@ class OfficeExpenseController extends GetxController {
   }
 
   String convertDateFormat(String inputDate) {
-    return DateFormat('yyyy-MM-dd').format(
-        DateFormat('dd MMM yyyy').parse(inputDate)
-    );
+    return DateFormat('yyyy-MM-dd')
+        .format(DateFormat('dd MMM yyyy').parse(inputDate));
   }
 
   Future getNameAndDesignation() async {
@@ -210,15 +207,12 @@ class OfficeExpenseController extends GetxController {
     }
   }
 
-
-
-
-
   Future<void> sendOfficeExpenseEditToBackend(
       List<Map<String, dynamic>> expensesDataList) async {
     if (dateController.text.isNotEmpty) {
       print('Parsing date: ${dateController.text}');
-      DateTime parsedDate = DateFormat('dd MMM yyyy').parse(dateController.text.trim());
+      DateTime parsedDate =
+          DateFormat('dd MMM yyyy').parse(dateController.text.trim());
       formattedDate = DateFormat('yyyy-MM-dd').format(parsedDate);
       print(formattedDate);
     } else {
@@ -227,8 +221,7 @@ class OfficeExpenseController extends GetxController {
     var token = await getSavedObject("token");
     final Dio dio = Dio();
     try {
-      String url =
-          ApiConfigs.BASE_URL + ApiEndPoints.createOfficeExpense;
+      String url = ApiConfigs.BASE_URL + ApiEndPoints.createOfficeExpense;
       Map<String, dynamic> expenseData = {
         "employee": "${employee_code.toString()}",
         "is_office_visit": 1,
@@ -237,12 +230,12 @@ class OfficeExpenseController extends GetxController {
       for (int i = 0; i < expensesDataList.length; i++) {
         var expense = expensesDataList[i];
         expenseData["expenses"].add({
-          "expense_date":formattedDate,
+          "expense_date": formattedDate,
           "amount": expense["amount"] ?? 0.00,
-          "expense_type":expense["expense_type"],
+          "expense_type": expense["expense_type"],
           "file_type": expense["file_type"] ?? 'jpg',
           "description": expense["description"] ?? 'Expense',
-          "image": expense["image"]??""
+          "image": expense["image"] ?? ""
         });
       }
       print(jsonEncode(expenseData));
@@ -265,19 +258,15 @@ class OfficeExpenseController extends GetxController {
     }
   }
 
-
-
-
-  void addOrUpdateExpense({
-    required String expenseDate,
-    required double amount,
-    required String expenseType,
-    required String fileType,
-    required String description,
-    required String image
-  }) {
+  void addOrUpdateExpense(
+      {required String expenseDate,
+      required double amount,
+      required String expenseType,
+      required String fileType,
+      required String description,
+      required String image}) {
     final existingExpenseIndex = expensesToSend.indexWhere(
-          (expense) => expense['expense_type'] == expenseType,
+      (expense) => expense['expense_type'] == expenseType,
     );
 
     if (existingExpenseIndex != -1) {
@@ -301,7 +290,6 @@ class OfficeExpenseController extends GetxController {
     }
   }
 
-
   Future<List<ClaimTypes>> getClaimTypes() async {
     List<ClaimTypes> typeList = [];
     try {
@@ -311,13 +299,13 @@ class OfficeExpenseController extends GetxController {
       Dio dio = Dio();
       dio.options.headers["Authorization"] = "$token";
       var response =
-      await dio.get(url, queryParameters: {"limit_page_length": "500"});
+          await dio.get(url, queryParameters: {"limit_page_length": "500"});
       List<dynamic> jsonData = response.data['data'];
       if (response.statusCode == 200) {
         typeList.clear();
         jsonData
             .map((e) =>
-            typeList.add(ClaimTypes(expense_type: e['name'], amount: 0.0)))
+                typeList.add(ClaimTypes(expense_type: e['name'], amount: 0.0)))
             .toList();
       }
       claimTypeList = typeList;
@@ -330,10 +318,4 @@ class OfficeExpenseController extends GetxController {
       rethrow;
     }
   }
-
-
-
-
-
-
 }

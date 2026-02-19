@@ -1,5 +1,3 @@
-
-
 import 'dart:convert';
 import 'dart:io';
 
@@ -18,7 +16,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
 import '../Configs/ApiConfigs.dart';
-import '../Model/EntryModel.dart'as entryModel;
+import '../Model/EntryModel.dart' as entryModel;
 import '../Model/EntryModel.dart';
 import '../Model/FileModel.dart';
 import '../Resource/colors.dart';
@@ -34,15 +32,15 @@ class PaymentController extends GetxController {
   TextEditingController month_controller = TextEditingController();
   final ImagePicker picker = ImagePicker();
   List<String> customerName = [];
-  List<String>customerID = [];
-  List<Customer>customerIDName = [];
+  List<String> customerID = [];
+  List<Customer> customerIDName = [];
   String customerNames = '';
   String customerIDs = '';
   String serverDate = '';
   bool mainLoading = false;
   File? galleryFile;
   List<entryModel.Message> message = [];
-  List<CustomerModel.Message>logs = [];
+  List<CustomerModel.Message> logs = [];
   int itemCount = 10;
   int startCount = 0;
   var loadMore = false.obs;
@@ -51,19 +49,17 @@ class PaymentController extends GetxController {
   String customerGroup = '';
   String territory = '';
   String image = '';
-  String toDate = '',fromDate = '';
+  String toDate = '', fromDate = '';
   String image_url = '';
   RxBool isLoading = false.obs;
   File? cheque = null;
   String id = '';
-
 
   @override
   void onInit() {
     super.onInit();
     assignName();
   }
-
 
   assignName() async {
     mainLoading = true;
@@ -76,11 +72,10 @@ class PaymentController extends GetxController {
     });
     customerNames = customerName[0];
     getEntry("1");
-   mainLoading = false;
-    await Get.put(HelperContrller()).customerIdAndName("").then(
-            (value) {
-              customerIDName.addAll(value);
-            });
+    mainLoading = false;
+    await Get.put(HelperContrller()).customerIdAndName("").then((value) {
+      customerIDName.addAll(value);
+    });
     id = customerIDName[0].customerId;
     update();
   }
@@ -97,105 +92,93 @@ class PaymentController extends GetxController {
     customerNames = customerName[0];
     // getEntry("1");
     mainLoading = false;
-    await Get.put(HelperContrller()).customerIdAndName("").then(
-            (value) {
-          customerIDName.addAll(value);
-        });
+    await Get.put(HelperContrller()).customerIdAndName("").then((value) {
+      customerIDName.addAll(value);
+    });
     id = customerIDName[0].customerId;
     update();
   }
 
-
-
   submitCash() async {
-   if(paymentAmtController.text.isEmpty) {
-     showToast("Please enter payment amount");
-   }
-   else if(emailAddressController.text.isEmpty) {
-     showToast("Please enter  email address");
-   }
-  else if (!RegExp(r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$').hasMatch(emailAddressController.text)) {
-     showToast("Please enter email address");
-   }
-   else if(remarksController.text.isEmpty) {
-     showToast("Please enter remarks");
-   }
-   else {
-
-     try {
-       var token = await getSavedObject("token") ?? "";
-       var url = ApiConfigs.BASE_URL + ApiEndPoints.paymentEntry;
-       Dio dio = Dio();
-       var body = jsonEncode({
-        "mode_of_payment" : "Cash",
-         "party": id,
-         "posting_date" : serverDate,
-         "receivers_email_address": emailAddressController.text,
-         "remarks": remarksController.text,
-         "paid_amount": int.parse(paymentAmtController.text),
-         "received_amount": int.parse(paymentAmtController.text),
-         "source_exchange_rate": 1.0,
-         "target_exchange_rate": 1.0,
-       });
-       print(body);
-       dio.options.headers["Authorization"] = "$token";
-       var response = await dio.post(url, data: body);
-       print(response.data);
-       if (response.statusCode == 200) {
-         showToast("Payment Added Successfully");
-         Get.delete<PaymentController>();
-         Get.offAll(Home());
-
-       }
-     } catch (error) {
-       if (error is DioError) {
-         DioError e = error;
-         print(e.response?.data);
-         if (e.response?.statusCode == 404) {
-           showToast("Error 404");
-         } else {
-           showToast(e.response?.data['exception'] ?? "Error occured");
-         }
-       }
-       print(error.toString());
-       throw Exception(error);
-     } finally {}
-     return null;
-   }
-
-  }
-
-  submitCheque() async {
-    if(paymentAmtController.text.isEmpty) {
+    if (paymentAmtController.text.isEmpty) {
       showToast("Please enter payment amount");
-    }
-    else if(emailAddressController.text.isEmpty) {
+    } else if (emailAddressController.text.isEmpty) {
+      showToast("Please enter  email address");
+    } else if (!RegExp(
+            r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$')
+        .hasMatch(emailAddressController.text)) {
       showToast("Please enter email address");
-    }
-    else if (!RegExp(r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$').hasMatch(emailAddressController.text)) {
-      showToast("Please enter email address");
-    }
-    else if(remarksController.text.isEmpty) {
+    } else if (remarksController.text.isEmpty) {
       showToast("Please enter remarks");
-    }
-    else {
-
-
-     try {
+    } else {
+      try {
         var token = await getSavedObject("token") ?? "";
         var url = ApiConfigs.BASE_URL + ApiEndPoints.paymentEntry;
         Dio dio = Dio();
         var body = jsonEncode({
-          "mode_of_payment" : "Cheque",
+          "mode_of_payment": "Cash",
           "party": id,
-          "posting_date" : serverDate,
+          "posting_date": serverDate,
           "receivers_email_address": emailAddressController.text,
           "remarks": remarksController.text,
           "paid_amount": int.parse(paymentAmtController.text),
-          "received_amount":int.parse(paymentAmtController.text) ,
+          "received_amount": int.parse(paymentAmtController.text),
           "source_exchange_rate": 1.0,
           "target_exchange_rate": 1.0,
-          "take_a_snapshot_of_cheque" : image_url,
+        });
+        print(body);
+        dio.options.headers["Authorization"] = "$token";
+        var response = await dio.post(url, data: body);
+        print(response.data);
+        if (response.statusCode == 200) {
+          showToast("Payment Added Successfully");
+          Get.delete<PaymentController>();
+          Get.offAll(Home());
+        }
+      } catch (error) {
+        if (error is DioError) {
+          DioError e = error;
+          print(e.response?.data);
+          if (e.response?.statusCode == 404) {
+            showToast("Error 404");
+          } else {
+            showToast(e.response?.data['exception'] ?? "Error occured");
+          }
+        }
+        print(error.toString());
+        throw Exception(error);
+      } finally {}
+      return null;
+    }
+  }
+
+  submitCheque() async {
+    if (paymentAmtController.text.isEmpty) {
+      showToast("Please enter payment amount");
+    } else if (emailAddressController.text.isEmpty) {
+      showToast("Please enter email address");
+    } else if (!RegExp(
+            r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$')
+        .hasMatch(emailAddressController.text)) {
+      showToast("Please enter email address");
+    } else if (remarksController.text.isEmpty) {
+      showToast("Please enter remarks");
+    } else {
+      try {
+        var token = await getSavedObject("token") ?? "";
+        var url = ApiConfigs.BASE_URL + ApiEndPoints.paymentEntry;
+        Dio dio = Dio();
+        var body = jsonEncode({
+          "mode_of_payment": "Cheque",
+          "party": id,
+          "posting_date": serverDate,
+          "receivers_email_address": emailAddressController.text,
+          "remarks": remarksController.text,
+          "paid_amount": int.parse(paymentAmtController.text),
+          "received_amount": int.parse(paymentAmtController.text),
+          "source_exchange_rate": 1.0,
+          "target_exchange_rate": 1.0,
+          "take_a_snapshot_of_cheque": image_url,
         });
         print(body);
         dio.options.headers["Authorization"] = "$token";
@@ -225,62 +208,54 @@ class PaymentController extends GetxController {
       } finally {}
       return null;
     }
-
   }
 
-   getEntry(String month) async  {
-    if(month == "1") {
+  getEntry(String month) async {
+    if (month == "1") {
       var now = new DateTime.now();
       var formatter = new DateFormat('yyyy-MM-dd');
-       toDate = formatter.format(now);
+      toDate = formatter.format(now);
 
       var newDate = DateTime(now.year, now.month - 1, now.day);
-       fromDate = formatter.format(newDate);
-    }
-    else if(month == "3") {
+      fromDate = formatter.format(newDate);
+    } else if (month == "3") {
       var now = new DateTime.now();
       var formatter = new DateFormat('yyyy-MM-dd');
-       toDate = formatter.format(now);
+      toDate = formatter.format(now);
 
       var newDate = DateTime(now.year, now.month - 3, now.day);
-       fromDate = formatter.format(newDate);
-    }
-    else if(month == "12") {
+      fromDate = formatter.format(newDate);
+    } else if (month == "12") {
       var now = new DateTime.now();
       var formatter = new DateFormat('yyyy-MM-dd');
-       toDate = formatter.format(now);
+      toDate = formatter.format(now);
 
-      var newDate = DateTime(now.year-1, now.month, now.day);
-       fromDate = formatter.format(newDate);
+      var newDate = DateTime(now.year - 1, now.month, now.day);
+      fromDate = formatter.format(newDate);
     }
 
-
-     try {
+    try {
       var token = await getSavedObject("token");
       var url = ApiConfigs.BASE_URL + ApiEndPoints.viewPaymentEntry;
 
       var body = {
-        'filters': '{"from_date":"$fromDate","to_date":"$toDate","customer_name":"${customerNames}","limit":"15","start":"0"}'
+        'filters':
+            '{"from_date":"$fromDate","to_date":"$toDate","customer_name":"${customerNames}","limit":"15","start":"0"}'
       };
       print(body);
 
       Dio dio = new Dio();
       dio.options.headers["Authorization"] = "$token";
-      var response = await dio.get(url,queryParameters: body);
+      var response = await dio.get(url, queryParameters: body);
       print("Response Status Code :" + response.statusCode.toString());
-      entryModel.EntryModel paymentEntryModel = entryModel.EntryModel.fromJson(response.data);
-      if(response.statusCode == 200) {
+      entryModel.EntryModel paymentEntryModel =
+          entryModel.EntryModel.fromJson(response.data);
+      if (response.statusCode == 200) {
         message = paymentEntryModel.message;
         update();
-
-      }
-      else {
-
-      }
+      } else {}
       return paymentEntryModel;
-
-    }
-    catch(error) {
+    } catch (error) {
       if (error is DioError) {
         DioError e = error;
         if (e.response!.statusCode == 404) {
@@ -289,7 +264,6 @@ class PaymentController extends GetxController {
       }
       throw Exception(error);
     }
-
   }
 
   getCustomerDetails() async {
@@ -298,34 +272,30 @@ class PaymentController extends GetxController {
       var url = ApiConfigs.BASE_URL + ApiEndPoints.customerPaymentDetails;
 
       var body = {
-        'filters': '{"from_date":"$fromDate","to_date":"$toDate","customer_name":"${customerNames}","limit":"1500","start":"0"}'
+        'filters':
+            '{"from_date":"$fromDate","to_date":"$toDate","customer_name":"${customerNames}","limit":"1500","start":"0"}'
       };
 
       print("Body : " + body.toString());
 
       Dio dio = new Dio();
       dio.options.headers["Authorization"] = "$token";
-      var response = await dio.get(url,queryParameters: body);
-      CustomerModel.PaymentCustomerModel paymentCustomerModel = CustomerModel.PaymentCustomerModel.fromJson(response.data);
-      if(response.statusCode == 200) {
+      var response = await dio.get(url, queryParameters: body);
+      CustomerModel.PaymentCustomerModel paymentCustomerModel =
+          CustomerModel.PaymentCustomerModel.fromJson(response.data);
+      if (response.statusCode == 200) {
         customerGroup = paymentCustomerModel.message[0].customerGroup!;
         territory = paymentCustomerModel.message[0].territory!;
         logs = paymentCustomerModel.message;
-        if(paymentCustomerModel.message[0].image == null) {
+        if (paymentCustomerModel.message[0].image == null) {
           image = '';
-        }
-        else {
+        } else {
           image = ApiConfigs.BASE_URL.replaceAll("/api/", '') +
               paymentCustomerModel.message[0].image;
         }
         update();
-
-
       }
-
-
-    }
-    catch(error) {
+    } catch (error) {
       if (error is DioError) {
         DioError e = error;
         if (e.response!.statusCode == 404) {
@@ -335,6 +305,7 @@ class PaymentController extends GetxController {
       throw Exception(error);
     }
   }
+
   Future getImage(ImageSource media) async {
     var img = await picker.pickImage(source: media);
     // image = img;
@@ -372,13 +343,6 @@ class PaymentController extends GetxController {
   Future<XFile?> cropImage(XFile file) async {
     CroppedFile? croppedFile = await ImageCropper().cropImage(
       sourcePath: file.path,
-      aspectRatioPresets: [
-        CropAspectRatioPreset.square,
-        CropAspectRatioPreset.ratio3x2,
-        CropAspectRatioPreset.original,
-        CropAspectRatioPreset.ratio4x3,
-        CropAspectRatioPreset.ratio16x9
-      ],
       uiSettings: [
         AndroidUiSettings(
             toolbarTitle: 'Crop your image',
@@ -387,9 +351,23 @@ class PaymentController extends GetxController {
             activeControlsWidgetColor: colorPrimary,
             toolbarWidgetColor: Colors.white,
             initAspectRatio: CropAspectRatioPreset.original,
-            lockAspectRatio: false),
+            lockAspectRatio: false,
+            aspectRatioPresets: [
+              CropAspectRatioPreset.square,
+              CropAspectRatioPreset.ratio3x2,
+              CropAspectRatioPreset.original,
+              CropAspectRatioPreset.ratio4x3,
+              CropAspectRatioPreset.ratio16x9
+            ]),
         IOSUiSettings(
           title: 'Crop your image',
+          aspectRatioPresets: [
+            CropAspectRatioPreset.square,
+            CropAspectRatioPreset.ratio3x2,
+            CropAspectRatioPreset.original,
+            CropAspectRatioPreset.ratio4x3,
+            CropAspectRatioPreset.ratio16x9
+          ],
         ),
         WebUiSettings(
           context: Get.context!,
@@ -440,7 +418,7 @@ class PaymentController extends GetxController {
       // print(response.toString());
       if (response.statusCode == 200) {
         filemodel.FileModel requests =
-        filemodel.FileModel.fromJson(response.data);
+            filemodel.FileModel.fromJson(response.data);
         image_url = requests.message.fileUrl.toString();
         print(image_url.toString());
         Get.back();
@@ -466,8 +444,4 @@ class PaymentController extends GetxController {
       throw Exception(error);
     }
   }
-
-
-
-
 }

@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:connectivity/connectivity.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -9,20 +9,22 @@ class NetworkController extends GetxService {
   @override
   void onInit() {
     initConnectivity();
-    connectivitySubscription =
-        connectivity.onConnectivityChanged.listen(updateConnectionStatus);
+    connectivitySubscription = connectivity.onConnectivityChanged
+        .listen((List<ConnectivityResult> results) {
+      updateConnectionStatus(results.first);
+    });
     super.onInit();
   }
 
   var connectionStatus = 0.obs;
   final Connectivity connectivity = Connectivity();
 
-  StreamSubscription<ConnectivityResult>? connectivitySubscription;
+  StreamSubscription<List<ConnectivityResult>>? connectivitySubscription;
 
   Future<void> initConnectivity() async {
     try {
-      ConnectivityResult result = await connectivity.checkConnectivity();
-      return updateConnectionStatus(result);
+      List<ConnectivityResult> results = await connectivity.checkConnectivity();
+      return updateConnectionStatus(results.first);
     } on PlatformException catch (e) {
       debugPrint(e.toString());
     }

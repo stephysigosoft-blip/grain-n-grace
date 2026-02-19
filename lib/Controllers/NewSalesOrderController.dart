@@ -387,16 +387,9 @@ class NewThirdSalesOrderController extends GetxController {
     }
   }
 
-
-
   Future<XFile?> cropImage(XFile file) async {
     CroppedFile? croppedFile = await ImageCropper().cropImage(
       sourcePath: file.path,
-      aspectRatioPresets: [
-        CropAspectRatioPreset.square,
-        CropAspectRatioPreset.ratio3x2,
-        CropAspectRatioPreset.ratio4x3,
-      ],
       uiSettings: [
         AndroidUiSettings(
             toolbarTitle: 'Crop your image',
@@ -405,9 +398,19 @@ class NewThirdSalesOrderController extends GetxController {
             activeControlsWidgetColor: colorPrimary,
             toolbarWidgetColor: Colors.white,
             initAspectRatio: CropAspectRatioPreset.original,
-            lockAspectRatio: false),
+            lockAspectRatio: false,
+            aspectRatioPresets: [
+              CropAspectRatioPreset.square,
+              CropAspectRatioPreset.ratio3x2,
+              CropAspectRatioPreset.ratio4x3,
+            ]),
         IOSUiSettings(
           title: 'Crop your image',
+          aspectRatioPresets: [
+            CropAspectRatioPreset.square,
+            CropAspectRatioPreset.ratio3x2,
+            CropAspectRatioPreset.ratio4x3,
+          ],
         ),
         WebUiSettings(
           context: Get.context!,
@@ -616,7 +619,7 @@ class NewThirdSalesOrderController extends GetxController {
   List<ViewThirdCustomerModel> viewThirdCustomerList = [];
 
   Future<void> fetchThirdCustomers(int index) async {
-    isLoading.value=true;
+    isLoading.value = true;
     Dio dio = Dio();
     var token = await getSavedObject("Basic");
     String basicAuth = 'Basic ' + base64Encode(utf8.encode(token));
@@ -667,7 +670,7 @@ class NewThirdSalesOrderController extends GetxController {
                 (c) => c == viewThirdCustomerList[index].route,
               ) ??
               routeData.first;
-          imageFromBackend =viewThirdCustomerList[index].image ?? "";                                                                                                                                                             
+          imageFromBackend = viewThirdCustomerList[index].image ?? "";
           print(
               "the secondary customer is ${secondaryCustomerIdAndName[0].customerId}");
         } else {

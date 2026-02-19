@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
@@ -26,7 +25,6 @@ import 'HelperController.dart';
 import '../Model/FileModel.dart' as filemodel;
 import '../Model/ViewPrimaryCustomerModel.dart';
 
-
 class SecondaryCustomerController extends GetxController {
   TextEditingController nameController = TextEditingController();
   TextEditingController shopAddressController = TextEditingController();
@@ -48,9 +46,8 @@ class SecondaryCustomerController extends GetxController {
   String? gstCategory;
   String customer = "";
   String state = '';
-  String primaryCustomer="";
-  List<int> imageBytes=[];
-
+  String primaryCustomer = "";
+  List<int> imageBytes = [];
 
   // CroppedFile? croppedFile;
 
@@ -64,7 +61,7 @@ class SecondaryCustomerController extends GetxController {
   Message1? data;
   String territory = '';
   String? territoryTosend;
-  Message?data1;
+  Message? data1;
   String image_url = '';
   String gstCategoryController = '';
   List<String> stateData = <String>[].obs;
@@ -115,13 +112,6 @@ class SecondaryCustomerController extends GetxController {
   Future<XFile?> cropImage(XFile file) async {
     CroppedFile? croppedFile = await ImageCropper().cropImage(
       sourcePath: file.path,
-      aspectRatioPresets: [
-        CropAspectRatioPreset.square,
-        CropAspectRatioPreset.ratio3x2,
-        CropAspectRatioPreset.original,
-        CropAspectRatioPreset.ratio4x3,
-        CropAspectRatioPreset.ratio16x9
-      ],
       uiSettings: [
         AndroidUiSettings(
             toolbarTitle: 'Crop your image',
@@ -130,9 +120,23 @@ class SecondaryCustomerController extends GetxController {
             activeControlsWidgetColor: colorPrimary,
             toolbarWidgetColor: Colors.white,
             initAspectRatio: CropAspectRatioPreset.original,
-            lockAspectRatio: false),
+            lockAspectRatio: false,
+            aspectRatioPresets: [
+              CropAspectRatioPreset.square,
+              CropAspectRatioPreset.ratio3x2,
+              CropAspectRatioPreset.original,
+              CropAspectRatioPreset.ratio4x3,
+              CropAspectRatioPreset.ratio16x9
+            ]),
         IOSUiSettings(
           title: 'Crop your image',
+          aspectRatioPresets: [
+            CropAspectRatioPreset.square,
+            CropAspectRatioPreset.ratio3x2,
+            CropAspectRatioPreset.original,
+            CropAspectRatioPreset.ratio4x3,
+            CropAspectRatioPreset.ratio16x9
+          ],
         ),
         WebUiSettings(
           context: Get.context!,
@@ -153,11 +157,12 @@ class SecondaryCustomerController extends GetxController {
       print("The primaryAddress  is ${data?.primaryAddress}");
       nameController = TextEditingController(text: data?.endCustomer);
       shopAddressController = TextEditingController(text: data?.shopAddress);
-      primaryAddressController=TextEditingController(text: data?.primaryAddress);
+      primaryAddressController =
+          TextEditingController(text: data?.primaryAddress);
       mobileController = TextEditingController(text: data?.mobileNo);
-      cityController= TextEditingController(text:data?.route);
-      emailIdController=TextEditingController(text: data?.email);
-      taxIdController=TextEditingController(text: data?.taxId);
+      cityController = TextEditingController(text: data?.route);
+      emailIdController = TextEditingController(text: data?.email);
+      taxIdController = TextEditingController(text: data?.taxId);
     }
     getCustomerGroup();
     getDistributors("");
@@ -169,21 +174,15 @@ class SecondaryCustomerController extends GetxController {
   }
 
   createOrEditSecondaryCustomerSubmit() async {
-    if (nameController.text
-        .trim()
-        .isEmpty) {
+    if (nameController.text.trim().isEmpty) {
       showToast("Please enter your full name");
     } else if (customerGroup == null) {
       showToast("Please select Customer Group");
     } else if (territoryTosend == null) {
       showToast("Please select Territory");
-    } else if (primaryAddressController.text
-        .trim()
-        .isEmpty) {
+    } else if (primaryAddressController.text.trim().isEmpty) {
       showToast("Please enter Primary Customer Name");
-    } else if (mobileController.text
-        .trim()
-        .isEmpty) {
+    } else if (mobileController.text.trim().isEmpty) {
       showToast("Please enter Your Mobile Number");
     } else if (gstCategory == null) {
       showToast("Please select GST Category");
@@ -224,11 +223,7 @@ class SecondaryCustomerController extends GetxController {
       dio.options.headers["Authorization"] = "$token";
       print(url);
 
-      String fileName = profilepic!
-          .path
-          .split('/')
-          .last
-          .toString();
+      String fileName = profilepic!.path.split('/').last.toString();
       FormData formData = FormData.fromMap({
         "file": await MultipartFile.fromFile(profilepic!.path.toString(),
             filename: fileName),
@@ -244,7 +239,7 @@ class SecondaryCustomerController extends GetxController {
       // print(response.toString());
       if (response.statusCode == 200) {
         filemodel.FileModel requests =
-        filemodel.FileModel.fromJson(response.data);
+            filemodel.FileModel.fromJson(response.data);
         image_url = requests.message.fileUrl.toString();
         print(image_url.toString());
         Get.back();
@@ -277,9 +272,6 @@ class SecondaryCustomerController extends GetxController {
     }
   }
 
-
-
-
   Future<List<Customer>> getDistributors(String employee_Id) async {
     List<Customer> customerList = [];
     try {
@@ -289,7 +281,8 @@ class SecondaryCustomerController extends GetxController {
       Dio dio = Dio();
       Map<String, dynamic> queryParams = {
         "fields": jsonEncode(["customer_name", "name"]),
-        "filters": employee_Id.isNotEmpty ? '{"sales_person":"$employee_Id"}' : '{}',
+        "filters":
+            employee_Id.isNotEmpty ? '{"sales_person":"$employee_Id"}' : '{}',
       };
       print(queryParams);
       final response = await dio.get(
@@ -302,13 +295,14 @@ class SecondaryCustomerController extends GetxController {
         ),
       );
       print(response.data);
-      if (response.data['message']['success']==true) {
+      if (response.data['message']['success'] == true) {
         List<dynamic> jsonData = response.data['message']['message'];
         customerList.clear();
         jsonData.map((e) {
           customerList.add(Customer(
               customerId: e['name'] ?? '',
-              customerName: e['customer_name'] ?? '')); // Safely access `customer_name`
+              customerName:
+                  e['customer_name'] ?? '')); // Safely access `customer_name`
         }).toList();
         customerIdAndName = customerList;
         customers = customerIdAndName.first;
@@ -329,7 +323,7 @@ class SecondaryCustomerController extends GetxController {
         }
         isLoading(false);
         update();
-      } else if(response.data['message']['success']==false){
+      } else if (response.data['message']['success'] == false) {
         print(response.data['message']['message']);
         isLoading(false);
       }
@@ -355,9 +349,7 @@ class SecondaryCustomerController extends GetxController {
 
       if (response.statusCode == 200) {
         for (int i = 0; i < requests.data.length; i++) {
-          routeData.add(requests.data
-              .elementAt(i)
-              .name);
+          routeData.add(requests.data.elementAt(i).name);
         }
 
         if (data != null) {
@@ -385,7 +377,7 @@ class SecondaryCustomerController extends GetxController {
   }
 
   createSecondaryCustomerAPI() async {
-    if(profilepic!=null){
+    if (profilepic != null) {
       imageBytes = await profilepic!.readAsBytes();
     }
     showDialog(
@@ -404,13 +396,12 @@ class SecondaryCustomerController extends GetxController {
     try {
       isLoading(false);
       update();
-      var body =
-      {
-        "end_customer":nameController.text.trim(),
+      var body = {
+        "end_customer": nameController.text.trim(),
         "customer": primaryCustomer.trim(),
         "shop_address": primaryAddressController.text.trim(),
         "route": route.trim(),
-        "territory":territoryTosend,
+        "territory": territoryTosend,
         "tax_id": taxIdController.text.trim(),
         "gst_category": gstCategory,
         "address_line_1": primaryAddressController.text.trim(),
@@ -547,7 +538,6 @@ class SecondaryCustomerController extends GetxController {
     return null;
   }
 
-
   Future<void> getCustomerGroup() async {
     try {
       isLoading(true);
@@ -564,9 +554,7 @@ class SecondaryCustomerController extends GetxController {
 
       if (response.statusCode == 200) {
         for (int i = 0; i < requests.data.length; i++) {
-          customerGroupData.add(requests.data
-              .elementAt(i)
-              .name);
+          customerGroupData.add(requests.data.elementAt(i).name);
         }
         print("The Customer Group Fetched ${data?.customerGroup}");
         if (data != null) {
@@ -593,7 +581,6 @@ class SecondaryCustomerController extends GetxController {
     }
   }
 
-
   Future<void> getTerritoryData() async {
     try {
       isLoading(true);
@@ -610,9 +597,7 @@ class SecondaryCustomerController extends GetxController {
       DropDownModel requests = DropDownModel.fromJson(response.data);
       if (response.statusCode == 200) {
         for (int i = 0; i < requests.data.length; i++) {
-          territoryData.add(requests.data
-              .elementAt(i)
-              .name);
+          territoryData.add(requests.data.elementAt(i).name);
         }
         print("The Terittory Data Fetched ${data?.territory}");
         if (data != null) {
@@ -638,7 +623,6 @@ class SecondaryCustomerController extends GetxController {
       showErrorMessage(error);
     }
   }
-
 
   Future<void> getGstCategory() async {
     try {
@@ -681,14 +665,12 @@ class SecondaryCustomerController extends GetxController {
     }
   }
 
-
   Future<void> getComapnyName() async {
     var comapnyname = await getSavedObject("companyname");
     print(comapnyname);
     companyNameController.text = comapnyname.toString();
     update();
   }
-
 
   void getStates() {
     stateData = [
@@ -732,8 +714,7 @@ class SecondaryCustomerController extends GetxController {
     ];
     print("The state fetched is ${data?.state}");
     for (int i = 0; i < stateData.length; i++) {
-      if (data?.state != null &&
-          data?.state == stateData[i]) {
+      if (data?.state != null && data?.state == stateData[i]) {
         state = stateData[i];
         update();
       }
